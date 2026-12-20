@@ -13,5 +13,5 @@ echo "=== 2/3 Manifold paper trader score (Dune resolves 12/21) ==="
 $PY "$KG/benchmarks/manifold/onso_manifold_paper_trader.py" --score 2>&1 | tail -25
 
 echo "=== 3/3 FRI / CLEF reply check (Gmail, inbox+spam) ==="
-osascript -e 'tell application "Google Chrome" to open location "https://mail.google.com/mail/u/0/#search/forecastbench+OR+forecastingresearch+OR+clef+OR+registration"' >/dev/null 2>&1 && echo "Gmail search opened in Chrome — look for: FRI bucket provisioning reply, CLEF 2027 registration confirmation / data release."
+osascript -e 'tell application "Google Chrome" to open location "https://mail.google.com/mail/u/0/#search/forecastbench+OR+forecastingresearch+OR+clef+OR+codabench+OR+semeval"' >/dev/null 2>&1 && echo "Gmail search opened in Chrome — look for: FRI bucket reply, CLEF 2027 confirmation, SemEval Task 9 registration approvals (Codabench), AgentRisk updates."
 echo "=== DONE — then: update HANDOFF.md First Live Settlements with outcomes ==="
