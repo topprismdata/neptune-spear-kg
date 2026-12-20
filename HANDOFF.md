@@ -1,6 +1,6 @@
 # ONSO & DSE v2.0 — Cross-Agent Handoff Document
 
-> **Updated**: `2026-12-20 12:32 BJT` (`2026-12-20 04:32 UTC`) — Round 2026-12-20 SUBMITTED to FRI (email channel: Stat 12:25 + Hybrid 12:31 BJT); iteration #1 CLOSED; repo on GitHub
+> **Updated**: `2026-12-20 13:05 BJT` (`2026-12-20 05:05 UTC`) — CLEF 2027 Labs REGISTERED (CheckThat! Task 2+4, Touché Task 1; team ONSO-Research, TopPrism); Round 2026-12-20 SUBMITTED to FRI (email channel: Stat 12:25 + Hybrid 12:31 BJT); iteration #1 CLOSED; repo on GitHub
 > **Workspace**: `/Users/ghb/neptune-spear-kg` (local only — **never write to iCloud**)
 > **NODES**: laptop macOS (coordinator, this file) + **CUDA Linux box** (training-heavy; runbook `docs/CUDA_NODE.md` — role partition, bootstrap, sync protocol). Repo is multi-machine since 2026-12-20: pull before, push after; log submissions in `SUBMISSIONS.md`.
 > **Python**: `~/.pyenv/versions/3.10.14/bin/python3` (`crunch` CLI `v14.1.0`, `torch 2.13.0` + Apple MPS, `lightgbm 4.7.0`, `sklearn 1.7.2`, `scipy 1.14.1`)
@@ -21,7 +21,8 @@
 
 3. ~~`exp_v22b` (Feature-Family)~~ **DONE & PRUNED (2026-12-20)**: best fam fusion (TabM:LGBM 1:1) = `0.05776` << base `0.06160` (pre-registered gate needed `>= 0.0636`). Pillar split: `tabm_fam 0.05039` vs base `0.05838` (**−0.008** — 291 redundant collinear cols dilute the U-Shape signal); `lgbm_fam 0.05016` vs base `0.04727` (+0.003, fold-B-driven, fold-A flat, below noise — DO NOT chase). Node `exp_v22b_fam_variant` PRUNED in `evolution_tree.json`. **Iteration #1 CLOSED: v2.1 = grid-best weights `(0.50, 0.25, 0.25)` on RAW features, no family features.** Next build: patch `main.py` weights only (1-line change), submit as v2.1 when convenient; then proceed to iteration #2 (PLR/Periodic per-feature embeddings, §2).
 
-4. **First Live Settlements (`2026-12-21`)**:
+4. **CLEF 2027 Labs REGISTERED (2026-12-20)**: team `ONSO-Research`, affiliation `TopPrism`, country China, contact Guohongbin <hyperion911@gmail.com>. Tasks: **CheckThat! Task 2 (Media Profiling via First Impression)** + **CheckThat! Task 4 (Temporal Framing Detection)** + **Touché Task 1 (Fallacy Detection)**. Registration confirmed (20 teams); datasets/timeline TBA — scaffold + official metrics + tests live in `benchmarks/checkthat2027/` (`ct27_metrics.py`, 6 tests PASS). Watch inbox for CLEF organiser/data-release emails.
+5. **First Live Settlements (`2026-12-21`)**:
    - **Metaculus (`hyperion911-bot`)**: `Post 46720` (*Avengers: Doomsday* opening weekend) resolves `12/21`; 10 remaining `metaculus-cup-fall-2026` posts resolve by `12/31`.
    - **Manifold Paper Trader scored 2026-12-20**: `Resolved=1, Pending=4`; Brier `Market 0.2549 vs ONSO 0.2643`; PnL `M$+0.00 on M$0.00 staked` (`Dune: Part Three NO` resolved). Re-run `--score` after `12/21 07:59 BJT`.
 
