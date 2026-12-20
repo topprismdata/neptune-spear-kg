@@ -1,6 +1,6 @@
 # 第五卷案卷级深度复原：38 分钟实战逐层复原（2011.5.2 00:30 – 01:08 PKT）
 
-> **本体版本**：ONSO v2.0.0 | **F3EAD 定位**：`Finish`（38 分钟突袭与撤离）→ `Exploit`（18 分钟敏感现场勘察 SSE）  
+> **本体版本**：ONSO v4.1.0 | **F3EAD 定位**：`Finish`（38 分钟突袭与撤离）→ `Exploit`（18 分钟敏感现场勘察 SSE）  
 > **核心学术支撑**：海豹队员回忆录交叉核对（Matt Bissonnette《No Easy Day》vs Robert O'Neill《The Operator》）、巴基斯坦《阿伯塔巴德委员会报告》、白宫战情室记录、@ReallyVirtual 实时 OSINT 推特时间戳。
 
 ---

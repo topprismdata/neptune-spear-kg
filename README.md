@@ -1,6 +1,6 @@
-# ONSO v2.0 — 2011 抓捕本·拉登完整复原专业本体与知识图谱工程
+# ONSO v4.1 — 2011 抓捕本·拉登完整复原专业本体与知识图谱工程
 
-本项目基于 **ONSO v2.0（Operation Neptune Spear Intelligence Ontology）** 构建，融合五大情报学与网络科学权威框架：
+本项目基于 **ONSO v4.1（Operation Neptune Spear Intelligence Ontology）** 构建，融合五大情报学与网络科学权威框架：
 1. **暗网社交网络分析（SNA / Dark Networks）**：内置 Brandes 介数中心性算法，自动识别全网结构洞桥梁节点。
 2. **JSOC F3EAD 作战闭环**：全量事件与边严格标注 `Pre-F3EAD / Find / Fix / Finish / Exploit / Analyze / Disseminate`。
 3. **Multi-INT 多源情报融合**：显式标注 `HUMINT / SIGINT / GEOINT / IMINT / DOMEX / TACTICAL / OSINT / INFERENCE`。
