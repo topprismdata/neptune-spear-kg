@@ -34,9 +34,10 @@ _N_CPU = os.cpu_count() or 4
 
 WINDOW_RECENT = 416
 POWER = 1.50
-W_TABM = 0.55
-W_LGBM = 0.30
-W_RIDGE = 0.15
+# v2.1: grid-best from exp_v22 100m Purged CV (0.06160; band flat [0.0613,0.0616], results/exp_v22_results.json)
+W_TABM = 0.50
+W_LGBM = 0.25
+W_RIDGE = 0.25
 
 LGB_PARAMS = dict(
     n_estimators=320,
