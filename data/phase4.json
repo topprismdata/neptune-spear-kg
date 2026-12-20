@@ -1,0 +1,812 @@
+{
+  "phase": 4,
+  "nodes": [
+    {
+      "id": "ORG_DEVGRU_RED",
+      "label": "海豹六队红队 (DEVGRU Red)",
+      "class": "Organization",
+      "subtype": "MilitaryUnit",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "美国海军特种作战研究大队红中队，抽调23名顶尖突击队员、1名翻译及军犬Cairo，装备HK416短管消音步枪与GPNVG-18四目夜视仪，承担破门清剿与SSE情报搜刮任务。",
+      "attributes": {
+        "突击规模": "23名海豹 + 1翻译 + 1军犬",
+        "保密级别": "绝密隔离"
+      },
+      "sna": {
+        "degree": 6,
+        "betweenness": 0.0655,
+        "pagerank": 0.015,
+        "constraint": 0.1667
+      }
+    },
+    {
+      "id": "ORG_SOAR_160",
+      "label": "第160特战航空团 (夜行者)",
+      "class": "Organization",
+      "subtype": "MilitaryUnit",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "美陆军最精锐的夜间低空特种航空部队（Night Stalkers），驾驶两架绝密改装隐形黑鹰与后备MH-47G支奴干，执行150英里深入巴领空的无月超低空地形遮蔽突防。",
+      "attributes": {
+        "专长": "夜间超低空地形遮蔽与特种投送"
+      },
+      "sna": {
+        "degree": 4,
+        "betweenness": 0.0412,
+        "pagerank": 0.0096,
+        "constraint": 0.3077
+      }
+    },
+    {
+      "id": "PER_CAIRO",
+      "label": "军犬“开罗” (Cairo)",
+      "class": "Person",
+      "subtype": "Operator",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "海豹六队红队的比利时马里努阿犬，穿戴凯夫拉防弹衣与夜视摄像背心，负责外围警戒、驱离围观邻居及搜寻暗门与爆炸物。",
+      "attributes": {
+        "品种": "比利时马犬",
+        "装备": "凯夫拉防弹衣 + 红外摄像背心"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0031,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "FAC_HARVEY_POINT",
+      "label": "北卡哈维点 1:1 模拟大院",
+      "class": "Location",
+      "subtype": "Facility",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "位于北卡罗来纳州赫特福德附近的CIA/国防部秘密基地，4月10日前后按NGA卫星测绘1:1搭建大院模型，供海豹六队反复演练破门与逐房清剿。",
+      "attributes": {
+        "演练时间": "2011-04-10 前后",
+        "用途": "室内近战与路径肌肉记忆"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0042,
+        "pagerank": 0.005,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "FAC_NEVADA_SITE",
+      "label": "内华达高海拔模拟场 (4000英尺)",
+      "class": "Location",
+      "subtype": "Facility",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "海拔约4000英尺（约1200米，对标阿伯塔巴德海拔），4月18日前后用于测试隐形黑鹰在稀薄空气下的悬停升力；但围墙用透风铁丝网替代了5.5米实体混凝土墙。",
+      "attributes": {
+        "演练时间": "2011-04-18 前后",
+        "致命偏差": "透风铁丝网代替5.5m实体高墙"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0043,
+        "pagerank": 0.0047,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "FAC_JALALABAD",
+      "label": "阿富汗贾拉拉巴德前线基地",
+      "class": "Location",
+      "subtype": "Facility",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "阿富汗东部前线起飞机场，距阿伯塔巴德约150英里（90分钟低空航程）。4月27日海豹六队与隐形黑鹰前出至此完成最后集结。",
+      "attributes": {
+        "进驻日期": "2011-04-27",
+        "单程航程": "约150英里 / 90分钟"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0134,
+        "pagerank": 0.0062,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "FAC_FARP_PAK",
+      "label": "巴基斯坦荒漠秘密前沿加油点 (FARP)",
+      "class": "Location",
+      "subtype": "Facility",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "美军在巴基斯坦境内荒无人烟的荒漠隐蔽设立的临时前沿武装加油点（FARP），由MH-47G支奴干携备用油囊与增援QRF潜伏待命，成为坠机后的唯一救命底牌。",
+      "attributes": {
+        "功能": "应急救援撤离 + 中继加油 + QRF待命"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0031,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "ART_STEALTH_BH",
+      "label": "改装隐形黑鹰 Chalk 1 & 2 (MH-X)",
+      "class": "Artifact",
+      "subtype": "Vehicle",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "两架高度机密的隐形改装UH-60/MH-60直升机，采用雷达吸波复合材料、多面体整流罩与五叶降噪尾桨；但隐形改装大幅增加机身死重，导致高温高海拔悬停升力裕度极窄。",
+      "attributes": {
+        "编组": "Chalk 1 (院内索降) / Chalk 2 (院外警戒)",
+        "弱点": "逼近最大起飞重量极限"
+      },
+      "sna": {
+        "degree": 4,
+        "betweenness": 0.0401,
+        "pagerank": 0.0093,
+        "constraint": 0.3077
+      }
+    },
+    {
+      "id": "ART_5BLADE_TAIL",
+      "label": "五叶降噪尾桨与隐身吸波整流罩",
+      "class": "Artifact",
+      "subtype": "PhysicalEvidence",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "有别于传统黑鹰的四叶尾桨，隐形黑鹰采用特种五叶降噪尾桨与多面体隐身整流罩以大幅削减声学与雷达特征；实战坠毁爆破后该部件意外飞出墙外曝光。",
+      "attributes": {
+        "对比常规型号": "5叶降噪尾桨 vs 常规4叶"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.003,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "ART_MH47_QRF",
+      "label": "MH-47G 支奴干后备/快反机队",
+      "class": "Artifact",
+      "subtype": "Vehicle",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "重型特种支奴干机队，承担巴境内FARP待命、应急加油与快速反应增援（QRF）任务；实战中在Chalk 1坠毁后迅速飞抵大院接应撤离。",
+      "attributes": {
+        "角色": "FARP应急撤离 + 增援火力"
+      },
+      "sna": {
+        "degree": 4,
+        "betweenness": 0.048,
+        "pagerank": 0.0099,
+        "constraint": 0.25
+      }
+    },
+    {
+      "id": "ART_HK416",
+      "label": "HK416 (10.4英寸短管消音步枪)",
+      "class": "Artifact",
+      "subtype": "PhysicalEvidence",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "海豹六队红队突击队员标配的主战武器，采用短活塞导气系统、10.4英寸短枪管、消音器与红外激光瞄准器，专为暗夜狭小室内近战（CQB）优化。",
+      "attributes": {
+        "枪管": "10.4英寸短管",
+        "配件": "消音器 + 红外激光指示器"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0031,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "ART_GPNVG18",
+      "label": "GPNVG-18 全景四目夜视仪",
+      "class": "Artifact",
+      "subtype": "PhysicalEvidence",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "美军最尖端的地面全景四目夜视仪，将视野从传统双目的40°扩展至97°，配合5月1日新月无月之夜，赋予海豹六队绝对的暗夜单向透明代差优势。",
+      "attributes": {
+        "视野": "97°全景 (传统双目仅40°)"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0013,
+        "pagerank": 0.0052,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "EVT_REHEARSAL_1TO1",
+      "label": "2011.4 双基地 1:1 绝密演练",
+      "class": "Event",
+      "subtype": "TacticalEvent",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "4月10日（北卡哈维点）与4月18日（内华达高海拔场地）两轮全流程实景演练，却因铁丝网围栏透风，未能提前暴露实体高墙引发的涡环失速陷阱。",
+      "attributes": {
+        "时间": "2011-04-10 ~ 2011-04-22"
+      },
+      "sna": {
+        "degree": 6,
+        "betweenness": 0.0475,
+        "pagerank": 0.0134,
+        "constraint": 0.1979
+      }
+    },
+    {
+      "id": "EVT_DEPLOY_C17",
+      "label": "4.26 C-17 跨洲绝密转场",
+      "class": "Event",
+      "subtype": "MovementEvent",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "summary": "4月26日，突击队与拆解装箱的特种直升机搭乘C-17运输机从美国奥希阿纳海军航空站起飞，经德国拉姆施泰因空军基地加油，抵阿富汗巴格拉姆并于4月27日前出贾拉拉巴德。",
+      "attributes": {
+        "航线": "NAS Oceana → Ramstein → Bagram → Jalalabad"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0036,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "EVT_WEATHER_DELAY",
+      "label": "4.30 多云气象推迟 24 小时",
+      "class": "Event",
+      "subtype": "DecisionEvent",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "原定4月30日夜发起突袭，因阿伯塔巴德上空云层过厚不利于低空视觉与地形跟踪飞行，白宫与前线果断推迟24小时，锁定5月1日晴朗无月之夜。",
+      "attributes": {
+        "原定日期": "2011-04-30",
+        "最终锁定": "2011-05-01 夜"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0092,
+        "pagerank": 0.0052,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "PRO_ROE_FIGHT_OUT",
+      "label": "交战规则 ROE：绝不投降/杀出重围",
+      "class": "Protocol",
+      "subtype": "TacticalRule",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "奥巴马与麦克雷文制定的单边交战底线：绝不提前通告巴方；若遭巴基斯坦军警拦截，绝不重演1980年鹰爪行动被动局面，授权部队依托QRF与空中掩护‘杀出一条血路’。",
+      "attributes": {
+        "核心原则": "单边奇袭 / 遇拦坚决突围"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0247,
+        "pagerank": 0.0052,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "PRO_NEW_MOON_WINDOW",
+      "label": "无月之夜突防窗口 (5月1日新月)",
+      "class": "Protocol",
+      "subtype": "TacticalRule",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "严格卡位新月（New Moon）极暗月相，最大化隐形直升机肉眼隐蔽性并充分发挥海豹六队GPNVG-18四目夜视仪代差优势。",
+      "attributes": {
+        "月相": "新月无月光 (2011-05-01)"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0092,
+        "pagerank": 0.0072,
+        "constraint": 0.3333
+      }
+    },
+    {
+      "id": "PRO_TERRAIN_MASKING",
+      "label": "超低空地形遮蔽突防 (Terrain Masking)",
+      "class": "Protocol",
+      "subtype": "TacticalRule",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "利用巴阿边境兴都库什与喜马拉雅山麓复杂山谷地形，紧贴地表超低空飞行，将机身隐藏在地面雷达视距地平线之下，全程规避截获。",
+      "attributes": {
+        "战术核心": "贴地山谷飞行躲避雷达视线"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0134,
+        "pagerank": 0.0061,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "VUL_PAK_RADAR_GAP",
+      "label": "巴基斯坦防空雷达“东重西轻”盲区",
+      "class": "Vulnerability",
+      "subtype": "PhysicalFactor",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "巴基斯坦防空雷达网长期压倒性面向东部边境（防范印度空军），西部面向阿富汗的崇山峻岭存在大片低空雷达覆盖盲区，成为美军隐形直升机潜入150英里的天然走廊。",
+      "attributes": {
+        "战略偏向": "重东线(防印度) / 轻西线(阿富汗)"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0036,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "VUL_VRS_MISMATCH",
+      "label": "涡环失速物理隐患 (VRS)",
+      "class": "Vulnerability",
+      "subtype": "PhysicalFactor",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "由本体规则 R3 推导出的致命航空隐患：内华达演练场透风铁丝网与实战5.5米实体混凝土高墙的空气动力学失配，叠加隐形机超重与夜间高温稀薄空气，埋下Chalk 1坠毁祸根。",
+      "attributes": {
+        "推导规则": "ONSO-R3",
+        "物理机制": "下洗气流撞墙反卷入主旋翼 (Vortex Ring State)"
+      },
+      "sna": {
+        "degree": 4,
+        "betweenness": 0.0672,
+        "pagerank": 0.0085,
+        "constraint": 0.25
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "E401",
+      "source": "PER_MCRAVEN",
+      "target": "EVT_REHEARSAL_1TO1",
+      "predicate": "participated_in",
+      "label": "统筹双基地1:1绝密演练",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-04",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E402",
+      "source": "ORG_DEVGRU_RED",
+      "target": "EVT_REHEARSAL_1TO1",
+      "predicate": "participated_in",
+      "label": "执行破门与逐房清剿演练",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-04",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E403",
+      "source": "ORG_SOAR_160",
+      "target": "EVT_REHEARSAL_1TO1",
+      "predicate": "participated_in",
+      "label": "演练隐形机高海拔悬停",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-04",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E404",
+      "source": "PER_CAIRO",
+      "target": "ORG_DEVGRU_RED",
+      "predicate": "affiliated_with",
+      "label": "编入外围警戒与搜爆组",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-04 / 2011-05",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E418",
+      "source": "ORG_DEVGRU_RED",
+      "target": "ART_HK416",
+      "predicate": "utilized",
+      "label": "全员标配10.4寸短管消音步枪",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_OSPREY_NEPTUNE",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E419",
+      "source": "ORG_DEVGRU_RED",
+      "target": "ART_GPNVG18",
+      "predicate": "utilized",
+      "label": "配备97°全景四目夜视仪",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_OSPREY_NEPTUNE",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E420",
+      "source": "PRO_NEW_MOON_WINDOW",
+      "target": "ART_GPNVG18",
+      "predicate": "supports",
+      "label": "极暗无月夜最大化夜视代差",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-01",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_OSPREY_NEPTUNE",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E405",
+      "source": "ORG_NGA",
+      "target": "FAC_HARVEY_POINT",
+      "predicate": "constructed",
+      "label": "提供卫星测绘建1:1模型",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "GEOINT",
+      "time_window": "2011-04",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E406",
+      "source": "EVT_REHEARSAL_1TO1",
+      "target": "FAC_HARVEY_POINT",
+      "predicate": "occurred_at",
+      "label": "首轮室内战演练场地",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-04-10",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E407",
+      "source": "EVT_REHEARSAL_1TO1",
+      "target": "FAC_NEVADA_SITE",
+      "predicate": "occurred_at",
+      "label": "4000英尺高海拔升力测试场",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-04-18",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E408",
+      "source": "EVT_REHEARSAL_1TO1",
+      "target": "ART_STEALTH_BH",
+      "predicate": "utilized",
+      "label": "测试隐形黑鹰悬停极限",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-04",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E421",
+      "source": "ART_5BLADE_TAIL",
+      "target": "ART_STEALTH_BH",
+      "predicate": "located_in",
+      "label": "核心降噪与低RCS改装组件",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-01",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_OSPREY_NEPTUNE",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E409",
+      "source": "ORG_SOAR_160",
+      "target": "ART_STEALTH_BH",
+      "predicate": "utilized",
+      "label": "驾驶Chalk 1 & 2",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-01",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E410",
+      "source": "ORG_SOAR_160",
+      "target": "ART_MH47_QRF",
+      "predicate": "utilized",
+      "label": "部署重型后备/快反机队",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-01",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E422",
+      "source": "ART_MH47_QRF",
+      "target": "FAC_FARP_PAK",
+      "predicate": "located_in",
+      "label": "在巴境内荒漠前沿加油点待命",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-01 / 05-02",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_OSPREY_NEPTUNE",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E423",
+      "source": "EVT_DEPLOY_C17",
+      "target": "FAC_JALALABAD",
+      "predicate": "occurred_at",
+      "label": "4.26跨洲转场，4.27抵贾拉拉巴德",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-04-26 / 04-27",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E413",
+      "source": "ORG_DEVGRU_RED",
+      "target": "FAC_JALALABAD",
+      "predicate": "located_in",
+      "label": "前线秘密集结待命",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-04-27 / 05-01",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E411",
+      "source": "EVT_NSC_DECISION",
+      "target": "PRO_ROE_FIGHT_OUT",
+      "predicate": "triggered",
+      "label": "授权遇巴军拦截坚决突围",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-04-29",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E412",
+      "source": "PRO_ROE_FIGHT_OUT",
+      "target": "ART_MH47_QRF",
+      "predicate": "utilized",
+      "label": "配置增援兵力与救援底牌",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-04-29 / 05-01",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E424",
+      "source": "EVT_NSC_DECISION",
+      "target": "EVT_WEATHER_DELAY",
+      "predicate": "triggered",
+      "label": "4.30多云推迟24小时",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-04-30",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E414",
+      "source": "EVT_WEATHER_DELAY",
+      "target": "PRO_NEW_MOON_WINDOW",
+      "predicate": "triggered",
+      "label": "锁定5月1日晴朗无月窗口",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-01",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E425",
+      "source": "ORG_SOAR_160",
+      "target": "PRO_TERRAIN_MASKING",
+      "predicate": "enforces",
+      "label": "执行超低空山谷地形遮蔽飞行",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-01 / 05-02",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_OSPREY_NEPTUNE",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E426",
+      "source": "PRO_TERRAIN_MASKING",
+      "target": "VUL_PAK_RADAR_GAP",
+      "predicate": "exploits",
+      "label": "精准利用巴西部低空雷达盲区潜入",
+      "phase": 4,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "GEOINT",
+      "time_window": "2011-05-01 / 05-02",
+      "status": "Verified",
+      "confidence": 0.97,
+      "provenance": "SRC_OSPREY_NEPTUNE",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E415",
+      "source": "FAC_NEVADA_SITE",
+      "target": "VUL_VRS_MISMATCH",
+      "predicate": "creates_flaw",
+      "label": "铁丝网透风掩盖高墙反卷气流(R3)",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "INFERENCE",
+      "time_window": "2011-04-18",
+      "status": "Inferred",
+      "confidence": 0.96,
+      "provenance": "SRC_ONSO_R3",
+      "admiralty": "F2"
+    },
+    {
+      "id": "E416",
+      "source": "ART_STEALTH_BH",
+      "target": "VUL_VRS_MISMATCH",
+      "predicate": "embodies",
+      "label": "隐形改装超重致升力裕度极窄(R3)",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "INFERENCE",
+      "time_window": "2011-05-01",
+      "status": "Inferred",
+      "confidence": 0.96,
+      "provenance": "SRC_ONSO_R3",
+      "admiralty": "F2"
+    },
+    {
+      "id": "E417",
+      "source": "FAC_HAVELI",
+      "target": "VUL_VRS_MISMATCH",
+      "predicate": "creates_flaw",
+      "label": "5.5m实体混凝土高墙锁住下洗气流",
+      "phase": 4,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "INFERENCE",
+      "time_window": "2011-05-02",
+      "status": "Inferred",
+      "confidence": 0.96,
+      "provenance": "SRC_ONSO_R3",
+      "admiralty": "F2"
+    }
+  ]
+}

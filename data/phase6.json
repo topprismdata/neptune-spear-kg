@@ -1,0 +1,808 @@
+{
+  "phase": 6,
+  "nodes": [
+    {
+      "id": "FAC_BAGRAM",
+      "label": "阿富汗巴格拉姆空军基地",
+      "class": "Location",
+      "subtype": "Facility",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Exploit",
+      "summary": "突袭机队于02:53 PKT安全返航降落于此，美方在此完成了本·拉登遗体的面部识别、指纹采集与骨髓/血液DNA样本提取。",
+      "attributes": {
+        "返航时间": "2011-05-02 02:53 PKT"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0032,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "ART_CARL_VINSON",
+      "label": "“卡尔·文森”号核动力航母 (CVN-70)",
+      "class": "Artifact",
+      "subtype": "Vehicle",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "当时在北阿拉伯海巡弋的美国海军尼米兹级核动力航母，承担了本·拉登遗体24小时内的伊斯兰传统清洗、诵经与海葬任务。",
+      "attributes": {
+        "海域": "北阿拉伯海",
+        "海葬时间": "2011-05-02 01:10–02:00 EDT"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0037,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "ART_DNA_MATCH",
+      "label": "双实验室 DNA 亲缘鉴定铁证",
+      "class": "Artifact",
+      "subtype": "PhysicalEvidence",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "summary": "五角大楼与CIA独立实验室将遗体骨髓/血液DNA与本·拉登家族基因库交叉比对，得出巧合误判率低至 1 / 1.18×10^16 的科学铁证。",
+      "attributes": {
+        "误判概率": "1 / 11.8 quadrillion",
+        "结论": "100% 身份闭环"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.026,
+        "pagerank": 0.0052,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "EVT_BIOMETRIC_ID",
+      "label": "巴格拉姆生物识别与 DNA 鉴定",
+      "class": "Event",
+      "subtype": "IntelEvent",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "summary": "5月2日凌晨突袭返航后，美方通过面部比对、指纹与双实验室DNA鉴定，彻底排除替身可能，正式完成‘步行者 → 本·拉登’的最终实体归并。",
+      "attributes": {
+        "手段": "面部比对 + 指纹 + 双实验室DNA"
+      },
+      "sna": {
+        "degree": 5,
+        "betweenness": 0.0541,
+        "pagerank": 0.013,
+        "constraint": 0.2
+      }
+    },
+    {
+      "id": "EVT_SEA_BURIAL",
+      "label": "卡尔·文森号 24 小时内海葬",
+      "class": "Event",
+      "subtype": "TacticalEvent",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "为防止陆地坟墓沦为极端分子‘朝圣地’，美方严格按伊斯兰教24小时内下葬习俗，在航母甲板清洗、白布包裹、阿拉伯语诵经后配重滑入北阿拉伯海。",
+      "attributes": {
+        "战略意图": "杜绝墓地偶像化 + 降低宗教反弹"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0134,
+        "pagerank": 0.0064,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "EVT_OBAMA_SPEECH",
+      "label": "5.1 23:35 白宫东厅全球电视讲话",
+      "class": "Event",
+      "subtype": "DecisionEvent",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Disseminate",
+      "summary": "美东时间5月1日23:35，奥巴马在白宫东厅向全球宣布击毙本·拉登，称‘正义已经得到伸张’，引爆全球震动。",
+      "attributes": {
+        "时间": "2011-05-01 23:35 EDT"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0103,
+        "pagerank": 0.0054,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "EVT_NO_PHOTO_DECISION",
+      "label": "5.4 奥巴马决定绝不公布遗体照片",
+      "class": "Event",
+      "subtype": "DecisionEvent",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Disseminate",
+      "summary": "2011年5月4日，奥巴马正式宣布不公开本·拉登血腥遗体照片，强调‘我们不会把战利品拿来炫耀’，以避免煽动极端分子报复与充当宣传素材。",
+      "attributes": {
+        "日期": "2011-05-04",
+        "考量": "防止煽动报复与极端宣传"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0032,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "EVT_ATIYAH_DRONE_KILL",
+      "label": "2011.8.22 无人机击毙基地总管阿提亚",
+      "class": "Event",
+      "subtype": "TacticalEvent",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Disseminate",
+      "summary": "F3EAD闭环(Exploit→Analyze→Disseminate)的直接战果：基于阿伯塔巴德缴获情报绘制的剩余指挥网络，美军无人机于2011年8月22日在北瓦济里斯坦精准击毙基地实际运营总管阿提亚。",
+      "attributes": {
+        "日期": "2011-08-22",
+        "地点": "巴基斯坦北瓦济里斯坦",
+        "意义": "F3EAD 情报扩散连锁斩首"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0188,
+        "pagerank": 0.0051,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "EVT_FILES_DECLASS",
+      "label": "2017.11 解密 47 万份阿伯塔巴德档案",
+      "class": "Event",
+      "subtype": "IntelEvent",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "summary": "CIA于2017年11月1日公开了从大院缴获的最后一批、总计近470,000份数字与纸质档案，涵盖亲笔日记、内部信件、家庭录像与日常媒体文件。",
+      "attributes": {
+        "公开日期": "2017-11-01",
+        "总规模": "约470,000份文件"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0526,
+        "pagerank": 0.006,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "ART_OBL_JOURNAL",
+      "label": "本·拉登 228 页亲笔日记与战略书信",
+      "class": "Artifact",
+      "subtype": "DigitalMedia",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "summary": "一直记录到死前一天的手写日记及与阿提亚等人的内部书信，真实呈现其对‘阿拉伯之春’的焦虑、对分支滥杀穆斯林平民的不满及给基地组织‘改名’构想。",
+      "attributes": {
+        "页数": "228页亲笔日记",
+        "核心议题": "阿拉伯之春 / 组织改名 / 远敌vs近敌"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0399,
+        "pagerank": 0.0099,
+        "constraint": 0.3333
+      }
+    },
+    {
+      "id": "ORG_AQAP",
+      "label": "也门基地组织 (AQAP) 与地区分支",
+      "class": "Organization",
+      "subtype": "TerroristGroup",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Analyze",
+      "summary": "2009年合并成立的基地最致命地区分支（含安瓦尔·奥拉基等）。阿伯塔巴德信件揭示本·拉登与AQAP、伊拉克分支、索马里青年党之间存在深刻的‘远敌 vs 近敌’路线分歧。",
+      "attributes": {
+        "分歧焦点": "打击美国(远敌) vs 争夺地方政权(近敌)"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0041,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "CLM_FAR_VS_NEAR",
+      "label": "CTC核心发现：“远敌 vs 近敌”裂痕与品牌危机",
+      "class": "Claim",
+      "subtype": "IntelAssessment",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Analyze",
+      "summary": "西点军校CTC《Letters from Abbottabad》(Nelly Lahoud)基于一手书信得出结论：本·拉登晚年虽仍力图微操，却因隔离与通信延迟被边缘化，无法制止分支滥杀平民败坏声誉。",
+      "attributes": {
+        "来源": "西点军校 CTC (Nelly Lahoud, 2012/2022)"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0134,
+        "pagerank": 0.0073,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "CLM_LATE_OBL_PROFILE",
+      "label": "晚年本·拉登画像：顽强遥控但深陷孤立焦虑",
+      "class": "Claim",
+      "subtype": "IntelAssessment",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "summary": "基于47万份解密档案的新共识：本·拉登直到死前一天仍在试图通过信使微操战略，但深受物理隔绝、财务拮据、无人机猎杀与阿拉伯之春边缘化的多重焦虑。",
+      "attributes": {
+        "依据": "47万份阿伯塔巴德一手解密档案"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0038,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "ORG_PAK_ISI",
+      "label": "巴基斯坦军方与三军情报局 (ISI)",
+      "class": "Organization",
+      "subtype": "IntelAgency",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Disseminate",
+      "summary": "事件后陷入空前信任危机：美巴关系断崖恶化，巴方震怒逮捕重判阿夫里迪医生并曾封锁北约补给线；2011年5月下旬将隐形黑鹰尾翼归还美方。",
+      "attributes": {
+        "官方报告定性": "集体失职 (Collective Failure)",
+        "尾翼归还": "2011年5月下旬"
+      },
+      "sna": {
+        "degree": 5,
+        "betweenness": 0.0191,
+        "pagerank": 0.0113,
+        "constraint": 0.2487
+      }
+    },
+    {
+      "id": "EVT_DEMOLITION_2012",
+      "label": "2012.2 巴方连夜推平瓦济里斯坦大宅",
+      "class": "Event",
+      "subtype": "PoliticalEvent",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Disseminate",
+      "summary": "2012年2月，巴基斯坦当局在夜色掩护下出动重型推土机彻底拆毁阿伯塔巴德大院，抹去国家安全耻辱象征并防止其成为极端分子朝圣地。",
+      "attributes": {
+        "日期": "2012-02",
+        "方式": "夜间重型机械彻底推平"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0134,
+        "pagerank": 0.0046,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "EVT_IQBAL_COMMISSION",
+      "label": "2013.7 伊克巴尔法官《阿伯塔巴德委员会报告》泄露",
+      "class": "Event",
+      "subtype": "PoliticalEvent",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Analyze",
+      "summary": "由巴最高法院资深法官贾韦德·伊克巴尔主持的官方调查报告（2013年7月由半岛电视台泄露），严厉痛斥巴基斯坦军政情报体系存在‘集体失职与渎职’，并完整记录了阿马尔与玛丽亚姆的一手证词。",
+      "attributes": {
+        "主持人": "Justice Javed Iqbal",
+        "泄露媒体": "半岛电视台 (2013-07)"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0029,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_SEYMOUR_HERSH",
+      "label": "西摩·赫什 (Seymour Hersh)",
+      "class": "Person",
+      "subtype": "Informant",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Analyze",
+      "summary": "普利策奖资深调查记者，2015年5月在《伦敦书评》发表争议长文，全盘否定官方信使追踪叙事，声称巴基斯坦ISI早在2006年软禁本·拉登并配合美军演戏。",
+      "attributes": {
+        "发表刊物": "London Review of Books (2015-05)"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0029,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "CLM_HERSH_CONSPIRACY",
+      "label": "西摩·赫什替代叙事：巴方软禁并配合演戏",
+      "class": "Claim",
+      "subtype": "AlternativeNarrative",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "summary": "赫什声称不存在信使追踪，是巴前情报官为2500万赏金告密、巴军关闭雷达放美军进场、尸体被抛入兴都库什山脉。在ACH矩阵中被四条客观物证与外交后果强证伪。",
+      "attributes": {
+        "发表年份": "2015",
+        "ACH终审": "被四条硬证据强证伪"
+      },
+      "sna": {
+        "degree": 5,
+        "betweenness": 0.0421,
+        "pagerank": 0.0111,
+        "constraint": 0.2487
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "E601",
+      "source": "EVT_SCUTTLE_EXFIL",
+      "target": "EVT_BIOMETRIC_ID",
+      "predicate": "triggered",
+      "label": "02:53返抵基地启动验尸",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Exploit",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 02:53",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E602",
+      "source": "EVT_BIOMETRIC_ID",
+      "target": "FAC_BAGRAM",
+      "predicate": "occurred_at",
+      "label": "发生于巴格拉姆基地",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Exploit",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E603",
+      "source": "EVT_BIOMETRIC_ID",
+      "target": "ART_DNA_MATCH",
+      "predicate": "triggered",
+      "label": "产出双实验室DNA铁证",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "DOMEX",
+      "time_window": "2011-05-02",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "A1"
+    },
+    {
+      "id": "E604",
+      "source": "ART_DNA_MATCH",
+      "target": "CLM_PACER_IS_OBL",
+      "predicate": "supports",
+      "label": "100%证实50/50赌局猜中!",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "DOMEX",
+      "time_window": "2011-05-02",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "A1"
+    },
+    {
+      "id": "E605",
+      "source": "ALI_PACER",
+      "target": "PER_OBL",
+      "predicate": "resolved_to",
+      "label": "DNA最终完成身份归并闭环",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "DOMEX",
+      "time_window": "2011-05-02",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E606",
+      "source": "EVT_BIOMETRIC_ID",
+      "target": "EVT_OBAMA_SPEECH",
+      "predicate": "triggered",
+      "label": "确认身份后向全球宣告",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Disseminate",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-05-01 23:35 EDT",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E607",
+      "source": "PER_OBAMA",
+      "target": "EVT_OBAMA_SPEECH",
+      "predicate": "participated_in",
+      "label": "白宫东厅发表历史演讲",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Disseminate",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-05-01 23:35 EDT",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E619",
+      "source": "PER_OBAMA",
+      "target": "EVT_NO_PHOTO_DECISION",
+      "predicate": "participated_in",
+      "label": "5.4正式决定绝不公开遗体照片",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Disseminate",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-05-04",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E608",
+      "source": "EVT_BIOMETRIC_ID",
+      "target": "EVT_SEA_BURIAL",
+      "predicate": "triggered",
+      "label": "24小时内转运北阿拉伯海",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E609",
+      "source": "EVT_SEA_BURIAL",
+      "target": "ART_CARL_VINSON",
+      "predicate": "utilized",
+      "label": "在航母甲板完成伊斯兰海葬",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 01:10–02:00 EDT",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E620",
+      "source": "ART_SEIZED_DRIVES",
+      "target": "EVT_ATIYAH_DRONE_KILL",
+      "predicate": "triggered",
+      "label": "F3EAD-Disseminate扩散情报导引无人机斩首",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Disseminate",
+      "intel_discipline": "DOMEX",
+      "time_window": "2011-05 / 2011-08-22",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_CTC_LAHOUD_2012",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E621",
+      "source": "PER_ATIYAH",
+      "target": "EVT_ATIYAH_DRONE_KILL",
+      "predicate": "participated_in",
+      "label": "8.22在北瓦济里斯坦遭美无人机击毙",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Disseminate",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-08-22",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CTC_LAHOUD_2012",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E610",
+      "source": "ART_SEIZED_DRIVES",
+      "target": "EVT_FILES_DECLASS",
+      "predicate": "triggered",
+      "label": "经6年解密最终公开47万份档案",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "DOMEX",
+      "time_window": "2017-11-01",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_2017_FILES",
+      "admiralty": "A1"
+    },
+    {
+      "id": "E611",
+      "source": "EVT_FILES_DECLASS",
+      "target": "ART_OBL_JOURNAL",
+      "predicate": "utilized",
+      "label": "公开228页亲笔日记与战略书信",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "DOMEX",
+      "time_window": "2017-11-01",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_2017_FILES",
+      "admiralty": "A1"
+    },
+    {
+      "id": "E612",
+      "source": "ART_OBL_JOURNAL",
+      "target": "CLM_LATE_OBL_PROFILE",
+      "predicate": "supports",
+      "label": "还原晚年顽强遥控与孤立焦虑",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "DOMEX",
+      "time_window": "2017-11",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_CIA_2017_FILES",
+      "admiralty": "A1"
+    },
+    {
+      "id": "E622",
+      "source": "ART_OBL_JOURNAL",
+      "target": "CLM_FAR_VS_NEAR",
+      "predicate": "supports",
+      "label": "揭示核心层与分支路线裂痕及改名构想",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "DOMEX",
+      "time_window": "2012 / 2017",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_CTC_LAHOUD_2012",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E623",
+      "source": "ORG_AQAP",
+      "target": "CLM_FAR_VS_NEAR",
+      "predicate": "supports",
+      "label": "也门/伊拉克分支陷近敌泥潭激化分歧",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "DOMEX",
+      "time_window": "2009 / 2011",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_CTC_LAHOUD_2012",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E613",
+      "source": "ART_STEALTH_TAIL",
+      "target": "ORG_PAK_ISI",
+      "predicate": "triggered",
+      "label": "落入巴方手中后于5月下旬归还",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Disseminate",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-05",
+      "status": "Verified",
+      "confidence": 0.95,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E614",
+      "source": "ORG_PAK_ISI",
+      "target": "PER_AFRIDI",
+      "predicate": "triggered",
+      "label": "震怒逮捕并重判入狱",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Disseminate",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-05 / 2012",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E624",
+      "source": "ORG_PAK_ISI",
+      "target": "EVT_DEMOLITION_2012",
+      "predicate": "participated_in",
+      "label": "2012.2连夜推平大院消除耻辱象征",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Disseminate",
+      "intel_discipline": "OSINT",
+      "time_window": "2012-02",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E625",
+      "source": "EVT_DEMOLITION_2012",
+      "target": "FAC_HAVELI",
+      "predicate": "occurred_at",
+      "label": "彻底拆毁瓦济里斯坦大宅",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Disseminate",
+      "intel_discipline": "OSINT",
+      "time_window": "2012-02",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E626",
+      "source": "EVT_IQBAL_COMMISSION",
+      "target": "ORG_PAK_ISI",
+      "predicate": "contradicts",
+      "label": "官方336页报告痛斥巴军政集体失职",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "OSINT",
+      "time_window": "2013-07",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E627",
+      "source": "PER_SEYMOUR_HERSH",
+      "target": "CLM_HERSH_CONSPIRACY",
+      "predicate": "supports",
+      "label": "2015《伦敦书评》提出替代叙事",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "OSINT",
+      "time_window": "2015-05",
+      "status": "Disputed",
+      "confidence": 0.2,
+      "provenance": "SRC_HERSH_2015",
+      "admiralty": "E5"
+    },
+    {
+      "id": "E615",
+      "source": "ORG_PAK_ISI",
+      "target": "CLM_HERSH_CONSPIRACY",
+      "predicate": "supports",
+      "label": "赫什声称巴高层全程软禁并配合演戏",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "OSINT",
+      "time_window": "2015",
+      "status": "Disputed",
+      "confidence": 0.2,
+      "provenance": "SRC_HERSH_2015",
+      "admiralty": "E5"
+    },
+    {
+      "id": "E616",
+      "source": "ART_STEALTH_TAIL",
+      "target": "CLM_HERSH_CONSPIRACY",
+      "predicate": "contradicts",
+      "label": "ACH证伪1:若巴方放行何必冒险用隐形机并丢尾翼",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "INFERENCE",
+      "time_window": "2015",
+      "status": "Disputed",
+      "confidence": 0.94,
+      "provenance": "SRC_WAPO_BERGEN",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E617",
+      "source": "EVT_VACCINE_RUSE",
+      "target": "CLM_HERSH_CONSPIRACY",
+      "predicate": "contradicts",
+      "label": "ACH证伪2:若已知软禁何必冒险假疫苗采血",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "INFERENCE",
+      "time_window": "2015",
+      "status": "Disputed",
+      "confidence": 0.94,
+      "provenance": "SRC_WAPO_BERGEN",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E618",
+      "source": "ORG_PAK_ISI",
+      "target": "CLM_HERSH_CONSPIRACY",
+      "predicate": "contradicts",
+      "label": "ACH证伪3:事后美巴翻脸、重判阿夫里迪与官方自曝其丑",
+      "phase": 6,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "INFERENCE",
+      "time_window": "2011 / 2015",
+      "status": "Disputed",
+      "confidence": 0.94,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E628",
+      "source": "ART_500_EUROS",
+      "target": "CLM_HERSH_CONSPIRACY",
+      "predicate": "contradicts",
+      "label": "ACH证伪4:衣襟缝藏500欧元备随时逃亡与'被软禁'矛盾",
+      "phase": 6,
+      "granularity": "micro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "INFERENCE",
+      "time_window": "2015",
+      "status": "Disputed",
+      "confidence": 0.92,
+      "provenance": "SRC_OSINT_TWITTER",
+      "admiralty": "A2"
+    }
+  ]
+}

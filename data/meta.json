@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "project": "2011 抓捕本·拉登完整复原知识图谱 (ONSO v2.0)",
+    "ontology_version": "ONSO v2.0.0",
+    "completed_phases": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "deepened_phases": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "last_updated": "2026-12-17"
+  },
+  "phases": [
+    {
+      "id": 1,
+      "name": "阶段一：失踪与隐匿机制",
+      "time": "2001.12 – 2005.8",
+      "status": "deepened"
+    },
+    {
+      "id": 2,
+      "name": "阶段二：十年情报狩猎",
+      "time": "2002 – 2010.8",
+      "status": "deepened"
+    },
+    {
+      "id": 3,
+      "name": "阶段三：目标核实与白宫博弈",
+      "time": "2010.8 – 2011.4.29",
+      "status": "deepened"
+    },
+    {
+      "id": 4,
+      "name": "阶段四：战术设计与秘密备战",
+      "time": "2011.3 – 2011.5.1",
+      "status": "deepened"
+    },
+    {
+      "id": 5,
+      "name": "阶段五：38分钟实战逐层复原",
+      "time": "2011.5.2 (00:30–01:08)",
+      "status": "deepened"
+    },
+    {
+      "id": 6,
+      "name": "阶段六：验尸、海葬与余波",
+      "time": "2011.5.2 之后",
+      "status": "deepened"
+    }
+  ],
+  "sources": {
+    "SRC_SENATE_TB_2009": "美国参议院外交委员会《Tora Bora Revisited》(2009)",
+    "SRC_ABBOTTABAD_COMM_2013": "巴基斯坦官方《阿伯塔巴德委员会报告》(2013年泄露)",
+    "SRC_CIA_DECLASS": "CIA 解密档案与公开简报",
+    "SRC_ONSO_R1": "ONSO 本体推理规则 R1 (单点信使瓶颈推导)",
+    "SRC_ONSO_R2": "ONSO 本体推理规则 R2 (反向保护信号推导)",
+    "SRC_ONSO_R3": "ONSO 本体推理规则 R3 (物理边界失配 -> 涡环失速推导)",
+    "SRC_SSCI_TORTURE_2014": "美国参议院情报委员会《CIA 拘留与审讯项目研究报告》(2014)",
+    "SRC_WAPO_BERGEN": "《华盛顿邮报》及反恐史学家 Peter Bergen 公开调查档案",
+    "SRC_OBAMA_MEMOIR": "奥巴马回忆录《A Promised Land》及白宫国安会解密记录",
+    "SRC_GATES_PANETTA": "罗伯特·盖茨《Duty》与莱昂·帕内塔《Worthy Fights》回忆录",
+    "SRC_SOF_HISTORY": "美军特种作战史料与第160特战航空团/海豹六队公开记述",
+    "SRC_SEAL_MEMOIRS": "海豹队员回忆录交叉比对：Matt Bissonnette《No Easy Day》vs Robert O'Neill《The Operator》",
+    "SRC_CIA_2017_FILES": "CIA 2017年11月1日公开的约47万份阿伯塔巴德解密档案 (DNI/CIA)",
+    "SRC_HERSH_2015": "Seymour Hersh《The Killing of Osama bin Laden》(London Review of Books, 2015)",
+    "SRC_BERNTSEN_2005": "Gary Berntsen《Jawbreaker》(2005) — CIA托拉博拉前线指挥官回忆录",
+    "SRC_FURY_2008": "Dalton Fury《Kill Bin Laden》(2008) — 三角洲部队托拉博拉指挥官回忆录",
+    "SRC_CTC_LAHOUD_2012": "西点军校反恐中心 CTC《Letters from Abbottabad》(Nelly Lahoud, 2012) &《The Bin Laden Papers》(2022)",
+    "SRC_GUARDIAN_COST": "《卫报》/巴基斯坦房产估值与阿伯塔巴德大院实际成本调查 (2011)",
+    "SRC_ONSO_R4": "ONSO v2.0 SNA 结构洞桥梁规则 R4",
+    "SRC_BERGEN_MANHUNT": "Peter Bergen《Manhunt: The Ten-Year Search for Bin Laden》(2012)",
+    "SRC_JTF_GTMO": "美军关塔那摩联合特遣部队 (JTF-GTMO) 解密评估档案",
+    "SRC_MORELL_2015": "Michael Morell《The Great War of Our Time》(2015) — 前CIA副局长回忆录",
+    "SRC_OSPREY_NEPTUNE": "Osprey Publishing《Operation Neptune Spear》及航空技术史料 (Popular Science / The Aviationist)",
+    "SRC_OSINT_TWITTER": "Sohaib Athar (@ReallyVirtual) 2011-05-02 实时推特时间戳档案与 CBS/白宫更正简报"
+  }
+}

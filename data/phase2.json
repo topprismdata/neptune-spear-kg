@@ -1,0 +1,948 @@
+{
+  "phase": 2,
+  "nodes": [
+    {
+      "id": "ORG_CIA",
+      "label": "美国中央情报局 (CIA)",
+      "class": "Organization",
+      "subtype": "IntelAgency",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "summary": "主导长达十年的本·拉登猎捕行动，负责海外黑狱审讯、化名身份归并、巴基斯坦当地线人网络运作及地面盯梢。",
+      "attributes": {
+        "核心部门": "反恐中心 (CTC) / 巴基斯坦站"
+      },
+      "sna": {
+        "degree": 7,
+        "betweenness": 0.1244,
+        "pagerank": 0.015,
+        "constraint": 0.1429
+      }
+    },
+    {
+      "id": "ORG_ALEC_STATION",
+      "label": "CIA 亚历克站 (Alec Station)",
+      "class": "Organization",
+      "subtype": "IntelAgency",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "summary": "1996–2005年底专责追捕本·拉登的CIA专项处（Bin Laden Issue Station）。虽在2005年底重组并入CTC，但其构建的基地人力网络与信使数据库奠定了破案基础。",
+      "attributes": {
+        "存续期": "1996 – 2005年底",
+        "职能": "本·拉登专项猎捕与人脉建模"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0028,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "ORG_NSA",
+      "label": "美国国家安全局 (NSA)",
+      "class": "Organization",
+      "subtype": "IntelAgency",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "负责全球信号情报 (SIGINT) 监听与手机基站定位，截获了2010年易卜拉欣的关键暗语通话并将其活动圈缩小至白沙瓦一带。",
+      "attributes": {
+        "专长": "SIGINT 电子监听与基站元数据追踪"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0029,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "ORG_FOREIGN_INTEL",
+      "label": "外国合作情报机构 (2007关键情报源)",
+      "class": "Organization",
+      "subtype": "IntelAgency",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "summary": "2007年向CIA移交决定性身份情报的外国友好情报部门，首次将化名‘阿布·艾哈迈德·科威特’与真实自然人‘易卜拉欣·赛义德·艾哈迈德’对应起来。",
+      "attributes": {
+        "关键年份": "2007",
+        "贡献": "促成 Alias -> Person 实体归并"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0031,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_SALAHI",
+      "label": "穆罕默杜·乌尔德·萨拉希",
+      "class": "Person",
+      "subtype": "Target",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "summary": "关塔那摩在押人员，最早在审讯中提及‘阿布·艾哈迈德·科威特’这一化名的早期线索源之一。",
+      "attributes": {
+        "英文名": "Mohamedou Ould Salahi",
+        "角色": "早期化名线索源"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0029,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_BALUCHI",
+      "label": "阿玛尔·巴卢奇 (Ammar al-Baluchi)",
+      "class": "Person",
+      "subtype": "Target",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "summary": "KSM的侄子（真名Ali Abdul Aziz Ali），2003年4月29日在卡拉奇被捕并移交CIA黑狱承受极端EIT。2014参议院报告重点以他为例反驳‘酷刑产出信使线索’的说法。",
+      "attributes": {
+        "被捕时间": "2003-04-29",
+        "被捕地点": "巴基斯坦卡拉奇"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0046,
+        "pagerank": 0.0069,
+        "constraint": 0.3333
+      }
+    },
+    {
+      "id": "PER_GHUL",
+      "label": "哈桑·古尔 (Hassan Ghul)",
+      "class": "Person",
+      "subtype": "Target",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "summary": "2004年1月在伊拉克被捕的基地组织信使协调员。落网初期即高度配合（受刑前已主动交代），明确指出‘阿布·艾哈迈德·科威特’是极受信任的贴身信使且可能与本·拉登同住。",
+      "attributes": {
+        "被捕时间": "2004-01",
+        "参议院报告定性": "受刑前即主动开口 (sang like a Tweety Bird)"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0029,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_LIBBI",
+      "label": "阿布·法拉杰·利比",
+      "class": "Person",
+      "subtype": "Target",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "summary": "2005年5月在巴基斯坦被捕的基地三号人物，押至罗马尼亚黑狱受审。他矢口否认认识科威特，并刻意编造虚假信使‘毛拉维·阿卜杜勒·哈利克·扬’试图转移视线，反而触发CIA反向信号警觉。",
+      "attributes": {
+        "被捕时间": "2005-05",
+        "反侦察策略": "保护性否认 + 编造假信使"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0,
+        "pagerank": 0.005,
+        "constraint": 0.9225
+      }
+    },
+    {
+      "id": "ALI_FAKE_JAN",
+      "label": "假信使：毛拉维·阿卜杜勒·哈利克·扬",
+      "class": "Alias",
+      "subtype": "CoverName",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "summary": "阿布·法拉杰·利比在黑狱高压审讯下抛出的所谓本·拉登指定信使名字（Maulawi Abd al-Khaliq Jan）。CIA经长期核查确认查无此人，反证利比在拼命掩护真正的信使科威特。",
+      "attributes": {
+        "英文名": "Maulawi Abd al-Khaliq Jan",
+        "核查结果": "查无此人 (虚构挡箭牌)"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0,
+        "pagerank": 0.005,
+        "constraint": 0.9225
+      }
+    },
+    {
+      "id": "FAC_BLACK_SITES",
+      "label": "CIA 海外秘密黑狱与关塔那摩七号营",
+      "class": "Location",
+      "subtype": "Facility",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "summary": "2002–2006年CIA用于关押并审讯KSM、巴卢奇、利比等高价值俘虏的秘密设施（含罗马尼亚等地），2006年9月全部转入关塔那摩Camp VII。",
+      "attributes": {
+        "转入关塔那摩": "2006-09 (Camp VII)"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0031,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "LOC_PESHAWAR",
+      "label": "白沙瓦 (Peshawar)",
+      "class": "Location",
+      "subtype": "GeoRegion",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "巴基斯坦开伯尔-普什图省首府。易卜拉欣远离阿伯塔巴德数十公里后常在此地装卡开机通联，也是2010年8月CIA当地线人锁定白色铃木车的起点。",
+      "attributes": {
+        "战略角色": "信使对外通联与地面尾随起点"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0006,
+        "pagerank": 0.0049,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "ART_SUZUKI",
+      "label": "白色铃木 SUV (后挂备胎)",
+      "class": "Artifact",
+      "subtype": "Vehicle",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "易卜拉欣日常驾驶的白色铃木越野车（尾部带有显眼外挂备胎）。2010年8月被CIA巴基斯坦线人在白沙瓦拥挤街头认出并一路尾随至阿伯塔巴德大院。",
+      "attributes": {
+        "车型特征": "白色铃木 SUV / 后挂备胎",
+        "定位时间": "2010-08"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0028,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PRO_COURIER_OPSEC",
+      "label": "信使远距装卡反侦察协议",
+      "class": "Protocol",
+      "subtype": "OpSecProtocol",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "summary": "易卜拉欣执行的严格通信纪律：在大院周边绝不装手机电池与SIM卡，必须驱车驶离阿伯塔巴德数十分钟至白沙瓦等大城市后才短暂开机通话。",
+      "attributes": {
+        "弱点": "一旦进入白沙瓦开机即暴露基站与行踪"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0026,
+        "pagerank": 0.0048,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "EVT_EIT_PROGRAM",
+      "label": "2002–2006 CIA 加强审讯项目 (EIT)",
+      "class": "Event",
+      "subtype": "IntelEvent",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "summary": "2002年3–8月美司法部OLC签发‘酷刑备忘录’授权CIA在黑狱使用水刑、剥夺睡眠等手段。2014年美参议院《酷刑报告》裁定其并未产出追捕本·拉登的独特关键线索。",
+      "attributes": {
+        "时间": "2002-08 ~ 2006-09",
+        "审计机构": "美参议院情报委员会 (SSCI)"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0188,
+        "pagerank": 0.0074,
+        "constraint": 0.3333
+      }
+    },
+    {
+      "id": "EVT_INTERROGATION_GHUL",
+      "label": "2004.1 哈桑·古尔审讯突破",
+      "class": "Event",
+      "subtype": "IntelEvent",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "summary": "2004年1月哈桑·古尔在伊拉克被捕后（受刑前）即主动向CIA交代：阿布·艾哈迈德·科威特是基地最核心的贴身信使，且极可能与本·拉登同住。",
+      "attributes": {
+        "时间": "2004-01",
+        "情报价值": "首次确认科威特贴近本·拉登"
+      },
+      "sna": {
+        "degree": 4,
+        "betweenness": 0.0209,
+        "pagerank": 0.0091,
+        "constraint": 0.3338
+      }
+    },
+    {
+      "id": "EVT_PROTECTIVE_DENIAL",
+      "label": "2003–2005 KSM 与利比的保护性否认",
+      "class": "Event",
+      "subtype": "IntelEvent",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "summary": "KSM称科威特已退隐结婚；利比则完全否认其存在并虚构假信使‘毛拉维·阿卜杜勒·哈利克·扬’。两位最高俘虏异常一致的掩盖反而触发规则R2，坐实了科威特的极端重要性。",
+      "attributes": {
+        "时间": "2003 – 2005",
+        "推导机制": "ONSO-R2 反向保护信号"
+      },
+      "sna": {
+        "degree": 5,
+        "betweenness": 0.0319,
+        "pagerank": 0.0109,
+        "constraint": 0.3
+      }
+    },
+    {
+      "id": "EVT_ID_RESOLUTION",
+      "label": "2007 化名实体归并突破",
+      "class": "Event",
+      "subtype": "IntelEvent",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "summary": "结合外国合作情报机构2007年提供的决定性身份信息，CIA查明科威特真名为易卜拉欣·赛义德·艾哈迈德（生于科威特、祖籍巴基斯坦尚拉区、通晓阿语与普什图语），并锁定其手机号码。",
+      "attributes": {
+        "年份": "2007",
+        "里程碑": "Alias -> Person 实体归并完成"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.018,
+        "pagerank": 0.0073,
+        "constraint": 0.3333
+      }
+    },
+    {
+      "id": "EVT_PHONE_INTERCEPT",
+      "label": "2010年中 关键暗语通话截获",
+      "class": "Event",
+      "subtype": "IntelEvent",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "NSA截获易卜拉欣接听老熟人来电。被问及近况时他谨慎回答：‘我又回到以前那些人身边了’，对方停顿后回应‘愿真主助你顺利’。美方确认他正贴身服务于本·拉登。",
+      "attributes": {
+        "时间": "2010年中",
+        "关键暗语": "I'm back with the people I was with before."
+      },
+      "sna": {
+        "degree": 5,
+        "betweenness": 0.0401,
+        "pagerank": 0.0111,
+        "constraint": 0.2
+      }
+    },
+    {
+      "id": "EVT_TRACK_SUZUKI",
+      "label": "2010.8 白沙瓦 SIGINT+HUMINT 尾随定位大院",
+      "class": "Event",
+      "subtype": "IntelEvent",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "NSA基站定位缩小范围至白沙瓦，CIA巴基斯坦线人团队在街头锁定后挂备胎的白色铃木SUV，一路跟踪其驶入阿伯塔巴德的瓦济里斯坦大宅，击穿单点信使脆弱性。",
+      "attributes": {
+        "时间": "2010-08",
+        "协同模式": "SIGINT 基站定位 + HUMINT 街头尾随"
+      },
+      "sna": {
+        "degree": 6,
+        "betweenness": 0.0826,
+        "pagerank": 0.0124,
+        "constraint": 0.1667
+      }
+    },
+    {
+      "id": "CLM_COURIER_PIVOT",
+      "label": "核心断言：科威特是直通本·拉登的唯一枢纽",
+      "class": "Claim",
+      "subtype": "IntelAssessment",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "summary": "CIA基于哈桑·古尔正面供词 + KSM/利比反向保护信号（规则R2）作出的核心情报推定，决定将全部猎捕资源押注在该信使身上。",
+      "attributes": {
+        "推导依据": "ONSO-R2 反向保护信号规则"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0096,
+        "pagerank": 0.0067,
+        "constraint": 0.4583
+      }
+    },
+    {
+      "id": "CLM_EIT_VALUE",
+      "label": "争议断言：酷刑审讯(EIT)产出了信使关键线索",
+      "class": "Claim",
+      "subtype": "AlternativeNarrative",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "summary": "CIA辩护方及电影《猎杀本·拉登》声称EIT逼出了信使线索；但2014年美参议院《酷刑报告》通过ACH时间线审计予以强证伪：古尔受刑前已交代，巴卢奇与利比在受刑中反而提供误导信息。",
+      "attributes": {
+        "争议焦点": "CIA 辩护方 vs 2014 参议院情报委员会报告"
+      },
+      "sna": {
+        "degree": 4,
+        "betweenness": 0.0504,
+        "pagerank": 0.0086,
+        "constraint": 0.25
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "E201",
+      "source": "PER_SALAHI",
+      "target": "ALI_KUWAITI",
+      "predicate": "supports",
+      "label": "最早提及该化名",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "HUMINT",
+      "time_window": "2002 / 2003",
+      "status": "Verified",
+      "confidence": 0.95,
+      "provenance": "SRC_SSCI_TORTURE_2014",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E223",
+      "source": "ORG_ALEC_STATION",
+      "target": "ORG_CIA",
+      "predicate": "affiliated_with",
+      "label": "1996–2005本·拉登专项处",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "OSINT",
+      "time_window": "1996 / 2005",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_BERGEN_MANHUNT",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E224",
+      "source": "ORG_CIA",
+      "target": "EVT_EIT_PROGRAM",
+      "predicate": "participated_in",
+      "label": "在海外黑狱实施EIT",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "OSINT",
+      "time_window": "2002-08 / 2006-09",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SSCI_TORTURE_2014",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E225",
+      "source": "EVT_EIT_PROGRAM",
+      "target": "FAC_BLACK_SITES",
+      "predicate": "occurred_at",
+      "label": "罗马尼亚黑狱→关塔那摩7号营",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "OSINT",
+      "time_window": "2002 / 2006",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SSCI_TORTURE_2014",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E226",
+      "source": "PER_BALUCHI",
+      "target": "PER_KSM",
+      "predicate": "kin_of",
+      "label": "侄子(9·11资金协调者)",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "HUMINT",
+      "time_window": "2001 / 2003",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SSCI_TORTURE_2014",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E227",
+      "source": "PER_BALUCHI",
+      "target": "EVT_EIT_PROGRAM",
+      "predicate": "participated_in",
+      "label": "2003.4被捕后承受极端EIT",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "HUMINT",
+      "time_window": "2003-04 / 2006",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SSCI_TORTURE_2014",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E228",
+      "source": "PER_BALUCHI",
+      "target": "CLM_EIT_VALUE",
+      "predicate": "contradicts",
+      "label": "参议院报告证伪:水刑未产出关键线索",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "OSINT",
+      "time_window": "2014",
+      "status": "Disputed",
+      "confidence": 0.9,
+      "provenance": "SRC_SSCI_TORTURE_2014",
+      "admiralty": "B2"
+    },
+    {
+      "id": "E202",
+      "source": "PER_GHUL",
+      "target": "EVT_INTERROGATION_GHUL",
+      "predicate": "participated_in",
+      "label": "受刑前即主动交代",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "HUMINT",
+      "time_window": "2004-01",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_SSCI_TORTURE_2014",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E203",
+      "source": "EVT_INTERROGATION_GHUL",
+      "target": "ALI_KUWAITI",
+      "predicate": "supports",
+      "label": "指认为贴身核心信使",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "HUMINT",
+      "time_window": "2004-01",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E204",
+      "source": "PER_KSM",
+      "target": "EVT_PROTECTIVE_DENIAL",
+      "predicate": "participated_in",
+      "label": "刻意淡化/称其已退隐",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "HUMINT",
+      "time_window": "2003 / 2004",
+      "status": "Verified",
+      "confidence": 0.95,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E205",
+      "source": "PER_LIBBI",
+      "target": "EVT_PROTECTIVE_DENIAL",
+      "predicate": "participated_in",
+      "label": "否认科威特存在/编造假信使",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "HUMINT",
+      "time_window": "2005-05",
+      "status": "Verified",
+      "confidence": 0.95,
+      "provenance": "SRC_SSCI_TORTURE_2014",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E229",
+      "source": "PER_LIBBI",
+      "target": "ALI_FAKE_JAN",
+      "predicate": "triggered",
+      "label": "在黑狱高压下抛出虚构挡箭牌",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "HUMINT",
+      "time_window": "2005",
+      "status": "Verified",
+      "confidence": 0.92,
+      "provenance": "SRC_JTF_GTMO",
+      "admiralty": "B2"
+    },
+    {
+      "id": "E230",
+      "source": "ALI_FAKE_JAN",
+      "target": "EVT_PROTECTIVE_DENIAL",
+      "predicate": "supports",
+      "label": "查无此人反而坐实利比在掩护真信使",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "INFERENCE",
+      "time_window": "2005 / 2006",
+      "status": "Inferred",
+      "confidence": 0.92,
+      "provenance": "SRC_ONSO_R2",
+      "admiralty": "F2"
+    },
+    {
+      "id": "E206",
+      "source": "EVT_PROTECTIVE_DENIAL",
+      "target": "CLM_COURIER_PIVOT",
+      "predicate": "supports",
+      "label": "反向保护信号推升优先级(R2)",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "INFERENCE",
+      "time_window": "2005",
+      "status": "Inferred",
+      "confidence": 0.93,
+      "provenance": "SRC_ONSO_R2",
+      "admiralty": "F2"
+    },
+    {
+      "id": "E207",
+      "source": "EVT_INTERROGATION_GHUL",
+      "target": "CLM_COURIER_PIVOT",
+      "predicate": "supports",
+      "label": "正面印证贴近本·拉登",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "HUMINT",
+      "time_window": "2004",
+      "status": "Verified",
+      "confidence": 0.95,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E208",
+      "source": "CLM_COURIER_PIVOT",
+      "target": "ALI_KUWAITI",
+      "predicate": "supports",
+      "label": "锁定为头号追踪目标",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "HUMINT",
+      "time_window": "2005 / 2007",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E209",
+      "source": "ORG_CIA",
+      "target": "CLM_EIT_VALUE",
+      "predicate": "supports",
+      "label": "辩护方声称酷刑产出线索",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "OSINT",
+      "time_window": "2011 / 2014",
+      "status": "Disputed",
+      "confidence": 0.35,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B4"
+    },
+    {
+      "id": "E210",
+      "source": "EVT_INTERROGATION_GHUL",
+      "target": "CLM_EIT_VALUE",
+      "predicate": "contradicts",
+      "label": "参议院证伪:古尔受刑前已交代",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "OSINT",
+      "time_window": "2014",
+      "status": "Disputed",
+      "confidence": 0.92,
+      "provenance": "SRC_SSCI_TORTURE_2014",
+      "admiralty": "B2"
+    },
+    {
+      "id": "E211",
+      "source": "EVT_PROTECTIVE_DENIAL",
+      "target": "CLM_EIT_VALUE",
+      "predicate": "contradicts",
+      "label": "参议院证伪:利比受刑中反编假名",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "OSINT",
+      "time_window": "2014",
+      "status": "Disputed",
+      "confidence": 0.92,
+      "provenance": "SRC_SSCI_TORTURE_2014",
+      "admiralty": "B2"
+    },
+    {
+      "id": "E212",
+      "source": "ORG_CIA",
+      "target": "EVT_ID_RESOLUTION",
+      "predicate": "participated_in",
+      "label": "主导化名实体归并",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "HUMINT",
+      "time_window": "2007",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_BERGEN_MANHUNT",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E231",
+      "source": "ORG_FOREIGN_INTEL",
+      "target": "EVT_ID_RESOLUTION",
+      "predicate": "supports",
+      "label": "移交关键真名与家族线索",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "HUMINT",
+      "time_window": "2007",
+      "status": "Verified",
+      "confidence": 0.95,
+      "provenance": "SRC_BERGEN_MANHUNT",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E213",
+      "source": "ALI_KUWAITI",
+      "target": "PER_IBRAHIM",
+      "predicate": "resolved_to",
+      "label": "2007年完成实体归并",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "HUMINT",
+      "time_window": "2007",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E232",
+      "source": "PER_IBRAHIM",
+      "target": "PRO_COURIER_OPSEC",
+      "predicate": "enforces",
+      "label": "驱车远离大院才装卡开机",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "SIGINT",
+      "time_window": "2007 / 2010",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_BERGEN_MANHUNT",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E233",
+      "source": "PRO_COURIER_OPSEC",
+      "target": "LOC_PESHAWAR",
+      "predicate": "occurred_at",
+      "label": "常赴白沙瓦开机通联",
+      "phase": 2,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "SIGINT",
+      "time_window": "2009 / 2010",
+      "status": "Verified",
+      "confidence": 0.92,
+      "provenance": "SRC_BERGEN_MANHUNT",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E214",
+      "source": "EVT_ID_RESOLUTION",
+      "target": "EVT_PHONE_INTERCEPT",
+      "predicate": "triggered",
+      "label": "锁定号码实现长期SIGINT监听",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "SIGINT",
+      "time_window": "2007 / 2010",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_WAPO_BERGEN",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E215",
+      "source": "ORG_NSA",
+      "target": "EVT_PHONE_INTERCEPT",
+      "predicate": "participated_in",
+      "label": "截获关键暗语通话",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "SIGINT",
+      "time_window": "2010",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_WAPO_BERGEN",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E216",
+      "source": "PER_IBRAHIM",
+      "target": "EVT_PHONE_INTERCEPT",
+      "predicate": "participated_in",
+      "label": "说出'回到以前那些人身边'",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "SIGINT",
+      "time_window": "2010",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_WAPO_BERGEN",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E217",
+      "source": "EVT_PHONE_INTERCEPT",
+      "target": "LOC_PESHAWAR",
+      "predicate": "occurred_at",
+      "label": "基站信号出现在白沙瓦附近",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "SIGINT",
+      "time_window": "2010",
+      "status": "Verified",
+      "confidence": 0.92,
+      "provenance": "SRC_WAPO_BERGEN",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E218",
+      "source": "EVT_PHONE_INTERCEPT",
+      "target": "EVT_TRACK_SUZUKI",
+      "predicate": "triggered",
+      "label": "触发白沙瓦街头HUMINT布控",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "HUMINT",
+      "time_window": "2010-08",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E219",
+      "source": "ORG_CIA",
+      "target": "EVT_TRACK_SUZUKI",
+      "predicate": "participated_in",
+      "label": "派遣巴基斯坦线人尾随",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "HUMINT",
+      "time_window": "2010-08",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_BERGEN_MANHUNT",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E220",
+      "source": "EVT_TRACK_SUZUKI",
+      "target": "ART_SUZUKI",
+      "predicate": "utilized",
+      "label": "锁定后挂备胎白色铃木车",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "HUMINT",
+      "time_window": "2010-08",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_BERGEN_MANHUNT",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E221",
+      "source": "EVT_TRACK_SUZUKI",
+      "target": "VUL_SINGLE_COURIER",
+      "predicate": "exploits",
+      "label": "击穿结构洞单点信使脆弱性(R1/R4)",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "INFERENCE",
+      "time_window": "2010-08",
+      "status": "Inferred",
+      "confidence": 0.98,
+      "provenance": "SRC_ONSO_R4",
+      "admiralty": "F2"
+    },
+    {
+      "id": "E222",
+      "source": "EVT_TRACK_SUZUKI",
+      "target": "FAC_HAVELI",
+      "predicate": "triggered",
+      "label": "一路尾随最终定位阿伯塔巴德大院!",
+      "phase": 2,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "HUMINT",
+      "time_window": "2010-08",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    }
+  ]
+}

@@ -1,0 +1,1104 @@
+{
+  "phase": 5,
+  "nodes": [
+    {
+      "id": "SPC_COURTYARD",
+      "label": "微空间：大院庭院与围墙区",
+      "class": "Location",
+      "subtype": "MicroSpace",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "瓦济里斯坦大宅内院，四周被5.5米实体混凝土墙封闭。00:30 Chalk 1在此陷入涡环失速、尾桨撞墙坠落，01:06被爆破销毁。",
+      "attributes": {
+        "关键事件": "Chalk 1 坠毁与后续爆破销毁"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0109,
+        "pagerank": 0.0046,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "SPC_GUESTHOUSE",
+      "label": "微空间：独立客屋 (Guesthouse)",
+      "class": "Location",
+      "subtype": "MicroSpace",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "位于主楼一侧的独立客屋，信使易卜拉欣与其妻玛丽亚姆居住于此。突袭开始后易卜拉欣在门后开火还击，被海豹队员当场击毙。",
+      "attributes": {
+        "阵亡者": "易卜拉欣 (阿布·艾哈迈德·科威特)"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0152,
+        "pagerank": 0.0044,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "SPC_MAIN_F1",
+      "label": "微空间：主楼一楼",
+      "class": "Location",
+      "subtype": "MicroSpace",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "信使之弟阿布拉尔一家居住于此。海豹队员破门清剿一楼时与阿布拉尔交火，阿布拉尔及其妻布什拉在此丧生。",
+      "attributes": {
+        "阵亡者": "阿布拉尔、布什拉"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0205,
+        "pagerank": 0.0074,
+        "constraint": 0.3333
+      }
+    },
+    {
+      "id": "SPC_MAIN_STAIRS",
+      "label": "微空间：二至三楼楼梯口",
+      "class": "Location",
+      "subtype": "MicroSpace",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "通往三楼核心区的狭窄楼梯转角。本·拉登23岁的儿子哈立德持AK-47探头查看，被先头突击队员瞬间击毙。",
+      "attributes": {
+        "阵亡者": "哈立德·本·拉登 (23岁)"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0023,
+        "pagerank": 0.0047,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "SPC_MAIN_F3_BEDROOM",
+      "label": "微空间：主楼三楼卧室",
+      "class": "Location",
+      "subtype": "MicroSpace",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "本·拉登居住近6年的核心起居室。00:39突入此处，阿马尔扑上前腿部中弹，手无寸铁的本·拉登胸部及左眼上方中弹身亡；门架存有AKS-74U与马卡洛夫手枪。",
+      "attributes": {
+        "阵亡者": "奥萨马·本·拉登",
+        "伤者": "阿马尔·萨达(腿部)"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0412,
+        "pagerank": 0.0071,
+        "constraint": 0.3333
+      }
+    },
+    {
+      "id": "PER_ABRAR",
+      "label": "阿布拉尔 (Abrar)",
+      "class": "Person",
+      "subtype": "Courier",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "信使易卜拉欣的弟弟（化名塔里克，30岁），共同打理大院日常采买与安保，突袭中在主楼一楼交火被击毙。",
+      "attributes": {
+        "年龄": "30岁",
+        "化名": "塔里克 (Tariq)"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0033,
+        "pagerank": 0.0048,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "PER_BUSHRA",
+      "label": "布什拉 (Bushra)",
+      "class": "Person",
+      "subtype": "Family",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "阿布拉尔的妻子，突袭中在主楼一楼交火时丧生（本次行动中唯一丧生的女性）。",
+      "attributes": {
+        "位置": "主楼一楼"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0031,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_KHALID",
+      "label": "哈立德·本·拉登",
+      "class": "Person",
+      "subtype": "Family",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "奥萨马·本·拉登与三妻西哈姆所生的成年儿子（23岁），突袭中在主楼通往三楼的楼梯口持枪探头时被击毙。",
+      "attributes": {
+        "年龄": "23岁",
+        "位置": "二至三楼楼梯口"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0019,
+        "pagerank": 0.0047,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "PER_ONEILL",
+      "label": "罗伯特·奥尼尔 (海豹六队)",
+      "class": "Person",
+      "subtype": "Operator",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "海豹六队红队突击队员，2014年公开身份并著《The Operator》，声称自己越过尖兵进入三楼卧室朝站立的本·拉登额头射出致命两枪。",
+      "attributes": {
+        "著作": "《The Operator》",
+        "主张": "自称射出致命一枪"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0035,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_BISSONNETTE",
+      "label": "马特·比索内特 (海豹六队)",
+      "class": "Person",
+      "subtype": "Operator",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "海豹六队红队突击队员，化名Mark Owen著《No Easy Day》(2012)，记述最前方的未具名尖兵先在走廊开火击倒本·拉登，后续队员进屋补枪。",
+      "attributes": {
+        "著作": "《No Easy Day》(2012)",
+        "主张": "未具名尖兵先击倒目标"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0035,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_SOHAIB_ATHAR",
+      "label": "索海卜·阿萨尔 (@ReallyVirtual)",
+      "class": "Person",
+      "subtype": "Informant",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "居住在阿伯塔巴德的当地IT顾问，2011年5月2日凌晨不知情地用推特实时记录了直升机低空盘旋与震碎窗户的爆破巨响，成为史上首次OSINT无意直播绝密特战的见证人。",
+      "attributes": {
+        "推特账号": "@ReallyVirtual",
+        "职业": "当地IT顾问"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0036,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "ALI_GERONIMO",
+      "label": "“杰罗尼莫” (Geronimo)",
+      "class": "Alias",
+      "subtype": "CodeName",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "行动中用于指代本·拉登/击毙节点的加密代号。海豹六队确认尸体后于00:53 PKT发回历史性密电：'Geronimo EKIA'。",
+      "attributes": {
+        "密电": "Geronimo EKIA (Enemy Killed In Action)"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0027,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "ART_BEDROOM_WEAPONS",
+      "label": "卧室门架 AKS-74U 与马卡洛夫手枪",
+      "class": "Artifact",
+      "subtype": "PhysicalEvidence",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Exploit",
+      "summary": "突袭后在三楼卧室门上方架子上发现的一支俄制AKS-74U短突击步枪与一支9mm马卡洛夫手枪，但均未在手中也未开火，迫使白宫事后更正‘持枪交火’的初期误报。",
+      "attributes": {
+        "状态": "未在手中 / 未开火"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0134,
+        "pagerank": 0.006,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "ART_500_EUROS",
+      "label": "缝进衣襟的 500 欧元与 2 个电话号码",
+      "class": "Artifact",
+      "subtype": "PhysicalEvidence",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Exploit",
+      "summary": "CIA局长帕内塔在国会闭门简报中披露：本·拉登被击毙时，衣襟内衬缝着500欧元现金与两个应急电话号码，证实他时刻准备在藏身处暴露瞬间弃院逃亡。",
+      "attributes": {
+        "金额": "500 欧元现金",
+        "附带": "2个秘密应急电话号码"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0136,
+        "pagerank": 0.0046,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "ART_SEIZED_DRIVES",
+      "label": "阿伯塔巴德缴获情报库 (SSE)",
+      "class": "Artifact",
+      "subtype": "DigitalMedia",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Exploit",
+      "summary": "反恐史上最大单次现场开发(SSE)情报收获：5台电脑、10块硬盘、100+ U盘及大量手稿，涵盖约47万份数字文件。",
+      "attributes": {
+        "规模": "5台电脑 / 10块硬盘 / 100+ U盘 (~47万份文件)"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0723,
+        "pagerank": 0.0077,
+        "constraint": 0.3333
+      }
+    },
+    {
+      "id": "ART_STEALTH_TAIL",
+      "label": "残留隐形黑鹰尾翼",
+      "class": "Artifact",
+      "subtype": "PhysicalEvidence",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "Chalk 1爆破销毁时被气浪掀出围墙外的五叶降噪尾桨与隐身残骸，首次向全球曝光美军绝密隐形黑鹰的存在，事后落入巴方手中。",
+      "attributes": {
+        "泄密影响": "曝光绝密五叶降噪尾桨与吸波材料"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0239,
+        "pagerank": 0.0068,
+        "constraint": 0.4311
+      }
+    },
+    {
+      "id": "EVT_CHALK1_CRASH",
+      "label": "00:30 Chalk 1 院内涡环坠毁",
+      "class": "Event",
+      "subtype": "TacticalEvent",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "5月2日00:30 PKT (15:30 EDT)，1号隐形黑鹰在院内悬停时触发规则R3涡环失速，尾桨撞墙折断硬着陆。飞行员极限压住机头全员零重伤，Chalk 2立刻变阵院外降落。",
+      "attributes": {
+        "时间": "00:30 PKT / 15:30 EDT",
+        "伤亡": "美军零重伤"
+      },
+      "sna": {
+        "degree": 5,
+        "betweenness": 0.0307,
+        "pagerank": 0.0109,
+        "constraint": 0.2
+      }
+    },
+    {
+      "id": "EVT_LOWER_CLEAR",
+      "label": "00:33–00:38 破门与客屋/一二层清剿",
+      "class": "Event",
+      "subtype": "TacticalEvent",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "周边街区突遭局部停电；海豹队员定向爆破铁门隔墙，清剿客屋与主楼一二层，击毙易卜拉欣、阿布拉尔及布什拉；外围携军犬Cairo控制邻居。",
+      "attributes": {
+        "时间": "00:33–00:38 PKT"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0574,
+        "pagerank": 0.0068,
+        "constraint": 0.3333
+      }
+    },
+    {
+      "id": "EVT_F3_KILL",
+      "label": "00:39 三楼突袭与击毙本·拉登",
+      "class": "Event",
+      "subtype": "TacticalEvent",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "先头小组在楼梯口击毙哈立德后冲入三楼卧室，阿马尔冲上前腿部中弹，手无寸铁的本·拉登胸部及左眼上方中弹身亡。队员躺地比对1.93m身高后于00:53回报'Geronimo EKIA'。",
+      "attributes": {
+        "时间": "00:39 PKT / 15:39 EDT",
+        "白宫收到确认": "00:53 PKT (15:53 EDT)"
+      },
+      "sna": {
+        "degree": 6,
+        "betweenness": 0.1659,
+        "pagerank": 0.013,
+        "constraint": 0.1913
+      }
+    },
+    {
+      "id": "EVT_SITROOM_WATCH",
+      "label": "白宫战情室 20 分钟实时煎熬",
+      "class": "Event",
+      "subtype": "DecisionEvent",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "奥巴马、拜登、希拉里、盖茨在战情室紧盯RQ-170回传的大院屋顶实时画面；因无人机拍不到室内，从00:30坠机到00:53听到Geronimo EKIA的约20分钟令人窒息。",
+      "attributes": {
+        "历史影像": "Pete Souza 拍摄的经典战情室照片"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0062,
+        "pagerank": 0.0051,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "EVT_SSE_LOOT",
+      "label": "00:40–00:58 18分钟情报大搜刮 (SSE)",
+      "class": "Event",
+      "subtype": "IntelEvent",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Exploit",
+      "summary": "F3EAD环从Finish无缝转入Exploit：突击队冒着巴军合围风险用宝贵的18分钟地毯式搜刮，打包带走大院全部电子存储载体与手稿。",
+      "attributes": {
+        "耗时": "约18分钟",
+        "F3EAD意义": "教科书级敏感现场勘察 (SSE)"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.1092,
+        "pagerank": 0.0071,
+        "constraint": 0.3333
+      }
+    },
+    {
+      "id": "EVT_TWITTER_LIVE",
+      "label": "00:58 @ReallyVirtual 无意推特直播",
+      "class": "Event",
+      "subtype": "IntelEvent",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "当地居民索海卜·阿萨尔于凌晨1点发推吐槽‘直升机在阿伯塔巴德上空盘旋(极罕见)’，随后记录‘震碎窗户的巨响’(Chalk 1爆破瞬间)，留下珍贵的第三方OSINT时间戳。",
+      "attributes": {
+        "时间": "2011-05-02 ~01:00 PKT",
+        "情报学科": "OSINT 社交媒体时间戳"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0134,
+        "pagerank": 0.0061,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "EVT_SCUTTLE_EXFIL",
+      "label": "00:50–01:08 炸毁隐形机与支奴干撤离",
+      "class": "Event",
+      "subtype": "TacticalEvent",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "FARP待命的后备MH-47G支奴干飞抵接应；爆破手用铝热剂与C4炸毁Chalk 1（遗落隐形尾翼）。01:08全员携尸体与情报升空撤离，目标区总耗时38分钟。",
+      "attributes": {
+        "目标区总耗时": "38分钟 (00:30–01:08 PKT)"
+      },
+      "sna": {
+        "degree": 6,
+        "betweenness": 0.1039,
+        "pagerank": 0.0144,
+        "constraint": 0.1667
+      }
+    },
+    {
+      "id": "EVT_PAF_F16_SCRAMBLE",
+      "label": "巴基斯坦空军 F-16 滞后升空拦截扑空",
+      "class": "Event",
+      "subtype": "TacticalEvent",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "巴防空系统直到美军即将飞出巴基斯坦领空才察觉入侵，紧急起飞F-16战机搜索拦截，但美军机队已安全跨过巴阿边境，全程未爆发空战。",
+      "attributes": {
+        "结果": "滞后拦截扑空 / 未交火"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.003,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "CLM_SHOOTER_DISPUTE",
+      "label": "枪手罗生门：奥尼尔 vs 尖兵/比索内特",
+      "class": "Claim",
+      "subtype": "AlternativeNarrative",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "summary": "奥尼尔声称自己越过尖兵击毙站立的本·拉登；比索内特则称未具名尖兵先在走廊击倒本·拉登，后续队员进屋补枪。高压暗夜CQB战场迷雾下，美军官方至今未背书单一枪手。",
+      "attributes": {
+        "争议双方": "Robert O'Neill vs Matt Bissonnette (Point Man)"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0268,
+        "pagerank": 0.0088,
+        "constraint": 0.3333
+      }
+    },
+    {
+      "id": "CLM_UNARMED_CORRECTION",
+      "label": "白宫更正：击毙瞬间本·拉登手无寸铁",
+      "class": "Claim",
+      "subtype": "IntelAssessment",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Analyze",
+      "summary": "突袭次日白宫曾误称本·拉登持枪激烈抵抗；几天后正式更正：尽管卧室门架有AKS-74U与马卡洛夫手枪，但本·拉登中弹瞬间本人手无寸铁。",
+      "attributes": {
+        "纠偏": "推翻初期‘持枪激战’官方口径"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0036,
+        "constraint": 1.0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "E501",
+      "source": "SPC_COURTYARD",
+      "target": "FAC_HAVELI",
+      "predicate": "located_in",
+      "label": "微空间归属",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "GEOINT",
+      "time_window": "2011-05-02",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E502",
+      "source": "SPC_GUESTHOUSE",
+      "target": "FAC_HAVELI",
+      "predicate": "located_in",
+      "label": "微空间归属",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "GEOINT",
+      "time_window": "2011-05-02",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E503",
+      "source": "SPC_MAIN_F1",
+      "target": "FAC_HAVELI",
+      "predicate": "located_in",
+      "label": "微空间归属",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "GEOINT",
+      "time_window": "2011-05-02",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E504",
+      "source": "SPC_MAIN_STAIRS",
+      "target": "FAC_HAVELI",
+      "predicate": "located_in",
+      "label": "微空间归属",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "GEOINT",
+      "time_window": "2011-05-02",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E505",
+      "source": "SPC_MAIN_F3_BEDROOM",
+      "target": "FAC_HAVELI",
+      "predicate": "located_in",
+      "label": "微空间归属",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "GEOINT",
+      "time_window": "2011-05-02",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E506",
+      "source": "PRO_NEW_MOON_WINDOW",
+      "target": "EVT_CHALK1_CRASH",
+      "predicate": "triggered",
+      "label": "22:51起飞突防，00:30抵达遇险",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-01 / 05-02",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E507",
+      "source": "VUL_VRS_MISMATCH",
+      "target": "EVT_CHALK1_CRASH",
+      "predicate": "triggered",
+      "label": "涡环失速直接引发硬着陆(R3实战验真)",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 00:30",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E508",
+      "source": "EVT_CHALK1_CRASH",
+      "target": "SPC_COURTYARD",
+      "predicate": "occurred_at",
+      "label": "尾桨撞墙坠落院内",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 00:30",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E509",
+      "source": "EVT_CHALK1_CRASH",
+      "target": "EVT_LOWER_CLEAR",
+      "predicate": "triggered",
+      "label": "全员零重伤，Chalk 2变阵强攻",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 00:33",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E528",
+      "source": "EVT_CHALK1_CRASH",
+      "target": "EVT_SITROOM_WATCH",
+      "predicate": "triggered",
+      "label": "坠机令白宫战情室陷入20分钟窒息煎熬",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "IMINT",
+      "time_window": "2011-05-02 00:30–00:53",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E529",
+      "source": "PER_OBAMA",
+      "target": "EVT_SITROOM_WATCH",
+      "predicate": "participated_in",
+      "label": "实时紧盯RQ-170屋顶回传画面",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "IMINT",
+      "time_window": "2011-05-01 15:30–16:08 EDT",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E510",
+      "source": "ORG_DEVGRU_RED",
+      "target": "EVT_LOWER_CLEAR",
+      "predicate": "participated_in",
+      "label": "爆破强攻客屋与主楼一二层",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 00:33–00:38",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E511",
+      "source": "PER_IBRAHIM",
+      "target": "SPC_GUESTHOUSE",
+      "predicate": "located_in",
+      "label": "门后开火后被击毙",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 00:34",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E512",
+      "source": "PER_ABRAR",
+      "target": "PER_IBRAHIM",
+      "predicate": "kin_of",
+      "label": "亲兄弟/同伙信使",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2005 / 2011",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E513",
+      "source": "PER_ABRAR",
+      "target": "SPC_MAIN_F1",
+      "predicate": "located_in",
+      "label": "一楼交火被击毙",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 00:36",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E514",
+      "source": "PER_BUSHRA",
+      "target": "SPC_MAIN_F1",
+      "predicate": "located_in",
+      "label": "一楼交火中丧生",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 00:36",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E515",
+      "source": "PER_KHALID",
+      "target": "PER_OBL",
+      "predicate": "kin_of",
+      "label": "儿子(23岁)",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "1988 / 2011-05-02",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E516",
+      "source": "PER_KHALID",
+      "target": "SPC_MAIN_STAIRS",
+      "predicate": "located_in",
+      "label": "楼梯口持枪探头被击毙",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 00:39",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_SEAL_MEMOIRS",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E517",
+      "source": "EVT_LOWER_CLEAR",
+      "target": "EVT_F3_KILL",
+      "predicate": "triggered",
+      "label": "突破楼梯直扑三楼卧室",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 00:39",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SEAL_MEMOIRS",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E518",
+      "source": "EVT_F3_KILL",
+      "target": "SPC_MAIN_F3_BEDROOM",
+      "predicate": "occurred_at",
+      "label": "发生于三楼卧室",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 00:39",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SEAL_MEMOIRS",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E519",
+      "source": "PER_OBL",
+      "target": "EVT_F3_KILL",
+      "predicate": "participated_in",
+      "label": "胸部与左眼上方中弹身亡",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 00:39",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E520",
+      "source": "PER_AMAL",
+      "target": "EVT_F3_KILL",
+      "predicate": "participated_in",
+      "label": "扑上前阻挡，腿部中弹生还",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "HUMINT",
+      "time_window": "2011-05-02 00:39",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E521",
+      "source": "PER_OBL",
+      "target": "ALI_GERONIMO",
+      "predicate": "uses_alias",
+      "label": "密电确认: Geronimo EKIA",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 00:53",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E530",
+      "source": "ART_BEDROOM_WEAPONS",
+      "target": "SPC_MAIN_F3_BEDROOM",
+      "predicate": "located_in",
+      "label": "置于门架上方(未在手中)",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Exploit",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 00:39",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_OSINT_TWITTER",
+      "admiralty": "A1"
+    },
+    {
+      "id": "E531",
+      "source": "ART_BEDROOM_WEAPONS",
+      "target": "CLM_UNARMED_CORRECTION",
+      "predicate": "supports",
+      "label": "物证促使白宫更正'手无寸铁'记录",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-05-03",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_OSINT_TWITTER",
+      "admiralty": "A1"
+    },
+    {
+      "id": "E532",
+      "source": "PER_OBL",
+      "target": "ART_500_EUROS",
+      "predicate": "utilized",
+      "label": "衣襟缝藏500欧元+2号码备随时逃亡",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Exploit",
+      "intel_discipline": "DOMEX",
+      "time_window": "2011-05-02",
+      "status": "Verified",
+      "confidence": 0.97,
+      "provenance": "SRC_OSINT_TWITTER",
+      "admiralty": "A1"
+    },
+    {
+      "id": "E522",
+      "source": "EVT_F3_KILL",
+      "target": "CLM_SHOOTER_DISPUTE",
+      "predicate": "triggered",
+      "label": "高压夜战引发枪手归属争议",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "OSINT",
+      "time_window": "2012 / 2014",
+      "status": "Disputed",
+      "confidence": 0.5,
+      "provenance": "SRC_SEAL_MEMOIRS",
+      "admiralty": "C4"
+    },
+    {
+      "id": "E533",
+      "source": "PER_ONEILL",
+      "target": "CLM_SHOOTER_DISPUTE",
+      "predicate": "supports",
+      "label": "《The Operator》自称射出致命两枪",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "OSINT",
+      "time_window": "2014",
+      "status": "Disputed",
+      "confidence": 0.5,
+      "provenance": "SRC_SEAL_MEMOIRS",
+      "admiralty": "C4"
+    },
+    {
+      "id": "E534",
+      "source": "PER_BISSONNETTE",
+      "target": "CLM_SHOOTER_DISPUTE",
+      "predicate": "contradicts",
+      "label": "《No Easy Day》称未具名尖兵先击倒目标",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "OSINT",
+      "time_window": "2012",
+      "status": "Disputed",
+      "confidence": 0.5,
+      "provenance": "SRC_SEAL_MEMOIRS",
+      "admiralty": "C4"
+    },
+    {
+      "id": "E523",
+      "source": "EVT_F3_KILL",
+      "target": "EVT_SSE_LOOT",
+      "predicate": "triggered",
+      "label": "无缝转入F3EAD-Exploit:18分钟搜刮",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Exploit",
+      "intel_discipline": "DOMEX",
+      "time_window": "2011-05-02 00:40",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E524",
+      "source": "EVT_SSE_LOOT",
+      "target": "ART_SEIZED_DRIVES",
+      "predicate": "utilized",
+      "label": "打包5台电脑/10硬盘/100+ U盘",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Exploit",
+      "intel_discipline": "DOMEX",
+      "time_window": "2011-05-02 00:40–00:58",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E535",
+      "source": "PER_SOHAIB_ATHAR",
+      "target": "EVT_TWITTER_LIVE",
+      "predicate": "participated_in",
+      "label": "凌晨1点无意发推记录盘旋与巨响",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-05-02 ~01:00",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_OSINT_TWITTER",
+      "admiralty": "A1"
+    },
+    {
+      "id": "E536",
+      "source": "EVT_SCUTTLE_EXFIL",
+      "target": "EVT_TWITTER_LIVE",
+      "predicate": "triggered",
+      "label": "爆破Chalk 1巨响震碎周边窗户被发推",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-05-02 01:06",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_OSINT_TWITTER",
+      "admiralty": "A1"
+    },
+    {
+      "id": "E525",
+      "source": "EVT_SSE_LOOT",
+      "target": "EVT_SCUTTLE_EXFIL",
+      "predicate": "triggered",
+      "label": "搜刮完毕启动爆破撤离",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 00:58",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E526",
+      "source": "EVT_SCUTTLE_EXFIL",
+      "target": "ART_MH47_QRF",
+      "predicate": "utilized",
+      "label": "FARP后备支奴干飞抵接应撤离",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 01:05",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SOF_HISTORY",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E527",
+      "source": "EVT_SCUTTLE_EXFIL",
+      "target": "ART_STEALTH_TAIL",
+      "predicate": "triggered",
+      "label": "爆破不彻底遗落五叶降噪尾翼",
+      "phase": 5,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 01:06",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E537",
+      "source": "EVT_SCUTTLE_EXFIL",
+      "target": "EVT_PAF_F16_SCRAMBLE",
+      "predicate": "triggered",
+      "label": "惊动巴防空，F-16起飞拦截扑空",
+      "phase": 5,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-05-02 01:10+",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    }
+  ]
+}

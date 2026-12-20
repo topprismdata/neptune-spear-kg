@@ -5,6 +5,13 @@ __pycache__/
 .DS_Store
 # Large data & generated artifacts (defense-in-depth for accidental `git init`)
 data/
+!data/meta.json
+!data/phase1.json
+!data/phase2.json
+!data/phase3.json
+!data/phase4.json
+!data/phase5.json
+!data/phase6.json
 *.parquet
 *.joblib
 results/
