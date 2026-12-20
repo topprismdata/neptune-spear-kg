@@ -1,0 +1,1592 @@
+{
+  "phase": 1,
+  "nodes": [
+    {
+      "id": "PER_OBL",
+      "label": "奥萨马·本·拉登",
+      "class": "Person",
+      "subtype": "Target",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "基地组织最高领导人。2001年12月从托拉博拉脱逃后彻底放弃电子通信，经部落区、斯瓦特、哈里普尔迁徙，于2005年8月入住阿伯塔巴德大院违章加建的三楼直至2011年5月2日被击毙。",
+      "attributes": {
+        "身高": "约1.93米",
+        "数字静默起始": "2001-12",
+        "悬赏金额": "2500万美元"
+      },
+      "sna": {
+        "degree": 19,
+        "betweenness": 0.3456,
+        "pagerank": 0.0384,
+        "constraint": 0.0795
+      }
+    },
+    {
+      "id": "PER_IBRAHIM",
+      "label": "易卜拉欣·赛义德·艾哈迈德",
+      "class": "Person",
+      "subtype": "Courier",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "本·拉登最核心的贴身信使、保镖与后勤大管家，负责购地建房、行贿登记员、U盘离线通信中继及对外采买。在SNA暗网拓扑中是介数中心性最高的结构洞桥梁节点。",
+      "attributes": {
+        "真实姓名": "Ibrahim Saeed Ahmed",
+        "原籍": "科威特出生/巴基斯坦尚拉族裔",
+        "SNA角色": "结构洞桥梁 (Structural Hole Bridge)"
+      },
+      "sna": {
+        "degree": 12,
+        "betweenness": 0.1217,
+        "pagerank": 0.024,
+        "constraint": 0.0918
+      }
+    },
+    {
+      "id": "PER_AMAL",
+      "label": "阿马尔·萨达 (五妻)",
+      "class": "Person",
+      "subtype": "Family",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "本·拉登最年轻的也门籍妻子（Umm Ahmed），流亡期间寸步不离。在哈里普尔医院产检全程装聋哑防暴露口音；入住阿伯塔巴德三楼与本·拉登同住。",
+      "attributes": {
+        "国籍": "也门",
+        "大院楼层": "主楼三楼",
+        "关键伪装": "医院产检全程装聋哑"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.002,
+        "pagerank": 0.0064,
+        "constraint": 0.4962
+      }
+    },
+    {
+      "id": "PER_KHAIRIAH",
+      "label": "海里亚·萨比尔 (二妻)",
+      "class": "Person",
+      "subtype": "Family",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "本·拉登第二任妻子（Umm Hamza），沙特籍儿童心理学学者。在伊朗被软禁多年后于2011年初获释并抵达阿伯塔巴德大院，居住在主楼二楼独立房间。",
+      "attributes": {
+        "大院楼层": "主楼二楼",
+        "抵达时间": "2011年初"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0027,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_SIHAM",
+      "label": "西哈姆·萨比尔 (三妻)",
+      "class": "Person",
+      "subtype": "Family",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "本·拉登第三任妻子（Umm Khaled），23岁阵亡儿子哈立德的生母，长期居住在阿伯塔巴德主楼二楼。",
+      "attributes": {
+        "大院楼层": "主楼二楼",
+        "子女": "哈立德等"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0027,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_MARYAM",
+      "label": "玛丽亚姆 (信使之妻)",
+      "class": "Person",
+      "subtype": "Family",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "贴身信使易卜拉欣的妻子，住独立客屋。其事后供词与阿马尔一起构成了巴基斯坦《阿伯塔巴德委员会报告》还原迁徙史的核心一手信源。",
+      "attributes": {
+        "大院位置": "独立客屋",
+        "角色": "关键事后证人"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0027,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_KSM",
+      "label": "哈立德·谢赫·穆罕默德 (KSM)",
+      "class": "Person",
+      "subtype": "Target",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "9·11事件总策划。2003年初赴斯瓦特河谷秘密拜访本·拉登，不久后于2003年3月1日在拉瓦尔品第被捕，直接触发本·拉登连夜放弃斯瓦特据点。",
+      "attributes": {
+        "被捕时间": "2003-03-01",
+        "被捕地点": "巴基斯坦拉瓦尔品第"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0131,
+        "pagerank": 0.0069,
+        "constraint": 0.3333
+      }
+    },
+    {
+      "id": "PER_ATIYAH",
+      "label": "阿提亚·阿卜杜勒·拉赫曼",
+      "class": "Person",
+      "subtype": "Target",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "利比亚籍基地组织大管家与实际运营总管。本·拉登隐居阿伯塔巴德期间，几乎所有对分支机构的战略指示都通过U盘+易卜拉欣中继发往阿提亚，单程延迟常达数周。",
+      "attributes": {
+        "国籍": "利比亚",
+        "角色": "基地组织实际运营总管"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0273,
+        "pagerank": 0.0069,
+        "constraint": 0.3333
+      }
+    },
+    {
+      "id": "PER_BERNTSEN",
+      "label": "加里·伯恩森 (CIA大白鲨)",
+      "class": "Person",
+      "subtype": "Operator",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "summary": "CIA准军事突击队‘大白鲨’(Team Jawbreaker)前线指挥官。2001年12月在托拉博拉紧急请求美军增派800名游骑兵封锁山口，却遭中央司令部否决。",
+      "attributes": {
+        "单位": "CIA Team Jawbreaker",
+        "核心请求": "增派800名游骑兵封锁白山山口"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0035,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_FURY",
+      "label": "道尔顿·弗里 (三角洲指挥官)",
+      "class": "Person",
+      "subtype": "Operator",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "化名Dalton Fury（真名Tom Greer），托拉博拉战役美军三角洲部队前线指挥官。亲历阿富汗军阀拒绝夜战与单方面停火，被迫眼睁睁看着本·拉登脱逃。",
+      "attributes": {
+        "单位": "美陆军三角洲部队 (Delta Force)",
+        "著作": "《Kill Bin Laden》(2008)"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0039,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_FRANKS",
+      "label": "汤米·弗兰克斯 (CENTCOM司令)",
+      "class": "Person",
+      "subtype": "DecisionMaker",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "美国中央司令部司令，贯彻防长拉姆斯菲尔德的‘轻足迹’战略，拒绝在托拉博拉投入常规美军步兵封锁边境山口。",
+      "attributes": {
+        "职务": "美军中央司令部司令 (四星上将)"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0035,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_RUMSFELD",
+      "label": "唐纳德·拉姆斯菲尔德 (防长)",
+      "class": "Person",
+      "subtype": "DecisionMaker",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "小布什政府国防部长，因担忧重演苏联占领阿富汗泥潭，坚持‘轻足迹’(Light Footprint)外包战术，导致托拉博拉封堵失败。",
+      "attributes": {
+        "战略": "轻足迹外包给地方军阀"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0039,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_ZAMAN",
+      "label": "哈吉·扎曼 (阿富汗军阀)",
+      "class": "Person",
+      "subtype": "Warlord",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "阿富汗东部舒拉反塔利班军阀指挥官。2001年12月11–12日及16日接受基地组织‘投降谈判’并单方面宣布停火，被美军特战人员高度怀疑收受贿赂或故意放水。",
+      "attributes": {
+        "阵营": "阿富汗东部舒拉民兵",
+        "关键失误": "单方面给予停火窗口"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0035,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_HAZRAT",
+      "label": "哈兹拉特·阿里 (阿富汗军阀)",
+      "class": "Person",
+      "subtype": "Warlord",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "托拉博拉战役另一名主要阿富汗地方民兵司令，与哈吉·扎曼内部倾轧严重、拒绝夜间作战，导致雪山高海拔山口完全失守。",
+      "attributes": {
+        "阵营": "阿富汗东部舒拉民兵"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0035,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "ALI_ARSHAD",
+      "label": "阿尔沙德·汗 (Arshad Khan)",
+      "class": "Alias",
+      "subtype": "CoverName",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "易卜拉欣用于分批购买阿伯塔巴德土地、行贿登记员并登记房产的掩护化名（其弟阿布拉尔化名塔里克）。",
+      "attributes": {
+        "用途": "土地购置与日常社交掩护"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0169,
+        "pagerank": 0.0063,
+        "constraint": 0.4865
+      }
+    },
+    {
+      "id": "ALI_KUWAITI",
+      "label": "阿布·艾哈迈德·科威特",
+      "class": "Alias",
+      "subtype": "NomDeGuerre",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "summary": "易卜拉欣在基地组织内部使用的化名（意为‘来自科威特的艾哈迈德之父’），将成为阶段二CIA破案的唯一线头。",
+      "attributes": {
+        "用途": "基地组织内部代号"
+      },
+      "sna": {
+        "degree": 4,
+        "betweenness": 0.0452,
+        "pagerank": 0.009,
+        "constraint": 0.3338
+      }
+    },
+    {
+      "id": "ORG_ALQAEDA",
+      "label": "基地组织 (Al-Qaeda)",
+      "class": "Organization",
+      "subtype": "TerroristGroup",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "由本·拉登创立的跨国极端组织，9·11后被迫转入地下分散运作，核心层与分支机构逐渐出现‘远敌 vs 近敌’裂痕。",
+      "attributes": {
+        "通信模式": "人工信使 + 离线加密U盘"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0086,
+        "pagerank": 0.0047,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "ORG_DELTA_SBS",
+      "label": "三角洲部队 / 英军 SBS 联合小组",
+      "class": "Organization",
+      "subtype": "MilitaryUnit",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "托拉博拉战役中极少数深入山区的西方精锐特战人员，因缺乏常规步兵封锁外围，只能眼看机会流失。",
+      "attributes": {
+        "规模": "不足百名西方特战队员"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0134,
+        "pagerank": 0.0069,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "LOC_TORABORA",
+      "label": "托拉博拉山 (Tora Bora)",
+      "class": "Location",
+      "subtype": "GeoRegion",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "阿富汗东部白山山脉（Safed Koh）洞穴群，海拔超4000米，遍布通往巴基斯坦部落区的隐蔽牧羊走私小道。",
+      "attributes": {
+        "国家": "阿富汗",
+        "海拔": "约4000米雪山"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.003,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "LOC_SWAZIRISTAN",
+      "label": "南瓦济里斯坦 / 巴焦尔部落区",
+      "class": "Location",
+      "subtype": "GeoRegion",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "巴基斯坦联邦直辖部落区（FATA），本·拉登2001年底翻越托拉博拉后最初半年的临时落脚点。",
+      "attributes": {
+        "停留时间": "2001-12 ~ 2002-06"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0027,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "LOC_SWAT",
+      "label": "斯瓦特河谷 (Swat Valley)",
+      "class": "Location",
+      "subtype": "GeoRegion",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "巴基斯坦西北部河谷，本·拉登2002年中至2003年3月的藏身地，紧邻信使易卜拉欣家族原籍尚拉区。",
+      "attributes": {
+        "停留时间": "2002年中 – 2003年3月"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0065,
+        "pagerank": 0.0064,
+        "constraint": 0.4318
+      }
+    },
+    {
+      "id": "LOC_SHANGLA",
+      "label": "尚拉区 (Shangla District)",
+      "class": "Location",
+      "subtype": "GeoRegion",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "毗邻斯瓦特河谷的巴基斯坦山区，贴身信使易卜拉欣家族的祖籍地，为本·拉登早期隐匿提供了极可靠的乡土掩护网。",
+      "attributes": {
+        "关联": "易卜拉欣家族原籍"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0009,
+        "pagerank": 0.0045,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "LOC_HARIPUR",
+      "label": "哈里普尔 (Haripur)",
+      "class": "Location",
+      "subtype": "GeoRegion",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "巴基斯坦北部城镇，距阿伯塔巴德仅约50公里。KSM被捕后本·拉登在此租住普通两层民宅隐居整整两年。",
+      "attributes": {
+        "停留时间": "2003年3月 – 2005年8月"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.03,
+        "pagerank": 0.0067,
+        "constraint": 0.4842
+      }
+    },
+    {
+      "id": "FAC_HARIPUR_HOUSE",
+      "label": "哈里普尔两层普通出租屋",
+      "class": "Location",
+      "subtype": "Facility",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "位于哈里普尔 Chak Shah Muhammad 村的普通两层民宅，本·拉登在此居住期间，阿马尔两度赴当地医院装聋哑产子。",
+      "attributes": {
+        "特征": "无显眼高墙，靠极度低调混迹普通居民区"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0,
+        "pagerank": 0.0046,
+        "constraint": 0.7215
+      }
+    },
+    {
+      "id": "LOC_ABBOTTABAD",
+      "label": "阿伯塔巴德 (Abbottabad)",
+      "class": "Location",
+      "subtype": "GeoRegion",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "伊斯兰堡以北约56公里的巴基斯坦陆军驻军重镇，彻底避开美军边境无人机高危猎杀区。",
+      "attributes": {
+        "战略特征": "灯下黑 / 军区城镇"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0069,
+        "pagerank": 0.0048,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "FAC_HAVELI",
+      "label": "瓦济里斯坦大宅 (阿伯塔巴德大院)",
+      "class": "Location",
+      "subtype": "Facility",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "位于比拉尔镇的定制三层堡垒式住宅（三楼属违章加建）。占地3500㎡，5.5m混凝土高墙、无电话无宽带、院内自焚垃圾。实际估值约25万美元（非美方最初宣称的100万美元）。",
+      "attributes": {
+        "建造时间": "2004–2005",
+        "实际市价": "约25万美元(2100万卢比)",
+        "违章贿赂": "5万卢比(约550美元)",
+        "围墙高度": "3.7–5.5米"
+      },
+      "sna": {
+        "degree": 16,
+        "betweenness": 0.3021,
+        "pagerank": 0.032,
+        "constraint": 0.073
+      }
+    },
+    {
+      "id": "FAC_PMA",
+      "label": "卡库尔军事学院 (PMA)",
+      "class": "Location",
+      "subtype": "Facility",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "被称为‘巴基斯坦西点军校’，距离瓦济里斯坦大宅仅约1.3公里。",
+      "attributes": {
+        "距大院距离": "约1.3公里"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0027,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "EVT_ESCAPE_TB",
+      "label": "托拉博拉脱逃事件 (主事件)",
+      "class": "Event",
+      "subtype": "MovementEvent",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "summary": "2001年12月美军在托拉博拉功亏一篑，本·拉登翻越白山逃入巴基斯坦，开启长达十年的猎捕与数字静默时代。",
+      "attributes": {
+        "日期": "2001-12-03 ~ 12-17"
+      },
+      "sna": {
+        "degree": 6,
+        "betweenness": 0.1414,
+        "pagerank": 0.0142,
+        "constraint": 0.2252
+      }
+    },
+    {
+      "id": "EVT_TB_800_DENIED",
+      "label": "请求800名游骑兵封锁山口被拒",
+      "class": "Event",
+      "subtype": "DecisionEvent",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "CIA加里·伯恩森与三角洲部队紧急呼吁派遣800名美军游骑兵堵死通往巴基斯坦的雪山隘口，被弗兰克斯与拉姆斯菲尔德以‘轻足迹’原则拒绝。",
+      "attributes": {
+        "日期": "2001-12上旬",
+        "后果": "高海拔逃生山口无美军驻守"
+      },
+      "sna": {
+        "degree": 4,
+        "betweenness": 0.0531,
+        "pagerank": 0.0119,
+        "constraint": 0.25
+      }
+    },
+    {
+      "id": "EVT_TB_RADIO_INTERCEPT",
+      "label": "12.12 截获本·拉登无线电原声",
+      "class": "Event",
+      "subtype": "IntelEvent",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "summary": "美军信号情报截获本·拉登在托拉博拉山洞通过无线电亲自指挥并向手下致歉的语音，证实其本人就在包围圈内；此战之后他永久戒断无线电。",
+      "attributes": {
+        "日期": "2001-12-12",
+        "情报类型": "SIGINT 无线电截听"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0,
+        "pagerank": 0.0047,
+        "constraint": 0.6173
+      }
+    },
+    {
+      "id": "EVT_TB_CEASEFIRE",
+      "label": "12.11–16 军阀单方面停火窗口",
+      "class": "Event",
+      "subtype": "TacticalEvent",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "阿富汗地方军阀哈吉·扎曼在基地组织假意谈判投降时突然下令停火，导致三角洲部队前出受阻，直接放跑本·拉登主力。",
+      "attributes": {
+        "日期": "2001-12-11 / 12-16",
+        "美方评估": "疑似假投降拖延战术"
+      },
+      "sna": {
+        "degree": 4,
+        "betweenness": 0.0531,
+        "pagerank": 0.0119,
+        "constraint": 0.25
+      }
+    },
+    {
+      "id": "EVT_TRAFFIC_STOP",
+      "label": "斯瓦特超速遭交警拦停",
+      "class": "Event",
+      "subtype": "MovementEvent",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "2002–2003年间，剃须伪装的本·拉登乘车超速被巴交警拦下，信使易卜拉欣迅速下车打点过关，交警毫不知情。",
+      "attributes": {
+        "时间": "2002–2003",
+        "结果": "未被识破，顺利脱身"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.014,
+        "pagerank": 0.0062,
+        "constraint": 0.4318
+      }
+    },
+    {
+      "id": "EVT_KSM_ARREST",
+      "label": "KSM 在拉瓦尔品第被捕",
+      "class": "Event",
+      "subtype": "IntelEvent",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "summary": "2003年3月1日，刚赴斯瓦特拜访过本·拉登的KSM在拉瓦尔品第落网，触发本·拉登高度警觉，连夜放弃斯瓦特据点转移至哈里普尔。",
+      "attributes": {
+        "日期": "2003-03-01"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0191,
+        "pagerank": 0.0049,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "EVT_BRIBE_PERMIT",
+      "label": "行贿5万卢比违章加建三楼",
+      "class": "Event",
+      "subtype": "PoliticalEvent",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "大院建设期间，信使向当地土地登记员行贿约5万巴基斯坦卢比（约550美元），绕过规划审批违章加建第三层并砌筑2米实心露台遮挡墙。",
+      "attributes": {
+        "贿赂金额": "约5万卢比 (~550美元)"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0,
+        "pagerank": 0.0045,
+        "constraint": 0.7267
+      }
+    },
+    {
+      "id": "ART_USB_LAPTOP",
+      "label": "离线电脑与加密 U 盘",
+      "class": "Artifact",
+      "subtype": "DigitalMedia",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "本·拉登在三楼离线起草指令并写入加密U盘，由信使驾车带至白沙瓦等远方网吧匿名发送或线下交接，实现完全断网的远程指挥。",
+      "attributes": {
+        "联网状态": "永久物理离线",
+        "通信延迟": "单程常达数周"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0028,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PRO_LIGHT_FOOTPRINT",
+      "label": "美军‘轻足迹’代理作战原则",
+      "class": "Protocol",
+      "subtype": "CommandFailure",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "summary": "2001年底华盛顿为避免重演苏联侵阿泥潭而采取的极小美军地面规模策略，将堵截任务外包给不可靠的地方军阀，成为托拉博拉失手的体制根源。",
+      "attributes": {
+        "主导者": "拉姆斯菲尔德 / 弗兰克斯"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0134,
+        "pagerank": 0.0069,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "PRO_AIRGAP",
+      "label": "物理隔绝 + 人肉U盘协议 (Sneaker-Net)",
+      "class": "Protocol",
+      "subtype": "OpSecProtocol",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "彻底禁用电话线、宽带与大院周边手机信号，全部对外通信依赖离线U盘+人工信使远距中继。直接导致单程数周的指挥延迟。",
+      "attributes": {
+        "对抗目标": "NSA 信号监听与卫星定位"
+      },
+      "sna": {
+        "degree": 5,
+        "betweenness": 0.0535,
+        "pagerank": 0.0106,
+        "constraint": 0.2568
+      }
+    },
+    {
+      "id": "PRO_ZERO_TRACE",
+      "label": "零痕迹生活与伪装协议",
+      "class": "Protocol",
+      "subtype": "OpSecProtocol",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "summary": "院内焚烧垃圾、散步戴宽檐牛仔帽防航拍、以‘家族血仇’解释高墙、妻子医院产检装聋哑、严禁信使子女踏足主楼二三层。",
+      "attributes": {
+        "核心思想": "消除一切生物、声纹与视觉特征外泄"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0054,
+        "pagerank": 0.0065,
+        "constraint": 0.4318
+      }
+    },
+    {
+      "id": "CLM_1M_MANSION",
+      "label": "争议断言：大院是价值100万美元的奢华豪宅",
+      "class": "Claim",
+      "subtype": "AlternativeNarrative",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Analyze",
+      "summary": "突袭后白宫最初宣称其为100万美元豪宅；但巴基斯坦房产商实地评估不超过25万美元，且室内条件简陋、无暖气空调。",
+      "attributes": {
+        "美方初估": "100万美元",
+        "当地实估": "≤25万美元 (2100万卢比)"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0027,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "VUL_SINGLE_COURIER",
+      "label": "单点信使依赖 / 结构洞桥梁脆弱性",
+      "class": "Vulnerability",
+      "subtype": "StructuralHole",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "summary": "由本体规则 R1 与 SNA 规则 R4 共同推导出的致命系统漏洞：极致的数字静默迫使全部外部联络、采买与房产登记集中在易卜拉欣一人身上，使其成为全网介数中心性最高的结构洞桥梁。",
+      "attributes": {
+        "推导规则": "ONSO-R1 & ONSO-R4 (SNA)",
+        "风险等级": "致命 (Critical)"
+      },
+      "sna": {
+        "degree": 3,
+        "betweenness": 0.0088,
+        "pagerank": 0.0063,
+        "constraint": 0.4015
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "E101",
+      "source": "PER_OBL",
+      "target": "ORG_ALQAEDA",
+      "predicate": "affiliated_with",
+      "label": "最高领导人",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "OSINT",
+      "time_window": "1988 / 2011-05",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E102",
+      "source": "PER_OBL",
+      "target": "EVT_ESCAPE_TB",
+      "predicate": "participated_in",
+      "label": "趁乱翻越雪山脱逃",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2001-12-16 / 17",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_SENATE_TB_2009",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E103",
+      "source": "EVT_ESCAPE_TB",
+      "target": "LOC_TORABORA",
+      "predicate": "occurred_at",
+      "label": "发生于",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "GEOINT",
+      "time_window": "2001-12",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_SENATE_TB_2009",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E104",
+      "source": "EVT_ESCAPE_TB",
+      "target": "PRO_AIRGAP",
+      "predicate": "triggered",
+      "label": "无线电险遭炸死，永久戒断电子通信",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "SIGINT",
+      "time_window": "2001-12",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E126",
+      "source": "EVT_TB_800_DENIED",
+      "target": "EVT_ESCAPE_TB",
+      "predicate": "sub_event_of",
+      "label": "子事件：兵力封锁缺口",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2001-12",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_BERNTSEN_2005",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E127",
+      "source": "EVT_TB_RADIO_INTERCEPT",
+      "target": "EVT_ESCAPE_TB",
+      "predicate": "sub_event_of",
+      "label": "子事件：确认目标在圈内",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "SIGINT",
+      "time_window": "2001-12-12",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_SENATE_TB_2009",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E128",
+      "source": "EVT_TB_CEASEFIRE",
+      "target": "EVT_ESCAPE_TB",
+      "predicate": "sub_event_of",
+      "label": "子事件：停火放走目标",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2001-12-11 / 16",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_FURY_2008",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E129",
+      "source": "PER_BERNTSEN",
+      "target": "EVT_TB_800_DENIED",
+      "predicate": "participated_in",
+      "label": "紧急请求800游骑兵",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "HUMINT",
+      "time_window": "2001-12",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_BERNTSEN_2005",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E130",
+      "source": "PER_FRANKS",
+      "target": "EVT_TB_800_DENIED",
+      "predicate": "blocked",
+      "label": "拒绝增派美军常规步兵",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "OSINT",
+      "time_window": "2001-12",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_SENATE_TB_2009",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E131",
+      "source": "PER_RUMSFELD",
+      "target": "PRO_LIGHT_FOOTPRINT",
+      "predicate": "enforces",
+      "label": "坚持轻足迹外包策略",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "OSINT",
+      "time_window": "2001-12",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_SENATE_TB_2009",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E132",
+      "source": "PRO_LIGHT_FOOTPRINT",
+      "target": "EVT_TB_800_DENIED",
+      "predicate": "triggered",
+      "label": "体制根源导致拒绝增兵",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "OSINT",
+      "time_window": "2001-12",
+      "status": "Verified",
+      "confidence": 0.95,
+      "provenance": "SRC_SENATE_TB_2009",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E133",
+      "source": "PER_FURY",
+      "target": "ORG_DELTA_SBS",
+      "predicate": "affiliated_with",
+      "label": "前线指挥三角洲小组",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2001-12",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_FURY_2008",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E134",
+      "source": "ORG_DELTA_SBS",
+      "target": "EVT_TB_CEASEFIRE",
+      "predicate": "participated_in",
+      "label": "强攻计划遭军阀强行阻拦",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2001-12-16",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_FURY_2008",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E135",
+      "source": "PER_ZAMAN",
+      "target": "EVT_TB_CEASEFIRE",
+      "predicate": "triggered",
+      "label": "单方面给予假投降停火窗口",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2001-12-11 / 16",
+      "status": "Verified",
+      "confidence": 0.95,
+      "provenance": "SRC_SENATE_TB_2009",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E136",
+      "source": "PER_HAZRAT",
+      "target": "EVT_TB_CEASEFIRE",
+      "predicate": "participated_in",
+      "label": "拒绝夜战/民兵内耗失守山口",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Finish",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2001-12",
+      "status": "Verified",
+      "confidence": 0.95,
+      "provenance": "SRC_SENATE_TB_2009",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E137",
+      "source": "PER_OBL",
+      "target": "EVT_TB_RADIO_INTERCEPT",
+      "predicate": "participated_in",
+      "label": "电台亲自指挥暴露位置",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "SIGINT",
+      "time_window": "2001-12-12",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_SENATE_TB_2009",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E138",
+      "source": "PER_OBL",
+      "target": "LOC_SWAZIRISTAN",
+      "predicate": "resided_at",
+      "label": "脱逃后首站暂避半年",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2001-12 / 2002-06",
+      "status": "Verified",
+      "confidence": 0.88,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E105",
+      "source": "PER_OBL",
+      "target": "LOC_SWAT",
+      "predicate": "resided_at",
+      "label": "北上隐居斯瓦特",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2002-06 / 2003-03",
+      "status": "Verified",
+      "confidence": 0.9,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E139",
+      "source": "LOC_SHANGLA",
+      "target": "LOC_SWAT",
+      "predicate": "near_to",
+      "label": "毗邻并提供信使乡土掩护网",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2002 / 2003",
+      "status": "Verified",
+      "confidence": 0.92,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E140",
+      "source": "PER_IBRAHIM",
+      "target": "LOC_SHANGLA",
+      "predicate": "located_in",
+      "label": "家族祖籍地",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2002 / 2011",
+      "status": "Verified",
+      "confidence": 0.95,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E106",
+      "source": "PER_OBL",
+      "target": "EVT_TRAFFIC_STOP",
+      "predicate": "participated_in",
+      "label": "剃须伪装遇检未暴露",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2002 / 2003",
+      "status": "Verified",
+      "confidence": 0.85,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E107",
+      "source": "EVT_TRAFFIC_STOP",
+      "target": "LOC_SWAT",
+      "predicate": "occurred_at",
+      "label": "发生于",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2002 / 2003",
+      "status": "Verified",
+      "confidence": 0.85,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E108",
+      "source": "PER_IBRAHIM",
+      "target": "EVT_TRAFFIC_STOP",
+      "predicate": "participated_in",
+      "label": "下车迅速打点脱身",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2002 / 2003",
+      "status": "Verified",
+      "confidence": 0.85,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E109",
+      "source": "PER_KSM",
+      "target": "EVT_KSM_ARREST",
+      "predicate": "participated_in",
+      "label": "拉瓦尔品第被捕",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "HUMINT",
+      "time_window": "2003-03-01",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E110",
+      "source": "EVT_KSM_ARREST",
+      "target": "LOC_HARIPUR",
+      "predicate": "triggered",
+      "label": "刚会面即落网，触发连夜转移",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2003-03",
+      "status": "Verified",
+      "confidence": 0.9,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E111",
+      "source": "PER_OBL",
+      "target": "LOC_HARIPUR",
+      "predicate": "resided_at",
+      "label": "隐居2年",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2003-03 / 2005-08",
+      "status": "Verified",
+      "confidence": 0.9,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E141",
+      "source": "FAC_HARIPUR_HOUSE",
+      "target": "LOC_HARIPUR",
+      "predicate": "located_in",
+      "label": "位于Chak Shah Muhammad村",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2003 / 2005",
+      "status": "Verified",
+      "confidence": 0.9,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E142",
+      "source": "PER_OBL",
+      "target": "FAC_HARIPUR_HOUSE",
+      "predicate": "resided_at",
+      "label": "租住普通两层民宅",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2003-03 / 2005-08",
+      "status": "Verified",
+      "confidence": 0.9,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E112",
+      "source": "PER_AMAL",
+      "target": "PER_OBL",
+      "predicate": "kin_of",
+      "label": "五妻(同住三楼)",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2000 / 2011-05",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E143",
+      "source": "PER_KHAIRIAH",
+      "target": "PER_OBL",
+      "predicate": "kin_of",
+      "label": "二妻(住二楼独立间)",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2011-02 / 2011-05",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E144",
+      "source": "PER_SIHAM",
+      "target": "PER_OBL",
+      "predicate": "kin_of",
+      "label": "三妻(住二楼)",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2005 / 2011-05",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E145",
+      "source": "PER_MARYAM",
+      "target": "PER_IBRAHIM",
+      "predicate": "kin_of",
+      "label": "配偶(住客屋/关键证人)",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2005 / 2011-05",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E113",
+      "source": "PER_AMAL",
+      "target": "PRO_ZERO_TRACE",
+      "predicate": "enforces",
+      "label": "哈里普尔产检全程装聋哑",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2003 / 2005",
+      "status": "Verified",
+      "confidence": 0.88,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E114",
+      "source": "PER_IBRAHIM",
+      "target": "ALI_ARSHAD",
+      "predicate": "uses_alias",
+      "label": "购地建房掩护化名",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2004 / 2011",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E115",
+      "source": "PER_IBRAHIM",
+      "target": "ALI_KUWAITI",
+      "predicate": "uses_alias",
+      "label": "基地组织内部化名",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "HUMINT",
+      "time_window": "2001 / 2011",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E116",
+      "source": "ALI_ARSHAD",
+      "target": "FAC_HAVELI",
+      "predicate": "constructed",
+      "label": "分批购地建宅",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2004 / 2005",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E146",
+      "source": "ALI_ARSHAD",
+      "target": "EVT_BRIBE_PERMIT",
+      "predicate": "participated_in",
+      "label": "行贿5万卢比绕过规划审批",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "DOMEX",
+      "time_window": "2004 / 2005",
+      "status": "Verified",
+      "confidence": 0.92,
+      "provenance": "SRC_GUARDIAN_COST",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E147",
+      "source": "EVT_BRIBE_PERMIT",
+      "target": "FAC_HAVELI",
+      "predicate": "occurred_at",
+      "label": "违章加建三楼及2m露台遮挡墙",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "DOMEX",
+      "time_window": "2004 / 2005",
+      "status": "Verified",
+      "confidence": 0.92,
+      "provenance": "SRC_GUARDIAN_COST",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E148",
+      "source": "FAC_HAVELI",
+      "target": "CLM_1M_MANSION",
+      "predicate": "contradicts",
+      "label": "当地房产实估≤25万美元，戳破百万豪宅说法",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Analyze",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-05",
+      "status": "Disputed",
+      "confidence": 0.92,
+      "provenance": "SRC_GUARDIAN_COST",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E117",
+      "source": "FAC_HAVELI",
+      "target": "LOC_ABBOTTABAD",
+      "predicate": "located_in",
+      "label": "位于比拉尔镇",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "GEOINT",
+      "time_window": "2005 / 2011",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E118",
+      "source": "FAC_HAVELI",
+      "target": "FAC_PMA",
+      "predicate": "near_to",
+      "label": "仅距1.3公里(灯下黑)",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "GEOINT",
+      "time_window": "2005 / 2011",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E119",
+      "source": "PER_OBL",
+      "target": "FAC_HAVELI",
+      "predicate": "resided_at",
+      "label": "违章三楼隐居近6年",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "HUMINT",
+      "time_window": "2005-08 / 2011-05-02",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E120",
+      "source": "PER_OBL",
+      "target": "PRO_AIRGAP",
+      "predicate": "enforces",
+      "label": "严格执行零联网铁律",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "DOMEX",
+      "time_window": "2002 / 2011",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_CTC_LAHOUD_2012",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E121",
+      "source": "PER_OBL",
+      "target": "PRO_ZERO_TRACE",
+      "predicate": "enforces",
+      "label": "焚烧垃圾/戴牛仔帽/血仇借口",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "IMINT",
+      "time_window": "2005 / 2011",
+      "status": "Verified",
+      "confidence": 0.95,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E122",
+      "source": "PRO_AIRGAP",
+      "target": "ART_USB_LAPTOP",
+      "predicate": "utilized",
+      "label": "依赖离线电脑+加密U盘",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "DOMEX",
+      "time_window": "2002 / 2011",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_CTC_LAHOUD_2012",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E123",
+      "source": "PRO_AIRGAP",
+      "target": "PER_IBRAHIM",
+      "predicate": "relayed_by",
+      "label": "唯一人工中继管道",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "DOMEX",
+      "time_window": "2002 / 2011",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_CTC_LAHOUD_2012",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E149",
+      "source": "PER_IBRAHIM",
+      "target": "PER_ATIYAH",
+      "predicate": "relayed_by",
+      "label": "远距网吧/线下转交战略指令(延迟数周)",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "DOMEX",
+      "time_window": "2006 / 2011",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_CTC_LAHOUD_2012",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E150",
+      "source": "PER_ATIYAH",
+      "target": "ORG_ALQAEDA",
+      "predicate": "affiliated_with",
+      "label": "实际运营总管(连接各地区分支)",
+      "phase": 1,
+      "granularity": "micro",
+      "f3ead_stage": "Pre-F3EAD",
+      "intel_discipline": "DOMEX",
+      "time_window": "2006 / 2011",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_CTC_LAHOUD_2012",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E124",
+      "source": "PRO_AIRGAP",
+      "target": "VUL_SINGLE_COURIER",
+      "predicate": "creates_flaw",
+      "label": "衍生单点信使瓶颈(规则R1)",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "INFERENCE",
+      "time_window": "2002 / 2011",
+      "status": "Inferred",
+      "confidence": 0.96,
+      "provenance": "SRC_ONSO_R1",
+      "admiralty": "F2"
+    },
+    {
+      "id": "E125",
+      "source": "PER_IBRAHIM",
+      "target": "VUL_SINGLE_COURIER",
+      "predicate": "embodies",
+      "label": "全网介数中心性最高结构洞桥梁(规则R4)",
+      "phase": 1,
+      "granularity": "macro",
+      "f3ead_stage": "Find",
+      "intel_discipline": "INFERENCE",
+      "time_window": "2005 / 2010",
+      "status": "Inferred",
+      "confidence": 0.98,
+      "provenance": "SRC_ONSO_R4",
+      "admiralty": "F2"
+    }
+  ]
+}

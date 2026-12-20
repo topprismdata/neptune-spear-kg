@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ONSO v3.0 Compiler: Merges modular phase files, runs Computational Intelligence & Epistemology Engine
+"""ONSO v4.1 Compiler: Merges modular phase files, runs Computational Intelligence & Epistemology Engine
 (DST vs Bayes, Popperian ACH, Brandes/PageRank/Burt SNA, Percolation Simulation),
 and builds a self-contained offline interactive Knowledge Graph viewer."""
 
@@ -20,7 +20,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ONSO v3.0 算法与哲学情报知识图谱 — 2011 抓捕本·拉登完整复原</title>
+<title>ONSO v4.1 算法与哲学情报知识图谱 — 2011 抓捕本·拉登完整复原</title>
 <style>
   :root {
     --bg: #0b0f19;
@@ -147,7 +147,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <body>
 <header>
   <div class="brand">
-    <span class="badge">ONSO v4.0</span>
+    <span class="badge">ONSO v4.1</span>
     <h1>海神之矛 · 算法与对抗性认识论图谱</h1>
   </div>
   <div class="controls">
@@ -188,7 +188,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <button id="tabOverview" class="tab-btn active">案卷概览</button>
         <button id="tabAlgoLab" class="tab-btn">算法与哲学实验室</button>
       </div>
-      <span id="inspectorSub" style="font-size:11px;color:#6b7280;">ONSO v4.0</span>
+      <span id="inspectorSub" style="font-size:11px;color:#6b7280;">ONSO v4.1</span>
     </div>
     <div class="inspector-body" id="inspectorBody"></div>
   </aside>
@@ -442,7 +442,7 @@ function renderOverview() {
     <div class="phase-pill"><span>${p.name}</span><span style="color:#38bdf8;">案卷级已完结</span></div>
   `).join("");
   document.getElementById("inspectorBody").innerHTML = `
-    <div style="font-size:13.5px;font-weight:600;margin-bottom:5px;">ONSO v3.0 全六卷案卷级情报图谱</div>
+    <div style="font-size:13.5px;font-weight:600;margin-bottom:5px;">ONSO v4.1 全六卷案卷级情报图谱</div>
     <p style="font-size:11.5px;color:#9ca3af;">点击顶部<strong>「算法与哲学实验室」</strong>查看 Dempster-Shafer 奈特不确定性演化、计算型波普尔 ACH 证伪榜与网络渗流斩首仿真。</p>
     <div class="card"><h3>SNA 结构洞桥梁 Top-6 (Brandes + PageRank + Burt)</h3>${snaHtml}</div>
     <div class="card"><h3>六卷案卷级复原全闭环</h3>${phasesHtml}</div>
@@ -499,7 +499,7 @@ function renderAlgoLab() {
 
   document.getElementById("inspectorBody").innerHTML = `
     <div class="philo-quote">
-      <strong>ONSO v4.0 认识论总纲：</strong>拉卡托斯硬核解释了十年坚持，Yager 规则解决了高冲突 Zadeh 悖论，对抗性暗网投影用数学证明了易卜拉欣的唯一断链桥梁地位。
+      <strong>ONSO v4.1 认识论总纲：</strong>拉卡托斯硬核解释了十年坚持，Yager 规则解决了高冲突 Zadeh 悖论，对抗性暗网投影用数学证明了易卜拉欣的唯一断链桥梁地位。
     </div>
     <div class="card">
       <h3>1. 图谱耦合 Yager vs Dempster vs 贝叶斯 (CLM_PACER_IS_OBL)</h3>
@@ -683,7 +683,7 @@ def main():
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(html, encoding="utf-8")
 
-    print(f"[OK] Built ONSO v4.0 {OUTPUT_PATH} ({len(all_nodes)} nodes, {len(all_edges)} edges)")
+    print(f"[OK] Built ONSO v4.1 {OUTPUT_PATH} ({len(all_nodes)} nodes, {len(all_edges)} edges)")
     pre_raid = [d for d in dst_trajectory if d["phase"] <= 3][-1]
     print(f"[Pre-Raid DST/Yager] excluded_meta={dst_result['excluded_double_count_edges']} | Yager=[{pre_raid['yager_bel']*100:.1f}%, {pre_raid['yager_pl']*100:.1f}%] Ign={pre_raid['yager_ign']*100:.1f}% K={pre_raid['conflict_K']} | Dempster=[{pre_raid['dempster_bel']*100:.1f}%, {pre_raid['dempster_pl']*100:.1f}%] | Bayes={pre_raid['bayes_posterior']*100:.1f}%")
     print("[Turing-Good Popperian ACH]")

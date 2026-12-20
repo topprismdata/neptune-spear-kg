@@ -6,13 +6,13 @@ Validated on locked Purged Walk-Forward CV (50 OOS moons 723..772, identical 245
   (vs prior v0.1 full-history LGBM 0.04300 and 416m LGBM 0.05114!)
 
 Architecture (Exact Cross-Stage Bayes Fusion — ZERO std_by_moon distortion, exact P(y!=0) zero-gate):
-  - Pillar 1 (55%): Clean 2-Stage TabM-UShape (K=16 BatchEnsemble, CUDA gcp-gpu)
+  - Pillar 1 (50%): Clean 2-Stage TabM-UShape (K=16 BatchEnsemble, CUDA gcp-gpu)
        * Model A: FULL-history window (maximum rare non-zero tail samples)
        * Model B: 416-moon rolling window (regime freshness)
        * Stage 1 P(y!=0): [2(x-0.5), 4(x-0.5)^2 - 0.45] -> Per-Head BCE (p_in=0.25, p_h=0.45, wd=0.05)
        * Stage 2 E[y|nz]: 2(x-0.5) -> Per-Head MSE on y!=0 ONLY (p_in=0.30, p_h=0.50, wd=0.08)
-  - Pillar 2 (30%): 2-Stage LightGBM (max_bin=31, FULL + 416-moon bag)
-  - Pillar 3 (15%): U-Shape 2-Stage Cholesky Ridge (CUDA-accelerated closed-form anchor)
+  - Pillar 2 (25%): 2-Stage LightGBM (max_bin=31, FULL + 416-moon bag)
+  - Pillar 3 (25%): U-Shape 2-Stage Cholesky Ridge (CUDA-accelerated closed-form anchor)
   - Final: clip(sign(mu_dir_ens) * |p_nz_ens * mu_dir_ens| ** 1.50, -10, 10)
 """
 

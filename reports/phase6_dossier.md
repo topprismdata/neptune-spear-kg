@@ -1,6 +1,6 @@
 # 第六卷案卷级深度复原：验尸、海葬、47 万份 CTC 解密档案与余波终审（2011.5.2 之后）
 
-> **本体版本**：ONSO v2.0.0 | **F3EAD 定位**：`Analyze`（DNA 鉴定与 47 万份 DOMEX 解密）→ `Disseminate`（连锁斩首阿提亚与地缘重构）  
+> **本体版本**：ONSO v4.1.0 | **F3EAD 定位**：`Analyze`（DNA 鉴定与 47 万份 DOMEX 解密）→ `Disseminate`（连锁斩首阿提亚与地缘重构）  
 > **核心学术支撑**：西点军校反恐中心 CTC《Letters from Abbottabad》(Nelly Lahoud, 2012/2022)、CIA 2017 年 47 万份解密档案、巴基斯坦《阿伯塔巴德委员会报告》(2013)、CIA ACH 竞争假设分析。
 
 ---

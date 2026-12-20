@@ -8,8 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
-LIVE_DIR = Path("/Users/ghb/neptune-spear-kg/benchmarks/crunchdao_sb/live/structural-break-real-time-onso-v44")
-SCHEMA_PATH = Path("/Users/ghb/neptune-spear-kg/ontology/sbo_schema.json")
+LIVE_DIR = Path(__file__).resolve().parent / "live" / "structural-break-real-time-onso-v44"
+SCHEMA_PATH = Path(__file__).resolve().parent.parent.parent / "ontology" / "sbo_schema.json"
 
 
 class TestSBOV50(unittest.TestCase):

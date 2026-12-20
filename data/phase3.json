@@ -1,0 +1,990 @@
+{
+  "phase": 3,
+  "nodes": [
+    {
+      "id": "ORG_NGA",
+      "label": "国家地理空间情报局 (NGA)",
+      "class": "Organization",
+      "subtype": "IntelAgency",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "负责对阿伯塔巴德大院进行卫星图像测绘、阴影长度测算（推定‘步行者’约1.93米身高及围墙高度）并构建1:1建筑3D模型。",
+      "attributes": {
+        "专长": "GEOINT 卫星测绘 / 阴影测高 / 3D建模"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0093,
+        "pagerank": 0.005,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "FAC_CIA_SAFEHOUSE",
+      "label": "阿伯塔巴德 CIA 安全屋",
+      "class": "Location",
+      "subtype": "Facility",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "CIA在阿伯塔巴德租下的秘密民宅，派驻地面特工近距离目视监控瓦济里斯坦大宅的日常起居、采买与人员进出。",
+      "attributes": {
+        "启用时间": "2010年秋 – 2011年5月"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0013,
+        "pagerank": 0.0048,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "ART_RQ170",
+      "label": "RQ-170 哨兵隐形无人机",
+      "class": "Artifact",
+      "subtype": "Vehicle",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "洛克希德·马丁研发的高空飞翼隐形无人机（绰号‘坎大哈野兽’），秘密潜入巴领空对大院执行全天候视频与电子侦察。",
+      "attributes": {
+        "特性": "高空隐形 / 实时视频回传"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0029,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "ALI_PACER",
+      "label": "“步行者” (The Pacer)",
+      "class": "Alias",
+      "subtype": "CodeName",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "CIA分析师给大院内神秘第三户高个男子的代号：从未踏出院门、每天在院中固定路线踱步，但高空俯拍始终未能拍清其正脸。",
+      "attributes": {
+        "估算身高": "约1.93米 (NGA阴影测算)",
+        "识别瓶颈": "戴宽檐帽/无清晰正面照片"
+      },
+      "sna": {
+        "degree": 4,
+        "betweenness": 0.0749,
+        "pagerank": 0.0083,
+        "constraint": 0.3149
+      }
+    },
+    {
+      "id": "PER_AFRIDI",
+      "label": "沙基尔·阿夫里迪医生",
+      "class": "Person",
+      "subtype": "Informant",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "被CIA招募的巴基斯坦资深外科医生/卫生官员，策划假乙肝疫苗接种运动试图采集院内儿童DNA；事后被巴方逮捕重判，并引发巴基斯坦脊灰疫苗信任危机。",
+      "attributes": {
+        "英文名": "Dr. Shakil Afridi",
+        "结局": "被巴基斯坦重判入狱"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0036,
+        "pagerank": 0.0047,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "PER_AFRIDI_NURSE",
+      "label": "不知情的当地接种护士",
+      "class": "Person",
+      "subtype": "Informant",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "summary": "受雇于阿夫里迪医生、真心以为在执行公益接种的当地女护士。她成功敲开大院外门进入接洽，虽未拿到有效儿童DNA，但意外协助获取了一个关联手机号。",
+      "attributes": {
+        "知情度": "完全不知情",
+        "意外收获": "关联手机号线索"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0028,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "EVT_SURVEILLANCE_NET",
+      "label": "阿伯塔巴德立体监控与阴影测绘",
+      "class": "Event",
+      "subtype": "IntelEvent",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "2010年9月至2011年4月，美方动用间谍卫星、RQ-170隐形无人机、NGA阴影测高及当地CIA安全屋，确认大院五大反常特征与‘步行者’，但因缺乏正脸与DNA无法达到100%。",
+      "attributes": {
+        "时间": "2010-09 ~ 2011-04",
+        "结论": "强间接证据链，无生物实锤"
+      },
+      "sna": {
+        "degree": 5,
+        "betweenness": 0.0455,
+        "pagerank": 0.0111,
+        "constraint": 0.2369
+      }
+    },
+    {
+      "id": "EVT_TECH_DENIED",
+      "label": "激光窃听与污水采样方案受阻",
+      "class": "Event",
+      "subtype": "IntelEvent",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "summary": "CIA曾评估用激光麦克风测振窗户窃听室内语音、以及从市政管道提取污水DNA；但因大院窗户稀少紧闭、独立化粪池不接市政管网且自焚垃圾，全部技术手段宣告失效。",
+      "attributes": {
+        "失效手段": "激光窃听 / 污水DNA / 翻垃圾"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0038,
+        "pagerank": 0.0047,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "EVT_VACCINE_RUSE",
+      "label": "假乙肝疫苗 DNA 采样计划",
+      "class": "Event",
+      "subtype": "IntelEvent",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "2011年3–4月，阿夫里迪医生借免费接种乙肝疫苗之名派不知情护士进入大院试图抽取儿童血样比对波士顿家族DNA。最终未能获取有效DNA样本，但意外侧证了信使关联号码。",
+      "attributes": {
+        "时间": "2011-03 ~ 2011-04",
+        "DNA结果": "未获有效样本",
+        "副产品": "公共卫生信任重创"
+      },
+      "sna": {
+        "degree": 7,
+        "betweenness": 0.1998,
+        "pagerank": 0.0149,
+        "constraint": 0.1429
+      }
+    },
+    {
+      "id": "CLM_PACER_IS_OBL",
+      "label": "核心断言：“步行者”即本·拉登 (40%–95%)",
+      "class": "Claim",
+      "subtype": "IntelAssessment",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "情报界置信度严重撕裂：一线反恐团队给出90%–95%，CIA副局长莫雷尔因伊拉克WMD教训仅给60%，红队低至40%；奥巴马将其定性为‘50对50的赌局’。",
+      "attributes": {
+        "一线团队": "90%–95%",
+        "莫雷尔": "60%",
+        "红队": "40%",
+        "总统评估": "50/50 赌局"
+      },
+      "sna": {
+        "degree": 6,
+        "betweenness": 0.0927,
+        "pagerank": 0.014,
+        "constraint": 0.1945
+      }
+    },
+    {
+      "id": "CLM_RED_TEAM",
+      "label": "红队反假设：大院内并非本·拉登",
+      "class": "Claim",
+      "subtype": "Hypothesis",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "CIA设立的独立‘红队’提出魔鬼代言人反推：大院异常高墙与保密措施，也可能属于大毒枭、巴基斯坦军情安全屋或基地其他中高层，而非本·拉登本人。",
+      "attributes": {
+        "历史阴影": "2002年伊拉克WMD群体思维误判"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.003,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_OBAMA",
+      "label": "巴拉克·奥巴马 (总统)",
+      "class": "Person",
+      "subtype": "DecisionMaker",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "美国第44任总统。主持五轮绝密国安会（3.14 / 3.29 / 4.12 / 4.19 / 4.28），否决B-2轰炸，于4月29日早晨08:20 EDT在白宫外交接待室正式拍板‘Go’。",
+      "attributes": {
+        "拍板时间": "2011-04-29 08:20 EDT"
+      },
+      "sna": {
+        "degree": 5,
+        "betweenness": 0.0457,
+        "pagerank": 0.013,
+        "constraint": 0.2
+      }
+    },
+    {
+      "id": "PER_BIDEN",
+      "label": "乔·拜登 (副总统)",
+      "class": "Person",
+      "subtype": "DecisionMaker",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "美国副总统。在4月28日战情室会议上持审慎反对态度（Don't go yet），建议再等一轮无人机侦察确认，避免重演1980年政治惨败。",
+      "attributes": {
+        "4月28日表态": "Don't go yet / 建议等待"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0031,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_GATES",
+      "label": "罗伯特·盖茨 (国防部长)",
+      "class": "Person",
+      "subtype": "DecisionMaker",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "美国国防部长。因亲历1980年伊朗‘鹰爪行动’坠机惨败阴影，强烈质疑直升机深入核大国腹地的风险，最初主张精确导弹/无人机空袭。",
+      "attributes": {
+        "4月28日表态": "强烈怀疑突袭 / 倾向精确空袭"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0031,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_CLINTON",
+      "label": "希拉里·克林顿 (国务卿)",
+      "class": "Person",
+      "subtype": "DecisionMaker",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "美国国务卿。4月28日明确倾向支持突袭（Lean Go），认为错失十年一遇窗口的代价远高于外交与军事风险。",
+      "attributes": {
+        "4月28日表态": "Lean Go (支持突袭)"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0031,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_PANETTA",
+      "label": "莱昂·帕内塔 (CIA局长)",
+      "class": "Person",
+      "subtype": "DecisionMaker",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "CIA局长。战情室内最坚定主张立刻发起海豹突袭的推动者，同时委托独立红队对情报进行压力测试。",
+      "attributes": {
+        "4月28日表态": "坚定 Go"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0031,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_MORELL",
+      "label": "迈克尔·莫雷尔 (CIA副局长)",
+      "class": "Person",
+      "subtype": "DecisionMaker",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "summary": "CIA副局长。因亲历2002年伊拉克WMD误判，冷静地只给出60%置信度，直言‘当年萨达姆WMD的情报链在某些方面甚至显得更具体’，警示切忌确认偏误。",
+      "attributes": {
+        "评估置信度": "60%",
+        "历史警示": "2002 伊拉克 WMD 教训"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.003,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_MULLEN",
+      "label": "迈克·马伦 (参联会主席)",
+      "class": "Person",
+      "subtype": "DecisionMaker",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "summary": "美国参谋长联席会议主席（海军上将），虽充分提示与巴军冲突风险，但最终尊重特战指挥官判断并支持海豹突袭。",
+      "attributes": {
+        "4月28日表态": "支持突袭 (尊重前线评估)"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0031,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_CARTWRIGHT",
+      "label": "詹姆斯·卡特赖特 (参联会副主席)",
+      "class": "Person",
+      "subtype": "DecisionMaker",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "summary": "参联会副主席（海军陆战队上将），在五轮会议中重点推演了折中方案——使用小型精确制导武器在‘步行者’散步时实施定点清除，最终因确认度不足被否决。",
+      "attributes": {
+        "主导方案": "方案B: 小型精确制导定点打击"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0036,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_DONILON",
+      "label": "汤姆·多尼隆 (国家安全顾问)",
+      "class": "Person",
+      "subtype": "DecisionMaker",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "summary": "白宫国家安全顾问，统筹3月至4月的五轮绝密国安会流程，确保所有反对意见与红队反假设均摆上桌面；最终支持突袭。",
+      "attributes": {
+        "4月28日表态": "支持突袭"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0031,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_BRENNAN",
+      "label": "约翰·布伦南 (白宫反恐顾问)",
+      "class": "Person",
+      "subtype": "DecisionMaker",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "summary": "总统国土安全与反恐顾问，深度参与阿伯塔巴德情报核查，明确支持海豹六队奇袭方案。",
+      "attributes": {
+        "4月28日表态": "支持突袭"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0031,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PER_MCRAVEN",
+      "label": "威廉·麦克雷文 (JSOC司令)",
+      "class": "Person",
+      "subtype": "Operator",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "联合特种作战司令部司令，虽在海外前线未坐进4.28战情室，但其亲手设计的海豹六队奇袭蓝图是会议核心，向白宫保证风险可控。",
+      "attributes": {
+        "军衔": "海军中将",
+        "角色": "行动总设计师与前线总指挥"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0276,
+        "pagerank": 0.005,
+        "constraint": 0.5
+      }
+    },
+    {
+      "id": "EVT_NSC_DECISION",
+      "label": "3.14–4.28 五轮白宫博弈与 4.29 拍板",
+      "class": "Event",
+      "subtype": "DecisionEvent",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "summary": "3月14日至4月28日五轮绝密国安会逐一淘汰B-2夷平与无人机定点方案；4月28日内阁剧烈分歧（帕内塔/希拉里/马伦/多尼隆/布伦南支持，拜登/盖茨反对或怀疑）；4月29日08:20奥巴马正式下令‘Go’。",
+      "attributes": {
+        "五轮会议": "3.14 / 3.29 / 4.12 / 4.19 / 4.28",
+        "拍板时间": "2011-04-29 08:20 EDT"
+      },
+      "sna": {
+        "degree": 14,
+        "betweenness": 0.2206,
+        "pagerank": 0.0346,
+        "constraint": 0.0714
+      }
+    },
+    {
+      "id": "PRO_OPT_B2_REJECTED",
+      "label": "被否决方案A：B-2 钻地弹夷平大院",
+      "class": "Protocol",
+      "subtype": "TacticalRule",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "summary": "最初方案计划动用B-2隐形轰炸机投掷重型钻地弹将大院化为深坑。因无法提取DNA铁证且平民伤亡极大，被奥巴马一票否决。",
+      "attributes": {
+        "否决原因": "无尸体验证 + 极高平民附带伤亡"
+      },
+      "sna": {
+        "degree": 1,
+        "betweenness": 0.0,
+        "pagerank": 0.0032,
+        "constraint": 1.0
+      }
+    },
+    {
+      "id": "PRO_OPT_DRONE_REJECTED",
+      "label": "被否决方案B：小型精确制导定点打击",
+      "class": "Protocol",
+      "subtype": "TacticalRule",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "summary": "由卡特赖特与盖茨探讨的折中方案，趁‘步行者’在院中散步时发射小型精确制导武器。因目标极少露面且无法确认击毙身份被淘汰。",
+      "attributes": {
+        "否决原因": "窗口极少 + 无法核验身份"
+      },
+      "sna": {
+        "degree": 2,
+        "betweenness": 0.0134,
+        "pagerank": 0.0062,
+        "constraint": 0.5
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "E301",
+      "source": "EVT_TRACK_SUZUKI",
+      "target": "EVT_SURVEILLANCE_NET",
+      "predicate": "triggered",
+      "label": "启动长达8个月立体监控",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "GEOINT",
+      "time_window": "2010-09",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E302",
+      "source": "ORG_CIA",
+      "target": "FAC_CIA_SAFEHOUSE",
+      "predicate": "constructed",
+      "label": "租建近距秘密监控点",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "HUMINT",
+      "time_window": "2010-09 / 2011-05",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_WAPO_BERGEN",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E303",
+      "source": "FAC_CIA_SAFEHOUSE",
+      "target": "LOC_ABBOTTABAD",
+      "predicate": "located_in",
+      "label": "设于大院附近",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "HUMINT",
+      "time_window": "2010-09 / 2011-05",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_WAPO_BERGEN",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E304",
+      "source": "EVT_SURVEILLANCE_NET",
+      "target": "ART_RQ170",
+      "predicate": "utilized",
+      "label": "动用隐形无人机持续航拍",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "IMINT",
+      "time_window": "2010-09 / 2011-05",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_WAPO_BERGEN",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E305",
+      "source": "ORG_NGA",
+      "target": "EVT_SURVEILLANCE_NET",
+      "predicate": "participated_in",
+      "label": "卫星阴影测高与3D测绘",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "GEOINT",
+      "time_window": "2010-09 / 2011-04",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E306",
+      "source": "EVT_SURVEILLANCE_NET",
+      "target": "ALI_PACER",
+      "predicate": "triggered",
+      "label": "发现院内神秘踱步高个男子",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "IMINT",
+      "time_window": "2010-10",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E307",
+      "source": "ALI_PACER",
+      "target": "FAC_HAVELI",
+      "predicate": "located_in",
+      "label": "足不出户在院内踱步",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "IMINT",
+      "time_window": "2010 / 2011",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B1"
+    },
+    {
+      "id": "E322",
+      "source": "PRO_ZERO_TRACE",
+      "target": "EVT_TECH_DENIED",
+      "predicate": "triggered",
+      "label": "自焚垃圾/独立化粪池阻断技术采样",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "GEOINT",
+      "time_window": "2010-11 / 2011-02",
+      "status": "Verified",
+      "confidence": 0.92,
+      "provenance": "SRC_WAPO_BERGEN",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E323",
+      "source": "EVT_TECH_DENIED",
+      "target": "EVT_VACCINE_RUSE",
+      "predicate": "triggered",
+      "label": "技术手段全失效，被迫启用人力假疫苗",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "HUMINT",
+      "time_window": "2011-03",
+      "status": "Verified",
+      "confidence": 0.95,
+      "provenance": "SRC_WAPO_BERGEN",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E308",
+      "source": "ORG_CIA",
+      "target": "EVT_VACCINE_RUSE",
+      "predicate": "participated_in",
+      "label": "策划假疫苗DNA采样",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "HUMINT",
+      "time_window": "2011-03 / 2011-04",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_WAPO_BERGEN",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E309",
+      "source": "PER_AFRIDI",
+      "target": "EVT_VACCINE_RUSE",
+      "predicate": "participated_in",
+      "label": "执行假接种(未获有效DNA)",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "HUMINT",
+      "time_window": "2011-03 / 2011-04",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_ABBOTTABAD_COMM_2013",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E324",
+      "source": "PER_AFRIDI_NURSE",
+      "target": "EVT_VACCINE_RUSE",
+      "predicate": "participated_in",
+      "label": "不知情入内接洽/意外获手机号线索",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "HUMINT",
+      "time_window": "2011-03 / 2011-04",
+      "status": "Verified",
+      "confidence": 0.9,
+      "provenance": "SRC_WAPO_BERGEN",
+      "admiralty": "C2"
+    },
+    {
+      "id": "E310",
+      "source": "EVT_VACCINE_RUSE",
+      "target": "FAC_HAVELI",
+      "predicate": "occurred_at",
+      "label": "未能突破主楼取得儿童血样",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "HUMINT",
+      "time_window": "2011-03 / 2011-04",
+      "status": "Verified",
+      "confidence": 0.95,
+      "provenance": "SRC_WAPO_BERGEN",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E311",
+      "source": "EVT_SURVEILLANCE_NET",
+      "target": "CLM_PACER_IS_OBL",
+      "predicate": "supports",
+      "label": "五大反常+1.93m阴影测高(ACH-C)",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "GEOINT",
+      "time_window": "2011-04",
+      "status": "Inferred",
+      "confidence": 0.7,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C3"
+    },
+    {
+      "id": "E312",
+      "source": "ALI_PACER",
+      "target": "CLM_PACER_IS_OBL",
+      "predicate": "supports",
+      "label": "行为侧写指向高价值目标",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "IMINT",
+      "time_window": "2011-04",
+      "status": "Inferred",
+      "confidence": 0.65,
+      "provenance": "SRC_CIA_DECLASS",
+      "admiralty": "B3"
+    },
+    {
+      "id": "E313",
+      "source": "CLM_RED_TEAM",
+      "target": "CLM_PACER_IS_OBL",
+      "predicate": "contradicts",
+      "label": "红队压力测试:可能只是毒枭或ISI安全屋",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-04",
+      "status": "Disputed",
+      "confidence": 0.4,
+      "provenance": "SRC_GATES_PANETTA",
+      "admiralty": "C4"
+    },
+    {
+      "id": "E325",
+      "source": "PER_MORELL",
+      "target": "CLM_PACER_IS_OBL",
+      "predicate": "supports",
+      "label": "给出60%置信度(警示伊拉克WMD教训)",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-04-28",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_MORELL_2015",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E314",
+      "source": "EVT_VACCINE_RUSE",
+      "target": "EVT_NSC_DECISION",
+      "predicate": "triggered",
+      "label": "无DNA铁证迫使白宫作50/50裁决",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-04",
+      "status": "Verified",
+      "confidence": 0.95,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E315",
+      "source": "CLM_PACER_IS_OBL",
+      "target": "EVT_NSC_DECISION",
+      "predicate": "triggered",
+      "label": "提交白宫战情室终极博弈",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-04-28",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E326",
+      "source": "PER_OBAMA",
+      "target": "PRO_OPT_B2_REJECTED",
+      "predicate": "blocked",
+      "label": "一票否决B-2轰炸(无DNA且平民伤亡大)",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-03 / 2011-04",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E327",
+      "source": "PER_CARTWRIGHT",
+      "target": "PRO_OPT_DRONE_REJECTED",
+      "predicate": "supports",
+      "label": "推演小型精确制导折中打击",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-03 / 2011-04",
+      "status": "Verified",
+      "confidence": 0.95,
+      "provenance": "SRC_GATES_PANETTA",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E328",
+      "source": "EVT_NSC_DECISION",
+      "target": "PRO_OPT_DRONE_REJECTED",
+      "predicate": "blocked",
+      "label": "淘汰定点空袭(窗口少/难验尸)",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-04",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E316",
+      "source": "PER_PANETTA",
+      "target": "EVT_NSC_DECISION",
+      "predicate": "participated_in",
+      "label": "坚定表态: Go (立刻突袭)",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-04-28",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_GATES_PANETTA",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E317",
+      "source": "PER_CLINTON",
+      "target": "EVT_NSC_DECISION",
+      "predicate": "participated_in",
+      "label": "倾向表态: Lean Go (支持突袭)",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-04-28",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E318",
+      "source": "PER_BIDEN",
+      "target": "EVT_NSC_DECISION",
+      "predicate": "participated_in",
+      "label": "审慎反对: Don't go yet (建议再等)",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-04-28",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E319",
+      "source": "PER_GATES",
+      "target": "EVT_NSC_DECISION",
+      "predicate": "participated_in",
+      "label": "强烈怀疑突袭(1980鹰爪阴影)/倾向空袭",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-04-28",
+      "status": "Verified",
+      "confidence": 0.98,
+      "provenance": "SRC_GATES_PANETTA",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E329",
+      "source": "PER_MULLEN",
+      "target": "EVT_NSC_DECISION",
+      "predicate": "participated_in",
+      "label": "支持突袭(尊重特战评估)",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-04-28",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E330",
+      "source": "PER_DONILON",
+      "target": "EVT_NSC_DECISION",
+      "predicate": "participated_in",
+      "label": "统筹五轮国安会/支持突袭",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-04-28",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E331",
+      "source": "PER_BRENNAN",
+      "target": "EVT_NSC_DECISION",
+      "predicate": "participated_in",
+      "label": "核查情报/支持突袭",
+      "phase": 3,
+      "granularity": "micro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-04-28",
+      "status": "Verified",
+      "confidence": 0.96,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E320",
+      "source": "PER_MCRAVEN",
+      "target": "EVT_NSC_DECISION",
+      "predicate": "supports",
+      "label": "提交海豹六队奇袭蓝图并保证可控",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "TACTICAL",
+      "time_window": "2011-04",
+      "status": "Verified",
+      "confidence": 0.99,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    },
+    {
+      "id": "E321",
+      "source": "PER_OBAMA",
+      "target": "EVT_NSC_DECISION",
+      "predicate": "participated_in",
+      "label": "4.29 08:20 正式拍板: 批准特种部队奇袭!",
+      "phase": 3,
+      "granularity": "macro",
+      "f3ead_stage": "Fix",
+      "intel_discipline": "OSINT",
+      "time_window": "2011-04-29",
+      "status": "Verified",
+      "confidence": 1.0,
+      "provenance": "SRC_OBAMA_MEMOIR",
+      "admiralty": "C1"
+    }
+  ]
+}

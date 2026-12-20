@@ -1,6 +1,6 @@
 # 第一卷案卷级深度复原：失踪、迁徙与隐匿机制（2001.12 – 2005.8）
 
-> **本体版本**：ONSO v2.0.0 | **F3EAD 定位**：`Pre-F3EAD`（目标隐匿机制与早期 `Find/Finish` 失手）  
+> **本体版本**：ONSO v4.1.0 | **F3EAD 定位**：`Pre-F3EAD`（目标隐匿机制与早期 `Find/Finish` 失手）  
 > **核心学术支撑**：美参议院外委会《Tora Bora Revisited》(2009)、巴基斯坦《阿伯塔巴德委员会报告》(2013)、西点军校 CTC《Letters from Abbottabad》(Nelly Lahoud, 2012)、暗网 SNA 结构洞理论。
 
 ---

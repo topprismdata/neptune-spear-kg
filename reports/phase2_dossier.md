@@ -1,6 +1,6 @@
 # 第二卷案卷级深度复原：十年情报狩猎（2002 – 2010.8）
 
-> **本体版本**：ONSO v2.0.0 | **F3EAD 定位**：`Find`（审讯找化名与实体归并）→ `Fix`（SIGINT+HUMINT 联合锁定大院）  
+> **本体版本**：ONSO v4.1.0 | **F3EAD 定位**：`Find`（审讯找化名与实体归并）→ `Fix`（SIGINT+HUMINT 联合锁定大院）  
 > **核心学术支撑**：2014 年美国参议院情报委员会《CIA 拘留与审讯项目研究报告》（SSCI Torture Report）、Peter Bergen《Manhunt》(2012)、JTF-GTMO 解密评估档案、暗网 SNA 链路分析。
 
 ---

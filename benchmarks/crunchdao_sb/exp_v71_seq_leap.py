@@ -20,7 +20,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from sklearn.metrics import roc_auc_score
 
-LIVE_DIR = "/Users/ghb/neptune-spear-kg/benchmarks/crunchdao_sb/live/structural-break-real-time-onso-v44"
+LIVE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "live", "structural-break-real-time-onso-v44")
 sys.path.insert(0, LIVE_DIR)
 from sbo_engine import DGPRegimeProfiler
 from v7_gru_engine import build_v7_context_from_profiler

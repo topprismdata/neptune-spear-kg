@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ONSO v4.0 Computational Intelligence & Adversarial Epistemology Engine.
+"""ONSO v4.1 Computational Intelligence & Adversarial Epistemology Engine.
 Zero-dependency pure Python implementation addressing all Round 1-3 self-critique flaws:
 1. Graph-Coupled Dempster-Shafer vs. Yager Conflict-Conservative Rule (solves Zadeh's Paradox)
    vs. Bayesian Updating — dynamically reading actual Claim evidence edges from the KG.

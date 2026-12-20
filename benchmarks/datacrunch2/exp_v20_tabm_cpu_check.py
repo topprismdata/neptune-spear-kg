@@ -6,7 +6,7 @@ import numpy as np, pandas as pd
 import torch, torch.nn as nn, torch.nn.functional as F
 from sklearn.metrics import roc_auc_score
 
-DATA_DIR = "/Users/ghb/neptune-spear-kg/benchmarks/datacrunch2/datacrunch-2-depressed-squirrel/data"
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "datacrunch-2-depressed-squirrel", "data")
 
 def moon_ics(y_true, y_pred, moons):
     ics = []

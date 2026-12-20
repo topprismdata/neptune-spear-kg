@@ -1,7 +1,7 @@
 #!/bin/bash
 # neptune-spear-kg morning settle — 2026-12-21 (run manually or via cron notification)
 set -u
-KG=/Users/ghb/neptune-spear-kg
+KG="$(cd "$(dirname "$0")/.." && pwd)"
 LOG="$KG/benchmarks/manifold/morning_settle_$(date +%Y%m%d_%H%M).log"
 exec > >(tee "$LOG") 2>&1
 echo "=== morning settle started $(date '+%F %T') ==="

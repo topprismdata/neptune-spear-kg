@@ -5,11 +5,11 @@
   "direction": "max",
   "plateau_delta": 0.005,
   "plateau_window": 2,
-  "high_water_mark_cv": 0.08167,
+  "high_water_mark_cv": 0.0616,
   "high_water_mark_cloud": 0.038709,
-  "best_node_id": "v1.0",
+  "best_node_id": "v2.1",
   "created_at": "2026-12-19T10:32:35Z",
-  "updated_at": "2026-12-20T03:54:22Z",
+  "updated_at": "2026-12-20T12:32:00Z",
   "nodes": [
     {
       "id": "v0.1_base",
@@ -298,7 +298,39 @@
       "verdict": "PRUNED",
       "lesson": "PRUNED on locked 100m CV (exp_v22b): best fam fusion (T:L=1:1) = 0.05776 << base grid-best 0.06160 (gate: needed >= 0.0636). Pillar split: TabM+fam 0.05039 vs base 0.05838 (-0.008, 291 redundant collinear cols dilute the U-Shape signal, cf. finding #4); LGBM+fam 0.05016 vs base 0.04727 (+0.003, fold-B driven, fold-A flat, below 9m noise band -> DO NOT chase). VERDICT: v2.1 = grid-best weights (0.50,0.25,0.25) on RAW features, no family features.",
       "promoted_to": []
+    },
+    {
+      "id": "v2.1",
+      "parent_id": "v2.0",
+      "layer": "Shu",
+      "title": "Grid-best fusion weights (0.50 TabM / 0.25 LGBM / 0.25 Ridge) on RAW features",
+      "hypothesis": "100-moon Purged CV grid-best weights beat production (0.55/0.30/0.15) without feature-family additions.",
+      "paper_refs": [],
+      "created_at": "2026-12-20T12:32:00Z",
+      "gate": {
+        "checked_at": "2026-12-20T12:32:00Z",
+        "passed": true,
+        "failures": [],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": 0.06148
+      },
+      "local_cv": 0.0616,
+      "cv_gain": 0.00012,
+      "cloud_lb": null,
+      "verdict": "PROMOTED",
+      "lesson": "exp_v22 100-moon Purged CV grid-best (0.50,0.25,0.25)=0.06160 vs production (0.55,0.30,0.15)=0.06148; band flat [0.0613,0.0616] so weights are not a lever. main.py patched (1-line) + contract tests 4/4 PASS. v2.0 remains best cloud-verified node (0.027564); v2.1 cloud unverified.",
+      "promoted_to": []
     }
   ],
-  "crystallized_knowledge": []
+  "crystallized_knowledge": [
+    "9-moon reduced_cloud has huge noise: true 100m Mean IC 0.04653 ranged [0.0147,0.0721] across 9-moon chunks; evaluate on 50-100 OOS moons.",
+    "Optimal POWER=1.50 (0.04704 vs 1.0 0.04458, 1.75 0.04653, 2.25 0.04346).",
+    "U-Shape (x-0.5)^2 boosts Stage-1 P(nz) AUC 76.31%->76.64%.",
+    "Per-head independent BCE+MSE + dropout/wd jumped TabM 5.3x to IC 0.05501.",
+    "v1.0 0.08167 was a 9-moon optimistic value; on locked 100m protocol v2.0 (0.06148) wins decisively."
+  ],
+  "protocol_note": "high_water_mark_cv=0.06160 on locked 100-moon Purged CV (v2.1 grid-best weights, cloud unverified). high_water_mark_cloud=0.038709 is v0.1_base; v2.0 cloud=0.027564 (9-moon noise, see HANDOFF). v1.0 local 0.08167 was 9-moon optimistic and is superseded."
 }

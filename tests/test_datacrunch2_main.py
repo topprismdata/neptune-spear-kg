@@ -18,7 +18,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-ROOT = "/Users/ghb/neptune-spear-kg"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENGINE_DIR = os.path.join(ROOT, "benchmarks", "datacrunch2", "datacrunch-2-depressed-squirrel")
 sys.path.insert(0, ENGINE_DIR)
 
