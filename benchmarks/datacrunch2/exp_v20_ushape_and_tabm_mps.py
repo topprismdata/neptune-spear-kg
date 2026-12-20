@@ -18,7 +18,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-DATA_DIR = "/Users/ghb/neptune-spear-kg/benchmarks/datacrunch2/datacrunch-2-depressed-squirrel/data"
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "datacrunch-2-depressed-squirrel", "data")
 
 
 def moon_ics(y_true, y_pred, moons):

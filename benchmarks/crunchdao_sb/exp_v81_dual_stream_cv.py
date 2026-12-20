@@ -29,7 +29,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.neural_network import MLPClassifier
 from sklearn.preprocessing import StandardScaler
 
-LIVE_DIR = "/Users/ghb/neptune-spear-kg/benchmarks/crunchdao_sb/live/structural-break-real-time-onso-v44"
+LIVE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "live", "structural-break-real-time-onso-v44")
 sys.path.insert(0, LIVE_DIR)
 from sbo_engine import ACHEvidenceEngine, REGIME_NAMES
 from v7_gru_engine import extract_v7_sequence_batch

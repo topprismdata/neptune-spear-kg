@@ -14,9 +14,9 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-BASE_DIR = Path("/Users/ghb/neptune-spear-kg/benchmarks/crunchdao_sb")
+BASE_DIR = Path(__file__).resolve().parent
 LIVE_DIR = BASE_DIR / "live" / "structural-break-real-time-onso-v44"
-REPORT_PATH = Path("/Users/ghb/neptune-spear-kg/reports/sbo_ach_diagnostics_v50.md")
+REPORT_PATH = Path(__file__).resolve().parent.parent.parent / "reports" / "sbo_ach_diagnostics_v50.md"
 
 
 def load_mod(name: str, path: Path):

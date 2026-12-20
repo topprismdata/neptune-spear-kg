@@ -12,7 +12,7 @@ import os
 import sys
 import unittest
 
-ROOT = "/Users/ghb/neptune-spear-kg"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FB_DIR = os.path.join(ROOT, "benchmarks", "forecastbench")
 sys.path.insert(0, FB_DIR)
 

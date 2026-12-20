@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 import lightgbm as lgb
 
-DATA_DIR = "/Users/ghb/neptune-spear-kg/benchmarks/datacrunch2/datacrunch-2-depressed-squirrel/data"
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "datacrunch-2-depressed-squirrel", "data")
 
 
 def moon_pearson_stats(y_true: np.ndarray, y_pred: np.ndarray, moons: np.ndarray):

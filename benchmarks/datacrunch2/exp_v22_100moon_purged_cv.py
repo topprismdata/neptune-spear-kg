@@ -32,7 +32,7 @@ import argparse
 
 import numpy as np
 
-ROOT = "/Users/ghb/neptune-spear-kg/benchmarks/datacrunch2"
+ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(ROOT, "datacrunch-2-depressed-squirrel", "data")
 OUT_DIR = os.path.join(ROOT, "results")
 os.makedirs(OUT_DIR, exist_ok=True)
