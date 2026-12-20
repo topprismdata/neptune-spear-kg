@@ -2,6 +2,7 @@
 
 > **Updated**: `2026-12-20 12:32 BJT` (`2026-12-20 04:32 UTC`) — Round 2026-12-20 SUBMITTED to FRI (email channel: Stat 12:25 + Hybrid 12:31 BJT); iteration #1 CLOSED; repo on GitHub
 > **Workspace**: `/Users/ghb/neptune-spear-kg` (local only — **never write to iCloud**)
+> **NODES**: laptop macOS (coordinator, this file) + **CUDA Linux box** (training-heavy; runbook `docs/CUDA_NODE.md` — role partition, bootstrap, sync protocol). Repo is multi-machine since 2026-12-20: pull before, push after; log submissions in `SUBMISSIONS.md`.
 > **Python**: `~/.pyenv/versions/3.10.14/bin/python3` (`crunch` CLI `v14.1.0`, `torch 2.13.0` + Apple MPS, `lightgbm 4.7.0`, `sklearn 1.7.2`, `scipy 1.14.1`)
 > **Active Methodology Skill**: `/Users/ghb/.agents/skills/research-institute-dao-shu-rsi/SKILL.md` (**DSE v2.0 Dual-Loop Dao-Shu Epistemic Evolution**) + CLI `/Users/ghb/.agents/skills/research-institute-dao-shu-rsi/scripts/dse_engine.py` (`5/5` tests PASS)
 
@@ -60,7 +61,7 @@
 
 ### Next High-Leverage `DataCrunch #2` Iterations (`v2.1` → `v3.0`)
 1. ~~Run `v2.0` full 100-moon Purged CV + Feature-Family test~~ **BOTH DONE & CLOSED 2026-12-20 (see §1.1/§1.3)**: weights are NOT a lever; family features PRUNED (hurt TabM, negligible LGBM gain). **v2.1 DONE 2026-12-20**: `datacrunch-2-depressed-squirrel/main.py` patched to `(0.50, 0.25, 0.25)` (+audit comment), contract tests `4/4 PASS` — submit when a slot is worth spending.
-2. **Exact Per-Feature Piecewise/Ordinal Embedding** (PLR/Periodic from TabM ICLR 2025 for 7-bin `{0, 1/6, ..., 1}` features) — highest-remaining-leverage Dao candidate.
+2. **Exact Per-Feature Piecewise/Ordinal Embedding** (PLR/Periodic from TabM ICLR 2025 for 7-bin `{0, 1/6, ..., 1}` features) — highest-remaining-leverage Dao candidate. **ASSIGNED: CUDA node (J2 in `docs/CUDA_NODE.md`)** — items 2-3 were compute-blocked, now unblocked by the CUDA box (multi-seed TabM bags = J1).
 3. Test **multi-horizon / 3-seed TabM bag** (`K=24` or `32`) + **CatBoost / XGBoost 2-Stage** once `aws-cpu` runtime budget is verified (currently ~39m per run with 11h+ headroom).
 
 ---
