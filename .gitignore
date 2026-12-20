@@ -13,3 +13,7 @@ raw/
 *.log
 .venv/
 # NOTE: submissions/ and exports/ ARE tracked (small official deliverables)
+
+# Local credentials — never commit
+.crunchdao/
+**/.crunchdao/token
