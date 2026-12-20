@@ -1,0 +1,566 @@
+@prefix onso: <https://onso.intel/ontology/v4#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+onso:PER_OBL a onso:Person ; rdfs:label "奥萨马·本·拉登"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "macro" .
+onso:PER_IBRAHIM a onso:Person ; rdfs:label "易卜拉欣·赛义德·艾哈迈德"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "macro" .
+onso:PER_AMAL a onso:Person ; rdfs:label "阿马尔·萨达 (五妻)"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "macro" .
+onso:PER_KHAIRIAH a onso:Person ; rdfs:label "海里亚·萨比尔 (二妻)"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "micro" .
+onso:PER_SIHAM a onso:Person ; rdfs:label "西哈姆·萨比尔 (三妻)"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "micro" .
+onso:PER_MARYAM a onso:Person ; rdfs:label "玛丽亚姆 (信使之妻)"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "micro" .
+onso:PER_KSM a onso:Person ; rdfs:label "哈立德·谢赫·穆罕默德 (KSM)"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "macro" .
+onso:PER_ATIYAH a onso:Person ; rdfs:label "阿提亚·阿卜杜勒·拉赫曼"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "micro" .
+onso:PER_BERNTSEN a onso:Person ; rdfs:label "加里·伯恩森 (CIA大白鲨)"@zh ; onso:phase 1 ; onso:f3eadStage "Find" ; onso:granularity "micro" .
+onso:PER_FURY a onso:Person ; rdfs:label "道尔顿·弗里 (三角洲指挥官)"@zh ; onso:phase 1 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:PER_FRANKS a onso:Person ; rdfs:label "汤米·弗兰克斯 (CENTCOM司令)"@zh ; onso:phase 1 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:PER_RUMSFELD a onso:Person ; rdfs:label "唐纳德·拉姆斯菲尔德 (防长)"@zh ; onso:phase 1 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:PER_ZAMAN a onso:Person ; rdfs:label "哈吉·扎曼 (阿富汗军阀)"@zh ; onso:phase 1 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:PER_HAZRAT a onso:Person ; rdfs:label "哈兹拉特·阿里 (阿富汗军阀)"@zh ; onso:phase 1 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:ALI_ARSHAD a onso:Alias ; rdfs:label "阿尔沙德·汗 (Arshad Khan)"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "macro" .
+onso:ALI_KUWAITI a onso:Alias ; rdfs:label "阿布·艾哈迈德·科威特"@zh ; onso:phase 1 ; onso:f3eadStage "Find" ; onso:granularity "macro" .
+onso:ORG_ALQAEDA a onso:Organization ; rdfs:label "基地组织 (Al-Qaeda)"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "macro" .
+onso:ORG_DELTA_SBS a onso:Organization ; rdfs:label "三角洲部队 / 英军 SBS 联合小组"@zh ; onso:phase 1 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:LOC_TORABORA a onso:Location ; rdfs:label "托拉博拉山 (Tora Bora)"@zh ; onso:phase 1 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:LOC_SWAZIRISTAN a onso:Location ; rdfs:label "南瓦济里斯坦 / 巴焦尔部落区"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "micro" .
+onso:LOC_SWAT a onso:Location ; rdfs:label "斯瓦特河谷 (Swat Valley)"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "macro" .
+onso:LOC_SHANGLA a onso:Location ; rdfs:label "尚拉区 (Shangla District)"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "micro" .
+onso:LOC_HARIPUR a onso:Location ; rdfs:label "哈里普尔 (Haripur)"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "macro" .
+onso:FAC_HARIPUR_HOUSE a onso:Location ; rdfs:label "哈里普尔两层普通出租屋"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "micro" .
+onso:LOC_ABBOTTABAD a onso:Location ; rdfs:label "阿伯塔巴德 (Abbottabad)"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "macro" .
+onso:FAC_HAVELI a onso:Location ; rdfs:label "瓦济里斯坦大宅 (阿伯塔巴德大院)"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "macro" .
+onso:FAC_PMA a onso:Location ; rdfs:label "卡库尔军事学院 (PMA)"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "macro" .
+onso:EVT_ESCAPE_TB a onso:Event ; rdfs:label "托拉博拉脱逃事件 (主事件)"@zh ; onso:phase 1 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:EVT_TB_800_DENIED a onso:Event ; rdfs:label "请求800名游骑兵封锁山口被拒"@zh ; onso:phase 1 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:EVT_TB_RADIO_INTERCEPT a onso:Event ; rdfs:label "12.12 截获本·拉登无线电原声"@zh ; onso:phase 1 ; onso:f3eadStage "Find" ; onso:granularity "micro" .
+onso:EVT_TB_CEASEFIRE a onso:Event ; rdfs:label "12.11–16 军阀单方面停火窗口"@zh ; onso:phase 1 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:EVT_TRAFFIC_STOP a onso:Event ; rdfs:label "斯瓦特超速遭交警拦停"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "macro" .
+onso:EVT_KSM_ARREST a onso:Event ; rdfs:label "KSM 在拉瓦尔品第被捕"@zh ; onso:phase 1 ; onso:f3eadStage "Find" ; onso:granularity "macro" .
+onso:EVT_BRIBE_PERMIT a onso:Event ; rdfs:label "行贿5万卢比违章加建三楼"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "micro" .
+onso:ART_USB_LAPTOP a onso:Artifact ; rdfs:label "离线电脑与加密 U 盘"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "macro" .
+onso:PRO_LIGHT_FOOTPRINT a onso:Protocol ; rdfs:label "美军‘轻足迹’代理作战原则"@zh ; onso:phase 1 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:PRO_AIRGAP a onso:Protocol ; rdfs:label "物理隔绝 + 人肉U盘协议 (Sneaker-Net)"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "macro" .
+onso:PRO_ZERO_TRACE a onso:Protocol ; rdfs:label "零痕迹生活与伪装协议"@zh ; onso:phase 1 ; onso:f3eadStage "Pre-F3EAD" ; onso:granularity "macro" .
+onso:CLM_1M_MANSION a onso:Claim ; rdfs:label "争议断言：大院是价值100万美元的奢华豪宅"@zh ; onso:phase 1 ; onso:f3eadStage "Analyze" ; onso:granularity "micro" .
+onso:VUL_SINGLE_COURIER a onso:Vulnerability ; rdfs:label "单点信使依赖 / 结构洞桥梁脆弱性"@zh ; onso:phase 1 ; onso:f3eadStage "Find" ; onso:granularity "macro" .
+onso:ORG_CIA a onso:Organization ; rdfs:label "美国中央情报局 (CIA)"@zh ; onso:phase 2 ; onso:f3eadStage "Find" ; onso:granularity "macro" .
+onso:ORG_ALEC_STATION a onso:Organization ; rdfs:label "CIA 亚历克站 (Alec Station)"@zh ; onso:phase 2 ; onso:f3eadStage "Find" ; onso:granularity "micro" .
+onso:ORG_NSA a onso:Organization ; rdfs:label "美国国家安全局 (NSA)"@zh ; onso:phase 2 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:ORG_FOREIGN_INTEL a onso:Organization ; rdfs:label "外国合作情报机构 (2007关键情报源)"@zh ; onso:phase 2 ; onso:f3eadStage "Find" ; onso:granularity "micro" .
+onso:PER_SALAHI a onso:Person ; rdfs:label "穆罕默杜·乌尔德·萨拉希"@zh ; onso:phase 2 ; onso:f3eadStage "Find" ; onso:granularity "macro" .
+onso:PER_BALUCHI a onso:Person ; rdfs:label "阿玛尔·巴卢奇 (Ammar al-Baluchi)"@zh ; onso:phase 2 ; onso:f3eadStage "Find" ; onso:granularity "micro" .
+onso:PER_GHUL a onso:Person ; rdfs:label "哈桑·古尔 (Hassan Ghul)"@zh ; onso:phase 2 ; onso:f3eadStage "Find" ; onso:granularity "macro" .
+onso:PER_LIBBI a onso:Person ; rdfs:label "阿布·法拉杰·利比"@zh ; onso:phase 2 ; onso:f3eadStage "Find" ; onso:granularity "macro" .
+onso:ALI_FAKE_JAN a onso:Alias ; rdfs:label "假信使：毛拉维·阿卜杜勒·哈利克·扬"@zh ; onso:phase 2 ; onso:f3eadStage "Find" ; onso:granularity "micro" .
+onso:FAC_BLACK_SITES a onso:Location ; rdfs:label "CIA 海外秘密黑狱与关塔那摩七号营"@zh ; onso:phase 2 ; onso:f3eadStage "Find" ; onso:granularity "micro" .
+onso:LOC_PESHAWAR a onso:Location ; rdfs:label "白沙瓦 (Peshawar)"@zh ; onso:phase 2 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:ART_SUZUKI a onso:Artifact ; rdfs:label "白色铃木 SUV (后挂备胎)"@zh ; onso:phase 2 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:PRO_COURIER_OPSEC a onso:Protocol ; rdfs:label "信使远距装卡反侦察协议"@zh ; onso:phase 2 ; onso:f3eadStage "Fix" ; onso:granularity "micro" .
+onso:EVT_EIT_PROGRAM a onso:Event ; rdfs:label "2002–2006 CIA 加强审讯项目 (EIT)"@zh ; onso:phase 2 ; onso:f3eadStage "Find" ; onso:granularity "micro" .
+onso:EVT_INTERROGATION_GHUL a onso:Event ; rdfs:label "2004.1 哈桑·古尔审讯突破"@zh ; onso:phase 2 ; onso:f3eadStage "Find" ; onso:granularity "macro" .
+onso:EVT_PROTECTIVE_DENIAL a onso:Event ; rdfs:label "2003–2005 KSM 与利比的保护性否认"@zh ; onso:phase 2 ; onso:f3eadStage "Find" ; onso:granularity "macro" .
+onso:EVT_ID_RESOLUTION a onso:Event ; rdfs:label "2007 化名实体归并突破"@zh ; onso:phase 2 ; onso:f3eadStage "Find" ; onso:granularity "macro" .
+onso:EVT_PHONE_INTERCEPT a onso:Event ; rdfs:label "2010年中 关键暗语通话截获"@zh ; onso:phase 2 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:EVT_TRACK_SUZUKI a onso:Event ; rdfs:label "2010.8 白沙瓦 SIGINT+HUMINT 尾随定位大院"@zh ; onso:phase 2 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:CLM_COURIER_PIVOT a onso:Claim ; rdfs:label "核心断言：科威特是直通本·拉登的唯一枢纽"@zh ; onso:phase 2 ; onso:f3eadStage "Find" ; onso:granularity "macro" .
+onso:CLM_EIT_VALUE a onso:Claim ; rdfs:label "争议断言：酷刑审讯(EIT)产出了信使关键线索"@zh ; onso:phase 2 ; onso:f3eadStage "Analyze" ; onso:granularity "macro" .
+onso:ORG_NGA a onso:Organization ; rdfs:label "国家地理空间情报局 (NGA)"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:FAC_CIA_SAFEHOUSE a onso:Location ; rdfs:label "阿伯塔巴德 CIA 安全屋"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:ART_RQ170 a onso:Artifact ; rdfs:label "RQ-170 哨兵隐形无人机"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:ALI_PACER a onso:Alias ; rdfs:label "“步行者” (The Pacer)"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:PER_AFRIDI a onso:Person ; rdfs:label "沙基尔·阿夫里迪医生"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:PER_AFRIDI_NURSE a onso:Person ; rdfs:label "不知情的当地接种护士"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "micro" .
+onso:EVT_SURVEILLANCE_NET a onso:Event ; rdfs:label "阿伯塔巴德立体监控与阴影测绘"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:EVT_TECH_DENIED a onso:Event ; rdfs:label "激光窃听与污水采样方案受阻"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "micro" .
+onso:EVT_VACCINE_RUSE a onso:Event ; rdfs:label "假乙肝疫苗 DNA 采样计划"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:CLM_PACER_IS_OBL a onso:Claim ; rdfs:label "核心断言：“步行者”即本·拉登 (40%–95%)"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:CLM_RED_TEAM a onso:Claim ; rdfs:label "红队反假设：大院内并非本·拉登"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:PER_OBAMA a onso:Person ; rdfs:label "巴拉克·奥巴马 (总统)"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:PER_BIDEN a onso:Person ; rdfs:label "乔·拜登 (副总统)"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:PER_GATES a onso:Person ; rdfs:label "罗伯特·盖茨 (国防部长)"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:PER_CLINTON a onso:Person ; rdfs:label "希拉里·克林顿 (国务卿)"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:PER_PANETTA a onso:Person ; rdfs:label "莱昂·帕内塔 (CIA局长)"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:PER_MORELL a onso:Person ; rdfs:label "迈克尔·莫雷尔 (CIA副局长)"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "micro" .
+onso:PER_MULLEN a onso:Person ; rdfs:label "迈克·马伦 (参联会主席)"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "micro" .
+onso:PER_CARTWRIGHT a onso:Person ; rdfs:label "詹姆斯·卡特赖特 (参联会副主席)"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "micro" .
+onso:PER_DONILON a onso:Person ; rdfs:label "汤姆·多尼隆 (国家安全顾问)"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "micro" .
+onso:PER_BRENNAN a onso:Person ; rdfs:label "约翰·布伦南 (白宫反恐顾问)"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "micro" .
+onso:PER_MCRAVEN a onso:Person ; rdfs:label "威廉·麦克雷文 (JSOC司令)"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:EVT_NSC_DECISION a onso:Event ; rdfs:label "3.14–4.28 五轮白宫博弈与 4.29 拍板"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:PRO_OPT_B2_REJECTED a onso:Protocol ; rdfs:label "被否决方案A：B-2 钻地弹夷平大院"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "micro" .
+onso:PRO_OPT_DRONE_REJECTED a onso:Protocol ; rdfs:label "被否决方案B：小型精确制导定点打击"@zh ; onso:phase 3 ; onso:f3eadStage "Fix" ; onso:granularity "micro" .
+onso:ORG_DEVGRU_RED a onso:Organization ; rdfs:label "海豹六队红队 (DEVGRU Red)"@zh ; onso:phase 4 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:ORG_SOAR_160 a onso:Organization ; rdfs:label "第160特战航空团 (夜行者)"@zh ; onso:phase 4 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:PER_CAIRO a onso:Person ; rdfs:label "军犬“开罗” (Cairo)"@zh ; onso:phase 4 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:FAC_HARVEY_POINT a onso:Location ; rdfs:label "北卡哈维点 1:1 模拟大院"@zh ; onso:phase 4 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:FAC_NEVADA_SITE a onso:Location ; rdfs:label "内华达高海拔模拟场 (4000英尺)"@zh ; onso:phase 4 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:FAC_JALALABAD a onso:Location ; rdfs:label "阿富汗贾拉拉巴德前线基地"@zh ; onso:phase 4 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:FAC_FARP_PAK a onso:Location ; rdfs:label "巴基斯坦荒漠秘密前沿加油点 (FARP)"@zh ; onso:phase 4 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:ART_STEALTH_BH a onso:Artifact ; rdfs:label "改装隐形黑鹰 Chalk 1 & 2 (MH-X)"@zh ; onso:phase 4 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:ART_5BLADE_TAIL a onso:Artifact ; rdfs:label "五叶降噪尾桨与隐身吸波整流罩"@zh ; onso:phase 4 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:ART_MH47_QRF a onso:Artifact ; rdfs:label "MH-47G 支奴干后备/快反机队"@zh ; onso:phase 4 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:ART_HK416 a onso:Artifact ; rdfs:label "HK416 (10.4英寸短管消音步枪)"@zh ; onso:phase 4 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:ART_GPNVG18 a onso:Artifact ; rdfs:label "GPNVG-18 全景四目夜视仪"@zh ; onso:phase 4 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:EVT_REHEARSAL_1TO1 a onso:Event ; rdfs:label "2011.4 双基地 1:1 绝密演练"@zh ; onso:phase 4 ; onso:f3eadStage "Fix" ; onso:granularity "macro" .
+onso:EVT_DEPLOY_C17 a onso:Event ; rdfs:label "4.26 C-17 跨洲绝密转场"@zh ; onso:phase 4 ; onso:f3eadStage "Fix" ; onso:granularity "micro" .
+onso:EVT_WEATHER_DELAY a onso:Event ; rdfs:label "4.30 多云气象推迟 24 小时"@zh ; onso:phase 4 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:PRO_ROE_FIGHT_OUT a onso:Protocol ; rdfs:label "交战规则 ROE：绝不投降/杀出重围"@zh ; onso:phase 4 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:PRO_NEW_MOON_WINDOW a onso:Protocol ; rdfs:label "无月之夜突防窗口 (5月1日新月)"@zh ; onso:phase 4 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:PRO_TERRAIN_MASKING a onso:Protocol ; rdfs:label "超低空地形遮蔽突防 (Terrain Masking)"@zh ; onso:phase 4 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:VUL_PAK_RADAR_GAP a onso:Vulnerability ; rdfs:label "巴基斯坦防空雷达“东重西轻”盲区"@zh ; onso:phase 4 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:VUL_VRS_MISMATCH a onso:Vulnerability ; rdfs:label "涡环失速物理隐患 (VRS)"@zh ; onso:phase 4 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:SPC_COURTYARD a onso:Location ; rdfs:label "微空间：大院庭院与围墙区"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:SPC_GUESTHOUSE a onso:Location ; rdfs:label "微空间：独立客屋 (Guesthouse)"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:SPC_MAIN_F1 a onso:Location ; rdfs:label "微空间：主楼一楼"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:SPC_MAIN_STAIRS a onso:Location ; rdfs:label "微空间：二至三楼楼梯口"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:SPC_MAIN_F3_BEDROOM a onso:Location ; rdfs:label "微空间：主楼三楼卧室"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:PER_ABRAR a onso:Person ; rdfs:label "阿布拉尔 (Abrar)"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:PER_BUSHRA a onso:Person ; rdfs:label "布什拉 (Bushra)"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:PER_KHALID a onso:Person ; rdfs:label "哈立德·本·拉登"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:PER_ONEILL a onso:Person ; rdfs:label "罗伯特·奥尼尔 (海豹六队)"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:PER_BISSONNETTE a onso:Person ; rdfs:label "马特·比索内特 (海豹六队)"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:PER_SOHAIB_ATHAR a onso:Person ; rdfs:label "索海卜·阿萨尔 (@ReallyVirtual)"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:ALI_GERONIMO a onso:Alias ; rdfs:label "“杰罗尼莫” (Geronimo)"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:ART_BEDROOM_WEAPONS a onso:Artifact ; rdfs:label "卧室门架 AKS-74U 与马卡洛夫手枪"@zh ; onso:phase 5 ; onso:f3eadStage "Exploit" ; onso:granularity "micro" .
+onso:ART_500_EUROS a onso:Artifact ; rdfs:label "缝进衣襟的 500 欧元与 2 个电话号码"@zh ; onso:phase 5 ; onso:f3eadStage "Exploit" ; onso:granularity "micro" .
+onso:ART_SEIZED_DRIVES a onso:Artifact ; rdfs:label "阿伯塔巴德缴获情报库 (SSE)"@zh ; onso:phase 5 ; onso:f3eadStage "Exploit" ; onso:granularity "macro" .
+onso:ART_STEALTH_TAIL a onso:Artifact ; rdfs:label "残留隐形黑鹰尾翼"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:EVT_CHALK1_CRASH a onso:Event ; rdfs:label "00:30 Chalk 1 院内涡环坠毁"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:EVT_LOWER_CLEAR a onso:Event ; rdfs:label "00:33–00:38 破门与客屋/一二层清剿"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:EVT_F3_KILL a onso:Event ; rdfs:label "00:39 三楼突袭与击毙本·拉登"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:EVT_SITROOM_WATCH a onso:Event ; rdfs:label "白宫战情室 20 分钟实时煎熬"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:EVT_SSE_LOOT a onso:Event ; rdfs:label "00:40–00:58 18分钟情报大搜刮 (SSE)"@zh ; onso:phase 5 ; onso:f3eadStage "Exploit" ; onso:granularity "macro" .
+onso:EVT_TWITTER_LIVE a onso:Event ; rdfs:label "00:58 @ReallyVirtual 无意推特直播"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:EVT_SCUTTLE_EXFIL a onso:Event ; rdfs:label "00:50–01:08 炸毁隐形机与支奴干撤离"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:EVT_PAF_F16_SCRAMBLE a onso:Event ; rdfs:label "巴基斯坦空军 F-16 滞后升空拦截扑空"@zh ; onso:phase 5 ; onso:f3eadStage "Finish" ; onso:granularity "micro" .
+onso:CLM_SHOOTER_DISPUTE a onso:Claim ; rdfs:label "枪手罗生门：奥尼尔 vs 尖兵/比索内特"@zh ; onso:phase 5 ; onso:f3eadStage "Analyze" ; onso:granularity "macro" .
+onso:CLM_UNARMED_CORRECTION a onso:Claim ; rdfs:label "白宫更正：击毙瞬间本·拉登手无寸铁"@zh ; onso:phase 5 ; onso:f3eadStage "Analyze" ; onso:granularity "micro" .
+onso:FAC_BAGRAM a onso:Location ; rdfs:label "阿富汗巴格拉姆空军基地"@zh ; onso:phase 6 ; onso:f3eadStage "Exploit" ; onso:granularity "macro" .
+onso:ART_CARL_VINSON a onso:Artifact ; rdfs:label "“卡尔·文森”号核动力航母 (CVN-70)"@zh ; onso:phase 6 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:ART_DNA_MATCH a onso:Artifact ; rdfs:label "双实验室 DNA 亲缘鉴定铁证"@zh ; onso:phase 6 ; onso:f3eadStage "Analyze" ; onso:granularity "macro" .
+onso:EVT_BIOMETRIC_ID a onso:Event ; rdfs:label "巴格拉姆生物识别与 DNA 鉴定"@zh ; onso:phase 6 ; onso:f3eadStage "Analyze" ; onso:granularity "macro" .
+onso:EVT_SEA_BURIAL a onso:Event ; rdfs:label "卡尔·文森号 24 小时内海葬"@zh ; onso:phase 6 ; onso:f3eadStage "Finish" ; onso:granularity "macro" .
+onso:EVT_OBAMA_SPEECH a onso:Event ; rdfs:label "5.1 23:35 白宫东厅全球电视讲话"@zh ; onso:phase 6 ; onso:f3eadStage "Disseminate" ; onso:granularity "macro" .
+onso:EVT_NO_PHOTO_DECISION a onso:Event ; rdfs:label "5.4 奥巴马决定绝不公布遗体照片"@zh ; onso:phase 6 ; onso:f3eadStage "Disseminate" ; onso:granularity "micro" .
+onso:EVT_ATIYAH_DRONE_KILL a onso:Event ; rdfs:label "2011.8.22 无人机击毙基地总管阿提亚"@zh ; onso:phase 6 ; onso:f3eadStage "Disseminate" ; onso:granularity "micro" .
+onso:EVT_FILES_DECLASS a onso:Event ; rdfs:label "2017.11 解密 47 万份阿伯塔巴德档案"@zh ; onso:phase 6 ; onso:f3eadStage "Analyze" ; onso:granularity "macro" .
+onso:ART_OBL_JOURNAL a onso:Artifact ; rdfs:label "本·拉登 228 页亲笔日记与战略书信"@zh ; onso:phase 6 ; onso:f3eadStage "Analyze" ; onso:granularity "macro" .
+onso:ORG_AQAP a onso:Organization ; rdfs:label "也门基地组织 (AQAP) 与地区分支"@zh ; onso:phase 6 ; onso:f3eadStage "Analyze" ; onso:granularity "micro" .
+onso:CLM_FAR_VS_NEAR a onso:Claim ; rdfs:label "CTC核心发现：“远敌 vs 近敌”裂痕与品牌危机"@zh ; onso:phase 6 ; onso:f3eadStage "Analyze" ; onso:granularity "micro" .
+onso:CLM_LATE_OBL_PROFILE a onso:Claim ; rdfs:label "晚年本·拉登画像：顽强遥控但深陷孤立焦虑"@zh ; onso:phase 6 ; onso:f3eadStage "Analyze" ; onso:granularity "macro" .
+onso:ORG_PAK_ISI a onso:Organization ; rdfs:label "巴基斯坦军方与三军情报局 (ISI)"@zh ; onso:phase 6 ; onso:f3eadStage "Disseminate" ; onso:granularity "macro" .
+onso:EVT_DEMOLITION_2012 a onso:Event ; rdfs:label "2012.2 巴方连夜推平瓦济里斯坦大宅"@zh ; onso:phase 6 ; onso:f3eadStage "Disseminate" ; onso:granularity "micro" .
+onso:EVT_IQBAL_COMMISSION a onso:Event ; rdfs:label "2013.7 伊克巴尔法官《阿伯塔巴德委员会报告》泄露"@zh ; onso:phase 6 ; onso:f3eadStage "Analyze" ; onso:granularity "micro" .
+onso:PER_SEYMOUR_HERSH a onso:Person ; rdfs:label "西摩·赫什 (Seymour Hersh)"@zh ; onso:phase 6 ; onso:f3eadStage "Analyze" ; onso:granularity "micro" .
+onso:CLM_HERSH_CONSPIRACY a onso:Claim ; rdfs:label "西摩·赫什替代叙事：巴方软禁并配合演戏"@zh ; onso:phase 6 ; onso:f3eadStage "Analyze" ; onso:granularity "macro" .
+
+onso:PER_OBL onso:affiliated_with onso:ORG_ALQAEDA .
+onso:stmt_E101 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:affiliated_with ; rdf:object onso:ORG_ALQAEDA ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "1988 / 2011-05" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:PER_OBL onso:participated_in onso:EVT_ESCAPE_TB .
+onso:stmt_E102 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_ESCAPE_TB ; onso:admiralty "B1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2001-12-16 / 17" ; onso:provenance "SRC_SENATE_TB_2009" .
+onso:EVT_ESCAPE_TB onso:occurred_at onso:LOC_TORABORA .
+onso:stmt_E103 a rdf:Statement ; rdf:subject onso:EVT_ESCAPE_TB ; rdf:predicate onso:occurred_at ; rdf:object onso:LOC_TORABORA ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "GEOINT" ; onso:timeWindow "2001-12" ; onso:provenance "SRC_SENATE_TB_2009" .
+onso:EVT_ESCAPE_TB onso:triggered onso:PRO_AIRGAP .
+onso:stmt_E104 a rdf:Statement ; rdf:subject onso:EVT_ESCAPE_TB ; rdf:predicate onso:triggered ; rdf:object onso:PRO_AIRGAP ; onso:admiralty "B1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "SIGINT" ; onso:timeWindow "2001-12" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:EVT_TB_800_DENIED onso:sub_event_of onso:EVT_ESCAPE_TB .
+onso:stmt_E126 a rdf:Statement ; rdf:subject onso:EVT_TB_800_DENIED ; rdf:predicate onso:sub_event_of ; rdf:object onso:EVT_ESCAPE_TB ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2001-12" ; onso:provenance "SRC_BERNTSEN_2005" .
+onso:EVT_TB_RADIO_INTERCEPT onso:sub_event_of onso:EVT_ESCAPE_TB .
+onso:stmt_E127 a rdf:Statement ; rdf:subject onso:EVT_TB_RADIO_INTERCEPT ; rdf:predicate onso:sub_event_of ; rdf:object onso:EVT_ESCAPE_TB ; onso:admiralty "B1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "SIGINT" ; onso:timeWindow "2001-12-12" ; onso:provenance "SRC_SENATE_TB_2009" .
+onso:EVT_TB_CEASEFIRE onso:sub_event_of onso:EVT_ESCAPE_TB .
+onso:stmt_E128 a rdf:Statement ; rdf:subject onso:EVT_TB_CEASEFIRE ; rdf:predicate onso:sub_event_of ; rdf:object onso:EVT_ESCAPE_TB ; onso:admiralty "C1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2001-12-11 / 16" ; onso:provenance "SRC_FURY_2008" .
+onso:PER_BERNTSEN onso:participated_in onso:EVT_TB_800_DENIED .
+onso:stmt_E129 a rdf:Statement ; rdf:subject onso:PER_BERNTSEN ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_TB_800_DENIED ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2001-12" ; onso:provenance "SRC_BERNTSEN_2005" .
+onso:PER_FRANKS onso:blocked onso:EVT_TB_800_DENIED .
+onso:stmt_E130 a rdf:Statement ; rdf:subject onso:PER_FRANKS ; rdf:predicate onso:blocked ; rdf:object onso:EVT_TB_800_DENIED ; onso:admiralty "B1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2001-12" ; onso:provenance "SRC_SENATE_TB_2009" .
+onso:PER_RUMSFELD onso:enforces onso:PRO_LIGHT_FOOTPRINT .
+onso:stmt_E131 a rdf:Statement ; rdf:subject onso:PER_RUMSFELD ; rdf:predicate onso:enforces ; rdf:object onso:PRO_LIGHT_FOOTPRINT ; onso:admiralty "B1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2001-12" ; onso:provenance "SRC_SENATE_TB_2009" .
+onso:PRO_LIGHT_FOOTPRINT onso:triggered onso:EVT_TB_800_DENIED .
+onso:stmt_E132 a rdf:Statement ; rdf:subject onso:PRO_LIGHT_FOOTPRINT ; rdf:predicate onso:triggered ; rdf:object onso:EVT_TB_800_DENIED ; onso:admiralty "B1" ; onso:confidence "0.95"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2001-12" ; onso:provenance "SRC_SENATE_TB_2009" .
+onso:PER_FURY onso:affiliated_with onso:ORG_DELTA_SBS .
+onso:stmt_E133 a rdf:Statement ; rdf:subject onso:PER_FURY ; rdf:predicate onso:affiliated_with ; rdf:object onso:ORG_DELTA_SBS ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2001-12" ; onso:provenance "SRC_FURY_2008" .
+onso:ORG_DELTA_SBS onso:participated_in onso:EVT_TB_CEASEFIRE .
+onso:stmt_E134 a rdf:Statement ; rdf:subject onso:ORG_DELTA_SBS ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_TB_CEASEFIRE ; onso:admiralty "C1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2001-12-16" ; onso:provenance "SRC_FURY_2008" .
+onso:PER_ZAMAN onso:triggered onso:EVT_TB_CEASEFIRE .
+onso:stmt_E135 a rdf:Statement ; rdf:subject onso:PER_ZAMAN ; rdf:predicate onso:triggered ; rdf:object onso:EVT_TB_CEASEFIRE ; onso:admiralty "B1" ; onso:confidence "0.95"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2001-12-11 / 16" ; onso:provenance "SRC_SENATE_TB_2009" .
+onso:PER_HAZRAT onso:participated_in onso:EVT_TB_CEASEFIRE .
+onso:stmt_E136 a rdf:Statement ; rdf:subject onso:PER_HAZRAT ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_TB_CEASEFIRE ; onso:admiralty "B1" ; onso:confidence "0.95"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2001-12" ; onso:provenance "SRC_SENATE_TB_2009" .
+onso:PER_OBL onso:participated_in onso:EVT_TB_RADIO_INTERCEPT .
+onso:stmt_E137 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_TB_RADIO_INTERCEPT ; onso:admiralty "B1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "SIGINT" ; onso:timeWindow "2001-12-12" ; onso:provenance "SRC_SENATE_TB_2009" .
+onso:PER_OBL onso:resided_at onso:LOC_SWAZIRISTAN .
+onso:stmt_E138 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:resided_at ; rdf:object onso:LOC_SWAZIRISTAN ; onso:admiralty "C2" ; onso:confidence "0.88"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2001-12 / 2002-06" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_OBL onso:resided_at onso:LOC_SWAT .
+onso:stmt_E105 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:resided_at ; rdf:object onso:LOC_SWAT ; onso:admiralty "C2" ; onso:confidence "0.9"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2002-06 / 2003-03" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:LOC_SHANGLA onso:near_to onso:LOC_SWAT .
+onso:stmt_E139 a rdf:Statement ; rdf:subject onso:LOC_SHANGLA ; rdf:predicate onso:near_to ; rdf:object onso:LOC_SWAT ; onso:admiralty "C2" ; onso:confidence "0.92"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2002 / 2003" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_IBRAHIM onso:located_in onso:LOC_SHANGLA .
+onso:stmt_E140 a rdf:Statement ; rdf:subject onso:PER_IBRAHIM ; rdf:predicate onso:located_in ; rdf:object onso:LOC_SHANGLA ; onso:admiralty "C1" ; onso:confidence "0.95"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2002 / 2011" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_OBL onso:participated_in onso:EVT_TRAFFIC_STOP .
+onso:stmt_E106 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_TRAFFIC_STOP ; onso:admiralty "C2" ; onso:confidence "0.85"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2002 / 2003" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:EVT_TRAFFIC_STOP onso:occurred_at onso:LOC_SWAT .
+onso:stmt_E107 a rdf:Statement ; rdf:subject onso:EVT_TRAFFIC_STOP ; rdf:predicate onso:occurred_at ; rdf:object onso:LOC_SWAT ; onso:admiralty "C2" ; onso:confidence "0.85"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2002 / 2003" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_IBRAHIM onso:participated_in onso:EVT_TRAFFIC_STOP .
+onso:stmt_E108 a rdf:Statement ; rdf:subject onso:PER_IBRAHIM ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_TRAFFIC_STOP ; onso:admiralty "C2" ; onso:confidence "0.85"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2002 / 2003" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_KSM onso:participated_in onso:EVT_KSM_ARREST .
+onso:stmt_E109 a rdf:Statement ; rdf:subject onso:PER_KSM ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_KSM_ARREST ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2003-03-01" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:EVT_KSM_ARREST onso:triggered onso:LOC_HARIPUR .
+onso:stmt_E110 a rdf:Statement ; rdf:subject onso:EVT_KSM_ARREST ; rdf:predicate onso:triggered ; rdf:object onso:LOC_HARIPUR ; onso:admiralty "C2" ; onso:confidence "0.9"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2003-03" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_OBL onso:resided_at onso:LOC_HARIPUR .
+onso:stmt_E111 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:resided_at ; rdf:object onso:LOC_HARIPUR ; onso:admiralty "C2" ; onso:confidence "0.9"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2003-03 / 2005-08" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:FAC_HARIPUR_HOUSE onso:located_in onso:LOC_HARIPUR .
+onso:stmt_E141 a rdf:Statement ; rdf:subject onso:FAC_HARIPUR_HOUSE ; rdf:predicate onso:located_in ; rdf:object onso:LOC_HARIPUR ; onso:admiralty "C2" ; onso:confidence "0.9"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2003 / 2005" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_OBL onso:resided_at onso:FAC_HARIPUR_HOUSE .
+onso:stmt_E142 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:resided_at ; rdf:object onso:FAC_HARIPUR_HOUSE ; onso:admiralty "C2" ; onso:confidence "0.9"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2003-03 / 2005-08" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_AMAL onso:kin_of onso:PER_OBL .
+onso:stmt_E112 a rdf:Statement ; rdf:subject onso:PER_AMAL ; rdf:predicate onso:kin_of ; rdf:object onso:PER_OBL ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2000 / 2011-05" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_KHAIRIAH onso:kin_of onso:PER_OBL .
+onso:stmt_E143 a rdf:Statement ; rdf:subject onso:PER_KHAIRIAH ; rdf:predicate onso:kin_of ; rdf:object onso:PER_OBL ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2011-02 / 2011-05" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_SIHAM onso:kin_of onso:PER_OBL .
+onso:stmt_E144 a rdf:Statement ; rdf:subject onso:PER_SIHAM ; rdf:predicate onso:kin_of ; rdf:object onso:PER_OBL ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2005 / 2011-05" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_MARYAM onso:kin_of onso:PER_IBRAHIM .
+onso:stmt_E145 a rdf:Statement ; rdf:subject onso:PER_MARYAM ; rdf:predicate onso:kin_of ; rdf:object onso:PER_IBRAHIM ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2005 / 2011-05" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_AMAL onso:enforces onso:PRO_ZERO_TRACE .
+onso:stmt_E113 a rdf:Statement ; rdf:subject onso:PER_AMAL ; rdf:predicate onso:enforces ; rdf:object onso:PRO_ZERO_TRACE ; onso:admiralty "C2" ; onso:confidence "0.88"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2003 / 2005" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_IBRAHIM onso:uses_alias onso:ALI_ARSHAD .
+onso:stmt_E114 a rdf:Statement ; rdf:subject onso:PER_IBRAHIM ; rdf:predicate onso:uses_alias ; rdf:object onso:ALI_ARSHAD ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2004 / 2011" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_IBRAHIM onso:uses_alias onso:ALI_KUWAITI .
+onso:stmt_E115 a rdf:Statement ; rdf:subject onso:PER_IBRAHIM ; rdf:predicate onso:uses_alias ; rdf:object onso:ALI_KUWAITI ; onso:admiralty "B1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2001 / 2011" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:ALI_ARSHAD onso:constructed onso:FAC_HAVELI .
+onso:stmt_E116 a rdf:Statement ; rdf:subject onso:ALI_ARSHAD ; rdf:predicate onso:constructed ; rdf:object onso:FAC_HAVELI ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2004 / 2005" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:ALI_ARSHAD onso:participated_in onso:EVT_BRIBE_PERMIT .
+onso:stmt_E146 a rdf:Statement ; rdf:subject onso:ALI_ARSHAD ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_BRIBE_PERMIT ; onso:admiralty "C2" ; onso:confidence "0.92"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2004 / 2005" ; onso:provenance "SRC_GUARDIAN_COST" .
+onso:EVT_BRIBE_PERMIT onso:occurred_at onso:FAC_HAVELI .
+onso:stmt_E147 a rdf:Statement ; rdf:subject onso:EVT_BRIBE_PERMIT ; rdf:predicate onso:occurred_at ; rdf:object onso:FAC_HAVELI ; onso:admiralty "C2" ; onso:confidence "0.92"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2004 / 2005" ; onso:provenance "SRC_GUARDIAN_COST" .
+onso:FAC_HAVELI onso:contradicts onso:CLM_1M_MANSION .
+onso:stmt_E148 a rdf:Statement ; rdf:subject onso:FAC_HAVELI ; rdf:predicate onso:contradicts ; rdf:object onso:CLM_1M_MANSION ; onso:admiralty "C2" ; onso:confidence "0.92"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-05" ; onso:provenance "SRC_GUARDIAN_COST" .
+onso:FAC_HAVELI onso:located_in onso:LOC_ABBOTTABAD .
+onso:stmt_E117 a rdf:Statement ; rdf:subject onso:FAC_HAVELI ; rdf:predicate onso:located_in ; rdf:object onso:LOC_ABBOTTABAD ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "GEOINT" ; onso:timeWindow "2005 / 2011" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:FAC_HAVELI onso:near_to onso:FAC_PMA .
+onso:stmt_E118 a rdf:Statement ; rdf:subject onso:FAC_HAVELI ; rdf:predicate onso:near_to ; rdf:object onso:FAC_PMA ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "GEOINT" ; onso:timeWindow "2005 / 2011" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:PER_OBL onso:resided_at onso:FAC_HAVELI .
+onso:stmt_E119 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:resided_at ; rdf:object onso:FAC_HAVELI ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2005-08 / 2011-05-02" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_OBL onso:enforces onso:PRO_AIRGAP .
+onso:stmt_E120 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:enforces ; rdf:object onso:PRO_AIRGAP ; onso:admiralty "B1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2002 / 2011" ; onso:provenance "SRC_CTC_LAHOUD_2012" .
+onso:PER_OBL onso:enforces onso:PRO_ZERO_TRACE .
+onso:stmt_E121 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:enforces ; rdf:object onso:PRO_ZERO_TRACE ; onso:admiralty "B1" ; onso:confidence "0.95"^^xsd:decimal ; onso:intelDiscipline "IMINT" ; onso:timeWindow "2005 / 2011" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:PRO_AIRGAP onso:utilized onso:ART_USB_LAPTOP .
+onso:stmt_E122 a rdf:Statement ; rdf:subject onso:PRO_AIRGAP ; rdf:predicate onso:utilized ; rdf:object onso:ART_USB_LAPTOP ; onso:admiralty "B1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2002 / 2011" ; onso:provenance "SRC_CTC_LAHOUD_2012" .
+onso:PRO_AIRGAP onso:relayed_by onso:PER_IBRAHIM .
+onso:stmt_E123 a rdf:Statement ; rdf:subject onso:PRO_AIRGAP ; rdf:predicate onso:relayed_by ; rdf:object onso:PER_IBRAHIM ; onso:admiralty "B1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2002 / 2011" ; onso:provenance "SRC_CTC_LAHOUD_2012" .
+onso:PER_IBRAHIM onso:relayed_by onso:PER_ATIYAH .
+onso:stmt_E149 a rdf:Statement ; rdf:subject onso:PER_IBRAHIM ; rdf:predicate onso:relayed_by ; rdf:object onso:PER_ATIYAH ; onso:admiralty "B1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2006 / 2011" ; onso:provenance "SRC_CTC_LAHOUD_2012" .
+onso:PER_ATIYAH onso:affiliated_with onso:ORG_ALQAEDA .
+onso:stmt_E150 a rdf:Statement ; rdf:subject onso:PER_ATIYAH ; rdf:predicate onso:affiliated_with ; rdf:object onso:ORG_ALQAEDA ; onso:admiralty "B1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2006 / 2011" ; onso:provenance "SRC_CTC_LAHOUD_2012" .
+onso:PRO_AIRGAP onso:creates_flaw onso:VUL_SINGLE_COURIER .
+onso:stmt_E124 a rdf:Statement ; rdf:subject onso:PRO_AIRGAP ; rdf:predicate onso:creates_flaw ; rdf:object onso:VUL_SINGLE_COURIER ; onso:admiralty "F2" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "INFERENCE" ; onso:timeWindow "2002 / 2011" ; onso:provenance "SRC_ONSO_R1" .
+onso:PER_IBRAHIM onso:embodies onso:VUL_SINGLE_COURIER .
+onso:stmt_E125 a rdf:Statement ; rdf:subject onso:PER_IBRAHIM ; rdf:predicate onso:embodies ; rdf:object onso:VUL_SINGLE_COURIER ; onso:admiralty "F2" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "INFERENCE" ; onso:timeWindow "2005 / 2010" ; onso:provenance "SRC_ONSO_R4" .
+onso:PER_SALAHI onso:supports onso:ALI_KUWAITI .
+onso:stmt_E201 a rdf:Statement ; rdf:subject onso:PER_SALAHI ; rdf:predicate onso:supports ; rdf:object onso:ALI_KUWAITI ; onso:admiralty "B1" ; onso:confidence "0.95"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2002 / 2003" ; onso:provenance "SRC_SSCI_TORTURE_2014" .
+onso:ORG_ALEC_STATION onso:affiliated_with onso:ORG_CIA .
+onso:stmt_E223 a rdf:Statement ; rdf:subject onso:ORG_ALEC_STATION ; rdf:predicate onso:affiliated_with ; rdf:object onso:ORG_CIA ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "1996 / 2005" ; onso:provenance "SRC_BERGEN_MANHUNT" .
+onso:ORG_CIA onso:participated_in onso:EVT_EIT_PROGRAM .
+onso:stmt_E224 a rdf:Statement ; rdf:subject onso:ORG_CIA ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_EIT_PROGRAM ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2002-08 / 2006-09" ; onso:provenance "SRC_SSCI_TORTURE_2014" .
+onso:EVT_EIT_PROGRAM onso:occurred_at onso:FAC_BLACK_SITES .
+onso:stmt_E225 a rdf:Statement ; rdf:subject onso:EVT_EIT_PROGRAM ; rdf:predicate onso:occurred_at ; rdf:object onso:FAC_BLACK_SITES ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2002 / 2006" ; onso:provenance "SRC_SSCI_TORTURE_2014" .
+onso:PER_BALUCHI onso:kin_of onso:PER_KSM .
+onso:stmt_E226 a rdf:Statement ; rdf:subject onso:PER_BALUCHI ; rdf:predicate onso:kin_of ; rdf:object onso:PER_KSM ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2001 / 2003" ; onso:provenance "SRC_SSCI_TORTURE_2014" .
+onso:PER_BALUCHI onso:participated_in onso:EVT_EIT_PROGRAM .
+onso:stmt_E227 a rdf:Statement ; rdf:subject onso:PER_BALUCHI ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_EIT_PROGRAM ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2003-04 / 2006" ; onso:provenance "SRC_SSCI_TORTURE_2014" .
+onso:PER_BALUCHI onso:contradicts onso:CLM_EIT_VALUE .
+onso:stmt_E228 a rdf:Statement ; rdf:subject onso:PER_BALUCHI ; rdf:predicate onso:contradicts ; rdf:object onso:CLM_EIT_VALUE ; onso:admiralty "B2" ; onso:confidence "0.9"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2014" ; onso:provenance "SRC_SSCI_TORTURE_2014" .
+onso:PER_GHUL onso:participated_in onso:EVT_INTERROGATION_GHUL .
+onso:stmt_E202 a rdf:Statement ; rdf:subject onso:PER_GHUL ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_INTERROGATION_GHUL ; onso:admiralty "B1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2004-01" ; onso:provenance "SRC_SSCI_TORTURE_2014" .
+onso:EVT_INTERROGATION_GHUL onso:supports onso:ALI_KUWAITI .
+onso:stmt_E203 a rdf:Statement ; rdf:subject onso:EVT_INTERROGATION_GHUL ; rdf:predicate onso:supports ; rdf:object onso:ALI_KUWAITI ; onso:admiralty "B1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2004-01" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:PER_KSM onso:participated_in onso:EVT_PROTECTIVE_DENIAL .
+onso:stmt_E204 a rdf:Statement ; rdf:subject onso:PER_KSM ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_PROTECTIVE_DENIAL ; onso:admiralty "B1" ; onso:confidence "0.95"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2003 / 2004" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:PER_LIBBI onso:participated_in onso:EVT_PROTECTIVE_DENIAL .
+onso:stmt_E205 a rdf:Statement ; rdf:subject onso:PER_LIBBI ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_PROTECTIVE_DENIAL ; onso:admiralty "B1" ; onso:confidence "0.95"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2005-05" ; onso:provenance "SRC_SSCI_TORTURE_2014" .
+onso:PER_LIBBI onso:triggered onso:ALI_FAKE_JAN .
+onso:stmt_E229 a rdf:Statement ; rdf:subject onso:PER_LIBBI ; rdf:predicate onso:triggered ; rdf:object onso:ALI_FAKE_JAN ; onso:admiralty "B2" ; onso:confidence "0.92"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2005" ; onso:provenance "SRC_JTF_GTMO" .
+onso:ALI_FAKE_JAN onso:supports onso:EVT_PROTECTIVE_DENIAL .
+onso:stmt_E230 a rdf:Statement ; rdf:subject onso:ALI_FAKE_JAN ; rdf:predicate onso:supports ; rdf:object onso:EVT_PROTECTIVE_DENIAL ; onso:admiralty "F2" ; onso:confidence "0.92"^^xsd:decimal ; onso:intelDiscipline "INFERENCE" ; onso:timeWindow "2005 / 2006" ; onso:provenance "SRC_ONSO_R2" .
+onso:EVT_PROTECTIVE_DENIAL onso:supports onso:CLM_COURIER_PIVOT .
+onso:stmt_E206 a rdf:Statement ; rdf:subject onso:EVT_PROTECTIVE_DENIAL ; rdf:predicate onso:supports ; rdf:object onso:CLM_COURIER_PIVOT ; onso:admiralty "F2" ; onso:confidence "0.93"^^xsd:decimal ; onso:intelDiscipline "INFERENCE" ; onso:timeWindow "2005" ; onso:provenance "SRC_ONSO_R2" .
+onso:EVT_INTERROGATION_GHUL onso:supports onso:CLM_COURIER_PIVOT .
+onso:stmt_E207 a rdf:Statement ; rdf:subject onso:EVT_INTERROGATION_GHUL ; rdf:predicate onso:supports ; rdf:object onso:CLM_COURIER_PIVOT ; onso:admiralty "B1" ; onso:confidence "0.95"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2004" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:CLM_COURIER_PIVOT onso:supports onso:ALI_KUWAITI .
+onso:stmt_E208 a rdf:Statement ; rdf:subject onso:CLM_COURIER_PIVOT ; rdf:predicate onso:supports ; rdf:object onso:ALI_KUWAITI ; onso:admiralty "B1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2005 / 2007" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:ORG_CIA onso:supports onso:CLM_EIT_VALUE .
+onso:stmt_E209 a rdf:Statement ; rdf:subject onso:ORG_CIA ; rdf:predicate onso:supports ; rdf:object onso:CLM_EIT_VALUE ; onso:admiralty "B4" ; onso:confidence "0.35"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011 / 2014" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:EVT_INTERROGATION_GHUL onso:contradicts onso:CLM_EIT_VALUE .
+onso:stmt_E210 a rdf:Statement ; rdf:subject onso:EVT_INTERROGATION_GHUL ; rdf:predicate onso:contradicts ; rdf:object onso:CLM_EIT_VALUE ; onso:admiralty "B2" ; onso:confidence "0.92"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2014" ; onso:provenance "SRC_SSCI_TORTURE_2014" .
+onso:EVT_PROTECTIVE_DENIAL onso:contradicts onso:CLM_EIT_VALUE .
+onso:stmt_E211 a rdf:Statement ; rdf:subject onso:EVT_PROTECTIVE_DENIAL ; rdf:predicate onso:contradicts ; rdf:object onso:CLM_EIT_VALUE ; onso:admiralty "B2" ; onso:confidence "0.92"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2014" ; onso:provenance "SRC_SSCI_TORTURE_2014" .
+onso:ORG_CIA onso:participated_in onso:EVT_ID_RESOLUTION .
+onso:stmt_E212 a rdf:Statement ; rdf:subject onso:ORG_CIA ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_ID_RESOLUTION ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2007" ; onso:provenance "SRC_BERGEN_MANHUNT" .
+onso:ORG_FOREIGN_INTEL onso:supports onso:EVT_ID_RESOLUTION .
+onso:stmt_E231 a rdf:Statement ; rdf:subject onso:ORG_FOREIGN_INTEL ; rdf:predicate onso:supports ; rdf:object onso:EVT_ID_RESOLUTION ; onso:admiralty "C1" ; onso:confidence "0.95"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2007" ; onso:provenance "SRC_BERGEN_MANHUNT" .
+onso:ALI_KUWAITI onso:resolved_to onso:PER_IBRAHIM .
+onso:stmt_E213 a rdf:Statement ; rdf:subject onso:ALI_KUWAITI ; rdf:predicate onso:resolved_to ; rdf:object onso:PER_IBRAHIM ; onso:admiralty "B1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2007" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:PER_IBRAHIM onso:enforces onso:PRO_COURIER_OPSEC .
+onso:stmt_E232 a rdf:Statement ; rdf:subject onso:PER_IBRAHIM ; rdf:predicate onso:enforces ; rdf:object onso:PRO_COURIER_OPSEC ; onso:admiralty "C1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "SIGINT" ; onso:timeWindow "2007 / 2010" ; onso:provenance "SRC_BERGEN_MANHUNT" .
+onso:PRO_COURIER_OPSEC onso:occurred_at onso:LOC_PESHAWAR .
+onso:stmt_E233 a rdf:Statement ; rdf:subject onso:PRO_COURIER_OPSEC ; rdf:predicate onso:occurred_at ; rdf:object onso:LOC_PESHAWAR ; onso:admiralty "C2" ; onso:confidence "0.92"^^xsd:decimal ; onso:intelDiscipline "SIGINT" ; onso:timeWindow "2009 / 2010" ; onso:provenance "SRC_BERGEN_MANHUNT" .
+onso:EVT_ID_RESOLUTION onso:triggered onso:EVT_PHONE_INTERCEPT .
+onso:stmt_E214 a rdf:Statement ; rdf:subject onso:EVT_ID_RESOLUTION ; rdf:predicate onso:triggered ; rdf:object onso:EVT_PHONE_INTERCEPT ; onso:admiralty "C1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "SIGINT" ; onso:timeWindow "2007 / 2010" ; onso:provenance "SRC_WAPO_BERGEN" .
+onso:ORG_NSA onso:participated_in onso:EVT_PHONE_INTERCEPT .
+onso:stmt_E215 a rdf:Statement ; rdf:subject onso:ORG_NSA ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_PHONE_INTERCEPT ; onso:admiralty "C1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "SIGINT" ; onso:timeWindow "2010" ; onso:provenance "SRC_WAPO_BERGEN" .
+onso:PER_IBRAHIM onso:participated_in onso:EVT_PHONE_INTERCEPT .
+onso:stmt_E216 a rdf:Statement ; rdf:subject onso:PER_IBRAHIM ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_PHONE_INTERCEPT ; onso:admiralty "C1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "SIGINT" ; onso:timeWindow "2010" ; onso:provenance "SRC_WAPO_BERGEN" .
+onso:EVT_PHONE_INTERCEPT onso:occurred_at onso:LOC_PESHAWAR .
+onso:stmt_E217 a rdf:Statement ; rdf:subject onso:EVT_PHONE_INTERCEPT ; rdf:predicate onso:occurred_at ; rdf:object onso:LOC_PESHAWAR ; onso:admiralty "C2" ; onso:confidence "0.92"^^xsd:decimal ; onso:intelDiscipline "SIGINT" ; onso:timeWindow "2010" ; onso:provenance "SRC_WAPO_BERGEN" .
+onso:EVT_PHONE_INTERCEPT onso:triggered onso:EVT_TRACK_SUZUKI .
+onso:stmt_E218 a rdf:Statement ; rdf:subject onso:EVT_PHONE_INTERCEPT ; rdf:predicate onso:triggered ; rdf:object onso:EVT_TRACK_SUZUKI ; onso:admiralty "B1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2010-08" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:ORG_CIA onso:participated_in onso:EVT_TRACK_SUZUKI .
+onso:stmt_E219 a rdf:Statement ; rdf:subject onso:ORG_CIA ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_TRACK_SUZUKI ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2010-08" ; onso:provenance "SRC_BERGEN_MANHUNT" .
+onso:EVT_TRACK_SUZUKI onso:utilized onso:ART_SUZUKI .
+onso:stmt_E220 a rdf:Statement ; rdf:subject onso:EVT_TRACK_SUZUKI ; rdf:predicate onso:utilized ; rdf:object onso:ART_SUZUKI ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2010-08" ; onso:provenance "SRC_BERGEN_MANHUNT" .
+onso:EVT_TRACK_SUZUKI onso:exploits onso:VUL_SINGLE_COURIER .
+onso:stmt_E221 a rdf:Statement ; rdf:subject onso:EVT_TRACK_SUZUKI ; rdf:predicate onso:exploits ; rdf:object onso:VUL_SINGLE_COURIER ; onso:admiralty "F2" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "INFERENCE" ; onso:timeWindow "2010-08" ; onso:provenance "SRC_ONSO_R4" .
+onso:EVT_TRACK_SUZUKI onso:triggered onso:FAC_HAVELI .
+onso:stmt_E222 a rdf:Statement ; rdf:subject onso:EVT_TRACK_SUZUKI ; rdf:predicate onso:triggered ; rdf:object onso:FAC_HAVELI ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2010-08" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:EVT_TRACK_SUZUKI onso:triggered onso:EVT_SURVEILLANCE_NET .
+onso:stmt_E301 a rdf:Statement ; rdf:subject onso:EVT_TRACK_SUZUKI ; rdf:predicate onso:triggered ; rdf:object onso:EVT_SURVEILLANCE_NET ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "GEOINT" ; onso:timeWindow "2010-09" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:ORG_CIA onso:constructed onso:FAC_CIA_SAFEHOUSE .
+onso:stmt_E302 a rdf:Statement ; rdf:subject onso:ORG_CIA ; rdf:predicate onso:constructed ; rdf:object onso:FAC_CIA_SAFEHOUSE ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2010-09 / 2011-05" ; onso:provenance "SRC_WAPO_BERGEN" .
+onso:FAC_CIA_SAFEHOUSE onso:located_in onso:LOC_ABBOTTABAD .
+onso:stmt_E303 a rdf:Statement ; rdf:subject onso:FAC_CIA_SAFEHOUSE ; rdf:predicate onso:located_in ; rdf:object onso:LOC_ABBOTTABAD ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2010-09 / 2011-05" ; onso:provenance "SRC_WAPO_BERGEN" .
+onso:EVT_SURVEILLANCE_NET onso:utilized onso:ART_RQ170 .
+onso:stmt_E304 a rdf:Statement ; rdf:subject onso:EVT_SURVEILLANCE_NET ; rdf:predicate onso:utilized ; rdf:object onso:ART_RQ170 ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "IMINT" ; onso:timeWindow "2010-09 / 2011-05" ; onso:provenance "SRC_WAPO_BERGEN" .
+onso:ORG_NGA onso:participated_in onso:EVT_SURVEILLANCE_NET .
+onso:stmt_E305 a rdf:Statement ; rdf:subject onso:ORG_NGA ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_SURVEILLANCE_NET ; onso:admiralty "B1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "GEOINT" ; onso:timeWindow "2010-09 / 2011-04" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:EVT_SURVEILLANCE_NET onso:triggered onso:ALI_PACER .
+onso:stmt_E306 a rdf:Statement ; rdf:subject onso:EVT_SURVEILLANCE_NET ; rdf:predicate onso:triggered ; rdf:object onso:ALI_PACER ; onso:admiralty "B1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "IMINT" ; onso:timeWindow "2010-10" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:ALI_PACER onso:located_in onso:FAC_HAVELI .
+onso:stmt_E307 a rdf:Statement ; rdf:subject onso:ALI_PACER ; rdf:predicate onso:located_in ; rdf:object onso:FAC_HAVELI ; onso:admiralty "B1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "IMINT" ; onso:timeWindow "2010 / 2011" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:PRO_ZERO_TRACE onso:triggered onso:EVT_TECH_DENIED .
+onso:stmt_E322 a rdf:Statement ; rdf:subject onso:PRO_ZERO_TRACE ; rdf:predicate onso:triggered ; rdf:object onso:EVT_TECH_DENIED ; onso:admiralty "C2" ; onso:confidence "0.92"^^xsd:decimal ; onso:intelDiscipline "GEOINT" ; onso:timeWindow "2010-11 / 2011-02" ; onso:provenance "SRC_WAPO_BERGEN" .
+onso:EVT_TECH_DENIED onso:triggered onso:EVT_VACCINE_RUSE .
+onso:stmt_E323 a rdf:Statement ; rdf:subject onso:EVT_TECH_DENIED ; rdf:predicate onso:triggered ; rdf:object onso:EVT_VACCINE_RUSE ; onso:admiralty "C1" ; onso:confidence "0.95"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2011-03" ; onso:provenance "SRC_WAPO_BERGEN" .
+onso:ORG_CIA onso:participated_in onso:EVT_VACCINE_RUSE .
+onso:stmt_E308 a rdf:Statement ; rdf:subject onso:ORG_CIA ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_VACCINE_RUSE ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2011-03 / 2011-04" ; onso:provenance "SRC_WAPO_BERGEN" .
+onso:PER_AFRIDI onso:participated_in onso:EVT_VACCINE_RUSE .
+onso:stmt_E309 a rdf:Statement ; rdf:subject onso:PER_AFRIDI ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_VACCINE_RUSE ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2011-03 / 2011-04" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_AFRIDI_NURSE onso:participated_in onso:EVT_VACCINE_RUSE .
+onso:stmt_E324 a rdf:Statement ; rdf:subject onso:PER_AFRIDI_NURSE ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_VACCINE_RUSE ; onso:admiralty "C2" ; onso:confidence "0.9"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2011-03 / 2011-04" ; onso:provenance "SRC_WAPO_BERGEN" .
+onso:EVT_VACCINE_RUSE onso:occurred_at onso:FAC_HAVELI .
+onso:stmt_E310 a rdf:Statement ; rdf:subject onso:EVT_VACCINE_RUSE ; rdf:predicate onso:occurred_at ; rdf:object onso:FAC_HAVELI ; onso:admiralty "C1" ; onso:confidence "0.95"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2011-03 / 2011-04" ; onso:provenance "SRC_WAPO_BERGEN" .
+onso:EVT_SURVEILLANCE_NET onso:supports onso:CLM_PACER_IS_OBL .
+onso:stmt_E311 a rdf:Statement ; rdf:subject onso:EVT_SURVEILLANCE_NET ; rdf:predicate onso:supports ; rdf:object onso:CLM_PACER_IS_OBL ; onso:admiralty "C3" ; onso:confidence "0.7"^^xsd:decimal ; onso:intelDiscipline "GEOINT" ; onso:timeWindow "2011-04" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:ALI_PACER onso:supports onso:CLM_PACER_IS_OBL .
+onso:stmt_E312 a rdf:Statement ; rdf:subject onso:ALI_PACER ; rdf:predicate onso:supports ; rdf:object onso:CLM_PACER_IS_OBL ; onso:admiralty "B3" ; onso:confidence "0.65"^^xsd:decimal ; onso:intelDiscipline "IMINT" ; onso:timeWindow "2011-04" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:CLM_RED_TEAM onso:contradicts onso:CLM_PACER_IS_OBL .
+onso:stmt_E313 a rdf:Statement ; rdf:subject onso:CLM_RED_TEAM ; rdf:predicate onso:contradicts ; rdf:object onso:CLM_PACER_IS_OBL ; onso:admiralty "C4" ; onso:confidence "0.4"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-04" ; onso:provenance "SRC_GATES_PANETTA" .
+onso:PER_MORELL onso:supports onso:CLM_PACER_IS_OBL .
+onso:stmt_E325 a rdf:Statement ; rdf:subject onso:PER_MORELL ; rdf:predicate onso:supports ; rdf:object onso:CLM_PACER_IS_OBL ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-04-28" ; onso:provenance "SRC_MORELL_2015" .
+onso:EVT_VACCINE_RUSE onso:triggered onso:EVT_NSC_DECISION .
+onso:stmt_E314 a rdf:Statement ; rdf:subject onso:EVT_VACCINE_RUSE ; rdf:predicate onso:triggered ; rdf:object onso:EVT_NSC_DECISION ; onso:admiralty "C1" ; onso:confidence "0.95"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-04" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:CLM_PACER_IS_OBL onso:triggered onso:EVT_NSC_DECISION .
+onso:stmt_E315 a rdf:Statement ; rdf:subject onso:CLM_PACER_IS_OBL ; rdf:predicate onso:triggered ; rdf:object onso:EVT_NSC_DECISION ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-04-28" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:PER_OBAMA onso:blocked onso:PRO_OPT_B2_REJECTED .
+onso:stmt_E326 a rdf:Statement ; rdf:subject onso:PER_OBAMA ; rdf:predicate onso:blocked ; rdf:object onso:PRO_OPT_B2_REJECTED ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-03 / 2011-04" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:PER_CARTWRIGHT onso:supports onso:PRO_OPT_DRONE_REJECTED .
+onso:stmt_E327 a rdf:Statement ; rdf:subject onso:PER_CARTWRIGHT ; rdf:predicate onso:supports ; rdf:object onso:PRO_OPT_DRONE_REJECTED ; onso:admiralty "C1" ; onso:confidence "0.95"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-03 / 2011-04" ; onso:provenance "SRC_GATES_PANETTA" .
+onso:EVT_NSC_DECISION onso:blocked onso:PRO_OPT_DRONE_REJECTED .
+onso:stmt_E328 a rdf:Statement ; rdf:subject onso:EVT_NSC_DECISION ; rdf:predicate onso:blocked ; rdf:object onso:PRO_OPT_DRONE_REJECTED ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-04" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:PER_PANETTA onso:participated_in onso:EVT_NSC_DECISION .
+onso:stmt_E316 a rdf:Statement ; rdf:subject onso:PER_PANETTA ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_NSC_DECISION ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-04-28" ; onso:provenance "SRC_GATES_PANETTA" .
+onso:PER_CLINTON onso:participated_in onso:EVT_NSC_DECISION .
+onso:stmt_E317 a rdf:Statement ; rdf:subject onso:PER_CLINTON ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_NSC_DECISION ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-04-28" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:PER_BIDEN onso:participated_in onso:EVT_NSC_DECISION .
+onso:stmt_E318 a rdf:Statement ; rdf:subject onso:PER_BIDEN ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_NSC_DECISION ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-04-28" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:PER_GATES onso:participated_in onso:EVT_NSC_DECISION .
+onso:stmt_E319 a rdf:Statement ; rdf:subject onso:PER_GATES ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_NSC_DECISION ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-04-28" ; onso:provenance "SRC_GATES_PANETTA" .
+onso:PER_MULLEN onso:participated_in onso:EVT_NSC_DECISION .
+onso:stmt_E329 a rdf:Statement ; rdf:subject onso:PER_MULLEN ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_NSC_DECISION ; onso:admiralty "C1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-04-28" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:PER_DONILON onso:participated_in onso:EVT_NSC_DECISION .
+onso:stmt_E330 a rdf:Statement ; rdf:subject onso:PER_DONILON ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_NSC_DECISION ; onso:admiralty "C1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-04-28" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:PER_BRENNAN onso:participated_in onso:EVT_NSC_DECISION .
+onso:stmt_E331 a rdf:Statement ; rdf:subject onso:PER_BRENNAN ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_NSC_DECISION ; onso:admiralty "C1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-04-28" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:PER_MCRAVEN onso:supports onso:EVT_NSC_DECISION .
+onso:stmt_E320 a rdf:Statement ; rdf:subject onso:PER_MCRAVEN ; rdf:predicate onso:supports ; rdf:object onso:EVT_NSC_DECISION ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-04" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:PER_OBAMA onso:participated_in onso:EVT_NSC_DECISION .
+onso:stmt_E321 a rdf:Statement ; rdf:subject onso:PER_OBAMA ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_NSC_DECISION ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-04-29" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:PER_MCRAVEN onso:participated_in onso:EVT_REHEARSAL_1TO1 .
+onso:stmt_E401 a rdf:Statement ; rdf:subject onso:PER_MCRAVEN ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_REHEARSAL_1TO1 ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-04" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:ORG_DEVGRU_RED onso:participated_in onso:EVT_REHEARSAL_1TO1 .
+onso:stmt_E402 a rdf:Statement ; rdf:subject onso:ORG_DEVGRU_RED ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_REHEARSAL_1TO1 ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-04" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:ORG_SOAR_160 onso:participated_in onso:EVT_REHEARSAL_1TO1 .
+onso:stmt_E403 a rdf:Statement ; rdf:subject onso:ORG_SOAR_160 ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_REHEARSAL_1TO1 ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-04" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:PER_CAIRO onso:affiliated_with onso:ORG_DEVGRU_RED .
+onso:stmt_E404 a rdf:Statement ; rdf:subject onso:PER_CAIRO ; rdf:predicate onso:affiliated_with ; rdf:object onso:ORG_DEVGRU_RED ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-04 / 2011-05" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:ORG_DEVGRU_RED onso:utilized onso:ART_HK416 .
+onso:stmt_E418 a rdf:Statement ; rdf:subject onso:ORG_DEVGRU_RED ; rdf:predicate onso:utilized ; rdf:object onso:ART_HK416 ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02" ; onso:provenance "SRC_OSPREY_NEPTUNE" .
+onso:ORG_DEVGRU_RED onso:utilized onso:ART_GPNVG18 .
+onso:stmt_E419 a rdf:Statement ; rdf:subject onso:ORG_DEVGRU_RED ; rdf:predicate onso:utilized ; rdf:object onso:ART_GPNVG18 ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02" ; onso:provenance "SRC_OSPREY_NEPTUNE" .
+onso:PRO_NEW_MOON_WINDOW onso:supports onso:ART_GPNVG18 .
+onso:stmt_E420 a rdf:Statement ; rdf:subject onso:PRO_NEW_MOON_WINDOW ; rdf:predicate onso:supports ; rdf:object onso:ART_GPNVG18 ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-01" ; onso:provenance "SRC_OSPREY_NEPTUNE" .
+onso:ORG_NGA onso:constructed onso:FAC_HARVEY_POINT .
+onso:stmt_E405 a rdf:Statement ; rdf:subject onso:ORG_NGA ; rdf:predicate onso:constructed ; rdf:object onso:FAC_HARVEY_POINT ; onso:admiralty "B1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "GEOINT" ; onso:timeWindow "2011-04" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:EVT_REHEARSAL_1TO1 onso:occurred_at onso:FAC_HARVEY_POINT .
+onso:stmt_E406 a rdf:Statement ; rdf:subject onso:EVT_REHEARSAL_1TO1 ; rdf:predicate onso:occurred_at ; rdf:object onso:FAC_HARVEY_POINT ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-04-10" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:EVT_REHEARSAL_1TO1 onso:occurred_at onso:FAC_NEVADA_SITE .
+onso:stmt_E407 a rdf:Statement ; rdf:subject onso:EVT_REHEARSAL_1TO1 ; rdf:predicate onso:occurred_at ; rdf:object onso:FAC_NEVADA_SITE ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-04-18" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:EVT_REHEARSAL_1TO1 onso:utilized onso:ART_STEALTH_BH .
+onso:stmt_E408 a rdf:Statement ; rdf:subject onso:EVT_REHEARSAL_1TO1 ; rdf:predicate onso:utilized ; rdf:object onso:ART_STEALTH_BH ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-04" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:ART_5BLADE_TAIL onso:located_in onso:ART_STEALTH_BH .
+onso:stmt_E421 a rdf:Statement ; rdf:subject onso:ART_5BLADE_TAIL ; rdf:predicate onso:located_in ; rdf:object onso:ART_STEALTH_BH ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-01" ; onso:provenance "SRC_OSPREY_NEPTUNE" .
+onso:ORG_SOAR_160 onso:utilized onso:ART_STEALTH_BH .
+onso:stmt_E409 a rdf:Statement ; rdf:subject onso:ORG_SOAR_160 ; rdf:predicate onso:utilized ; rdf:object onso:ART_STEALTH_BH ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-01" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:ORG_SOAR_160 onso:utilized onso:ART_MH47_QRF .
+onso:stmt_E410 a rdf:Statement ; rdf:subject onso:ORG_SOAR_160 ; rdf:predicate onso:utilized ; rdf:object onso:ART_MH47_QRF ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-01" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:ART_MH47_QRF onso:located_in onso:FAC_FARP_PAK .
+onso:stmt_E422 a rdf:Statement ; rdf:subject onso:ART_MH47_QRF ; rdf:predicate onso:located_in ; rdf:object onso:FAC_FARP_PAK ; onso:admiralty "C1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-01 / 05-02" ; onso:provenance "SRC_OSPREY_NEPTUNE" .
+onso:EVT_DEPLOY_C17 onso:occurred_at onso:FAC_JALALABAD .
+onso:stmt_E423 a rdf:Statement ; rdf:subject onso:EVT_DEPLOY_C17 ; rdf:predicate onso:occurred_at ; rdf:object onso:FAC_JALALABAD ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-04-26 / 04-27" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:ORG_DEVGRU_RED onso:located_in onso:FAC_JALALABAD .
+onso:stmt_E413 a rdf:Statement ; rdf:subject onso:ORG_DEVGRU_RED ; rdf:predicate onso:located_in ; rdf:object onso:FAC_JALALABAD ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-04-27 / 05-01" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:EVT_NSC_DECISION onso:triggered onso:PRO_ROE_FIGHT_OUT .
+onso:stmt_E411 a rdf:Statement ; rdf:subject onso:EVT_NSC_DECISION ; rdf:predicate onso:triggered ; rdf:object onso:PRO_ROE_FIGHT_OUT ; onso:admiralty "C1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-04-29" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:PRO_ROE_FIGHT_OUT onso:utilized onso:ART_MH47_QRF .
+onso:stmt_E412 a rdf:Statement ; rdf:subject onso:PRO_ROE_FIGHT_OUT ; rdf:predicate onso:utilized ; rdf:object onso:ART_MH47_QRF ; onso:admiralty "C1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-04-29 / 05-01" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:EVT_NSC_DECISION onso:triggered onso:EVT_WEATHER_DELAY .
+onso:stmt_E424 a rdf:Statement ; rdf:subject onso:EVT_NSC_DECISION ; rdf:predicate onso:triggered ; rdf:object onso:EVT_WEATHER_DELAY ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-04-30" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:EVT_WEATHER_DELAY onso:triggered onso:PRO_NEW_MOON_WINDOW .
+onso:stmt_E414 a rdf:Statement ; rdf:subject onso:EVT_WEATHER_DELAY ; rdf:predicate onso:triggered ; rdf:object onso:PRO_NEW_MOON_WINDOW ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-01" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:ORG_SOAR_160 onso:enforces onso:PRO_TERRAIN_MASKING .
+onso:stmt_E425 a rdf:Statement ; rdf:subject onso:ORG_SOAR_160 ; rdf:predicate onso:enforces ; rdf:object onso:PRO_TERRAIN_MASKING ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-01 / 05-02" ; onso:provenance "SRC_OSPREY_NEPTUNE" .
+onso:PRO_TERRAIN_MASKING onso:exploits onso:VUL_PAK_RADAR_GAP .
+onso:stmt_E426 a rdf:Statement ; rdf:subject onso:PRO_TERRAIN_MASKING ; rdf:predicate onso:exploits ; rdf:object onso:VUL_PAK_RADAR_GAP ; onso:admiralty "C1" ; onso:confidence "0.97"^^xsd:decimal ; onso:intelDiscipline "GEOINT" ; onso:timeWindow "2011-05-01 / 05-02" ; onso:provenance "SRC_OSPREY_NEPTUNE" .
+onso:FAC_NEVADA_SITE onso:creates_flaw onso:VUL_VRS_MISMATCH .
+onso:stmt_E415 a rdf:Statement ; rdf:subject onso:FAC_NEVADA_SITE ; rdf:predicate onso:creates_flaw ; rdf:object onso:VUL_VRS_MISMATCH ; onso:admiralty "F2" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "INFERENCE" ; onso:timeWindow "2011-04-18" ; onso:provenance "SRC_ONSO_R3" .
+onso:ART_STEALTH_BH onso:embodies onso:VUL_VRS_MISMATCH .
+onso:stmt_E416 a rdf:Statement ; rdf:subject onso:ART_STEALTH_BH ; rdf:predicate onso:embodies ; rdf:object onso:VUL_VRS_MISMATCH ; onso:admiralty "F2" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "INFERENCE" ; onso:timeWindow "2011-05-01" ; onso:provenance "SRC_ONSO_R3" .
+onso:FAC_HAVELI onso:creates_flaw onso:VUL_VRS_MISMATCH .
+onso:stmt_E417 a rdf:Statement ; rdf:subject onso:FAC_HAVELI ; rdf:predicate onso:creates_flaw ; rdf:object onso:VUL_VRS_MISMATCH ; onso:admiralty "F2" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "INFERENCE" ; onso:timeWindow "2011-05-02" ; onso:provenance "SRC_ONSO_R3" .
+onso:SPC_COURTYARD onso:located_in onso:FAC_HAVELI .
+onso:stmt_E501 a rdf:Statement ; rdf:subject onso:SPC_COURTYARD ; rdf:predicate onso:located_in ; rdf:object onso:FAC_HAVELI ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "GEOINT" ; onso:timeWindow "2011-05-02" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:SPC_GUESTHOUSE onso:located_in onso:FAC_HAVELI .
+onso:stmt_E502 a rdf:Statement ; rdf:subject onso:SPC_GUESTHOUSE ; rdf:predicate onso:located_in ; rdf:object onso:FAC_HAVELI ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "GEOINT" ; onso:timeWindow "2011-05-02" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:SPC_MAIN_F1 onso:located_in onso:FAC_HAVELI .
+onso:stmt_E503 a rdf:Statement ; rdf:subject onso:SPC_MAIN_F1 ; rdf:predicate onso:located_in ; rdf:object onso:FAC_HAVELI ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "GEOINT" ; onso:timeWindow "2011-05-02" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:SPC_MAIN_STAIRS onso:located_in onso:FAC_HAVELI .
+onso:stmt_E504 a rdf:Statement ; rdf:subject onso:SPC_MAIN_STAIRS ; rdf:predicate onso:located_in ; rdf:object onso:FAC_HAVELI ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "GEOINT" ; onso:timeWindow "2011-05-02" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:SPC_MAIN_F3_BEDROOM onso:located_in onso:FAC_HAVELI .
+onso:stmt_E505 a rdf:Statement ; rdf:subject onso:SPC_MAIN_F3_BEDROOM ; rdf:predicate onso:located_in ; rdf:object onso:FAC_HAVELI ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "GEOINT" ; onso:timeWindow "2011-05-02" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:PRO_NEW_MOON_WINDOW onso:triggered onso:EVT_CHALK1_CRASH .
+onso:stmt_E506 a rdf:Statement ; rdf:subject onso:PRO_NEW_MOON_WINDOW ; rdf:predicate onso:triggered ; rdf:object onso:EVT_CHALK1_CRASH ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-01 / 05-02" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:VUL_VRS_MISMATCH onso:triggered onso:EVT_CHALK1_CRASH .
+onso:stmt_E507 a rdf:Statement ; rdf:subject onso:VUL_VRS_MISMATCH ; rdf:predicate onso:triggered ; rdf:object onso:EVT_CHALK1_CRASH ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:30" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:EVT_CHALK1_CRASH onso:occurred_at onso:SPC_COURTYARD .
+onso:stmt_E508 a rdf:Statement ; rdf:subject onso:EVT_CHALK1_CRASH ; rdf:predicate onso:occurred_at ; rdf:object onso:SPC_COURTYARD ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:30" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:EVT_CHALK1_CRASH onso:triggered onso:EVT_LOWER_CLEAR .
+onso:stmt_E509 a rdf:Statement ; rdf:subject onso:EVT_CHALK1_CRASH ; rdf:predicate onso:triggered ; rdf:object onso:EVT_LOWER_CLEAR ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:33" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:EVT_CHALK1_CRASH onso:triggered onso:EVT_SITROOM_WATCH .
+onso:stmt_E528 a rdf:Statement ; rdf:subject onso:EVT_CHALK1_CRASH ; rdf:predicate onso:triggered ; rdf:object onso:EVT_SITROOM_WATCH ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "IMINT" ; onso:timeWindow "2011-05-02 00:30–00:53" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:PER_OBAMA onso:participated_in onso:EVT_SITROOM_WATCH .
+onso:stmt_E529 a rdf:Statement ; rdf:subject onso:PER_OBAMA ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_SITROOM_WATCH ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "IMINT" ; onso:timeWindow "2011-05-01 15:30–16:08 EDT" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:ORG_DEVGRU_RED onso:participated_in onso:EVT_LOWER_CLEAR .
+onso:stmt_E510 a rdf:Statement ; rdf:subject onso:ORG_DEVGRU_RED ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_LOWER_CLEAR ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:33–00:38" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:PER_IBRAHIM onso:located_in onso:SPC_GUESTHOUSE .
+onso:stmt_E511 a rdf:Statement ; rdf:subject onso:PER_IBRAHIM ; rdf:predicate onso:located_in ; rdf:object onso:SPC_GUESTHOUSE ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:34" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_ABRAR onso:kin_of onso:PER_IBRAHIM .
+onso:stmt_E512 a rdf:Statement ; rdf:subject onso:PER_ABRAR ; rdf:predicate onso:kin_of ; rdf:object onso:PER_IBRAHIM ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2005 / 2011" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_ABRAR onso:located_in onso:SPC_MAIN_F1 .
+onso:stmt_E513 a rdf:Statement ; rdf:subject onso:PER_ABRAR ; rdf:predicate onso:located_in ; rdf:object onso:SPC_MAIN_F1 ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:36" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_BUSHRA onso:located_in onso:SPC_MAIN_F1 .
+onso:stmt_E514 a rdf:Statement ; rdf:subject onso:PER_BUSHRA ; rdf:predicate onso:located_in ; rdf:object onso:SPC_MAIN_F1 ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:36" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_KHALID onso:kin_of onso:PER_OBL .
+onso:stmt_E515 a rdf:Statement ; rdf:subject onso:PER_KHALID ; rdf:predicate onso:kin_of ; rdf:object onso:PER_OBL ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "1988 / 2011-05-02" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_KHALID onso:located_in onso:SPC_MAIN_STAIRS .
+onso:stmt_E516 a rdf:Statement ; rdf:subject onso:PER_KHALID ; rdf:predicate onso:located_in ; rdf:object onso:SPC_MAIN_STAIRS ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:39" ; onso:provenance "SRC_SEAL_MEMOIRS" .
+onso:EVT_LOWER_CLEAR onso:triggered onso:EVT_F3_KILL .
+onso:stmt_E517 a rdf:Statement ; rdf:subject onso:EVT_LOWER_CLEAR ; rdf:predicate onso:triggered ; rdf:object onso:EVT_F3_KILL ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:39" ; onso:provenance "SRC_SEAL_MEMOIRS" .
+onso:EVT_F3_KILL onso:occurred_at onso:SPC_MAIN_F3_BEDROOM .
+onso:stmt_E518 a rdf:Statement ; rdf:subject onso:EVT_F3_KILL ; rdf:predicate onso:occurred_at ; rdf:object onso:SPC_MAIN_F3_BEDROOM ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:39" ; onso:provenance "SRC_SEAL_MEMOIRS" .
+onso:PER_OBL onso:participated_in onso:EVT_F3_KILL .
+onso:stmt_E519 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_F3_KILL ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:39" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:PER_AMAL onso:participated_in onso:EVT_F3_KILL .
+onso:stmt_E520 a rdf:Statement ; rdf:subject onso:PER_AMAL ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_F3_KILL ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "HUMINT" ; onso:timeWindow "2011-05-02 00:39" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_OBL onso:uses_alias onso:ALI_GERONIMO .
+onso:stmt_E521 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:uses_alias ; rdf:object onso:ALI_GERONIMO ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:53" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:ART_BEDROOM_WEAPONS onso:located_in onso:SPC_MAIN_F3_BEDROOM .
+onso:stmt_E530 a rdf:Statement ; rdf:subject onso:ART_BEDROOM_WEAPONS ; rdf:predicate onso:located_in ; rdf:object onso:SPC_MAIN_F3_BEDROOM ; onso:admiralty "A1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:39" ; onso:provenance "SRC_OSINT_TWITTER" .
+onso:ART_BEDROOM_WEAPONS onso:supports onso:CLM_UNARMED_CORRECTION .
+onso:stmt_E531 a rdf:Statement ; rdf:subject onso:ART_BEDROOM_WEAPONS ; rdf:predicate onso:supports ; rdf:object onso:CLM_UNARMED_CORRECTION ; onso:admiralty "A1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-05-03" ; onso:provenance "SRC_OSINT_TWITTER" .
+onso:PER_OBL onso:utilized onso:ART_500_EUROS .
+onso:stmt_E532 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:utilized ; rdf:object onso:ART_500_EUROS ; onso:admiralty "A1" ; onso:confidence "0.97"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2011-05-02" ; onso:provenance "SRC_OSINT_TWITTER" .
+onso:EVT_F3_KILL onso:triggered onso:CLM_SHOOTER_DISPUTE .
+onso:stmt_E522 a rdf:Statement ; rdf:subject onso:EVT_F3_KILL ; rdf:predicate onso:triggered ; rdf:object onso:CLM_SHOOTER_DISPUTE ; onso:admiralty "C4" ; onso:confidence "0.5"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2012 / 2014" ; onso:provenance "SRC_SEAL_MEMOIRS" .
+onso:PER_ONEILL onso:supports onso:CLM_SHOOTER_DISPUTE .
+onso:stmt_E533 a rdf:Statement ; rdf:subject onso:PER_ONEILL ; rdf:predicate onso:supports ; rdf:object onso:CLM_SHOOTER_DISPUTE ; onso:admiralty "C4" ; onso:confidence "0.5"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2014" ; onso:provenance "SRC_SEAL_MEMOIRS" .
+onso:PER_BISSONNETTE onso:contradicts onso:CLM_SHOOTER_DISPUTE .
+onso:stmt_E534 a rdf:Statement ; rdf:subject onso:PER_BISSONNETTE ; rdf:predicate onso:contradicts ; rdf:object onso:CLM_SHOOTER_DISPUTE ; onso:admiralty "C4" ; onso:confidence "0.5"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2012" ; onso:provenance "SRC_SEAL_MEMOIRS" .
+onso:EVT_F3_KILL onso:triggered onso:EVT_SSE_LOOT .
+onso:stmt_E523 a rdf:Statement ; rdf:subject onso:EVT_F3_KILL ; rdf:predicate onso:triggered ; rdf:object onso:EVT_SSE_LOOT ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2011-05-02 00:40" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:EVT_SSE_LOOT onso:utilized onso:ART_SEIZED_DRIVES .
+onso:stmt_E524 a rdf:Statement ; rdf:subject onso:EVT_SSE_LOOT ; rdf:predicate onso:utilized ; rdf:object onso:ART_SEIZED_DRIVES ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2011-05-02 00:40–00:58" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:PER_SOHAIB_ATHAR onso:participated_in onso:EVT_TWITTER_LIVE .
+onso:stmt_E535 a rdf:Statement ; rdf:subject onso:PER_SOHAIB_ATHAR ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_TWITTER_LIVE ; onso:admiralty "A1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-05-02 ~01:00" ; onso:provenance "SRC_OSINT_TWITTER" .
+onso:EVT_SCUTTLE_EXFIL onso:triggered onso:EVT_TWITTER_LIVE .
+onso:stmt_E536 a rdf:Statement ; rdf:subject onso:EVT_SCUTTLE_EXFIL ; rdf:predicate onso:triggered ; rdf:object onso:EVT_TWITTER_LIVE ; onso:admiralty "A1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-05-02 01:06" ; onso:provenance "SRC_OSINT_TWITTER" .
+onso:EVT_SSE_LOOT onso:triggered onso:EVT_SCUTTLE_EXFIL .
+onso:stmt_E525 a rdf:Statement ; rdf:subject onso:EVT_SSE_LOOT ; rdf:predicate onso:triggered ; rdf:object onso:EVT_SCUTTLE_EXFIL ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:58" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:EVT_SCUTTLE_EXFIL onso:utilized onso:ART_MH47_QRF .
+onso:stmt_E526 a rdf:Statement ; rdf:subject onso:EVT_SCUTTLE_EXFIL ; rdf:predicate onso:utilized ; rdf:object onso:ART_MH47_QRF ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 01:05" ; onso:provenance "SRC_SOF_HISTORY" .
+onso:EVT_SCUTTLE_EXFIL onso:triggered onso:ART_STEALTH_TAIL .
+onso:stmt_E527 a rdf:Statement ; rdf:subject onso:EVT_SCUTTLE_EXFIL ; rdf:predicate onso:triggered ; rdf:object onso:ART_STEALTH_TAIL ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 01:06" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:EVT_SCUTTLE_EXFIL onso:triggered onso:EVT_PAF_F16_SCRAMBLE .
+onso:stmt_E537 a rdf:Statement ; rdf:subject onso:EVT_SCUTTLE_EXFIL ; rdf:predicate onso:triggered ; rdf:object onso:EVT_PAF_F16_SCRAMBLE ; onso:admiralty "C1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 01:10+" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:EVT_SCUTTLE_EXFIL onso:triggered onso:EVT_BIOMETRIC_ID .
+onso:stmt_E601 a rdf:Statement ; rdf:subject onso:EVT_SCUTTLE_EXFIL ; rdf:predicate onso:triggered ; rdf:object onso:EVT_BIOMETRIC_ID ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 02:53" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:EVT_BIOMETRIC_ID onso:occurred_at onso:FAC_BAGRAM .
+onso:stmt_E602 a rdf:Statement ; rdf:subject onso:EVT_BIOMETRIC_ID ; rdf:predicate onso:occurred_at ; rdf:object onso:FAC_BAGRAM ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:EVT_BIOMETRIC_ID onso:triggered onso:ART_DNA_MATCH .
+onso:stmt_E603 a rdf:Statement ; rdf:subject onso:EVT_BIOMETRIC_ID ; rdf:predicate onso:triggered ; rdf:object onso:ART_DNA_MATCH ; onso:admiralty "A1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2011-05-02" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:ART_DNA_MATCH onso:supports onso:CLM_PACER_IS_OBL .
+onso:stmt_E604 a rdf:Statement ; rdf:subject onso:ART_DNA_MATCH ; rdf:predicate onso:supports ; rdf:object onso:CLM_PACER_IS_OBL ; onso:admiralty "A1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2011-05-02" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:ALI_PACER onso:resolved_to onso:PER_OBL .
+onso:stmt_E605 a rdf:Statement ; rdf:subject onso:ALI_PACER ; rdf:predicate onso:resolved_to ; rdf:object onso:PER_OBL ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2011-05-02" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:EVT_BIOMETRIC_ID onso:triggered onso:EVT_OBAMA_SPEECH .
+onso:stmt_E606 a rdf:Statement ; rdf:subject onso:EVT_BIOMETRIC_ID ; rdf:predicate onso:triggered ; rdf:object onso:EVT_OBAMA_SPEECH ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-05-01 23:35 EDT" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:PER_OBAMA onso:participated_in onso:EVT_OBAMA_SPEECH .
+onso:stmt_E607 a rdf:Statement ; rdf:subject onso:PER_OBAMA ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_OBAMA_SPEECH ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-05-01 23:35 EDT" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:PER_OBAMA onso:participated_in onso:EVT_NO_PHOTO_DECISION .
+onso:stmt_E619 a rdf:Statement ; rdf:subject onso:PER_OBAMA ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_NO_PHOTO_DECISION ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-05-04" ; onso:provenance "SRC_OBAMA_MEMOIR" .
+onso:EVT_BIOMETRIC_ID onso:triggered onso:EVT_SEA_BURIAL .
+onso:stmt_E608 a rdf:Statement ; rdf:subject onso:EVT_BIOMETRIC_ID ; rdf:predicate onso:triggered ; rdf:object onso:EVT_SEA_BURIAL ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:EVT_SEA_BURIAL onso:utilized onso:ART_CARL_VINSON .
+onso:stmt_E609 a rdf:Statement ; rdf:subject onso:EVT_SEA_BURIAL ; rdf:predicate onso:utilized ; rdf:object onso:ART_CARL_VINSON ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 01:10–02:00 EDT" ; onso:provenance "SRC_CIA_DECLASS" .
+onso:ART_SEIZED_DRIVES onso:triggered onso:EVT_ATIYAH_DRONE_KILL .
+onso:stmt_E620 a rdf:Statement ; rdf:subject onso:ART_SEIZED_DRIVES ; rdf:predicate onso:triggered ; rdf:object onso:EVT_ATIYAH_DRONE_KILL ; onso:admiralty "B1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2011-05 / 2011-08-22" ; onso:provenance "SRC_CTC_LAHOUD_2012" .
+onso:PER_ATIYAH onso:participated_in onso:EVT_ATIYAH_DRONE_KILL .
+onso:stmt_E621 a rdf:Statement ; rdf:subject onso:PER_ATIYAH ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_ATIYAH_DRONE_KILL ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-08-22" ; onso:provenance "SRC_CTC_LAHOUD_2012" .
+onso:ART_SEIZED_DRIVES onso:triggered onso:EVT_FILES_DECLASS .
+onso:stmt_E610 a rdf:Statement ; rdf:subject onso:ART_SEIZED_DRIVES ; rdf:predicate onso:triggered ; rdf:object onso:EVT_FILES_DECLASS ; onso:admiralty "A1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2017-11-01" ; onso:provenance "SRC_CIA_2017_FILES" .
+onso:EVT_FILES_DECLASS onso:utilized onso:ART_OBL_JOURNAL .
+onso:stmt_E611 a rdf:Statement ; rdf:subject onso:EVT_FILES_DECLASS ; rdf:predicate onso:utilized ; rdf:object onso:ART_OBL_JOURNAL ; onso:admiralty "A1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2017-11-01" ; onso:provenance "SRC_CIA_2017_FILES" .
+onso:ART_OBL_JOURNAL onso:supports onso:CLM_LATE_OBL_PROFILE .
+onso:stmt_E612 a rdf:Statement ; rdf:subject onso:ART_OBL_JOURNAL ; rdf:predicate onso:supports ; rdf:object onso:CLM_LATE_OBL_PROFILE ; onso:admiralty "A1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2017-11" ; onso:provenance "SRC_CIA_2017_FILES" .
+onso:ART_OBL_JOURNAL onso:supports onso:CLM_FAR_VS_NEAR .
+onso:stmt_E622 a rdf:Statement ; rdf:subject onso:ART_OBL_JOURNAL ; rdf:predicate onso:supports ; rdf:object onso:CLM_FAR_VS_NEAR ; onso:admiralty "B1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2012 / 2017" ; onso:provenance "SRC_CTC_LAHOUD_2012" .
+onso:ORG_AQAP onso:supports onso:CLM_FAR_VS_NEAR .
+onso:stmt_E623 a rdf:Statement ; rdf:subject onso:ORG_AQAP ; rdf:predicate onso:supports ; rdf:object onso:CLM_FAR_VS_NEAR ; onso:admiralty "B1" ; onso:confidence "0.96"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2009 / 2011" ; onso:provenance "SRC_CTC_LAHOUD_2012" .
+onso:ART_STEALTH_TAIL onso:triggered onso:ORG_PAK_ISI .
+onso:stmt_E613 a rdf:Statement ; rdf:subject onso:ART_STEALTH_TAIL ; rdf:predicate onso:triggered ; rdf:object onso:ORG_PAK_ISI ; onso:admiralty "C1" ; onso:confidence "0.95"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-05" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:ORG_PAK_ISI onso:triggered onso:PER_AFRIDI .
+onso:stmt_E614 a rdf:Statement ; rdf:subject onso:ORG_PAK_ISI ; rdf:predicate onso:triggered ; rdf:object onso:PER_AFRIDI ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-05 / 2012" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:ORG_PAK_ISI onso:participated_in onso:EVT_DEMOLITION_2012 .
+onso:stmt_E624 a rdf:Statement ; rdf:subject onso:ORG_PAK_ISI ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_DEMOLITION_2012 ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2012-02" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:EVT_DEMOLITION_2012 onso:occurred_at onso:FAC_HAVELI .
+onso:stmt_E625 a rdf:Statement ; rdf:subject onso:EVT_DEMOLITION_2012 ; rdf:predicate onso:occurred_at ; rdf:object onso:FAC_HAVELI ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2012-02" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:EVT_IQBAL_COMMISSION onso:contradicts onso:ORG_PAK_ISI .
+onso:stmt_E626 a rdf:Statement ; rdf:subject onso:EVT_IQBAL_COMMISSION ; rdf:predicate onso:contradicts ; rdf:object onso:ORG_PAK_ISI ; onso:admiralty "C1" ; onso:confidence "0.99"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2013-07" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:PER_SEYMOUR_HERSH onso:supports onso:CLM_HERSH_CONSPIRACY .
+onso:stmt_E627 a rdf:Statement ; rdf:subject onso:PER_SEYMOUR_HERSH ; rdf:predicate onso:supports ; rdf:object onso:CLM_HERSH_CONSPIRACY ; onso:admiralty "E5" ; onso:confidence "0.2"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2015-05" ; onso:provenance "SRC_HERSH_2015" .
+onso:ORG_PAK_ISI onso:supports onso:CLM_HERSH_CONSPIRACY .
+onso:stmt_E615 a rdf:Statement ; rdf:subject onso:ORG_PAK_ISI ; rdf:predicate onso:supports ; rdf:object onso:CLM_HERSH_CONSPIRACY ; onso:admiralty "E5" ; onso:confidence "0.2"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2015" ; onso:provenance "SRC_HERSH_2015" .
+onso:ART_STEALTH_TAIL onso:contradicts onso:CLM_HERSH_CONSPIRACY .
+onso:stmt_E616 a rdf:Statement ; rdf:subject onso:ART_STEALTH_TAIL ; rdf:predicate onso:contradicts ; rdf:object onso:CLM_HERSH_CONSPIRACY ; onso:admiralty "C2" ; onso:confidence "0.94"^^xsd:decimal ; onso:intelDiscipline "INFERENCE" ; onso:timeWindow "2015" ; onso:provenance "SRC_WAPO_BERGEN" .
+onso:EVT_VACCINE_RUSE onso:contradicts onso:CLM_HERSH_CONSPIRACY .
+onso:stmt_E617 a rdf:Statement ; rdf:subject onso:EVT_VACCINE_RUSE ; rdf:predicate onso:contradicts ; rdf:object onso:CLM_HERSH_CONSPIRACY ; onso:admiralty "C2" ; onso:confidence "0.94"^^xsd:decimal ; onso:intelDiscipline "INFERENCE" ; onso:timeWindow "2015" ; onso:provenance "SRC_WAPO_BERGEN" .
+onso:ORG_PAK_ISI onso:contradicts onso:CLM_HERSH_CONSPIRACY .
+onso:stmt_E618 a rdf:Statement ; rdf:subject onso:ORG_PAK_ISI ; rdf:predicate onso:contradicts ; rdf:object onso:CLM_HERSH_CONSPIRACY ; onso:admiralty "C2" ; onso:confidence "0.94"^^xsd:decimal ; onso:intelDiscipline "INFERENCE" ; onso:timeWindow "2011 / 2015" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
+onso:ART_500_EUROS onso:contradicts onso:CLM_HERSH_CONSPIRACY .
+onso:stmt_E628 a rdf:Statement ; rdf:subject onso:ART_500_EUROS ; rdf:predicate onso:contradicts ; rdf:object onso:CLM_HERSH_CONSPIRACY ; onso:admiralty "A2" ; onso:confidence "0.92"^^xsd:decimal ; onso:intelDiscipline "INFERENCE" ; onso:timeWindow "2015" ; onso:provenance "SRC_OSINT_TWITTER" .

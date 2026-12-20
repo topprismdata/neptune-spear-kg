@@ -1,0 +1,157 @@
+{
+  "ontology": {
+    "id": "ONSO",
+    "name": "Operation Neptune Spear Intelligence Ontology",
+    "version": "4.1.0",
+    "description": "Academic & NATO/IC-grade intelligence ontology integrating F3EAD, Multi-INT, Admiralty System (A1-F6), Yager/DST, Turing-Good ACH, Dark Network SNA, and STIX 2.1 / RDF / Neo4j interoperability.",
+    "academic_foundations": [
+      "Dark Network SNA & Structural Holes (Wiil et al.; DOJ 1990-2015; NPS CORE Lab)",
+      "JSOC F3EAD Targeting Cycle (Find-Fix-Finish-Exploit-Analyze-Disseminate)",
+      "CIA Analysis of Competing Hypotheses (ACH, Richards Heuer)",
+      "West Point CTC Abbottabad Communication Analysis (Nelly Lahoud, 2012/2022)",
+      "STIX 2.1 / GTDOnto / Palantir Object-Link-Action & RDF-Star Provenance"
+    ]
+  },
+  "f3ead_stages": {
+    "Pre-F3EAD": { "label": "隐匿/前史 (Pre-F3EAD)", "color": "#64748b" },
+    "Find": { "label": "F1: 发现 (Find)", "color": "#f59e0b" },
+    "Fix": { "label": "F2: 锁定 (Fix)", "color": "#3b82f6" },
+    "Finish": { "label": "F3: 清除 (Finish)", "color": "#ef4444" },
+    "Exploit": { "label": "E: 现场开发 (Exploit/SSE)", "color": "#06b6d4" },
+    "Analyze": { "label": "A: 情报分析 (Analyze)", "color": "#8b5cf6" },
+    "Disseminate": { "label": "D: 扩散与余波 (Disseminate)", "color": "#10b981" }
+  },
+  "intel_disciplines": {
+    "HUMINT": "人力情报 (审讯/线人/证词)",
+    "SIGINT": "信号情报 (通信监听/基站定位)",
+    "GEOINT": "地理空间情报 (卫星测绘/阴影测高)",
+    "IMINT": "影像情报 (无人机航拍/视频)",
+    "DOMEX": "缴获文档与媒体开发 (硬盘/日记)",
+    "TACTICAL": "特种作战与军事行动记录",
+    "OSINT": "开源调查与政策档案",
+    "INFERENCE": "本体规则与图论自动推导"
+  },
+  "admiralty_system": {
+    "source_reliability": {
+      "A": "完全可靠 (物理铁证/DNA/实时一手时间戳)",
+      "B": "通常可靠 (官方解密档案/参议院报告/CTC一手文件)",
+      "C": "较为可靠 (官方调查证词/高官与队员回忆录/主流调查报道)",
+      "D": "通常不可靠 (高压黑狱审讯供词)",
+      "E": "不可靠 (孤证/被多方硬证据证伪的替代叙事)",
+      "F": "无法判断 (本体逻辑推导或未公开信源)"
+    },
+    "info_credibility": {
+      "1": "已由其他独立信源证实",
+      "2": "极可能真实",
+      "3": "可能真实",
+      "4": "存疑 / 多方冲突",
+      "5": "极不可能 / 已被证伪",
+      "6": "无法判断"
+    }
+  },
+  "classes": {
+    "Person": {
+      "topClass": "Agent",
+      "label": "人物 (Person)",
+      "color": "#ef4444",
+      "subtypes": ["Target", "Courier", "Family", "DecisionMaker", "Operator", "Informant", "Warlord"]
+    },
+    "Organization": {
+      "topClass": "Agent",
+      "label": "组织 (Organization)",
+      "color": "#f97316",
+      "subtypes": ["TerroristGroup", "IntelAgency", "MilitaryUnit", "GovBody", "Militia"]
+    },
+    "Alias": {
+      "topClass": "Agent",
+      "label": "化名/代号 (Alias)",
+      "color": "#f59e0b",
+      "subtypes": ["CoverName", "NomDeGuerre", "CodeName"]
+    },
+    "Location": {
+      "topClass": "Location",
+      "label": "空间位置 (Location)",
+      "color": "#3b82f6",
+      "subtypes": ["GeoRegion", "Facility", "MicroSpace"]
+    },
+    "Event": {
+      "topClass": "Event",
+      "label": "事件 (Event)",
+      "color": "#8b5cf6",
+      "subtypes": ["MovementEvent", "IntelEvent", "DecisionEvent", "TacticalEvent", "CommEvent", "PoliticalEvent"]
+    },
+    "Artifact": {
+      "topClass": "Artifact",
+      "label": "实物/载具 (Artifact)",
+      "color": "#06b6d4",
+      "subtypes": ["Vehicle", "DigitalMedia", "PhysicalEvidence", "Software"]
+    },
+    "Protocol": {
+      "topClass": "Protocol",
+      "label": "机制/TTP (Protocol)",
+      "color": "#10b981",
+      "subtypes": ["OpSecProtocol", "TacticalRule", "CommandFailure"]
+    },
+    "Claim": {
+      "topClass": "Claim",
+      "label": "断言/ACH假设 (Claim)",
+      "color": "#ec4899",
+      "subtypes": ["IntelAssessment", "Hypothesis", "AlternativeNarrative"]
+    },
+    "Vulnerability": {
+      "topClass": "Vulnerability",
+      "label": "脆弱点/物理因子 (Vulnerability)",
+      "color": "#eab308",
+      "subtypes": ["SystemFlaw", "PhysicalFactor", "StructuralHole"]
+    }
+  },
+  "predicates": {
+    "uses_alias": { "group": "Identity", "label": "使用化名" },
+    "resolved_to": { "group": "Identity", "label": "实体归并" },
+    "affiliated_with": { "group": "Identity", "label": "隶属/指挥" },
+    "kin_of": { "group": "Identity", "label": "亲属关系" },
+    "located_in": { "group": "Spatial", "label": "位于/包含" },
+    "near_to": { "group": "Spatial", "label": "毗邻" },
+    "resided_at": { "group": "Spatial", "label": "居住于" },
+    "constructed": { "group": "Spatial", "label": "购建/部署" },
+    "participated_in": { "group": "Event", "label": "参与事件" },
+    "occurred_at": { "group": "Event", "label": "发生于" },
+    "sub_event_of": { "group": "Event", "label": "子事件归属" },
+    "triggered": { "group": "Causal", "label": "触发/导致" },
+    "blocked": { "group": "Causal", "label": "否决/阻挠" },
+    "utilized": { "group": "Event", "label": "使用载体/工具" },
+    "enforces": { "group": "Mechanism", "label": "执行协议" },
+    "relayed_by": { "group": "Mechanism", "label": "中继传递" },
+    "creates_flaw": { "group": "Inference", "label": "衍生脆弱点" },
+    "embodies": { "group": "Inference", "label": "承载脆弱点" },
+    "exploits": { "group": "Inference", "label": "利用突破" },
+    "supports": { "group": "Epistemic", "label": "支持/印证 (ACH-C)" },
+    "contradicts": { "group": "Epistemic", "label": "反驳/证伪 (ACH-I)" }
+  },
+  "inference_rules": [
+    {
+      "id": "R1",
+      "name": "单点信使瓶颈推导 (Single-Courier Bottleneck)",
+      "condition": "Person(X) enforces Protocol(Zero-Electronic-Comm) AND X maintains external command",
+      "conclusion": "Protocol creates_flaw Vulnerability(Single-Courier Dependency) -> Courier becomes highest-priority pivot."
+    },
+    {
+      "id": "R2",
+      "name": "反向保护信号规则 (Protective Denial Signal)",
+      "condition": "HighValueDetainee(D) denies importance of Alias(A) WHILE independent sources confirm A's inner-circle role",
+      "conclusion": "Protective Denial elevates A to top tracking priority."
+    },
+    {
+      "id": "R3",
+      "name": "物理边界失配推导 (Aerodynamic Boundary Mismatch)",
+      "condition": "RehearsalFacility(Chain-link fence) != TargetFacility(5.5m solid concrete wall) AND Heavy Stealth Helicopter hovers in hot air",
+      "conclusion": "Induces Vortex Ring State (VRS) lift loss risk."
+    },
+    {
+      "id": "R4",
+      "name": "暗网结构洞桥梁规则 (SNA Structural Hole Bridge)",
+      "condition": "Node(N) has high Betweenness Centrality bridging isolated Target Cluster and External Network",
+      "conclusion": "Targeting N collapses isolation without needing direct SIGINT on Target."
+    }
+  ]
+}

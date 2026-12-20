@@ -1,0 +1,15 @@
+.env
+*.env
+__pycache__/
+*.pyc
+.DS_Store
+# Large data & generated artifacts (defense-in-depth for accidental `git init`)
+data/
+*.parquet
+*.joblib
+results/
+prediction/
+raw/
+*.log
+.venv/
+# NOTE: submissions/ and exports/ ARE tracked (small official deliverables)

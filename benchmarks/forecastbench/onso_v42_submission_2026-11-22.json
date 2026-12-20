@@ -1,0 +1,3008 @@
+{
+  "organization": "ONSO-v4.2-Intelligence-Engine",
+  "model": "ONSO-v4.2-NegBin-FreqMacro-Platt",
+  "forecast_due_date": "2026-11-22",
+  "question_set": "2026-11-22-llm.json",
+  "forecasts": [
+    {
+      "id": "7819",
+      "source": "metaculus",
+      "forecast": 0.1008,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "20169",
+      "source": "metaculus",
+      "forecast": 0.1395,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "46452",
+      "source": "metaculus",
+      "forecast": 0.1109,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "44364",
+      "source": "metaculus",
+      "forecast": 0.1395,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "44191",
+      "source": "metaculus",
+      "forecast": 0.1203,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "40767",
+      "source": "metaculus",
+      "forecast": 0.0668,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "43316",
+      "source": "metaculus",
+      "forecast": 0.1109,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "45421",
+      "source": "metaculus",
+      "forecast": 0.0668,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "1385",
+      "source": "metaculus",
+      "forecast": 0.0668,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "43980",
+      "source": "metaculus",
+      "forecast": 0.1203,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "15134",
+      "source": "metaculus",
+      "forecast": 0.1593,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "15492",
+      "source": "metaculus",
+      "forecast": 0.2392,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "41365",
+      "source": "metaculus",
+      "forecast": 0.19,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "40289",
+      "source": "metaculus",
+      "forecast": 0.1593,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "45414",
+      "source": "metaculus",
+      "forecast": 0.1593,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "46328",
+      "source": "metaculus",
+      "forecast": 0.2657,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "15489",
+      "source": "metaculus",
+      "forecast": 0.2768,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "46314",
+      "source": "metaculus",
+      "forecast": 0.2657,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "44176",
+      "source": "metaculus",
+      "forecast": 0.3689,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "40966",
+      "source": "metaculus",
+      "forecast": 0.2657,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "28395",
+      "source": "metaculus",
+      "forecast": 0.8844,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "40976",
+      "source": "metaculus",
+      "forecast": 0.8702,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "41130",
+      "source": "metaculus",
+      "forecast": 0.7782,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "36478",
+      "source": "metaculus",
+      "forecast": 0.8204,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "38950",
+      "source": "metaculus",
+      "forecast": 0.512,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "44883",
+      "source": "metaculus",
+      "forecast": 0.5599,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "8602",
+      "source": "metaculus",
+      "forecast": 0.548,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "38955",
+      "source": "metaculus",
+      "forecast": 0.6075,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "38957",
+      "source": "metaculus",
+      "forecast": 0.53,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "45856",
+      "source": "metaculus",
+      "forecast": 0.0668,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "45855",
+      "source": "metaculus",
+      "forecast": 0.0752,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "40543",
+      "source": "metaculus",
+      "forecast": 0.0668,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "43281",
+      "source": "metaculus",
+      "forecast": 0.3807,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "43315",
+      "source": "metaculus",
+      "forecast": 0.4245,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "46464",
+      "source": "metaculus",
+      "forecast": 0.476,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "43839",
+      "source": "metaculus",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "45008",
+      "source": "metaculus",
+      "forecast": 0.0839,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "45461",
+      "source": "metaculus",
+      "forecast": 0.1593,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "45736",
+      "source": "metaculus",
+      "forecast": 0.7889,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "46271",
+      "source": "metaculus",
+      "forecast": 0.8605,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "46325",
+      "source": "metaculus",
+      "forecast": 0.3339,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "46453",
+      "source": "metaculus",
+      "forecast": 0.4044,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KX1SONG-DEC2626-MAR",
+      "source": "kalshi",
+      "forecast": 0.9161,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXINXPOS-26DEC31H1900-T6845.5",
+      "source": "kalshi",
+      "forecast": 0.8983,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXTOPARTISTRUNNERUPUSA-26-TAY",
+      "source": "kalshi",
+      "forecast": 0.8702,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXTOPARTISTTHIRD-26-TAY",
+      "source": "kalshi",
+      "forecast": 0.9161,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXMEAD-26DEC-A1039",
+      "source": "kalshi",
+      "forecast": 0.8605,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXNATLEMERGENCY-26AUG-JAN01",
+      "source": "kalshi",
+      "forecast": 0.1493,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCRYPTOSTRUCTURE-26JAN-27APR",
+      "source": "kalshi",
+      "forecast": 0.0668,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXOMARDENAT-26OCT",
+      "source": "kalshi",
+      "forecast": 0.0839,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXGAMBLINGREPEAL-26AUG-27APR01",
+      "source": "kalshi",
+      "forecast": 0.1298,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXAAAGASM-26NOV30-3.50",
+      "source": "kalshi",
+      "forecast": 0.452,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXRT-HEX-65",
+      "source": "kalshi",
+      "forecast": 0.4044,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCPICORE-26NOV-T0.2",
+      "source": "kalshi",
+      "forecast": 0.4401,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCRYPTOSTRUCTURE-27JAN-27OCT01",
+      "source": "kalshi",
+      "forecast": 0.2005,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXNECOF-26DEC18-T2.67",
+      "source": "kalshi",
+      "forecast": 0.1593,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXBTC50VS100-BTC-26DEC31",
+      "source": "kalshi",
+      "forecast": 0.2005,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXNYCBILLIONAIRES-26-120",
+      "source": "kalshi",
+      "forecast": 0.2435,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCRITICSPROD-27-ODY",
+      "source": "kalshi",
+      "forecast": 0.6776,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXRT-ANG-45",
+      "source": "kalshi",
+      "forecast": 0.7119,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXWTIDIRY-26DEC31H1430-T80",
+      "source": "kalshi",
+      "forecast": 0.6428,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXNDQDIRY-26DEC31H1600-T26000",
+      "source": "kalshi",
+      "forecast": 0.6545,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXDANCINGWITHTHESTARS-26DEC31-EFRE",
+      "source": "kalshi",
+      "forecast": 0.5838,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXNEWTAYLOR-TS-27",
+      "source": "kalshi",
+      "forecast": 0.512,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCODINGMODEL-26DEC-ANTH",
+      "source": "kalshi",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXRANKLISTGOOGLESEARCHTOP5-26DEC-BAD",
+      "source": "kalshi",
+      "forecast": 0.536,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXRT-FOC-50",
+      "source": "kalshi",
+      "forecast": 0.7889,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXRT-FOC-55",
+      "source": "kalshi",
+      "forecast": 0.7565,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCBDECISIONENGLAND-26DEC17-H25",
+      "source": "kalshi",
+      "forecast": 0.7343,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXNHLSEASONGOALS-27C40-KKAPRIZOV97",
+      "source": "kalshi",
+      "forecast": 0.8983,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXVTPERMITS-27MAY03-T1800",
+      "source": "kalshi",
+      "forecast": 0.1593,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXFIRSTSUPERBOWLSONG-JAYZ27FEB15-PUB",
+      "source": "kalshi",
+      "forecast": 0.2657,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXOSCARNOMPIC-27-ELS",
+      "source": "kalshi",
+      "forecast": 0.3224,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXOSCARNOMPIC-27-OBS",
+      "source": "kalshi",
+      "forecast": 0.2657,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXFEDDECISION-27JAN-H0",
+      "source": "kalshi",
+      "forecast": 0.3689,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXBBSINGLE-26DEC05ALL-1T2",
+      "source": "kalshi",
+      "forecast": 0.7232,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXRT-HEX-55",
+      "source": "kalshi",
+      "forecast": 0.6545,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXSODAARRAY-26DEC03-T98",
+      "source": "kalshi",
+      "forecast": 0.7005,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXLEADERSOUT-27JAN01-BNETISR",
+      "source": "kalshi",
+      "forecast": 0.4282,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXWTIDIRY-26DEC31H1430-T90",
+      "source": "kalshi",
+      "forecast": 0.3925,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXMUSKNW-26DEC31-T900",
+      "source": "kalshi",
+      "forecast": 0.476,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXHORMUZNORM-26MAR17-B271101",
+      "source": "kalshi",
+      "forecast": 0.3925,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXBRENTMON-26NOV3017-T105.99",
+      "source": "kalshi",
+      "forecast": 0.1017,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXLAGOVISITCOUNT-26NOV-4",
+      "source": "kalshi",
+      "forecast": 0.0668,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXRT-FOC-80",
+      "source": "kalshi",
+      "forecast": 0.0668,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXZYNPOS-26DEC03-T100.5",
+      "source": "kalshi",
+      "forecast": 0.2995,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXBRENTMON-26NOV3017-T91.99",
+      "source": "kalshi",
+      "forecast": 0.3572,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXFEDCOMBO-26DEC-25H-T0",
+      "source": "kalshi",
+      "forecast": 0.3339,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXREDDESTDHOUSE-26NOV03-AL25",
+      "source": "kalshi",
+      "forecast": 0.2326,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCBDECISIONENGLAND-26DEC17-HOLD",
+      "source": "kalshi",
+      "forecast": 0.1694,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXGROUNDSTOPCAUSE-26DEC01-HUMN",
+      "source": "kalshi",
+      "forecast": 0.2005,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXRT-HEX-60",
+      "source": "kalshi",
+      "forecast": 0.512,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXBTCMINMON-BTC-26NOV30-6000000",
+      "source": "kalshi",
+      "forecast": 0.5838,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXSPACEXCOUNT-26NOV-7",
+      "source": "kalshi",
+      "forecast": 0.548,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCRITICSPIC-27-ODY",
+      "source": "kalshi",
+      "forecast": 0.3689,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXRT-JUM-70",
+      "source": "kalshi",
+      "forecast": 0.2657,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXSWIFTWEDDING-26DEC31-DIO",
+      "source": "kalshi",
+      "forecast": 0.2768,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXTESLADELIVERYBY-27-500000",
+      "source": "kalshi",
+      "forecast": 0.3224,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXNVDACEODATE-27-27FEB01",
+      "source": "kalshi",
+      "forecast": 0.4162,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXNFLWINS-27DET-12",
+      "source": "kalshi",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXMOBILETEU-27JAN29-T525000",
+      "source": "kalshi",
+      "forecast": 0.6075,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXNFLWINS-27DEN-13",
+      "source": "kalshi",
+      "forecast": 0.524,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCABUILDPERMITS-27JAN27-T115000",
+      "source": "kalshi",
+      "forecast": 0.1203,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXNFLWINS-27BAL-9",
+      "source": "kalshi",
+      "forecast": 0.1109,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXOSCARNOMPIC-27-WILD",
+      "source": "kalshi",
+      "forecast": 0.0839,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCTCA-27FEBCOMP-0",
+      "source": "kalshi",
+      "forecast": 0.464,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXRIHOMEPRICE-27FEB28-T431.10",
+      "source": "kalshi",
+      "forecast": 0.81,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXRDUVISITS-27FEB28-T16.00",
+      "source": "kalshi",
+      "forecast": 0.0839,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCPICOREYOY-26DEC-T2.8",
+      "source": "kalshi",
+      "forecast": 0.6193,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCOBUILDPERMITS-27JAN27-T30000",
+      "source": "kalshi",
+      "forecast": 0.7232,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXIACORN-27JAN31-T2.772",
+      "source": "kalshi",
+      "forecast": 0.7005,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXSDCATTLE-27JAN31-T3550000",
+      "source": "kalshi",
+      "forecast": 0.2326,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCOBUILDPERMITS-27JAN27-T32000",
+      "source": "kalshi",
+      "forecast": 0.2435,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXOSCARNOMPIC-27-ADV",
+      "source": "kalshi",
+      "forecast": 0.1694,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCOWAGE-2027-T400",
+      "source": "kalshi",
+      "forecast": 0.1694,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCPIYOY-26DEC-T3.3",
+      "source": "kalshi",
+      "forecast": 0.7889,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXOSCARNOMPIC-27-DEB",
+      "source": "kalshi",
+      "forecast": 0.8306,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXOSCARNOMACTR-27-OLI",
+      "source": "kalshi",
+      "forecast": 0.7889,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXRT-HEX-45",
+      "source": "kalshi",
+      "forecast": 0.8605,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCPI-26NOV-T-0.2",
+      "source": "kalshi",
+      "forecast": 0.8797,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCPIYOY-26NOV-T3.6",
+      "source": "kalshi",
+      "forecast": 0.8407,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXOSCARNOMACTO-27-ANT",
+      "source": "kalshi",
+      "forecast": 0.4044,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCPICOREYOY-26DEC-T2.9",
+      "source": "kalshi",
+      "forecast": 0.4044,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXECONPATH-26-SOFT",
+      "source": "kalshi",
+      "forecast": 0.3937,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXCRITICSFOREIGN-27-LAB",
+      "source": "kalshi",
+      "forecast": 0.8306,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXRT-AVE-70",
+      "source": "kalshi",
+      "forecast": 0.8306,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXNOTE10Y-26DEC31-T5.09",
+      "source": "kalshi",
+      "forecast": 0.7565,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXSPACEXCOUNT-26B-140",
+      "source": "kalshi",
+      "forecast": 0.7674,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXPAGAS-27FEB26-T7.675792",
+      "source": "kalshi",
+      "forecast": 0.8983,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXTNTRANSEMP-27APR30-T69700",
+      "source": "kalshi",
+      "forecast": 0.1203,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXWALLSTBONUS-27MAR31-T275000",
+      "source": "kalshi",
+      "forecast": 0.6545,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXFEDDECISION-27MAR-H25",
+      "source": "kalshi",
+      "forecast": 0.6661,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXTORCONDO-27FEB04-T600",
+      "source": "kalshi",
+      "forecast": 0.1017,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXMELOBSTER-27MAR31-T70",
+      "source": "kalshi",
+      "forecast": 0.7454,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXPERFORMSUPERBOWL-27B-BEY",
+      "source": "kalshi",
+      "forecast": 0.7343,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXLOCALLAW-COSB26189-27FEB01",
+      "source": "kalshi",
+      "forecast": 0.8891,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXHEGSETHIMPEACH-27JUL01-27APR01",
+      "source": "kalshi",
+      "forecast": 0.476,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXOSCARNOMACTO-27-MAT",
+      "source": "kalshi",
+      "forecast": 0.9332,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXOSCARNOMPIC-27-DUN",
+      "source": "kalshi",
+      "forecast": 0.8797,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXVAPORTTEU-27JAN31-T3.15",
+      "source": "kalshi",
+      "forecast": 0.8797,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXJEFFRIESDEFECT-27FEB01-AL5",
+      "source": "kalshi",
+      "forecast": 0.6776,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXNBAWINS-27MIN-50",
+      "source": "kalshi",
+      "forecast": 0.6075,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXLAYOFFSYPBS-26-5497000",
+      "source": "kalshi",
+      "forecast": 0.2111,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXNFLCOACHOUT-27MAR01-MLAF",
+      "source": "kalshi",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXWIMILK-27FEB28-T33.50",
+      "source": "kalshi",
+      "forecast": 0.3572,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KXWYCOAL-27APR01-T200",
+      "source": "kalshi",
+      "forecast": 0.2881,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xd9bb376cf318f5628fa34f565145388ff998bef1310df78ea086c409cedbae81",
+      "source": "polymarket",
+      "forecast": 0.1395,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x11bad52f5e19a74527cb8f5eee3e381a21fffd190f4fcf78a4aebc147e6a83ff",
+      "source": "polymarket",
+      "forecast": 0.4103,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xdd751986c995ee50b01b5fdcdc1ac5f3f017393494943f50958fff4105f2323b",
+      "source": "polymarket",
+      "forecast": 0.4365,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x9194103ad3ae2c3d2a1d739358843fccea3c13ab39b1aab58a8bb87e486bbcdb",
+      "source": "polymarket",
+      "forecast": 0.494,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x0135f2ed385fd81fa2af3b98720ee3ba440ea4a719636c1493f15a23366fc27e",
+      "source": "polymarket",
+      "forecast": 0.3961,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x101335768342a7cfc82c9eb40791ddb001bd146b72a3db1571db61b513b55908",
+      "source": "polymarket",
+      "forecast": 0.3984,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xbb3392d2953eb961bc340bc096ce28100f3cbef73388f71b09d714f4f3e06621",
+      "source": "polymarket",
+      "forecast": 0.1109,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x4dc5c13eb9646b10da7d5f079f77ef2480ec5466861ce1cfbc910fabed3d7d0d",
+      "source": "polymarket",
+      "forecast": 0.071,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x5c19f205507ce03ff5f3be08a8090a5969ea6870cc07b902a4ca2e61dfe48fdd",
+      "source": "polymarket",
+      "forecast": 0.0795,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x7a4f85f9ebace96909f940927d4cb7d829a18636b7b7bed782ca7dbdf5e391d0",
+      "source": "polymarket",
+      "forecast": 0.1017,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x024b68f77bfc019341ee3db8f57c103334e4b9430bba4746d8c94aafd8b36fee",
+      "source": "polymarket",
+      "forecast": 0.0697,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x0386c36c28bc4f4e5ee1b703e040e9ca3e30edc05e203bdb2394a8a1b090af92",
+      "source": "polymarket",
+      "forecast": 0.81,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x51cb05f3d4af8985141a29b81dcfdeec5081c4edc36640579823118ae91e516d",
+      "source": "polymarket",
+      "forecast": 0.137,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xaf796784168e4284d8e9e3777d6d0cb55256958ffa6ad78915ce26313af7d35c",
+      "source": "polymarket",
+      "forecast": 0.0752,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xe646930d9bbfa96f76dfbc43d2543377ad947350f0a8e3b5573390ea6d4149e0",
+      "source": "polymarket",
+      "forecast": 0.0795,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x4e3739e45ae43ca4419daca38a6964fd7acc46518380460b5a6a5b4074b4966a",
+      "source": "polymarket",
+      "forecast": 0.2164,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x0c1a3eed16beeba8929f58dfc9688dd98bad8404f2b3acf0059efda69fa5d460",
+      "source": "polymarket",
+      "forecast": 0.1643,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x034c380e3e3537e3c5ed01b4b46fda90cd3bdb4a237d90889bdfc49e2eb59cfb",
+      "source": "polymarket",
+      "forecast": 0.2218,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x2494c4a26f40f76e142d0293953239e175dca2a2e8395baf022fa1427984d97f",
+      "source": "polymarket",
+      "forecast": 0.1694,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x719da011baed5f543e28d07c9ce08dc8d0ea946b64f9a4609176b1c969bd4a45",
+      "source": "polymarket",
+      "forecast": 0.1643,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x03f6d317944a09cb6789f475e5fc3702607f452c58db43fcf0a4eae3203e85b2",
+      "source": "polymarket",
+      "forecast": 0.464,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xd76a7d5401b312feb1ad76024ae79a02e7d749b15ecbcee06300775b15556be7",
+      "source": "polymarket",
+      "forecast": 0.1137,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x916cbe9a8b797c7efb6e56ecdfecae4ce7f03ded74d0bd6af45a6c827cf2868f",
+      "source": "polymarket",
+      "forecast": 0.1884,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x32c78d0f958290e24881c67a1d0c892a9191f8c19db66f1c15e44e315d884277",
+      "source": "polymarket",
+      "forecast": 0.2164,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x50fcd5639992b45cb0b16499454e97617fc864f915a0c96ec102495d93be0715",
+      "source": "polymarket",
+      "forecast": 0.2326,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x0624389fb195e906b25a5d9523f662e44fbcc79d146e299f0e97c0dbfd448b5a",
+      "source": "polymarket",
+      "forecast": 0.7942,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x94f240d042917cabd55f0bcbcac7d4d2accd4436773bf91596f76572cac643cb",
+      "source": "polymarket",
+      "forecast": 0.8255,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xe73adfea937024f821ea391cda98d9817b78a9199cb90e1cb71e59d5cab9c730",
+      "source": "polymarket",
+      "forecast": 0.7674,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xa9345ccca84b60d1866024257d8ac6c8511cbf3786fcf60c8aa8ba9bbe677edc",
+      "source": "polymarket",
+      "forecast": 0.7343,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x91a003371cb96dc30511f883052d6b5957d9f099f02704f9838523a260dd1162",
+      "source": "polymarket",
+      "forecast": 0.7377,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x08f1d018dc73d4df073a64f7184ab77aff8a977c076e28383a65394668a39be9",
+      "source": "polymarket",
+      "forecast": 0.6369,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x1cd3f72c814065a8f7f03ddfce24f7ae3018c0778e00546f52423e41de2c531f",
+      "source": "polymarket",
+      "forecast": 0.464,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x6592acbe368e30879072043db356133759a63e48dd78457fb592902fa76155c1",
+      "source": "polymarket",
+      "forecast": 0.0927,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x7c9c13d0adc82f9e5aaa774e75ac1d08d181367c4cda17fa641293cec7d13bc2",
+      "source": "polymarket",
+      "forecast": 0.53,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x0cb3e19a3baf42592749dbe8c570c4b0eb9547bbf4d6ed3e3aff6f985e154b42",
+      "source": "polymarket",
+      "forecast": 0.7175,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xb7693c9efdafae99d7ef5a9096484ed36ddec5f5c2b3792b61889c2219bf67e5",
+      "source": "polymarket",
+      "forecast": 0.6776,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x0dcece9d5296b453ca602fa2fb10b8df4a7b5f0899342c071caf277e8a660497",
+      "source": "polymarket",
+      "forecast": 0.4341,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x7bfdd55194c737159daf95b5ea95b6977b778663496e9b447a007a30fd1da2ab",
+      "source": "polymarket",
+      "forecast": 0.8702,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x972bc2ad481f53c25b5f2c32a266c6d3a697739b5b836c5e341c534e7b51a6a7",
+      "source": "polymarket",
+      "forecast": 0.7454,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xfe1c98356a2e7fcceca548422386e07d96e281de07f31cead011d3c709853dd5",
+      "source": "polymarket",
+      "forecast": 0.7782,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c",
+      "source": "polymarket",
+      "forecast": 0.3397,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x0ed81a5cff079ade379c350e5cb0f7ab3f1457194e20005fc2c32b85e80fbe9f",
+      "source": "polymarket",
+      "forecast": 0.3455,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xa2803f53115a3da955018e053c51c7138cb2d1fb2a3473102573cdd10a3ffff6",
+      "source": "polymarket",
+      "forecast": 0.3282,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x12606fd7b38eddb909c49b7211bd2ee7eb8c86ac83c82df05e8053c9d4429288",
+      "source": "polymarket",
+      "forecast": 0.1694,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x15df95aa8b1aea6275d184e4541818134ad353f747c8fe9b7281448cc32b74cc",
+      "source": "polymarket",
+      "forecast": 0.8844,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xf137eaa70621ba8fb2738dacecdc8d237d83db7f6f26957c712e047e33282bd5",
+      "source": "polymarket",
+      "forecast": 0.9248,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x162e356bfab7ad18fe4e3029d5811d9a95fce95d93858b42924a3b9ffbcf1a93",
+      "source": "polymarket",
+      "forecast": 0.8204,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xf1e634e41344ed4eeca54a99f9db6396cc7c235bccc732f98f2d035d2fc43080",
+      "source": "polymarket",
+      "forecast": 0.7399,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x374b3e5300d44a23e27ca22a48dcb307a4195838296874aafe6374f884a32f8e",
+      "source": "polymarket",
+      "forecast": 0.8048,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x16dd5e4c4bfa3f3095c3ff0def4bed556eba411e3cdbf7b463b3b9a74c1d93a4",
+      "source": "polymarket",
+      "forecast": 0.9269,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x67f3f8d0a0ecdfc008c99650284a4674388a8c3029b0eb7ca0abd65dde8d996f",
+      "source": "polymarket",
+      "forecast": 0.9328,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x1d64e87444a527dc7363c4c4f9b1ba3d4096944d4e15f98ebb0c6ec065efc63b",
+      "source": "polymarket",
+      "forecast": 0.9117,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x4437c8690e2edae1ab7acb0dcb40e536109ae6366e630d97f0bd764c9545ae57",
+      "source": "polymarket",
+      "forecast": 0.8872,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x326df6a10a6cdd74bdc1ef77906037e90b1f1d6dd1fdcbf6580aea62de094a96",
+      "source": "polymarket",
+      "forecast": 0.8457,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x3a0c86d7d9d3e4e82d533d2b1351b5d3e63577f8e1495e2804b9ae540135a556",
+      "source": "polymarket",
+      "forecast": 0.7119,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x1a84f52aa3e80491d0221f5d29cff65155eb2bf7389d0bc7b14e1ab5fe653459",
+      "source": "polymarket",
+      "forecast": 0.6834,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x34e05477a0b4936fe0caf5d14464f41ac3c7e95de08278c991fc00ed6337acfc",
+      "source": "polymarket",
+      "forecast": 0.7232,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x6caca4e7e45f5e9088fc0ba0615121a2ed235a426860dfb9dc651437ac377c39",
+      "source": "polymarket",
+      "forecast": 0.6891,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xd89ba15a2be4604e2773baf481c49a917587afb4d85749edecb89a2306e5f08d",
+      "source": "polymarket",
+      "forecast": 0.6776,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xc7334a00bbf453be823706e28ab00fcc192b802db9fa52d0c6d8ecdec8050508",
+      "source": "polymarket",
+      "forecast": 0.6834,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x411ad6ed9ee83fc242049758511fcd42a4e4cdac6065f055f905c86c03d09816",
+      "source": "polymarket",
+      "forecast": 0.6252,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x60b8efcdc90f3e209a0c325d5bff56145d83aed9e064714aa941aa2c4552644a",
+      "source": "polymarket",
+      "forecast": 0.6252,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x6693ebfeb4a1476a79f7c1581b59da9186ff138f6664a4f5b9817e0974839733",
+      "source": "polymarket",
+      "forecast": 0.2657,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x684a655a9308b133a570db06055d519ea15387afc1810e4c2ddd45d1e6a53c05",
+      "source": "polymarket",
+      "forecast": 0.3109,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x6a662d7082224b3e9b2736a679909c369396ac4f96d59600825d78c78a3c0486",
+      "source": "polymarket",
+      "forecast": 0.3166,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x442b48ba510d7d8dbeecca1410c8d1b8679c60dfd451c525321ca137bb35648b",
+      "source": "polymarket",
+      "forecast": 0.2546,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x93e8902bf20d0c1097f232a20d4c63b3ace27f624c4f198c0eb48d148b6cfff5",
+      "source": "polymarket",
+      "forecast": 0.1812,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x578c8898ca9e220d5b311c3e45119a23e8fbfa473a71420aae747809894ee085",
+      "source": "polymarket",
+      "forecast": 0.1543,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x25a39e7692a267810b1ea79ee60a751e6cfbbee7586dba3378698103623bee80",
+      "source": "polymarket",
+      "forecast": 0.1346,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x473aa7f3b03f4bcb2fec9481ab6116e25e0a2cfbfb6781c01386e611427efc92",
+      "source": "polymarket",
+      "forecast": 0.3339,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x26e3f6d2038e20d271dd65b88c53cf0d2d6478ac66af3e59982b4367f0b9297c",
+      "source": "polymarket",
+      "forecast": 0.249,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x2f5752bc0c6dadfee2f112e8d8e539505172182ca51a667b65c7f0768bf7bcc8",
+      "source": "polymarket",
+      "forecast": 0.1593,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xcdf2fd298810255bb5ff674600776bd7b7e0dcb86b013f30a6e8939b23a7d4dc",
+      "source": "polymarket",
+      "forecast": 0.8457,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xef750428b94a6323dbaa01a2fc26914bb888c42102d143d978464f5553c22135",
+      "source": "polymarket",
+      "forecast": 0.9117,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x2dcbc71a3f8108936e768b503d565fbda7a644b2a0bd9ed45f74982a2bb11fba",
+      "source": "polymarket",
+      "forecast": 0.8654,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xe4062b830234373d96799cfdffc10edb2a4fa4a05c15d18ce69c39be1e758646",
+      "source": "polymarket",
+      "forecast": 0.4103,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xc2744f636bb3ca024f0e5286dab0944710de063a65783a62e86a7d4c194a4393",
+      "source": "polymarket",
+      "forecast": 0.3925,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x7e5a574615c94e01e4ac3279b2d4b25c8d3635bc1c622bcf73ce2a3c7407096f",
+      "source": "polymarket",
+      "forecast": 0.8983,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x3c2c2c9af58561e93a257a8e5a62614f416d9bc4b28d67306906bc3d995a28f8",
+      "source": "polymarket",
+      "forecast": 0.506,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xd2295a289e6ae13eb1727274cfad9c8202e761d8a325bc423a0548b853fea926",
+      "source": "polymarket",
+      "forecast": 0.53,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x818874406f27ec266316afa5c6c5ff46dbd01577925871a32f243c32c236c833",
+      "source": "polymarket",
+      "forecast": 0.452,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x44dd0d4c90d1ab8f1be6162af992787de5cbec135fe5ef3cbb38489c23e54a13",
+      "source": "polymarket",
+      "forecast": 0.3866,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x41db441fd76d4352e2cf9d063bb89633c083abbf624632ae653d0c29fdb3c664",
+      "source": "polymarket",
+      "forecast": 0.4103,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xafefe6fc14ffb9bd92f2ad0578696345ed3484a566d393c16e717ccdc67c68ec",
+      "source": "polymarket",
+      "forecast": 0.5784,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x45514e0fcd922a740e67ab064a9042d3e964006712f9540947808ae82067ed23",
+      "source": "polymarket",
+      "forecast": 0.5778,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x50ceca9a075d1d9a14a1e03dc7a2468e4e66b756dc59a9d1dcd8640a00156da2",
+      "source": "polymarket",
+      "forecast": 0.5867,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xbd264d3ca85be3e899ba8cf8f5599369c673378b0574c83fc5dc96cc1c231f40",
+      "source": "polymarket",
+      "forecast": 0.536,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x45645b3996c6170c477de5f81a04da30d0df6ebf01acb155733aed37458497c2",
+      "source": "polymarket",
+      "forecast": 0.7454,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x4a467cd0e45358dfc86a1be7e9a7ecf1c0a563e3535f8cf6690bfa358a1cbf6f",
+      "source": "polymarket",
+      "forecast": 0.2887,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x779e9022514a2c7fd96cc7238e3cee653346c0ebc8597a76e34be8945b7a960e",
+      "source": "polymarket",
+      "forecast": 0.6416,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xbdb626b84aabecf971c73cf70b90a36ebfac6dfb3f685ab79da87ea57f573bad",
+      "source": "polymarket",
+      "forecast": 0.7005,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4",
+      "source": "polymarket",
+      "forecast": 0.6486,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xe00cb03a0aefe8f4a06338da171a8df62edd2056622843931f4d5af4199afffe",
+      "source": "polymarket",
+      "forecast": 0.1643,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x51012857e11520778029ec2d8f20d2c60b657f4c311ce756762cb01626c22f65",
+      "source": "polymarket",
+      "forecast": 0.2272,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x5851bae96eeb26f343fa3c39602ce4d63f58629afdbc58bf409d565425f23443",
+      "source": "polymarket",
+      "forecast": 0.6369,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x73915280dbbfcd16604b793a6beeab4ef242555e3066c8f5985886ca3cf22307",
+      "source": "polymarket",
+      "forecast": 0.6193,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xaf0bd8bb48f7dfecb135e3867b0768e9ba296ed527a7d6b3de6839e9d985f8c2",
+      "source": "polymarket",
+      "forecast": 0.3166,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x780fb498b1f10fe785545ab25b2129398fe8fca4fac25471f37884d02264fc09",
+      "source": "polymarket",
+      "forecast": 0.3052,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xbd395d67357a1862b014dfad77cb770824a64734949e789ea631509a4e1879d6",
+      "source": "polymarket",
+      "forecast": 0.3339,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x69f5fada6e9083e7e2e4065d16454019a018aa7db8f0461c5695b842d3d29ab5",
+      "source": "polymarket",
+      "forecast": 0.3109,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xb90a585d0af393cc034eb1f506cb6630e4f98003763dcf6e97cc8031eac9cdf3",
+      "source": "polymarket",
+      "forecast": 0.3109,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0x9c515a2aff153f5fa044daf62c1cdc5fe95140e865b1da607c85b936e082375e",
+      "source": "polymarket",
+      "forecast": 0.6075,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xb582528a5fe14a93da51bba48e709e59ca27737f203b5172c6bebf503ed7047b",
+      "source": "polymarket",
+      "forecast": 0.3397,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0xdb66349b5658e7ce54667294bb61ca2f98d68f8afde5c711284d7e9c5a5e5787",
+      "source": "polymarket",
+      "forecast": 0.7399,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "eaa5bb6a84590ac40778a6a1be2403f6b7e60f1e636987566dbc5517c0ae406c",
+      "source": "acled",
+      "forecast": 0.4157,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "f2b3f8ed1ae3d1d486af647d689adf34558429acbfd3763e4bcff52e1f784d02",
+      "source": "acled",
+      "forecast": 0.584,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "c02a1a2134c8ac55f75dd218091247ab59fae6b4efc61eb761c916b56a822a6e",
+      "source": "acled",
+      "forecast": 0.42,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "14a99b627f3ff68c6bd3343ab67247ffe23e64b425c8e84e22bef346f857664f",
+      "source": "acled",
+      "forecast": 0.4557,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "267fec89553d2c302abf6e8b6addd6988bac43530611578b7103abf8f13e5fae",
+      "source": "acled",
+      "forecast": 0.3431,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "0a7902d3034d80cddbbff09d223fca42e2ee181895bf80509e0cde945a8ce5a1",
+      "source": "acled",
+      "forecast": 0.2188,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "2185060ba9b2f58bec2ac6579a8717d4d6dc4203eb6cc916cd17225ce53e665a",
+      "source": "acled",
+      "forecast": 0.4538,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "e7921348e9623d3bf320fa6935e7f94a81087e955cd98c73a0dccf65f844d025",
+      "source": "acled",
+      "forecast": 0.4455,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "b86c3aa076acec50f5ab00ef16241dbdfea00043d9a1988a6e1b690282d31ed6",
+      "source": "acled",
+      "forecast": 0.4031,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "b5aaefbe495a226d0f6805a243de9b4d6d7ae069fb683a167def77d601641515",
+      "source": "acled",
+      "forecast": 0.4925,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "b0b838588fe5a1d44df81dd386091dc415044109f8e96b8ac1bdcb7da6e620ab",
+      "source": "acled",
+      "forecast": 0.5003,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "b50221ab0213cd7c383b341aebb2300caa6e4639f960a0c97235b2edaf3ac527",
+      "source": "acled",
+      "forecast": 0.3499,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "4a8073b56584543e6fdc498fec673b225b5a520fed557a27f4799688a5ee0c7e",
+      "source": "acled",
+      "forecast": 0.4031,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "a93d02181f42051b7c073d57e76fa2b432c267a403273babf03688fdcf7d3b22",
+      "source": "acled",
+      "forecast": 0.1524,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "831f7bd0d58fcdc6f4b917f43b1065794f0743609baf0f04716bc862d496a415",
+      "source": "acled",
+      "forecast": 0.0796,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "b482d96df64aacb8f47d14ddf5e82ec2001c1ea5243e35f2e38774481262b3c3",
+      "source": "acled",
+      "forecast": 0.4327,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "cf41197faa648bfa0e7da9187e25ddf7bca5d73ba763fcc362b989a4df0da404",
+      "source": "acled",
+      "forecast": 0.5483,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "7ba2377da13f4e941bd7dae6b248c77846e0256bcdc20df25ea0805e08156a0c",
+      "source": "acled",
+      "forecast": 0.3352,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "a6a0dc903b9b5841f48fc9e99631159f6ca4a2d85d4f6cc254d3f351e593bc4a",
+      "source": "acled",
+      "forecast": 0.5265,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "ed3ac1c72e5e4a512cee3a677cff7ce35536780518d26a45df370194e4441bfe",
+      "source": "acled",
+      "forecast": 0.4608,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "915f53bd9fb2ff879085287a1d555ad4e095b73b144d4f98013cbe9dbb5c71f5",
+      "source": "acled",
+      "forecast": 0.4605,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "330572b1eecff4429ddf9d8019389ebb463f69b932f7ba496eee1da37ed5d595",
+      "source": "acled",
+      "forecast": 0.4561,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "c12dd92e0dc4c0c79ce040c86e7d5b03486b998b13611d03f4a81cdb9b0177a4",
+      "source": "acled",
+      "forecast": 0.0796,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "d56bab4192cb08a15001a5e49407b8456d5ecb293fc39f500bf8429c2b258de3",
+      "source": "acled",
+      "forecast": 0.4444,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "7d07f12f6c243da698e4fc0da23ced69e9a9251d083a296fc7273135230674d0",
+      "source": "acled",
+      "forecast": 0.4238,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "fff8d1d6b7d9eee2f6b482635d4cc8df11acd69cfc229ed893605d02dee9bd5a",
+      "source": "acled",
+      "forecast": 0.42,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "a7256a37caf071d94e0cb1573d2d42e4b2583c0f3c333a0ba072cad56cd07eea",
+      "source": "acled",
+      "forecast": 0.5148,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "6ed0e4189b527d05045897ee0502d571bfd80028c9e2d92725420a638a60ec11",
+      "source": "acled",
+      "forecast": 0.506,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "8e1a605f2d21ac8469fa485e96658d4adea61f6b32124d62c475ed1f356f39a2",
+      "source": "acled",
+      "forecast": 0.4619,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "dbae3e00395d5aeca9455eb373e738b3c5433b3261656795f1a0f8d6ff3c411e",
+      "source": "acled",
+      "forecast": 0.0796,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "248892fde823b767a65940e4c0fdad495606236f6bbbd17815d2b2ac405935d6",
+      "source": "acled",
+      "forecast": 0.3352,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "3ecc72dacee2a2b4ca03ab7bd3bf40fb8403a55d7ac30905f99104bdecdd562e",
+      "source": "acled",
+      "forecast": 0.42,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "b825b860978ab226a38c1643eaae3e68126f074b55c0a77a9e039284fba8b963",
+      "source": "acled",
+      "forecast": 0.3834,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "3cef3ddc72b19cea4a535ea73849834e3602711598c12e2b1842680d791cdd18",
+      "source": "acled",
+      "forecast": 0.3861,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "5270e4b888669ce51516624e8b1237a47f55e2c474fcea3aebc53a01a2b68189",
+      "source": "acled",
+      "forecast": 0.2188,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "049da0154348459a2f1ab13b2d5b1414e6340d76e659746ac81e286934375e6b",
+      "source": "acled",
+      "forecast": 0.4492,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "41ef1c3360bafba4b6aecb6cde6870d5f84500f3ad0be39cdd4d40f1f697e724",
+      "source": "acled",
+      "forecast": 0.42,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "4060a6f1419f5f5f2d33a03e85cddd03b4e255f8aec1ec884cba7479222d1f4e",
+      "source": "acled",
+      "forecast": 0.4787,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "a9bec1d4728ff65108386f33e0a0e64d010f3dfabf3eefec6f9f4dc7961b4cfb",
+      "source": "acled",
+      "forecast": 0.531,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "55e875e1b0802c85349c46d50eeebb0fd29ce7e02733f9962332ba16cf12bf49",
+      "source": "acled",
+      "forecast": 0.2796,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "e1c94aae43e2928c3d085a33bede3ee7921f33a19a9d6c0f1eb2c596f037051c",
+      "source": "acled",
+      "forecast": 0.3226,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "300447389d5b91c39f2b137418ec06e42d9e953e36e9efa36c84c9f5a20c0d39",
+      "source": "acled",
+      "forecast": 0.2188,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "4af55cd403abdca2c33ae7aec62b39ad378f6c0891568f5cca8b671d61054a92",
+      "source": "acled",
+      "forecast": 0.0796,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "402f152c4718866899b37027b3dc9f8b13a52b94f5776c0fbca572682878a4ef",
+      "source": "acled",
+      "forecast": 0.2188,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "792338bc7064dffede5c2e5168755d180e449cf92115b62ce33c1d1ee7363003",
+      "source": "acled",
+      "forecast": 0.1524,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "ec7fa04076eefbc4bd8ba0273cf302595da86b7820a383b6e019a84f34c11cf1",
+      "source": "acled",
+      "forecast": 0.5483,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "290a181ade1fac6a3438e1ef046300e27c39c9e2a90062d4db0317cb0dac9fb0",
+      "source": "acled",
+      "forecast": 0.4787,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "fe96efa930cbcc8af3dee0426e98671f8064fbc6a703cba59f8fc5ab87f6cf83",
+      "source": "acled",
+      "forecast": 0.4263,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "408d44f1b753fb74ee1dc6e8c946f7f08e92584159d7cbfe0a05142258716492",
+      "source": "acled",
+      "forecast": 0.441,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "893a3f3e93093c211b9d69c9bad46cfd062dd68bf59a8a66cc73a89e2bf7b8b4",
+      "source": "acled",
+      "forecast": 0.2796,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "ee283973ade277059ffce181c11edcc4ad1d9c2f01d4fbf8df02243e7da4a5f1",
+      "source": "acled",
+      "forecast": 0.4226,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "c0081e2e017aec68be8ac9dd8d420299cc384ed5e54ae5ff1c8973dc08586bbd",
+      "source": "acled",
+      "forecast": 0.0796,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "b48c0a80ed5a62b128815b699b93d3d167bf2a3265058028871320c0a5c85913",
+      "source": "acled",
+      "forecast": 0.0796,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "20f2413c1522f09ca7875d89ec79ad9d9f821edc5144ae88a374eb0dd6663169",
+      "source": "acled",
+      "forecast": 0.0796,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "56976166a0e96c4f6ddfc897bb3df0bc700aa728c4a15007819d8a159bf97a3c",
+      "source": "acled",
+      "forecast": 0.1524,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "a5b72c68c2339dc8bc81a7ef2b739560dd5228604588cb61944f8d00cc661e1f",
+      "source": "acled",
+      "forecast": 0.4769,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "WLRRAL",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DJIA",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DTB1YR",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "BAMLC0A4CBBB",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "ECBESTRVOLWGTTRMDMNRT",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "NFCI",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "IHLIDXUS",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "MORTGAGE30US",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "BAMLEMHBHYCRPIOAS",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DCOILBRENTEU",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "VXVCLS",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "EXPINF5YR",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DTWEXBGS",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DBAA",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "NIKKEI225",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "NASDAQ100",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "WTREGEN",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "BAMLH0A1HYBB",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "ECBASSETSW",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "WRBWFRBL",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "BAMLHE00EHYIEY",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "BAMLH0A2HYB",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "NASDAQCOM",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "T5YIE",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "CC4WSA",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "BAMLC0A1CAAA",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DTB6",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "EXPINF1YR",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "EXPINF2YR",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DGS3",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "BAMLC0A1CAAAEY",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DGS1",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "BAMLH0A2HYBEY",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "RRPONTTLD",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DGS2",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DPSACBW027SBOG",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "OBFR",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DGS7",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DAAA",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DGS30",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "T10YFF",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DTB3",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DPCREDIT",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DEXUSUK",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "TOTLL",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "T10YIE",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DEXCAUS",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "CREACBW027SBOG",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DGS20",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "RESPPANWW",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "WGS10YR",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DFII30",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "RESPPLLOPNWW",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "BAMLC4A0C710YEY",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "TLAACBW027SBOG",
+      "source": "fred",
+      "forecast": 0.4,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "ECBDFR",
+      "source": "fred",
+      "forecast": 0.48,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__lh454-fra-sfo",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__jl2-hnd-sfo",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__17176263-store-4064-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b001rjtq8u-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__579547805-store-4383-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b00004ocns-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__qr701-doh-jfk",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__qf35-mel-sin",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__10295756-store-3709-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__at200-cmn-jfk",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__jl16-hnd-lax",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__mu551-pvg-lhr",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b00b6a6xok-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b003nredc8-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__af6-cdg-jfk",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__ek1-dxb-lhr",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__ay61-hel-hnd",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b00007j5u7-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__af990-cdg-jnb",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__36334353-store-2113-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b00006iuwa-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__10309153-store-867-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b09hswbtn4-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b001kvztsg-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b07p6mzpk3-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__363183524-store-5402-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__ai131-bom-lhr",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__10295217-store-5402-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__ac1-yyz-hnd",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__34632324-store-3371-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__10294707-store-3500-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__37911088-store-2787-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b0007qcqgi-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__ek237-dxb-bos",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b0007gawrs-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b01akgrtum-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__10535029-store-2787-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__10304301-store-5418-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b006fan49s-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__mu553-pvg-cdg",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__10450650-store-1872-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__13398002-store-3500-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__45996560-store-4553-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__nh110-hnd-jfk",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__sq228-mel-sin",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b006lxojc0-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b00t4rh8e6-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b001ch0zle-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b003vahyqy-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__cx253-hkg-lhr",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b08yj7v76j-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b00004s7v8-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b00klvy3tw-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__495170161-store-867-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__et602-add-dxb",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__br32-tpe-jfk",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__ba117-lhr-jfk",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b00ttd9brc-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b00wswgvzq-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__15529427-store-2141-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__qr1363-doh-jnb",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__33282364-store-5418-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__ek406-dxb-mel",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b00063rwwa-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__12166733-store-3081-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__777839120-store-3233-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__10304322-store-5185-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__ai111-del-lhr",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__21092535-store-4303-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b0009kmxwy-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__ek203-dxb-jfk",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__578550306-store-2596-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__33282303-store-2682-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b0055qavg2-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__10291453-store-964-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b01dvs40te-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__ba283-lhr-lax",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__qr725-doh-ord",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "flight_departure_delay__sq221-sin-syd",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "walmart_food_drink_price__10292621-store-3371-walmart-com",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b01845qgkk-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b000e28uqu-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "amazon_minimum_product_price__b00080dpnq-amazon-com-new",
+      "source": "serpapi",
+      "forecast": 0.21,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "WST_HPE",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "VMC_SJM",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "PHM_VTRS",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "RTX_TMUS",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "PNC_ISRG",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "ADBE_RCL",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DHI_CMCSA",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "CFG_CARR",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "PPL_TTWO",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "MAS_FOX",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "EXE_WY",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "PNW_BSX",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "CARR_GEV",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "CINF_LMT",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "VTR_EQIX",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "FIX_DTE",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "GLW_AAPL",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "MCD_NTRS",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "CMG_TROW",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "NEE_IP",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "WDAY_NWSA",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "FFIV_CPAY",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DVA_HON",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "HON_HRL",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "MU_SPG",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "UBER_CSX",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "KEY_URI",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "HUBB_BRO",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "SNPS_EL",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "EXPE_LMT",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "BA_ED",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "LULU_CRWD",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "TKO_RCL",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "PNW_USB",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "LYV_ABBV",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "DE_BKR",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "SCHW_ADI",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "STLD_GEV",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "MAR_CNP",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "LRCX_LITE",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "FERG_EIX",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "CME_KIM",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "IEX_EME",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "TPL_HPQ",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "WY_DDOG",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "LULU_GPC",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "WDAY_AME",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "FE_GEN",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "NDAQ_AEP",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "CNC_ED",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "JCI_EQIX",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "WDAY_FOX",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "ETR_SWK",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "SNA_COO",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    },
+    {
+      "id": "BMY_LDOS",
+      "source": "yfinance",
+      "forecast": 0.5,
+      "reasoning": "ONSO v4.2 (NegBin r=10.0, Market alpha=1.2, freq-aware macro)"
+    }
+  ]
+}

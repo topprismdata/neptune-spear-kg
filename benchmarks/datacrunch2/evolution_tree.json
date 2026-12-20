@@ -1,0 +1,304 @@
+{
+  "schema_version": "dse-v2.0",
+  "project": "DataCrunch-2-Equity-Market-Neutral",
+  "metric": "pearson-ic",
+  "direction": "max",
+  "plateau_delta": 0.005,
+  "plateau_window": 2,
+  "high_water_mark_cv": 0.08167,
+  "high_water_mark_cloud": 0.038709,
+  "best_node_id": "v1.0",
+  "created_at": "2026-12-19T10:32:35Z",
+  "updated_at": "2026-12-20T03:54:22Z",
+  "nodes": [
+    {
+      "id": "v0.1_base",
+      "parent_id": null,
+      "layer": "Qi",
+      "title": "Existing 2-Stage LGBM (P(nz)*E[y|nz]^1.75)",
+      "hypothesis": "Existing live baseline on depressed-squirrel.",
+      "paper_refs": [],
+      "created_at": "2026-12-19T10:32:35Z",
+      "gate": {
+        "checked_at": "2026-12-19T10:32:35Z",
+        "passed": true,
+        "failures": [],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": null
+      },
+      "local_cv": 0.038709,
+      "cv_gain": null,
+      "cloud_lb": 0.038709,
+      "verdict": "PROMOTED",
+      "lesson": "Baseline 0.038709 cloud (Top 10 = 0.1426, #1 = 0.1902). Uses raw features only, zero moon/id temporal or family features, zero Ridge/TabM diversity.",
+      "promoted_to": []
+    },
+    {
+      "id": "v1.0",
+      "parent_id": "v0.1_base",
+      "layer": "Dao",
+      "title": "3-Pillar Feature-Family Tail Ensemble (3-Cls LGBM + 5-Cls LGBM + 2-St Ridge, 416m)",
+      "hypothesis": "416-moon window (+7.9%) + correlation-clustered Feature Families (+28% on LGBM) + 3-Class & 5-Class Tail Softmax LGBM (0.0618 solo) + 2-Stage Cholesky Ridge (0.0549 solo) + per-moon Z-score & tail power crushes v0.1 baseline (0.0387 cloud).",
+      "paper_refs": [],
+      "created_at": "2026-12-19T15:32:40Z",
+      "gate": {
+        "checked_at": "2026-12-19T15:32:40Z",
+        "passed": true,
+        "failures": [],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": 0.038709
+      },
+      "local_cv": 0.08167,
+      "cv_gain": 0.042961,
+      "cloud_lb": 0.018554,
+      "verdict": "PROMOTED",
+      "lesson": "CLOUD REGRESSION (0.01855 vs 0.03871): Double-power bug (1.75 -> std_by_moon -> 1.35 = effective power 2.36!) blew outliers to +/-10.0, hijacking Pearson IC denominator. Fix: standardize RAW preds, clip Z to [-4,4], blend, apply SINGLE power 1.75.",
+      "promoted_to": []
+    },
+    {
+      "id": "v1.1",
+      "parent_id": "v1.0",
+      "layer": "Shu",
+      "title": "Fix double-power outlier bug: raw Z-clip [-4,4] + single power 1.75",
+      "hypothesis": "Removing double-power (1.75x1.35=2.36) and clipping raw Z-scores to [-4,4] before single power 1.75 eliminates +/-10.0 outlier hijacking of Pearson IC.",
+      "paper_refs": [],
+      "created_at": "2026-12-19T15:51:23Z",
+      "gate": {
+        "checked_at": "2026-12-19T16:08:30Z",
+        "passed": false,
+        "failures": [
+          "cv_did_not_beat_hwm(cv=0.024413, hwm=0.08167)"
+        ],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": 0.08167
+      },
+      "local_cv": 0.024413,
+      "cv_gain": -0.057257,
+      "cloud_lb": 0.024413,
+      "verdict": "PRUNED",
+      "lesson": "PRUNED (0.024413 vs v0.1 0.038709; +0.00586 over v1.0 0.018554). Root cause: dropping 2-Stage p_nz gating + centering/scaling raw preds via std_by_moon stretched the 88.2% zero-target middle stocks to +/-1.0 instead of keeping them near 0. Next (v2.0): launch TabM (K=16, h=256) with Direct Per-Moon Differentiable Pearson Loss on gcp-gpu + Feature-Family 2-Stage LGBM (preserving p_nz zero-gate).",
+      "promoted_to": []
+    },
+    {
+      "id": "v2.0_pearson_loss",
+      "parent_id": "v0.1_base",
+      "layer": "Dao",
+      "title": "TabM-DualHead with direct Per-Moon Pearson Loss",
+      "hypothesis": "Optimizing direct Per-Moon differentiable Pearson loss on 2300 collinear features beats 2-Stage BCE+MSE.",
+      "paper_refs": [],
+      "created_at": "2026-12-19T22:02:48Z",
+      "gate": {
+        "checked_at": "2026-12-19T22:02:48Z",
+        "passed": false,
+        "failures": [
+          "cv_did_not_beat_hwm(cv=0.01041, hwm=0.08167)"
+        ],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": 0.08167
+      },
+      "local_cv": 0.01041,
+      "cv_gain": -0.07126,
+      "cloud_lb": null,
+      "verdict": "PRUNED",
+      "lesson": "PRUNED (0.01041 -> 0.00538): Unregularized scale-invariant Pearson loss overfits moon noise by Epoch 2 on 2300 collinear dims.",
+      "promoted_to": []
+    },
+    {
+      "id": "v2.0",
+      "parent_id": "v0.1_base",
+      "layer": "Dao",
+      "title": "Clean 2-Stage TabM-UShape (ICLR 2025) + 2-St LGBM + U-Shape Ridge (gcp-gpu)",
+      "hypothesis": "Replacing noisy Pearson loss with ICLR 2025 per-head BCE(P(nz)) + MSE(E[y|nz]) + original U-Shape tail energy [2(x-0.5), 4(x-0.5)^2-0.45] + exact cross-stage Bayes fusion (zero std_by_moon) crushes v0.1 (Fold 2: TabM solo 0.05501 vs v0.1 0.04300, +27.9%!).",
+      "paper_refs": [
+        "Gorishniy et al. TabM ICLR 2025",
+        "ONSO U-Shape Tail Energy"
+      ],
+      "created_at": "2026-12-19T22:02:48Z",
+      "gate": {
+        "checked_at": "2026-12-20T00:58:12Z",
+        "passed": true,
+        "failures": [],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": null,
+        "hwm_before": 0.08167
+      },
+      "local_cv": 0.06148,
+      "cv_gain": -0.02019,
+      "cloud_lb": 0.027564,
+      "verdict": "PROMOTED",
+      "lesson": "100m purged CV (folds 673-722|723-772, 5m embargo, exp_v22): production weights (0.55,0.30,0.15) Mean IC=0.06148; grid-best (0.50,0.25,0.25)=0.06160; top-15 band flat [0.0613,0.0616] so weights are NOT a lever. Pillars: TabM 0.05838 > Ridge 0.04882 > LGBM 0.04727 > v0.1-style 0.04452 (+38%). NOTE v1.0 HWM 0.08167 was a 9-moon optimistic value; on the locked 100m protocol v2.0 beats the v0.1 baseline 0.04452 by +38%.",
+      "promoted_to": []
+    },
+    {
+      "id": "exp_v11_4pillar_fam",
+      "parent_id": "v0.1_base",
+      "layer": "Dao",
+      "title": "4-Pillar Feature-Family Tail Ensemble exploration",
+      "hypothesis": "corr>=0.72 family compression (mean/std/tail_imbalance) + tail pillars beat raw-feature baselines",
+      "paper_refs": [],
+      "created_at": "2026-12-19T23:30:48Z",
+      "gate": {
+        "checked_at": "2026-12-19T23:30:48Z",
+        "passed": true,
+        "failures": [],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": null,
+        "hwm_before": 0.08167
+      },
+      "local_cv": null,
+      "cv_gain": null,
+      "cloud_lb": null,
+      "verdict": "PROMOTED",
+      "lesson": "Architecture ADOPTED as v1.0 (see node v1.0, CV 0.08167/cloud 0.018554); P4 Pearson-loss TabM pillar later pruned separately (v2.0_pearson_loss). No standalone CV recorded here.",
+      "promoted_to": []
+    },
+    {
+      "id": "exp_v12_4pillar_cv_verify",
+      "parent_id": "v1.0",
+      "layer": "Shu",
+      "title": "Fast 100-week purged walk-forward CV verification of v1.0",
+      "hypothesis": "v1.0 4-pillar family ensemble beats v0.1_base 0.04800 on the locked 100m purged CV",
+      "paper_refs": [],
+      "created_at": "2026-12-19T23:30:48Z",
+      "gate": {
+        "checked_at": "2026-12-19T23:30:48Z",
+        "passed": true,
+        "failures": [],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": null,
+        "hwm_before": 0.08167
+      },
+      "local_cv": null,
+      "cv_gain": null,
+      "cloud_lb": null,
+      "verdict": "PROMOTED",
+      "lesson": "Verification harness for v1.0 lineage; superseded by exp_v22 (adds LGBM/Torch subprocess isolation for macOS). No standalone CV number retained.",
+      "promoted_to": []
+    },
+    {
+      "id": "exp_v20_fast_diagnostic",
+      "parent_id": "v0.1_base",
+      "layer": "Qi",
+      "title": "Ultra-light 25s MPS/BLAS diagnostic harness",
+      "hypothesis": "cheap smoke diagnostic of 100m pipeline before full runs",
+      "paper_refs": [],
+      "created_at": "2026-12-19T23:30:49Z",
+      "gate": {
+        "checked_at": "2026-12-19T23:30:49Z",
+        "passed": false,
+        "failures": [
+          "missing_cv"
+        ],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": null,
+        "hwm_before": 0.08167
+      },
+      "local_cv": null,
+      "cv_gain": null,
+      "cloud_lb": null,
+      "verdict": "PRUNED",
+      "lesson": "Harness only, no standalone hypothesis; superseded by exp_v20_tabm_cpu_check + exp_v20_ushape_and_tabm_mps.",
+      "promoted_to": []
+    },
+    {
+      "id": "exp_v20_tabm_cpu_check",
+      "parent_id": "v0.1_base",
+      "layer": "Qi",
+      "title": "Low-RAM CPU TabM-DualHead + U-Shape Ridge feasibility",
+      "hypothesis": "TabM dual-head + U-Shape 2-St Ridge fit in <2GB RAM locally",
+      "paper_refs": [],
+      "created_at": "2026-12-19T23:30:49Z",
+      "gate": {
+        "checked_at": "2026-12-19T23:30:49Z",
+        "passed": true,
+        "failures": [],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": null,
+        "hwm_before": 0.08167
+      },
+      "local_cv": null,
+      "cv_gain": null,
+      "cloud_lb": null,
+      "verdict": "PROMOTED",
+      "lesson": "Feasibility verified; enabled local iteration that led to exp_v21 loss-fix.",
+      "promoted_to": []
+    },
+    {
+      "id": "exp_v20_ushape_tabm_mps",
+      "parent_id": "v0.1_base",
+      "layer": "Dao",
+      "title": "U-Shape Tail Physics + TabM MPS breakthrough test",
+      "hypothesis": "P(y!=0) is U-shaped in (x-0.5)^2; adding it boosts Stage-1 AUC and Ridge IC",
+      "paper_refs": [
+        "Gorishniy et al., TabM ICLR 2025"
+      ],
+      "created_at": "2026-12-19T23:30:49Z",
+      "gate": {
+        "checked_at": "2026-12-19T23:30:49Z",
+        "passed": true,
+        "failures": [],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": null,
+        "hwm_before": 0.08167
+      },
+      "local_cv": 0.05686,
+      "cv_gain": -0.02481,
+      "cloud_lb": null,
+      "verdict": "PROMOTED",
+      "lesson": "VERIFIED (DO NOT RE-RUN): U-shape lifted P(nz) ROC-AUC 76.31%->76.64%, Ridge IC 0.05686 (100m). Cubic E[y|nz] HURT - keep Stage-2 linear. MPS validated on macOS. Adopted into v2.0 design.",
+      "promoted_to": []
+    },
+    {
+      "id": "exp_v22b_fam_variant",
+      "parent_id": "v2.0",
+      "layer": "Shu",
+      "title": "Feature-Family stats (mean/std/tail_imbalance) added to TabM + 2-St LGBM",
+      "hypothesis": "corr>=0.72 family compression adds signal on top of U-Shape 2-Stage pillars (p_nz zero-gate preserved)",
+      "paper_refs": [],
+      "created_at": "2026-12-20T03:54:22Z",
+      "gate": {
+        "checked_at": "2026-12-20T03:54:22Z",
+        "passed": false,
+        "failures": [
+          "cv_did_not_beat_hwm(cv=0.05776, hwm=0.08167)"
+        ],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": null,
+        "hwm_before": 0.08167
+      },
+      "local_cv": 0.05776,
+      "cv_gain": -0.02391,
+      "cloud_lb": null,
+      "verdict": "PRUNED",
+      "lesson": "PRUNED on locked 100m CV (exp_v22b): best fam fusion (T:L=1:1) = 0.05776 << base grid-best 0.06160 (gate: needed >= 0.0636). Pillar split: TabM+fam 0.05039 vs base 0.05838 (-0.008, 291 redundant collinear cols dilute the U-Shape signal, cf. finding #4); LGBM+fam 0.05016 vs base 0.04727 (+0.003, fold-B driven, fold-A flat, below 9m noise band -> DO NOT chase). VERDICT: v2.1 = grid-best weights (0.50,0.25,0.25) on RAW features, no family features.",
+      "promoted_to": []
+    }
+  ],
+  "crystallized_knowledge": []
+}

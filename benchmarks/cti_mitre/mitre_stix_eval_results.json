@@ -1,0 +1,165 @@
+{
+  "total_stix_objects": 26699,
+  "projected_nodes": 785,
+  "n_apts": 163,
+  "n_malware": 541,
+  "n_tools": 81,
+  "edges": 1166,
+  "baseline_lcc": 675,
+  "lcc_after_top5_broker_cut": 624,
+  "lcc_after_top10_broker_cut": 602,
+  "top_brokers": [
+    {
+      "name": "Mimikatz",
+      "type": "tool",
+      "degree": 51,
+      "betweenness": 0.2007,
+      "burt_constraint": 0.0196,
+      "pagerank": 0.0154
+    },
+    {
+      "name": "Net",
+      "type": "tool",
+      "degree": 33,
+      "betweenness": 0.1016,
+      "burt_constraint": 0.0303,
+      "pagerank": 0.0097
+    },
+    {
+      "name": "PsExec",
+      "type": "tool",
+      "degree": 39,
+      "betweenness": 0.0958,
+      "burt_constraint": 0.0256,
+      "pagerank": 0.012
+    },
+    {
+      "name": "Cobalt Strike",
+      "type": "malware",
+      "degree": 30,
+      "betweenness": 0.0838,
+      "burt_constraint": 0.0333,
+      "pagerank": 0.0092
+    },
+    {
+      "name": "PoisonIvy",
+      "type": "malware",
+      "degree": 14,
+      "betweenness": 0.0471,
+      "burt_constraint": 0.0714,
+      "pagerank": 0.0049
+    },
+    {
+      "name": "Empire",
+      "type": "tool",
+      "degree": 17,
+      "betweenness": 0.0324,
+      "burt_constraint": 0.0588,
+      "pagerank": 0.0054
+    },
+    {
+      "name": "netsh",
+      "type": "tool",
+      "degree": 7,
+      "betweenness": 0.0305,
+      "burt_constraint": 0.1429,
+      "pagerank": 0.0023
+    },
+    {
+      "name": "LaZagne",
+      "type": "tool",
+      "degree": 12,
+      "betweenness": 0.0268,
+      "burt_constraint": 0.0833,
+      "pagerank": 0.0042
+    },
+    {
+      "name": "Impacket",
+      "type": "tool",
+      "degree": 18,
+      "betweenness": 0.0258,
+      "burt_constraint": 0.0556,
+      "pagerank": 0.0053
+    },
+    {
+      "name": "PlugX",
+      "type": "malware",
+      "degree": 15,
+      "betweenness": 0.024,
+      "burt_constraint": 0.0667,
+      "pagerank": 0.0047
+    }
+  ],
+  "top_apts": [
+    {
+      "name": "APT29",
+      "degree": 49,
+      "betweenness": 0.0907,
+      "burt_constraint": 0.0204,
+      "pagerank": 0.0199
+    },
+    {
+      "name": "APT41",
+      "degree": 32,
+      "betweenness": 0.0856,
+      "burt_constraint": 0.0312,
+      "pagerank": 0.0098
+    },
+    {
+      "name": "APT28",
+      "degree": 29,
+      "betweenness": 0.0549,
+      "burt_constraint": 0.0345,
+      "pagerank": 0.0123
+    },
+    {
+      "name": "menuPass",
+      "degree": 25,
+      "betweenness": 0.0507,
+      "burt_constraint": 0.04,
+      "pagerank": 0.0079
+    },
+    {
+      "name": "OilRig",
+      "degree": 30,
+      "betweenness": 0.0481,
+      "burt_constraint": 0.0333,
+      "pagerank": 0.0111
+    },
+    {
+      "name": "Turla",
+      "degree": 30,
+      "betweenness": 0.0462,
+      "burt_constraint": 0.0333,
+      "pagerank": 0.0112
+    },
+    {
+      "name": "Lazarus Group",
+      "degree": 26,
+      "betweenness": 0.0459,
+      "burt_constraint": 0.0385,
+      "pagerank": 0.013
+    },
+    {
+      "name": "Sandworm Team",
+      "degree": 27,
+      "betweenness": 0.0449,
+      "burt_constraint": 0.037,
+      "pagerank": 0.0107
+    },
+    {
+      "name": "Wizard Spider",
+      "degree": 22,
+      "betweenness": 0.0385,
+      "burt_constraint": 0.0455,
+      "pagerank": 0.0071
+    },
+    {
+      "name": "Mustang Panda",
+      "degree": 23,
+      "betweenness": 0.0374,
+      "burt_constraint": 0.0435,
+      "pagerank": 0.0082
+    }
+  ]
+}

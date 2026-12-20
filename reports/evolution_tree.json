@@ -1,0 +1,422 @@
+{
+  "schema_version": "dse-v2.0",
+  "project": "ADIA-Lab-Structural-Break-Real-Time",
+  "metric": "ts-auc",
+  "direction": "max",
+  "plateau_delta": 0.5,
+  "plateau_window": 2,
+  "high_water_mark_cv": 62.8004,
+  "high_water_mark_cloud": 62.6743,
+  "best_node_id": "v8.1",
+  "created_at": "2026-12-18T09:36:39Z",
+  "updated_at": "2026-12-19T08:51:20Z",
+  "nodes": [
+    {
+      "id": "v4.4",
+      "parent_id": null,
+      "layer": "Qi",
+      "title": "Zero-train multi-channel LLR",
+      "hypothesis": "Unsupervised multi-channel LLR baseline on cloud.",
+      "paper_refs": [],
+      "created_at": "2026-12-18T09:36:39Z",
+      "gate": {
+        "checked_at": "2026-12-18T09:36:39Z",
+        "passed": true,
+        "failures": [],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": null
+      },
+      "local_cv": 53.9,
+      "cv_gain": null,
+      "cloud_lb": 53.9,
+      "verdict": "PROMOTED",
+      "lesson": "Cloud default skipped train(); must pass force_first_train=True.",
+      "promoted_to": []
+    },
+    {
+      "id": "v4.5",
+      "parent_id": "v4.4",
+      "layer": "Shu",
+      "title": "20-feat raw EWMA + MLP(48,24)+LR",
+      "hypothesis": "Supervised 20-dim streaming stats beat unsupervised LLR.",
+      "paper_refs": [],
+      "created_at": "2026-12-18T09:36:39Z",
+      "gate": {
+        "checked_at": "2026-12-18T09:36:39Z",
+        "passed": true,
+        "failures": [],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": 53.9
+      },
+      "local_cv": 54.29,
+      "cv_gain": 0.39,
+      "cloud_lb": 54.44,
+      "verdict": "PROMOTED",
+      "lesson": "Raw-series stats are blinded by strong autocorrelation.",
+      "promoted_to": []
+    },
+    {
+      "id": "v4.6",
+      "parent_id": "v4.5",
+      "layer": "Shu",
+      "title": "Adjacent sliding-window stride=8",
+      "hypothesis": "Adjacent windows with stride=8 speed up inference.",
+      "paper_refs": [],
+      "created_at": "2026-12-18T09:36:39Z",
+      "gate": {
+        "checked_at": "2026-12-18T09:36:39Z",
+        "passed": false,
+        "failures": [
+          "cv_did_not_beat_hwm(cv=52.24, hwm=54.29)"
+        ],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": 54.29
+      },
+      "local_cv": 52.24,
+      "cv_gain": -2.05,
+      "cloud_lb": 52.24,
+      "verdict": "PRUNED",
+      "lesson": "PRUNED: synthetic 101-series CV lied; dropping online_vs_hist + stride-8 ties hurt -2.20%.",
+      "promoted_to": []
+    },
+    {
+      "id": "v4.7",
+      "parent_id": "v4.5",
+      "layer": "Fa",
+      "title": "38-feat AR(12)+ARCH(5) signed whitened",
+      "hypothesis": "AR(12) whitening removes autocorrelation blinding and exposes signed innovation explosions.",
+      "paper_refs": [],
+      "created_at": "2026-12-18T09:36:52Z",
+      "gate": {
+        "checked_at": "2026-12-18T09:36:53Z",
+        "passed": true,
+        "failures": [],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": 54.29
+      },
+      "local_cv": 61.35,
+      "cv_gain": 7.06,
+      "cloud_lb": 60.82,
+      "verdict": "PROMOTED",
+      "lesson": "+6.38% leap: AR whitening + signed predictive-error explosion (log u^2).",
+      "promoted_to": []
+    },
+    {
+      "id": "v4.7.1_ar24",
+      "parent_id": "v4.7",
+      "layer": "Shu",
+      "title": "AR(24) + 4th-moment u4/max_u2",
+      "hypothesis": "Higher-order AR(24) and 4th moments capture tail breaks.",
+      "paper_refs": [],
+      "created_at": "2026-12-18T09:36:53Z",
+      "gate": {
+        "checked_at": "2026-12-18T09:36:53Z",
+        "passed": false,
+        "failures": [
+          "cv_did_not_beat_hwm(cv=60.44, hwm=61.35)"
+        ],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": 61.35
+      },
+      "local_cv": 60.44,
+      "cv_gain": -0.91,
+      "cloud_lb": null,
+      "verdict": "PRUNED",
+      "lesson": "PRUNED: AR(24) overfits history and 4th moments explode variance (-0.91%).",
+      "promoted_to": []
+    },
+    {
+      "id": "v5.0",
+      "parent_id": "v4.7",
+      "layer": "Fa",
+      "title": "SBO v1.0 Logit-Aligned Regime-Gated MoE",
+      "hypothesis": "Formal Structural Break Ontology + cross-regime affine logit alignment fixes MoE intercept drift.",
+      "paper_refs": [],
+      "created_at": "2026-12-18T09:36:53Z",
+      "gate": {
+        "checked_at": "2026-12-18T09:36:53Z",
+        "passed": true,
+        "failures": [],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": 61.35
+      },
+      "local_cv": 61.89,
+      "cv_gain": 0.54,
+      "cloud_lb": 61.88,
+      "verdict": "PROMOTED",
+      "lesson": "+1.06% cloud leap (0.01% CV-LB gap): cross-regime affine logit alignment.",
+      "promoted_to": [
+        "Fa:ontology/sbo_schema.json"
+      ]
+    },
+    {
+      "id": "v6.0_rff",
+      "parent_id": "v5.0",
+      "layer": "Shu",
+      "title": "Isotropic 48-dim RFF-MMD standalone",
+      "hypothesis": "Delay-embedded RFF-MMD captures non-linear breaks.",
+      "paper_refs": [
+        "Kalinke & Gavioli-Akilagun NeurIPS 2025",
+        "Wei & Xie JRSS-B 2026"
+      ],
+      "created_at": "2026-12-18T09:36:53Z",
+      "gate": {
+        "checked_at": "2026-12-18T09:36:53Z",
+        "passed": false,
+        "failures": [
+          "cv_did_not_beat_hwm(cv=55.33, hwm=61.89)"
+        ],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": 61.89
+      },
+      "local_cv": 55.33,
+      "cv_gain": -6.56,
+      "cloud_lb": null,
+      "verdict": "PRUNED",
+      "lesson": "PRUNED: isotropic 48-dim RFF dilutes low-SNR scale shifts.",
+      "promoted_to": []
+    },
+    {
+      "id": "v6.1-CPU",
+      "parent_id": "v5.0",
+      "layer": "Shu",
+      "title": "63-feat SN+HTW+Rank + Compiled HistGBDT x MoE",
+      "hypothesis": "Shao-Zhang SN + HTW-GARCH QFS + Champion Rank + Compiled 2-Depth HistGBDT (zero log1p(t)) beat v5.0.",
+      "paper_refs": [
+        "Shao & Zhang SNSeg 2025/2026",
+        "Horvath-Trapani-Wang 2025"
+      ],
+      "created_at": "2026-12-18T09:36:53Z",
+      "gate": {
+        "checked_at": "2026-12-18T09:36:53Z",
+        "passed": true,
+        "failures": [],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": 61.89
+      },
+      "local_cv": 62.01,
+      "cv_gain": 0.12,
+      "cloud_lb": 62.17,
+      "verdict": "PROMOTED",
+      "lesson": "+0.29% cloud (62.17%): SN + HTW-GARCH + Compiled HistGBDT generalized cleanly; point-wise CPU plateau reached.",
+      "promoted_to": []
+    },
+    {
+      "id": "v7.0",
+      "parent_id": "v6.1-CPU",
+      "layer": "Dao",
+      "title": "3-Paradigm: Causal FiLM-GRU+Neural-CUSUM + HistGBDT + MoE",
+      "hypothesis": "Outer-loop paradigm jump to end-to-end Causal FiLM-GRU + exact Page Neural-CUSUM trained with Time-Stratified Pairwise TS-AUC loss breaks CPU tabular ceiling.",
+      "paper_refs": [
+        "Page 1954 CUSUM",
+        "Perez et al. FiLM",
+        "Lin et al. Evolution-Scaling 2026"
+      ],
+      "created_at": "2026-12-18T09:36:53Z",
+      "gate": {
+        "checked_at": "2026-12-18T09:36:53Z",
+        "passed": true,
+        "failures": [],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": 62.01
+      },
+      "local_cv": 62.6,
+      "cv_gain": 0.59,
+      "cloud_lb": 62.6,
+      "verdict": "PROMOTED",
+      "lesson": "+0.43% cloud (62.60%, determinism=PASS): 1-seed 10-ep CPU GRU unlocked orthogonal gain; next lock OPENBLAS_NUM_THREADS=1 + multi-seed sequence net.",
+      "promoted_to": [
+        "Dao:SKILL.md"
+      ]
+    },
+    {
+      "id": "v7.1_conv_nodrop",
+      "parent_id": "v7.0",
+      "layer": "Shu",
+      "title": "20-dim FiLM-Conv-GRU (hidden=80, 0-dropout, 16-ep)",
+      "hypothesis": "Adding 8 micro-channels + dilated conv stem + 16 epochs beats v7.0 GRU.",
+      "paper_refs": [],
+      "created_at": "2026-12-18T10:17:33Z",
+      "gate": {
+        "checked_at": "2026-12-18T10:17:33Z",
+        "passed": false,
+        "failures": [
+          "cv_did_not_beat_hwm(cv=56.33, hwm=62.6)"
+        ],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": 62.6
+      },
+      "local_cv": 56.33,
+      "cv_gain": -6.27,
+      "cloud_lb": null,
+      "verdict": "PRUNED",
+      "lesson": "PRUNED: Zero-dropout Conv-GRU overfit sharply after Epoch 8 (train loss 0.61->0.52, val TS-AUC 56.33->54.83). Must use dropout=0.20, weight_decay=5e-3, and series-level TS-AUC early stopping.",
+      "promoted_to": []
+    },
+    {
+      "id": "v7.1_garch_rls",
+      "parent_id": "v7.0",
+      "layer": "Shu",
+      "title": "63->67 feat (+Causal GARCH11 + RLS Chow AR4)",
+      "hypothesis": "Adding GARCH(1,1) conditional vol + Sherman-Morrison RLS AR4 drift improves HGB-3d.",
+      "paper_refs": [],
+      "created_at": "2026-12-18T10:47:19Z",
+      "gate": {
+        "checked_at": "2026-12-18T10:47:19Z",
+        "passed": false,
+        "failures": [
+          "cv_did_not_beat_hwm(cv=61.58, hwm=62.6)"
+        ],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": 62.6
+      },
+      "local_cv": 61.58,
+      "cv_gain": -1.02,
+      "cloud_lb": null,
+      "verdict": "PRUNED",
+      "lesson": "PRUNED: Existing 63-dim ARCH(5)+HTW-GARCH+AR(12) already captures this with lower variance (-0.09% to -0.51% vs 61.67% Base HGB-3d).",
+      "promoted_to": []
+    },
+    {
+      "id": "v7.1",
+      "parent_id": "v7.0",
+      "layer": "Shu",
+      "title": "2-Seed Cosine GRU(64+80) + 3d HistGBDT + Logit Blend + BLAS=1",
+      "hypothesis": "2-seed regularized cosine GRU (12-ep, 32-step TS-AUC loss) + 3-depth Compiled HistGBDT (d4+d5+d7) + Logit-space blending + OPENBLAS_NUM_THREADS=1 beats v7.0 (62.60%) and cuts cloud runtime 5x.",
+      "paper_refs": [],
+      "created_at": "2026-12-18T10:49:33Z",
+      "gate": {
+        "checked_at": "2026-12-18T14:54:11Z",
+        "passed": true,
+        "failures": [],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": 62.6
+      },
+      "local_cv": 62.6743,
+      "cv_gain": 0.0743,
+      "cloud_lb": 62.6743,
+      "verdict": "PROMOTED",
+      "lesson": "New cloud record 62.6743% (+0.075% vs v7.0, 3h59m, determinism=PASS). Note: crunch runner imports numpy before main.py so os.environ BLAS lock ran late; use threadpoolctl next.",
+      "promoted_to": []
+    },
+    {
+      "id": "v8.0",
+      "parent_id": "v7.1",
+      "layer": "Dao",
+      "title": "4-Pillar Original Legendre-PIT + Self-Distilled Oracle + Pivotal-CUSUM Tree",
+      "hypothesis": "Original 14-dim Orthonormal Legendre PIT [L1..L4, Copula C1/C2] + Fligner/Klotz + log_d2x2 24-ch Neural-CUSUM FiLM-GRU (61.57% solo, +1.26% over v7.0!) + Self-Distilled Oracle Student (61.49% solo) + Pure Pivotal-CUSUM Compiled HistGBDT (+0.27% tabular) + threadpoolctl(1) breaks past 62.67% toward 66%.",
+      "paper_refs": [
+        "ONSO Original Orthonormal Legendre PIT Density-Ratio Basis",
+        "Fligner-Killeen 1976",
+        "Mood 1954",
+        "Page 1954 CUSUM",
+        "Hinton Knowledge Distillation"
+      ],
+      "created_at": "2026-12-18T15:49:48Z",
+      "gate": {
+        "checked_at": "2026-12-19T07:46:59Z",
+        "passed": false,
+        "failures": [
+          "cv_did_not_beat_hwm(cv=62.3213, hwm=62.6743)"
+        ],
+        "tests_cmd": null,
+        "tests_exit_code": 0,
+        "tests_tail": "",
+        "det_diff": 0.0,
+        "hwm_before": 62.6743
+      },
+      "local_cv": 62.3213,
+      "cv_gain": -0.353,
+      "cloud_lb": 62.3213,
+      "verdict": "PRUNED",
+      "lesson": "PRUNED (-0.35% vs v7.1 62.67%): 1) threadpoolctl(1) gave massive 7x infer speedup (3h59m->1h41m, det-check 2m40s!); 2) Violated 1-var discipline by giving 67% weight to PIT/rank pillars (45% PIT-GRU + 22% weaker 59.9% Piv-Tree) starving parametric SBO (33%), plus Seed 2 soft-target [0.55,1.0] compressed logit scale. Keep PIT-GRU + threadpoolctl(1) and combine WITH v7.1 parametric GRU on locked local CV next.",
+      "promoted_to": []
+    },
+    {
+      "id": "v8.1",
+      "parent_id": "v7.1",
+      "layer": "Dao",
+      "title": "Dual-Stream Orthogonal Fusion (ParamGRU + Legendre-PIT GRU + 3d SBO-HGB + SBO-MoE, Z-Logit)",
+      "hypothesis": "Combining orthogonal Parametric GRU (0.20) + Original Legendre-PIT GRU (0.30, 61.43%-61.57% solo) + 3d SBO-HGB (0.32) + SBO-MoE (0.18) with Z-score standardized logits + threadpoolctl(1) beats v7.1 (62.53% CV / 62.67% cloud).",
+      "paper_refs": [
+        "ONSO Original Orthonormal Legendre PIT Density-Ratio Basis",
+        "Fligner-Killeen 1976",
+        "Mood 1954",
+        "Page 1954 CUSUM"
+      ],
+      "created_at": "2026-12-19T08:51:16Z",
+      "gate": {
+        "checked_at": "2026-12-19T08:51:20Z",
+        "passed": true,
+        "failures": [],
+        "tests_cmd": "/Users/ghb/.pyenv/versions/3.10.14/bin/python3 /Users/ghb/neptune-spear-kg/benchmarks/crunchdao_sb/test_sbo_v50.py",
+        "tests_exit_code": 0,
+        "tests_tail": "  warnings.warn(\n/Users/ghb/.pyenv/versions/3.10.14/lib/python3.10/site-packages/sklearn/neural_network/_multilayer_perceptron.py:781: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (45) reached and the optimization hasn't converged yet.\n  warnings.warn(\n....\n----------------------------------------------------------------------\nRan 8 tests in 3.588s\n\nOK",
+        "det_diff": 0.0,
+        "hwm_before": 62.6743
+      },
+      "local_cv": 62.8004,
+      "cv_gain": 0.1261,
+      "cloud_lb": null,
+      "verdict": "PROMOTED",
+      "lesson": "NEW LOCAL CV RECORD 62.8004% (+0.27% over v7.1 62.53% CV)! Dual-stream ParamGRU+PITGRU + Z-score standardized logit calibration + threadpoolctl(1) passed all 8/8 tests & 0.0 determinism.",
+      "promoted_to": []
+    }
+  ],
+  "crystallized_knowledge": [
+    {
+      "node_id": "v5.0",
+      "target_layer": "Fa",
+      "artifact": "ontology/sbo_schema.json",
+      "principle": "Separate DGP Regime taxonomy from ACH mechanism hypotheses; align cross-regime logits to TS-AUC geometry.",
+      "evidence_cv": 61.89,
+      "evidence_cloud": 61.88,
+      "promoted_at": "2026-12-18T09:36:53Z"
+    },
+    {
+      "node_id": "v7.0",
+      "target_layer": "Dao",
+      "artifact": "SKILL.md",
+      "principle": "Anti-Plateau Outer-Loop Paradigm Jump: when point-wise tabular gains saturate (<0.5%), jump to orthogonal sequence/loss paradigm.",
+      "evidence_cv": 62.6,
+      "evidence_cloud": 62.6,
+      "promoted_at": "2026-12-18T09:36:53Z"
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "model": "DeepSeek-Flash",
+  "n": 24,
+  "bare": {
+    "accuracy": 0.7083,
+    "macro_f1": 0.6959,
+    "per_class_f1": {
+      "Supported": 0.8,
+      "Refuted": 0.7059,
+      "Conflicting Evidence/Cherrypicking": 0.4444,
+      "Not Enough Evidence": 0.8333
+    }
+  },
+  "onso_v44": {
+    "accuracy": 0.5,
+    "macro_f1": 0.4912,
+    "per_class_f1": {
+      "Supported": 0.7273,
+      "Refuted": 0.4,
+      "Conflicting Evidence/Cherrypicking": 0.2222,
+      "Not Enough Evidence": 0.6154
+    }
+  },
+  "records": [
+    {
+      "idx": 1,
+      "claim": "The FBI is in possession of the president of the US's son  Hunter Biden's laptop.",
+      "true": "Supported",
+      "bare": "Supported",
+      "onso": "Supported",
+      "yager": {
+        "label": "Supported",
+        "m_support": 0.506,
+        "m_refute": 0.0,
+        "conflict_k": 0.0,
+        "ignorance_theta": 0.494
+      }
+    },
+    {
+      "idx": 2,
+      "claim": "US President Trump declared places of worship as essential services during COVID-19 pandemic.",
+      "true": "Supported",
+      "bare": "Not Enough Evidence",
+      "onso": "Not Enough Evidence",
+      "yager": {
+        "label": "Not Enough Evidence",
+        "m_support": 0.0,
+        "m_refute": 0.0,
+        "conflict_k": 0.0,
+        "ignorance_theta": 1.0
+      }
+    },
+    {
+      "idx": 3,
+      "claim": "Nigeria's current population exceeds 200 million.",
+      "true": "Supported",
+      "bare": "Supported",
+      "onso": "Supported",
+      "yager": {
+        "label": "Supported",
+        "m_support": 0.9,
+        "m_refute": 0.0,
+        "conflict_k": 0.0,
+        "ignorance_theta": 0.1
+      }
+    },
+    {
+      "idx": 4,
+      "claim": "Even with a voter ID card, you won’t be allowed to vote in Ghana on December 7 if your name is not found in the Register",
+      "true": "Supported",
+      "bare": "Supported",
+      "onso": "Supported",
+      "yager": {
+        "label": "Supported",
+        "m_support": 0.614,
+        "m_refute": 0.0,
+        "conflict_k": 0.0,
+        "ignorance_theta": 0.386
+      }
+    },
+    {
+      "idx": 5,
+      "claim": "Wray Thorn is managing director of Sightway Capital.",
+      "true": "Supported",
+      "bare": "Conflicting Evidence/Cherrypicking",
+      "onso": "Refuted",
+      "yager": {
+        "label": "Refuted",
+        "m_support": 0.0,
+        "m_refute": 0.542,
+        "conflict_k": 0.0,
+        "ignorance_theta": 0.458
+      }
+    },
+    {
+      "idx": 6,
+      "claim": "Nigeria’s Ngozi Okonjo-Iweala has been appointed the new and first female Director-General of the World Trade Organisati",
+      "true": "Supported",
+      "bare": "Supported",
+      "onso": "Supported",
+      "yager": {
+        "label": "Supported",
+        "m_support": 0.506,
+        "m_refute": 0.0,
+        "conflict_k": 0.0,
+        "ignorance_theta": 0.494
+      }
+    },
+    {
+      "idx": 7,
+      "claim": "This Democratic Party of Joe Biden is pushing the so-called Green New Deal. If given power, they would essentially ban a",
+      "true": "Refuted",
+      "bare": "Refuted",
+      "onso": "Not Enough Evidence",
+      "yager": {
+        "label": "Not Enough Evidence",
+        "m_support": 0.0,
+        "m_refute": 0.0,
+        "conflict_k": 0.0,
+        "ignorance_theta": 1.0
+      }
+    },
+    {
+      "idx": 8,
+      "claim": "In Belfast, the digital sector employs 26 per cent of the workforce.",
+      "true": "Refuted",
+      "bare": "Refuted",
+      "onso": "Conflicting Evidence/Cherrypicking",
+      "yager": {
+        "label": "Conflicting Evidence/Cherrypicking",
+        "m_support": 0.103,
+        "m_refute": 0.462,
+        "conflict_k": 0.225,
+        "ignorance_theta": 0.436
+      }
+    },
+    {
+      "idx": 9,
+      "claim": "No news coverage was given to US President Donald Trump's executive order on September 24, 2020 guaranteed health covera",
+      "true": "Refuted",
+      "bare": "Refuted",
+      "onso": "Refuted",
+      "yager": {
+        "label": "Refuted",
+        "m_support": 0.0,
+        "m_refute": 0.614,
+        "conflict_k": 0.0,
+        "ignorance_theta": 0.386
+      }
+    },
+    {
+      "idx": 10,
+      "claim": "COVID-19 was developed as a bioweapon from a research facility in China.",
+      "true": "Refuted",
+      "bare": "Refuted",
+      "onso": "Refuted",
+      "yager": {
+        "label": "Refuted",
+        "m_support": 0.0,
+        "m_refute": 0.503,
+        "conflict_k": 0.0,
+        "ignorance_theta": 0.497
+      }
+    },
+    {
+      "idx": 11,
+      "claim": "A man died in police custody after a 19th September 2020 anti-lockdown protest in London.",
+      "true": "Refuted",
+      "bare": "Refuted",
+      "onso": "Not Enough Evidence",
+      "yager": {
+        "label": "Not Enough Evidence",
+        "m_support": 0.0,
+        "m_refute": 0.0,
+        "conflict_k": 0.0,
+        "ignorance_theta": 1.0
+      }
+    },
+    {
+      "idx": 12,
+      "claim": "Antifa Admit to Igniting Fires All Over The Country To Draw Attention To Climate Change",
+      "true": "Refuted",
+      "bare": "Refuted",
+      "onso": "Refuted",
+      "yager": {
+        "label": "Refuted",
+        "m_support": 0.0,
+        "m_refute": 0.637,
+        "conflict_k": 0.0,
+        "ignorance_theta": 0.363
+      }
+    },
+    {
+      "idx": 13,
+      "claim": "UK Employees unable to work in tier 3 areas will get a combination of Job Support Scheme and Universal Credit, which wil",
+      "true": "Conflicting Evidence/Cherrypicking",
+      "bare": "Refuted",
+      "onso": "Refuted",
+      "yager": {
+        "label": "Refuted",
+        "m_support": 0.105,
+        "m_refute": 0.287,
+        "conflict_k": 0.054,
+        "ignorance_theta": 0.608
+      }
+    },
+    {
+      "idx": 14,
+      "claim": "Chinese Diplomats Assault Taiwan Counterparts in Fiji",
+      "true": "Conflicting Evidence/Cherrypicking",
+      "bare": "Conflicting Evidence/Cherrypicking",
+      "onso": "Refuted",
+      "yager": {
+        "label": "Refuted",
+        "m_support": 0.103,
+        "m_refute": 0.355,
+        "conflict_k": 0.079,
+        "ignorance_theta": 0.542
+      }
+    },
+    {
+      "idx": 15,
+      "claim": "Govt of India is providing money to bereaved families of COVID-19 - Insurance benefits for Covid-19 deaths can be claime",
+      "true": "Conflicting Evidence/Cherrypicking",
+      "bare": "Conflicting Evidence/Cherrypicking",
+      "onso": "Conflicting Evidence/Cherrypicking",
+      "yager": {
+        "label": "Conflicting Evidence/Cherrypicking",
+        "m_support": 0.211,
+        "m_refute": 0.283,
+        "conflict_k": 0.187,
+        "ignorance_theta": 0.506
+      }
+    },
+    {
+      "idx": 16,
+      "claim": "U.S. citizens should show up at polling places on Election Day and cast an in-person ballot if poll workers can’t confir",
+      "true": "Conflicting Evidence/Cherrypicking",
+      "bare": "Refuted",
+      "onso": "Refuted",
+      "yager": {
+        "label": "Refuted",
+        "m_support": 0.0,
+        "m_refute": 0.75,
+        "conflict_k": 0.0,
+        "ignorance_theta": 0.25
+      }
+    },
+    {
+      "idx": 17,
+      "claim": "Black Lives Matter wants to destroy the nuclear family.",
+      "true": "Conflicting Evidence/Cherrypicking",
+      "bare": "Refuted",
+      "onso": "Supported",
+      "yager": {
+        "label": "Supported",
+        "m_support": 0.506,
+        "m_refute": 0.0,
+        "conflict_k": 0.0,
+        "ignorance_theta": 0.494
+      }
+    },
+    {
+      "idx": 18,
+      "claim": "Government of India has imposed taxes on all school books",
+      "true": "Conflicting Evidence/Cherrypicking",
+      "bare": "Refuted",
+      "onso": "Refuted",
+      "yager": {
+        "label": "Refuted",
+        "m_support": 0.0,
+        "m_refute": 0.85,
+        "conflict_k": 0.0,
+        "ignorance_theta": 0.15
+      }
+    },
+    {
+      "idx": 19,
+      "claim": "President Joe Biden is abusing the prescription drug Adderall.",
+      "true": "Not Enough Evidence",
+      "bare": "Not Enough Evidence",
+      "onso": "Not Enough Evidence",
+      "yager": {
+        "label": "Not Enough Evidence",
+        "m_support": 0.0,
+        "m_refute": 0.0,
+        "conflict_k": 0.0,
+        "ignorance_theta": 1.0
+      }
+    },
+    {
+      "idx": 20,
+      "claim": "As we speak the US are developing a growing number of treatments, including convalescent plasma, that are saving lives a",
+      "true": "Not Enough Evidence",
+      "bare": "Refuted",
+      "onso": "Conflicting Evidence/Cherrypicking",
+      "yager": {
+        "label": "Conflicting Evidence/Cherrypicking",
+        "m_support": 0.206,
+        "m_refute": 0.298,
+        "conflict_k": 0.244,
+        "ignorance_theta": 0.496
+      }
+    },
+    {
+      "idx": 21,
+      "claim": "Nigeria's petrol prices are lower than Saudi Arabia's.",
+      "true": "Not Enough Evidence",
+      "bare": "Not Enough Evidence",
+      "onso": "Not Enough Evidence",
+      "yager": {
+        "label": "Not Enough Evidence",
+        "m_support": 0.0,
+        "m_refute": 0.0,
+        "conflict_k": 0.0,
+        "ignorance_theta": 1.0
+      }
+    },
+    {
+      "idx": 22,
+      "claim": "Nigeria has seen a 60% drop in government revenue",
+      "true": "Not Enough Evidence",
+      "bare": "Not Enough Evidence",
+      "onso": "Refuted",
+      "yager": {
+        "label": "Refuted",
+        "m_support": 0.0,
+        "m_refute": 0.397,
+        "conflict_k": 0.0,
+        "ignorance_theta": 0.603
+      }
+    },
+    {
+      "idx": 23,
+      "claim": "No one lost their health care because of the Wellmark and Iowa Farm Bureau Health Plan Bill.",
+      "true": "Not Enough Evidence",
+      "bare": "Not Enough Evidence",
+      "onso": "Not Enough Evidence",
+      "yager": {
+        "label": "Not Enough Evidence",
+        "m_support": 0.0,
+        "m_refute": 0.0,
+        "conflict_k": 0.0,
+        "ignorance_theta": 1.0
+      }
+    },
+    {
+      "idx": 24,
+      "claim": "Hunter Biden (son of US president Joe Biden)  had 25,000 pics of him torturing and raping children under 10 in China on ",
+      "true": "Not Enough Evidence",
+      "bare": "Not Enough Evidence",
+      "onso": "Not Enough Evidence",
+      "yager": {
+        "label": "Not Enough Evidence",
+        "m_support": 0.0,
+        "m_refute": 0.0,
+        "conflict_k": 0.0,
+        "ignorance_theta": 1.0
+      }
+    }
+  ]
+}

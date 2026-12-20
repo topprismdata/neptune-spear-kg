@@ -1,0 +1,12 @@
+data/
+__pycache__/
+*.log
+*.json
+*.npy
+*.npz
+exp*.py
+match_util.py
+main_ensemble.py
+lb_all.txt
+prediction/
+_smoke/

@@ -1,0 +1,94 @@
+{
+  "ontology": {
+    "id": "SBO",
+    "name": "Structural Break Ontology (ONSO v5.0 Time-Series Sub-Ontology)",
+    "version": "1.0.0",
+    "parent_ontology": "ONSO v4.1+",
+    "description": "Formal ontology for univariate real-time structural break detection, unifying Data-Generating Process (DGP) regime taxonomy, 5 orthogonal Analysis of Competing Hypotheses (ACH) break mechanisms, and Logit-Aligned Regime-Gated Mixture-of-Experts routing.",
+    "academic_foundations": [
+      "Engle ARCH/GARCH Conditional Heteroskedasticity (1982, 1986)",
+      "Page-Hinkley CUSUM & Shiryaev-Roberts Quickest Change-Point Detection",
+      "CIA Analysis of Competing Hypotheses (ACH, Richards Heuer)",
+      "ADIA Lab Structural Break Challenge: Real-Time Edition (TS-AUC)"
+    ]
+  },
+  "dgp_regimes": {
+    "R1_LINEAR_AR": {
+      "label": "强线性自回归母体 (Linear AR / Mean-Reverting)",
+      "diagnostic_criteria": "|acf1| > 0.25 or R^2_AR(12) > 0.10",
+      "primary_break_risks": ["H3_DYNAMICS_BREAK", "H2_SCALE_TAIL_BREAK", "H1_LEVEL_BREAK"]
+    },
+    "R2_GARCH_VOL": {
+      "label": "波动率聚集母体 (ARCH / GARCH Volatility Clustering)",
+      "diagnostic_criteria": "arch1 > 0.12 or R^2_ARCH(5) > 0.05",
+      "primary_break_risks": ["H4_VOL_STRUCTURE_BREAK", "H2_SCALE_TAIL_BREAK"]
+    },
+    "R3_HEAVY_TAIL": {
+      "label": "重尾跳跃母体 (Heavy-Tail / Jump Process)",
+      "diagnostic_criteria": "excess_kurtosis > 2.5 or |skewness| > 0.8",
+      "primary_break_risks": ["H2_SCALE_TAIL_BREAK", "H4_VOL_STRUCTURE_BREAK", "H5_SHAPE_DISTORTION"]
+    },
+    "R4_WEAK_NOISE": {
+      "label": "弱记忆/近白噪声母体 (Weak-Memory / Near-IID)",
+      "diagnostic_criteria": "Low AR, ARCH, and tail-asymmetry scores",
+      "primary_break_risks": ["H2_SCALE_TAIL_BREAK", "H1_LEVEL_BREAK"]
+    }
+  },
+  "break_hypotheses": {
+    "H1_LEVEL_BREAK": {
+      "label": "H1: 均值/趋势跃迁 (Level & Drift Break)",
+      "feature_count": 4,
+      "slice": [0, 4],
+      "features": ["cum_umean", "abs_ew_u_f", "abs_ew_u_m", "log_cusum_u"]
+    },
+    "H2_SCALE_TAIL_BREAK": {
+      "label": "H2: 方差/尺度与尾部爆发 (Scale & Predictive-Error Explosion)",
+      "feature_count": 17,
+      "slice": [4, 21],
+      "features": [
+        "cum_lmse12", "abs_cum_lmse12", "cum_lmad", "cum_llog",
+        "lmse_f", "lmse_m", "lmse_s", "lmse_fs", "lmad_m", "llog_m",
+        "z_lmse_f", "z_lmse_m", "z_max_f", "z_max_m",
+        "max_lmad_m", "max_tail95_excess", "sr_u2_log"
+      ]
+    },
+    "H3_DYNAMICS_BREAK": {
+      "label": "H3: 线性动力学与白度断裂 (Linear Dynamics & Whiteness Breakdown)",
+      "feature_count": 6,
+      "slice": [21, 27],
+      "features": [
+        "cum_lmse1", "uacf1_norm", "uacf2_norm",
+        "cum_raw_lvar", "ew_raw_lvar_m", "log_cusum_u2_pos"
+      ]
+    },
+    "H4_VOL_STRUCTURE_BREAK": {
+      "label": "H4: 波动率结构断裂 (ARCH/GARCH Volatility-Clustering Break)",
+      "feature_count": 7,
+      "slice": [27, 34],
+      "features": [
+        "cum_arch_m", "cum_arch_v", "ew_arch_m", "log_cusum_arch_pos",
+        "cum_tail95", "cum_tail99", "ew_tail95_excess"
+      ]
+    },
+    "H5_SHAPE_DISTORTION": {
+      "label": "H5: 反向方差收缩/形态畸变 (Downward Variance Collapse & Shape Shift)",
+      "feature_count": 1,
+      "slice": [34, 35],
+      "features": ["log_cusum_u2_neg"]
+    }
+  },
+  "context_features": {
+    "feature_count": 3,
+    "slice": [35, 38],
+    "features": ["acf1_h", "kurt_h", "log1p_t"]
+  },
+  "routing_policy": {
+    "softmax_temp": 0.7,
+    "global_weight": 0.5,
+    "regime_weight": 0.5,
+    "logit_alignment": true,
+    "regime_selection_threshold": 0.25,
+    "regime_top_quantile_fallback": 0.35,
+    "min_regime_samples": 200
+  }
+}

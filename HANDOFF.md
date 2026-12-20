@@ -1,0 +1,87 @@
+# ONSO & DSE v2.0 — Cross-Agent Handoff Document
+
+> **Updated**: `2026-12-20 12:00 BJT` (`2026-12-20 04:00 UTC`) — v2.0 100m CV DONE (0.06148) + exp_v22b fam PRUNED; iteration #1 CLOSED
+> **Workspace**: `/Users/ghb/neptune-spear-kg` (local only — **never write to iCloud**)
+> **Python**: `~/.pyenv/versions/3.10.14/bin/python3` (`crunch` CLI `v14.1.0`, `torch 2.13.0` + Apple MPS, `lightgbm 4.7.0`, `sklearn 1.7.2`, `scipy 1.14.1`)
+> **Active Methodology Skill**: `/Users/ghb/.agents/skills/research-institute-dao-shu-rsi/SKILL.md` (**DSE v2.0 Dual-Loop Dao-Shu Epistemic Evolution**) + CLI `/Users/ghb/.agents/skills/research-institute-dao-shu-rsi/scripts/dse_engine.py` (`5/5` tests PASS)
+
+---
+
+## 1. IMMEDIATE NEXT ACTIONS (Start Here — First 60 Seconds)
+
+1. **`v2.0` 100-moon Purged CV DONE (`exp_v22`, 2026-12-20)**: production weights `(0.55, 0.30, 0.15)` = **`0.06148`**, grid-best `(0.50, 0.25, 0.25)` = `0.06160`, HANDOFF candidate `(0.65, 0.25, 0.10)` = `0.06137` — **top-15 band flat `[0.0613, 0.0616]`, weights are NOT a lever**. Pillars: `TabM 0.05838 > Ridge 0.04882 > LGBM 0.04727 > v0.1-style 0.04452 (+38%)`. v2.0 node PROMOTED in `evolution_tree.json` (NOTE: v1.0 HWM `0.08167` was a 9-moon optimistic value; on the locked 100m protocol v2.0 wins decisively). Full 231-combo grid: `benchmarks/datacrunch2/results/exp_v22_results.json`.
+
+2. **ForecastBench `2026-12-20` Stat submission GENERATED & VALIDATED (DUE TODAY — closes `2026-12-21 07:59 BJT`)**: `benchmarks/forecastbench/submissions/2026-12-20.ONSO-Research.ONSO-v4.4-Stat.json` (1,484 forecasts, 8 sources, probs `[0.079, 0.921]`, 0 NaN). **USER MUST UPLOAD to the FRI GCP folder** (no upload procedure in repo; deadline `2026-12-20 23:59 UTC`). **Hybrid mode UNAVAILABLE: DeepSeek-Flash endpoint returned HTTP 402 Payment Required (account out of credits) — top up or ship Stat** (previous round also shipped Stat).
+
+3. **`exp_v22b` (Feature-Family) DONE & PRUNED (2026-12-20)**: best fam fusion (TabM:LGBM 1:1) = `0.05776` << base `0.06160` (pre-registered gate needed `>= 0.0636`). Pillar split: `tabm_fam 0.05039` vs base `0.05838` (**−0.008** — 291 redundant collinear cols dilute the U-Shape signal); `lgbm_fam 0.05016` vs base `0.04727` (+0.003, fold-B-driven, fold-A flat, below noise — DO NOT chase). Node `exp_v22b_fam_variant` PRUNED in `evolution_tree.json`. **Iteration #1 CLOSED: v2.1 = grid-best weights `(0.50, 0.25, 0.25)` on RAW features, no family features.** Next build: patch `main.py` weights only (1-line change), submit as v2.1 when convenient; then proceed to iteration #2 (PLR/Periodic per-feature embeddings, §2).
+
+4. **First Live Settlements (`2026-12-21`)**:
+   - **Metaculus (`hyperion911-bot`)**: `Post 46720` (*Avengers: Doomsday* opening weekend) resolves `12/21`; 10 remaining `metaculus-cup-fall-2026` posts resolve by `12/31`.
+   - **Manifold Paper Trader scored 2026-12-20**: `Resolved=1, Pending=4`; Brier `Market 0.2549 vs ONSO 0.2643`; PnL `M$+0.00 on M$0.00 staked` (`Dune: Part Three NO` resolved). Re-run `--score` after `12/21 07:59 BJT`.
+
+---
+
+## 2. Active Project: CrunchDAO `DataCrunch #2` (`OPEN`, `1,000 $USDC/week`)
+
+- **Project**: `datacrunch-2` / user `15535` / `depressed-squirrel`
+- **Live Dir**: `/Users/ghb/neptune-spear-kg/benchmarks/datacrunch2/datacrunch-2-depressed-squirrel/`
+- **Evolution Tree**: `/Users/ghb/neptune-spear-kg/benchmarks/datacrunch2/evolution_tree.json`
+- **Dashboard**: `https://hub.crunchdao.com/competitions/datacrunch-2/projects/15535/depressed-squirrel/submissions/18`
+- **Data Downloaded**: `data/X.reduced.parquet` (`685 MB`, `1,637,276 × 1,150` 7-binned `float32` features, moons `1..781`), `data/y.reduced.parquet` (`88.17%` exact zeros, `5.83% > 0`, `6.00% < 0`, range `[-1, 1]`), `data/moons_split.json` (`train=1..772`, `reduced_local=773..781`, `reduced_cloud=782..790`).
+- **Leaderboard Scale** (`lb_scores.txt`, 1,310 entries): `p50=0.0301`, `p75=0.0523`, `p90=0.0766`, `p95=0.0975`, `Top10=0.1426+`, `#1=0.1902` (Top #3 is `lightgbm-tabm-family-416-f52 = 0.1761`).
+
+### Submission & Cloud Scoreboard
+| Sub # | Run # | Version / Architecture | Local CV | Cloud `reduced_cloud` (9m) | Status / Lesson |
+| :-: | :-: | :--- | :---: | :---: | :--- |
+| #11 | `#149094` | `v0.1_base`: Full-history 2-St LGBM (`p_nz * E[y|nz]^1.5`) | `0.04800` (100m) | **`0.038709`** | Prior best cloud (~#502/1310) |
+| #12 | `#149096` | `v0.1_base`: Same w/ `POWER=1.75` | — | `0.038089` | Clean baseline |
+| #14 | `#149175` | `v1.0`: 3-Cls + 5-Cls + 2-St Ridge (416m) | `0.08167` (9m) | `0.018554` | **Bug**: double-power (`1.75×1.35=2.36`) |
+| #15 | `#149178` | `v1.1`: Same w/ single power + `Z_CLIP=4` | — | `0.024413` | **PRUNED**: dropped 2-St `p_nz` zero-gate |
+| #16 | `#149190/#149210` | `BASE 3-seed bag` (`train_freq=2` vs `52`) | — | `0.001195` / `0.027715` | `train_freq=52` much stabler |
+| **#18** | **`#149237`** | **`ONSO-DSE v2.0` (`main.py`)**: Clean 2-Stage `TabM-UShape` (ICLR 2025 `K=16`, per-head BCE+MSE, `0.55`) + 2-Stage `LGBM` (`max_bin=31`, `0.30`) + U-Shape 2-Stage `Cholesky Ridge` (`0.15`), Exact Cross-Stage Bayes Fusion, `POWER=1.50` | **`0.05501`** (TabM solo, 245m→50m F2!) | **`0.027564`** | `COMPLETED` `0:38:53`, `err=None`, `5.74 MB` (`Pred #123762`; within 9m noise vs Sub #16 `0.027715` & v0.1 `0.038709`) |
+
+### Key Verified Scientific Findings (DO NOT RE-RUN!)
+1. **9-moon `reduced_cloud` has MASSIVE noise**: a model with true 100-moon Mean IC `0.04653` ranged `[0.0147, 0.0721]` across 9-moon chunks! **Always evaluate on 50–100 OOS moons (`673..772`)**, never chase 9-moon flips.
+2. **Full history > 416m > recw > 260m** on Ridge (`0.0399 > 0.0380 > 0.0367 > 0.0336`) because `88.2%` zeros mean rare non-zero tails dominate.
+3. **Optimal `POWER = 1.50`** (`0.04704` vs `1.0: 0.04458`, `1.75: 0.04653`, `2.25: 0.04346`).
+4. **Original U-Shape Tail Discovery**: `P(y != 0 | x)` is symmetric in `(x - 0.5)^2`. Adding `(x - 0.5)^2` boosted Stage-1 `P(nz)` ROC-AUC **`76.31% → 76.64%`** (F1) and boosted closed-form Ridge IC to `0.05686` (F1). Cubic `E[y|nz]` hurt — keep linear/raw for Stage 2.
+5. **TabM Loss Breakthrough (`exp_v21_tabm_2st_fix.py`)**:
+   - **PRUNED**: Unregularized Per-Moon differentiable Pearson loss collapsed (`0.01041 → 0.00538`) in 2–6 epochs on 2,300 collinear features.
+   - **WINNER**: ICLR 2025 **per-head independent** `BCE(P(y!=0)) + MSE(E[y|y!=0])` + `in_drop=0.25/0.30, hidden_drop=0.45/0.50, wd=0.05/0.08` jumped **5.3×** to **`IC = 0.05501`** (on ONLY 245 moons, 5 epochs, beating `v0.1` full-history LGBM `0.04300` by **`+27.9%`**!).
+6. **Hardware/OpenMP Traps**:
+   - `gcp-gpu` returned `424 RUNTIME_OPTION_NOT_AVAILABLE` on `depressed-squirrel` → `aws-cpu` (16 vCPU / 120 GB RAM) is active and runs `v2.0` cleanly in `38m53s`.
+   - On macOS, running `torch` + `lightgbm(n_jobs>1)` in one process causes `SIGSEGV (139)`. `main.py` already fixes this via `torch.set_num_threads(1)` + `n_jobs=1` on macOS while using full multi-core on Linux.
+   - **NEW 2026-12-20**: `exp_v22` orchestration runs LGBM and Torch roles as SEPARATE subprocesses of one script, so both may use all cores; Torch on **MPS regressed 5-6x on the rec-bag fits** (`exp_v22_100moon_purged_cv.py:_dev` now defaults to CPU `torch.set_num_threads(8)`, `EXP22_DEVICE=mps` env to override; CPU is the exp_v21-proven fast path).
+7. **Test convention (2026-12-20, from superpowers framework audit)**: `tests/` holds cross-cutting suites — `tests/test_datacrunch2_main.py` (4/4 PASS: engine smoke/contract on a tiny slice) and `tests/test_forecastbench_submitter.py` (3/3 PASS: official validator on the last generated artifact); per-benchmark suites stay in their dirs (`benchmarks/crunchdao_sb/test_sbo_v50.py`, `benchmarks/metaculus/test_metaculus_bot.py`).
+
+### Next High-Leverage `DataCrunch #2` Iterations (`v2.1` → `v3.0`)
+1. ~~Run `v2.0` full 100-moon Purged CV + Feature-Family test~~ **BOTH DONE & CLOSED 2026-12-20 (see §1.1/§1.3)**: weights are NOT a lever; family features PRUNED (hurt TabM, negligible LGBM gain). **Next concrete step: v2.1 = `main.py` with weights `(0.50, 0.25, 0.25)`** (one-line change), local smoke via `tests/test_datacrunch2_main.py`, submit when a submission slot is worth spending.
+2. **Exact Per-Feature Piecewise/Ordinal Embedding** (PLR/Periodic from TabM ICLR 2025 for 7-bin `{0, 1/6, ..., 1}` features) — highest-remaining-leverage Dao candidate.
+3. Test **multi-horizon / 3-seed TabM bag** (`K=24` or `32`) + **CatBoost / XGBoost 2-Stage** once `aws-cpu` runtime budget is verified (currently ~39m per run with 11h+ headroom).
+
+---
+
+## 3. Paused / Completed Projects Summary
+
+### A. CrunchDAO `ADIA Lab Structural Break: Real-Time Edition` (`LATE_SUBMISSIONS`)
+- **Best Cloud Score**: **`v7.1` = `62.6743%`** (`Pred #123487`, Run `#148903`).
+- **Best Local 8k/2k Full-Horizon CV**: **`v8.1` = `62.8004%`** (`+0.27%` vs `v7.1` CV `62.53%`, `det_diff=0.0`, 8/8 unit tests PASS, `threadpoolctl(1)` gave 7× infer speedup).
+- **Files**: `/Users/ghb/neptune-spear-kg/benchmarks/crunchdao_sb/live/structural-break-real-time-onso-v44/` (`main.py`, `sbo_engine.py`, `v7_gru_engine.py`, `v8_pit_engine.py`).
+- **Ledger & Notebook**: `/Users/ghb/neptune-spear-kg/reports/evolution_tree.json` & `/Users/ghb/neptune-spear-kg/reports/research_lab_notebook.md`.
+- **Blocker**: `crunch push` failed last time with `Crunch not found` (`LATE_SUBMISSIONS` backend has no active crunch window). Retry push only if backend reopens.
+
+### B. Kaggle Active API Token (Verified `2026-12-19`)
+- Env var provided by user (do not commit to git): `KAGGLE_API_TOKEN` (already verified working against `https://www.kaggle.com/api/v1/competitions/list`).
+- Best live options when ready: `playground-series-s6e12` (ROC-AUC, CSV, due `2026-12-31`), `santa-2026` (`$50k`, due `2027-01-28`), `squares-in-squares` (`$50k`, due `2027-07-18`), `google-verifiable-quantum-circuit-compilation` (`$150k`, due `2027-01-20`).
+
+### C. Core ONSO Intelligence & Forecasting Engine (`v4.4`)
+- **ForecastBench**: `benchmarks/forecastbench/submit_forecastbench_v44.py` (validated on `2026-12-06-llm.json`: 495 Qs / 1,492 forecasts).
+- **Metaculus / Manifold**: `benchmarks/metaculus/onso_metaculus_bot.py` (`11/11` live submissions) & `benchmarks/manifold/onso_manifold_paper_trader.py`.
+- **Knowledge Graph / Benchmarks**: VAST 2024 MC3, MITRE ATT&CK STIX 2.1, Adversarial 5k deception stress test, AVeriTeC 4-class eval — all documented in `/Users/ghb/neptune-spear-kg/README.md`.
+
+---
+
+## 4. Hard Constraints for Next Agent
+- **Never read/write iCloud** (`~/Library/Mobile Documents/**` is disabled).
+- **Follow DSE v2.0**: Read `evolution_tree.json` via `dse_engine.py status` before iterating; never repeat `PRUNED` dead-ends; never promote unverified wins to `SKILL.md` or `ontology/`.
+- **CrunchDAO API**: Always wrap calls in a 5–6× retry loop (intermittent `SSLEOFError`).

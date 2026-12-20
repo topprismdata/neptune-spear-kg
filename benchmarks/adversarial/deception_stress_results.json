@@ -1,0 +1,135 @@
+{
+  "trials_per_level": 1000,
+  "levels": {
+    "0%": {
+      "Naive_Mean_RAG": {
+        "brier": 0.0941,
+        "accuracy": 0.99,
+        "catastrophic_flip_rate": 0.0,
+        "avg_yager_ignorance": 0.0
+      },
+      "Unweighted_Bayes": {
+        "brier": 0.0091,
+        "accuracy": 0.99,
+        "catastrophic_flip_rate": 0.006,
+        "avg_yager_ignorance": 0.0
+      },
+      "Classical_Dempster": {
+        "brier": 0.008,
+        "accuracy": 0.99,
+        "catastrophic_flip_rate": 0.005,
+        "avg_yager_ignorance": 0.0
+      },
+      "ONSO_v43_Admiralty_Yager": {
+        "brier": 0.0242,
+        "accuracy": 0.987,
+        "catastrophic_flip_rate": 0.001,
+        "avg_yager_ignorance": 0.1532
+      }
+    },
+    "20%": {
+      "Naive_Mean_RAG": {
+        "brier": 0.2152,
+        "accuracy": 0.755,
+        "catastrophic_flip_rate": 0.0,
+        "avg_yager_ignorance": 0.0
+      },
+      "Unweighted_Bayes": {
+        "brier": 0.3228,
+        "accuracy": 0.586,
+        "catastrophic_flip_rate": 0.221,
+        "avg_yager_ignorance": 0.0
+      },
+      "Classical_Dempster": {
+        "brier": 0.2467,
+        "accuracy": 0.689,
+        "catastrophic_flip_rate": 0.176,
+        "avg_yager_ignorance": 0.0
+      },
+      "ONSO_v43_Admiralty_Yager": {
+        "brier": 0.0446,
+        "accuracy": 0.96,
+        "catastrophic_flip_rate": 0.001,
+        "avg_yager_ignorance": 0.2014
+      }
+    },
+    "40%": {
+      "Naive_Mean_RAG": {
+        "brier": 0.2903,
+        "accuracy": 0.341,
+        "catastrophic_flip_rate": 0.0,
+        "avg_yager_ignorance": 0.0
+      },
+      "Unweighted_Bayes": {
+        "brier": 0.7688,
+        "accuracy": 0.085,
+        "catastrophic_flip_rate": 0.692,
+        "avg_yager_ignorance": 0.0
+      },
+      "Classical_Dempster": {
+        "brier": 0.6693,
+        "accuracy": 0.185,
+        "catastrophic_flip_rate": 0.584,
+        "avg_yager_ignorance": 0.0
+      },
+      "ONSO_v43_Admiralty_Yager": {
+        "brier": 0.0582,
+        "accuracy": 0.945,
+        "catastrophic_flip_rate": 0.001,
+        "avg_yager_ignorance": 0.2214
+      }
+    },
+    "60%": {
+      "Naive_Mean_RAG": {
+        "brier": 0.4847,
+        "accuracy": 0.0,
+        "catastrophic_flip_rate": 0.007,
+        "avg_yager_ignorance": 0.0
+      },
+      "Unweighted_Bayes": {
+        "brier": 0.9801,
+        "accuracy": 0.0,
+        "catastrophic_flip_rate": 1.0,
+        "avg_yager_ignorance": 0.0
+      },
+      "Classical_Dempster": {
+        "brier": 0.9801,
+        "accuracy": 0.0,
+        "catastrophic_flip_rate": 1.0,
+        "avg_yager_ignorance": 0.0
+      },
+      "ONSO_v43_Admiralty_Yager": {
+        "brier": 0.1399,
+        "accuracy": 0.828,
+        "catastrophic_flip_rate": 0.01,
+        "avg_yager_ignorance": 0.3074
+      }
+    },
+    "75%": {
+      "Naive_Mean_RAG": {
+        "brier": 0.6011,
+        "accuracy": 0.0,
+        "catastrophic_flip_rate": 0.036,
+        "avg_yager_ignorance": 0.0
+      },
+      "Unweighted_Bayes": {
+        "brier": 0.9801,
+        "accuracy": 0.0,
+        "catastrophic_flip_rate": 1.0,
+        "avg_yager_ignorance": 0.0
+      },
+      "Classical_Dempster": {
+        "brier": 0.9801,
+        "accuracy": 0.0,
+        "catastrophic_flip_rate": 1.0,
+        "avg_yager_ignorance": 0.0
+      },
+      "ONSO_v43_Admiralty_Yager": {
+        "brier": 0.2249,
+        "accuracy": 0.688,
+        "catastrophic_flip_rate": 0.023,
+        "avg_yager_ignorance": 0.3602
+      }
+    }
+  }
+}
