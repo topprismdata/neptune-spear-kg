@@ -140,6 +140,7 @@ def generate_submission(round_date, mode="stat", organization="ONSO-Research", m
                     llm_model,
                     base_url,
                     api_key,
+                    reasoning_effort=os.getenv("ONSO_LLM_REASONING_EFFORT") or None,
                 )
                 ev = ach.get("evidence", []) if isinstance(ach.get("evidence"), list) else []
                 fused = fuse_prior_with_ach_evidence(p_base, ev, max_shift_logit=max_shift, mode="forecast")

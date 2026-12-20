@@ -4,6 +4,7 @@
 > **Workspace**: `/Users/ghb/neptune-spear-kg` (local only — **never write to iCloud**)
 > **NODES**: laptop macOS (coordinator, this file) + **CUDA Linux box** (training-heavy; runbook `docs/CUDA_NODE.md` — role partition, bootstrap, sync protocol). Repo is multi-machine since 2026-12-20: pull before, push after; log submissions in `SUBMISSIONS.md`.
 > **Python**: `~/.pyenv/versions/3.10.14/bin/python3` (`crunch` CLI `v14.1.0`, `torch 2.13.0` + Apple MPS, `lightgbm 4.7.0`, `sklearn 1.7.2`, `scipy 1.14.1`)
+> **LLM config (2026-12-20)**: `DeepSeek-Flash` is a MiniMax ALIAS = **DeepSeek V4.1-Flash-1214** (1M ctx; thinking default ON effort=`high`). New knob `ONSO_LLM_REASONING_EFFORT` (`none|low|…|max`, unset=platform default) wired through `call_llm_json` into FB hybrid submitter + ablation. Probe: `none` cuts completion tokens ~3× on ACH-shaped JSON (93→31). **Discipline: effort switch = new branch — mini-ablate (e.g. 50-q FB slice vs frozen priors) before promoting to rounds.** Vars documented in `.env.example`.
 > **Active Methodology Skill**: `/Users/ghb/.agents/skills/research-institute-dao-shu-rsi/SKILL.md` (**DSE v2.0 Dual-Loop Dao-Shu Epistemic Evolution**) + CLI `/Users/ghb/.agents/skills/research-institute-dao-shu-rsi/scripts/dse_engine.py` (`5/5` tests PASS)
 
 ---

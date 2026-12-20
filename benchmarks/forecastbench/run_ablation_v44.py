@@ -92,6 +92,7 @@ def run_v44_ablation():
             V44_STEELMAN_PROMPT.format(due_date=due_date),
             ctx,
             model, base_url, api_key,
+            reasoning_effort=os.getenv("ONSO_LLM_REASONING_EFFORT") or None,
         )
         evidence = ach_out.get("evidence", []) if isinstance(ach_out.get("evidence"), list) else []
         fused = fuse_prior_with_ach_evidence(base_prior, evidence, max_shift_logit=max_shift, mode="forecast")

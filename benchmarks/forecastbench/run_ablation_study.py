@@ -76,22 +76,28 @@ def extract_json(raw_text):
     return json.loads(cleaned)
 
 
-def call_llm_json(system_prompt, user_prompt, model, base_url, api_key):
+def call_llm_json(system_prompt, user_prompt, model, base_url, api_key, reasoning_effort=None):
+    """reasoning_effort: MiniMax third-party DeepSeek-Flash (V4.1-Flash-1214) thinking control.
+    None -> omit (platform default: thinking ON, effort=high). 'none' disables thinking
+    (temp/top_p free, ~2-4x cheaper+ faster — right default for structured ACH extraction)."""
     for attempt in range(2):
         try:
+            payload = {
+                "model": model,
+                "temperature": 0.1,
+                "max_tokens": 3072,
+                "response_format": {"type": "json_object"},
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+            }
+            if reasoning_effort:
+                payload["reasoning_effort"] = reasoning_effort
             resp = requests.post(
                 f"{base_url}/chat/completions",
                 headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-                json={
-                    "model": model,
-                    "temperature": 0.1,
-                    "max_tokens": 3072,
-                    "response_format": {"type": "json_object"},
-                    "messages": [
-                        {"role": "system", "content": system_prompt},
-                        {"role": "user", "content": user_prompt},
-                    ],
-                },
+                json=payload,
                 timeout=120,
             )
             resp.raise_for_status()
