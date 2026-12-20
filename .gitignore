@@ -17,6 +17,7 @@ data/
 results/
 prediction/
 raw/
+!benchmarks/forecastbench/raw/questions_2026-12-06.json
 *.log
 .venv/
 # NOTE: submissions/ and exports/ ARE tracked (small official deliverables)
