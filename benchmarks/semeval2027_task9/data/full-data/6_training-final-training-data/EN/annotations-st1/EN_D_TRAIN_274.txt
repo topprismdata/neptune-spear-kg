@@ -1,0 +1,6 @@
+0	89	
+93	500	Health_and_safety
+504	1040	Health_and_safety
+1044	1388	Health_and_safety
+1392	1730	Health_and_safety
+1734	2420	

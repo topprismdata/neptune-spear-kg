@@ -1,0 +1,21 @@
+0	77	Capacity_and_resources	Security_and_defense
+80	338	Capacity_and_resources	Security_and_defense
+340	598	Capacity_and_resources	Security_and_defense
+600	820	Security_and_defense
+822	999	Capacity_and_resources
+1001	1188	Capacity_and_resources	Security_and_defense
+1190	1359	Capacity_and_resources
+1361	1574	Capacity_and_resources	Security_and_defense
+1576	1861	Capacity_and_resources
+1863	2056	Capacity_and_resources	Security_and_defense
+2058	2239	Security_and_defense	Crime_and_punishment
+2242	2266	
+2269	2409	
+2411	2555	Security_and_defense
+2557	2761	Capacity_and_resources	Security_and_defense
+2763	2994	Policy_prescription_and_evaluation	Security_and_defense
+2996	3190	Morality	Security_and_defense
+3192	3284	Security_and_defense
+3286	3523	Capacity_and_resources
+3525	3731	Security_and_defense
+3733	3933	Morality

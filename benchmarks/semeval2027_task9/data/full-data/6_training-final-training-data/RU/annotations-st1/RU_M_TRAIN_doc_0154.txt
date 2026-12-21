@@ -1,0 +1,13 @@
+0	82	Economic	Quality_of_life
+85	431	Economic	Quality_of_life	Capacity_and_resources	Security_and_defense	Public_opinion
+433	526	Economic	Quality_of_life
+528	577	Economic	Quality_of_life
+579	805	Capacity_and_resources	Quality_of_life	Security_and_defense
+807	1105	Capacity_and_resources	Security_and_defense	Public_opinion
+1107	1401	Capacity_and_resources
+1403	1691	Economic	Capacity_and_resources	Quality_of_life
+1693	1943	Economic	Quality_of_life
+1945	2205	Policy_prescription_and_evaluation	Economic	External_regulation_and_reputation	Capacity_and_resources	Quality_of_life
+2207	2406	Policy_prescription_and_evaluation	Quality_of_life	Capacity_and_resources
+2408	2509	Economic	Capacity_and_resources
+2511	2793	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Capacity_and_resources

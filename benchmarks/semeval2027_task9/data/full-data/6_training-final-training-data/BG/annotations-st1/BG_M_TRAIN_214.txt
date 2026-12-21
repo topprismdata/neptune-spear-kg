@@ -1,0 +1,7 @@
+0	45	
+49	741	Political
+745	1136	Public_opinion
+1140	1358	
+1362	1661	
+1665	1953	
+1957	2341	Morality

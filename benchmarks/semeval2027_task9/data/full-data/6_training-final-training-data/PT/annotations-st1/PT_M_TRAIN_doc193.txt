@@ -1,0 +1,6 @@
+0	54	Economic
+57	265	Economic
+268	546	Economic
+548	745	Economic
+747	991	Economic
+993	1174	Economic

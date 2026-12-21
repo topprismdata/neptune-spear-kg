@@ -1,0 +1,7 @@
+0	50	
+54	754	
+758	1100	Legality_Constitutionality_and_jurisprudence
+1104	1486	Legality_Constitutionality_and_jurisprudence
+1490	1669	
+1673	2200	
+2204	2643	Political

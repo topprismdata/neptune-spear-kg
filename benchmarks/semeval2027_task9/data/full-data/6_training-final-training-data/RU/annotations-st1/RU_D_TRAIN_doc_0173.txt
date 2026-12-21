@@ -1,0 +1,20 @@
+0	78	Economic	External_regulation_and_reputation
+81	120	Economic	External_regulation_and_reputation
+123	138	Economic	External_regulation_and_reputation
+140	314	
+316	356	
+358	384	
+386	580	Economic
+582	629	
+631	683	External_regulation_and_reputation
+685	994	Economic
+996	1143	Economic	External_regulation_and_reputation
+1145	1323	Legality_Constitutionality_and_jurisprudence	External_regulation_and_reputation
+1325	1387	
+1389	1408	
+1410	1485	
+1487	1692	Capacity_and_resources
+1694	1931	External_regulation_and_reputation	Security_and_defense
+1933	2058	Quality_of_life	Security_and_defense
+2060	2255	Economic
+2257	2537	Economic	Capacity_and_resources

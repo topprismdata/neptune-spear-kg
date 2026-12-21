@@ -1,0 +1,8 @@
+0	72	
+76	353	Political
+357	776	Capacity_and_resources
+780	1098	Economic
+1102	1361	Political
+1365	1988	Economic
+1992	2149	
+2153	2340	

@@ -1,0 +1,9 @@
+0	71	
+75	987	Public_opinion
+991	1418	Morality	Political
+1422	1715	Quality_of_life	Public_opinion
+1719	2146	Cultural_identity
+2150	2405	Morality
+2409	2606	
+2610	2795	Cultural_identity	Health_and_safety
+2799	3247	Legality_Constitutionality_and_jurisprudence

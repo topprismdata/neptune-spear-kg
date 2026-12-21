@@ -1,0 +1,7 @@
+0	71	Health_and_safety	Capacity_and_resources
+74	289	Health_and_safety	Capacity_and_resources
+291	647	Health_and_safety
+649	1005	Health_and_safety
+1007	1434	Capacity_and_resources
+1436	1715	Policy_prescription_and_evaluation	Quality_of_life
+1717	1867	Health_and_safety

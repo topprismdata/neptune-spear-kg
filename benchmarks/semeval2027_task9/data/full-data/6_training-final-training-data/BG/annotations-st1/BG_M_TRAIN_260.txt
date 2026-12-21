@@ -1,0 +1,7 @@
+0	81	
+85	392	
+396	789	Cultural_identity
+793	1215	
+1219	1595	Quality_of_life
+1599	2041	
+2045	2347	Cultural_identity

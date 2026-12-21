@@ -1,0 +1,12 @@
+0	105	Economic
+108	610	Legality_Constitutionality_and_jurisprudence	Economic	External_regulation_and_reputation	Security_and_defense
+612	880	Economic
+882	1095	Economic	Quality_of_life
+1097	1236	Economic	Public_opinion
+1238	1635	Economic	Capacity_and_resources	Quality_of_life	Public_opinion
+1637	1850	Policy_prescription_and_evaluation	Economic
+1852	2084	External_regulation_and_reputation	Public_opinion
+2086	2143	Public_opinion
+2145	2300	Economic	Public_opinion
+2302	2544	Economic	Quality_of_life	Public_opinion
+2546	2717	Policy_prescription_and_evaluation	Economic

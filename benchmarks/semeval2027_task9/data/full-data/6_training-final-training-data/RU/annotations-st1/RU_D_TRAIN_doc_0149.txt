@@ -1,0 +1,7 @@
+0	61	Morality	Political
+64	408	Political
+410	739	Morality	External_regulation_and_reputation	Political
+741	979	Morality	Political
+981	1325	Morality	Cultural_identity	Political
+1327	1596	External_regulation_and_reputation	Political
+1598	1952	Morality	External_regulation_and_reputation	Security_and_defense	Political

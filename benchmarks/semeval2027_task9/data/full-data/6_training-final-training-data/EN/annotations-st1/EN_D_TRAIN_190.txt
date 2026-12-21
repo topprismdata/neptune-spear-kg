@@ -1,0 +1,11 @@
+0	79	
+83	579	
+583	1142	Morality
+1146	1367	
+1371	1631	Legality_Constitutionality_and_jurisprudence	Security_and_defense
+1635	1829	Legality_Constitutionality_and_jurisprudence
+1833	2147	Morality	Fairness_and_equality
+2151	2572	Security_and_defense
+2576	2904	Crime_and_punishment
+2908	3153	Legality_Constitutionality_and_jurisprudence
+3157	3740	Legality_Constitutionality_and_jurisprudence

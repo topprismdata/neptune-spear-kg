@@ -1,0 +1,15 @@
+0	70	Political
+74	686	Political
+690	937	Political
+941	1158	Political
+1162	1700	Policy_prescription_and_evaluation	Political
+1704	1963	Political	Fairness_and_equality
+1967	2494	Policy_prescription_and_evaluation	Political
+2498	2795	Political	Fairness_and_equality
+2799	3160	Fairness_and_equality
+3164	3507	Fairness_and_equality	Crime_and_punishment
+3511	3839	Political	Fairness_and_equality
+3843	4175	Legality_Constitutionality_and_jurisprudence
+4179	4694	Legality_Constitutionality_and_jurisprudence	Political
+4698	5233	Fairness_and_equality
+5237	5594	Political

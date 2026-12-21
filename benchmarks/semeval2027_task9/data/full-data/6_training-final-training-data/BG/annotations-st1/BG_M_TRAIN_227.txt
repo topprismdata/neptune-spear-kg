@@ -1,0 +1,11 @@
+0	67	
+71	610	Political
+614	1168	Morality	Political
+1172	1525	Policy_prescription_and_evaluation
+1529	1791	
+1795	2435	Security_and_defense
+2439	2727	
+2731	3108	Morality
+3112	3655	Policy_prescription_and_evaluation	Morality	Political
+3659	3998	
+4002	4315	

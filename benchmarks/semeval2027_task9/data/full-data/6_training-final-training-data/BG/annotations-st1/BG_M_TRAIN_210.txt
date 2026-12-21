@@ -1,0 +1,11 @@
+0	59	
+63	588	Morality
+592	1023	
+1027	1337	Health_and_safety
+1341	1690	
+1694	1959	Political
+1963	2288	
+2292	3348	Morality	Crime_and_punishment
+3352	3965	
+3969	4518	
+4522	4813	Legality_Constitutionality_and_jurisprudence

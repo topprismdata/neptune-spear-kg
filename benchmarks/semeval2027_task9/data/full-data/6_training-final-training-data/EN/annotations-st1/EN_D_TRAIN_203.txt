@@ -1,0 +1,8 @@
+0	61	
+65	906	Security_and_defense	Political	Public_opinion
+910	1071	Fairness_and_equality
+1075	1308	Economic
+1312	1530	External_regulation_and_reputation
+1534	1849	
+1853	2077	Security_and_defense
+2081	2627	Morality	Public_opinion

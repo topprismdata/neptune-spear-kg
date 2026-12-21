@@ -1,0 +1,11 @@
+0	39	
+43	640	
+644	1171	Health_and_safety	Political
+1175	1540	Legality_Constitutionality_and_jurisprudence
+1544	2005	Security_and_defense
+2009	2524	External_regulation_and_reputation
+2528	2794	
+2798	3062	
+3066	3359	Economic
+3363	3604	
+3608	3942	

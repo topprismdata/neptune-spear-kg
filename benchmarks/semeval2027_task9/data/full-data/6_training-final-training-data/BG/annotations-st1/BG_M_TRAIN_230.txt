@@ -1,0 +1,8 @@
+0	82	
+86	749	Political
+753	1641	
+1645	2535	Policy_prescription_and_evaluation
+2539	3643	Morality	Political
+3647	4205	
+4209	4606	Political
+4610	4824	

@@ -1,0 +1,9 @@
+0	72	
+76	598	Crime_and_punishment
+602	792	Security_and_defense
+796	1110	Crime_and_punishment
+1114	1537	Crime_and_punishment
+1541	1941	Public_opinion
+1945	2454	Security_and_defense	Public_opinion
+2458	2751	Quality_of_life	Crime_and_punishment
+2755	3128	Legality_Constitutionality_and_jurisprudence

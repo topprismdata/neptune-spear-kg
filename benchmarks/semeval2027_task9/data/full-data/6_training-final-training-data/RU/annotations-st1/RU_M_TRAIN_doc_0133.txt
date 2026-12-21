@@ -1,0 +1,16 @@
+0	84	
+87	462	Capacity_and_resources
+464	698	Economic	Cultural_identity
+700	897	Capacity_and_resources
+899	917	
+919	1028	Capacity_and_resources
+1030	1159	Capacity_and_resources
+1161	1316	Capacity_and_resources
+1318	1474	Capacity_and_resources
+1476	1615	Cultural_identity	Quality_of_life
+1617	1951	Cultural_identity	Quality_of_life
+1953	2226	Policy_prescription_and_evaluation
+2228	2280	Capacity_and_resources
+2282	2413	Capacity_and_resources	Fairness_and_equality
+2415	2587	Quality_of_life
+2589	2813	Capacity_and_resources	Fairness_and_equality

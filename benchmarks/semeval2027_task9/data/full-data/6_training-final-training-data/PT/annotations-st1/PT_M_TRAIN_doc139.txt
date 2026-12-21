@@ -1,0 +1,12 @@
+0	60	Capacity_and_resources
+63	330	Capacity_and_resources
+332	621	
+623	781	Policy_prescription_and_evaluation	Capacity_and_resources
+783	1102	Capacity_and_resources
+1104	1337	Quality_of_life	Public_opinion
+1339	1559	Capacity_and_resources	Public_opinion
+1561	1694	Capacity_and_resources
+1696	1910	Capacity_and_resources
+1912	2140	Policy_prescription_and_evaluation	Capacity_and_resources
+2142	2372	Capacity_and_resources
+2374	2512	

@@ -1,0 +1,10 @@
+0	68	
+72	321	Health_and_safety
+325	728	Crime_and_punishment
+732	1054	
+1058	1261	
+1265	1495	
+1499	1782	
+1786	1955	
+1959	2247	
+2251	2510	Legality_Constitutionality_and_jurisprudence

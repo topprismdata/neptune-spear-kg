@@ -1,0 +1,7 @@
+0	67	
+71	325	Public_opinion
+329	651	Crime_and_punishment
+655	1139	Security_and_defense
+1143	1568	Crime_and_punishment
+1572	1843	Crime_and_punishment
+1847	2303	Crime_and_punishment

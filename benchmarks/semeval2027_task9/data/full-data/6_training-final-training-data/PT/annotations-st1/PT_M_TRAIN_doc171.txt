@@ -1,0 +1,11 @@
+0	61	
+64	302	Health_and_safety
+304	631	Health_and_safety
+633	1142	Health_and_safety
+1144	1716	Health_and_safety
+1718	2269	Health_and_safety
+2272	2289	
+2292	2539	Health_and_safety	Quality_of_life
+2541	2716	
+2718	3043	
+3045	3256	

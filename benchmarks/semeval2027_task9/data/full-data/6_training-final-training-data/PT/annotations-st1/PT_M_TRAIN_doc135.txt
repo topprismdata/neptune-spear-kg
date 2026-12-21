@@ -1,0 +1,8 @@
+0	53	Policy_prescription_and_evaluation	Capacity_and_resources
+56	301	Capacity_and_resources
+303	564	Policy_prescription_and_evaluation	Capacity_and_resources
+566	879	Capacity_and_resources
+881	1086	Capacity_and_resources	Security_and_defense
+1088	1318	Security_and_defense
+1320	1727	Policy_prescription_and_evaluation	Economic
+1729	1872	Policy_prescription_and_evaluation	Capacity_and_resources

@@ -1,0 +1,11 @@
+0	81	Capacity_and_resources
+84	307	Economic	Capacity_and_resources	Quality_of_life
+309	491	Economic	Capacity_and_resources
+493	910	Economic	Capacity_and_resources
+912	1019	Economic
+1021	1385	Policy_prescription_and_evaluation	Economic	Capacity_and_resources
+1387	1553	Economic	Capacity_and_resources
+1555	1856	Policy_prescription_and_evaluation	Capacity_and_resources	Quality_of_life
+1858	1918	
+1920	2146	Economic	Capacity_and_resources
+2148	2308	Economic	Capacity_and_resources

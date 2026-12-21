@@ -1,0 +1,9 @@
+0	94	
+98	896	Legality_Constitutionality_and_jurisprudence	Economic	Public_opinion
+900	1315	
+1319	1629	Crime_and_punishment
+1633	1892	
+1896	2121	Policy_prescription_and_evaluation	Political
+2125	2767	Policy_prescription_and_evaluation
+2771	3220	Morality	Economic	Quality_of_life
+3224	3728	Legality_Constitutionality_and_jurisprudence	Political

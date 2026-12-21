@@ -1,0 +1,8 @@
+0	78	
+82	682	Quality_of_life
+686	944	External_regulation_and_reputation
+948	1240	Economic	External_regulation_and_reputation
+1244	1471	Policy_prescription_and_evaluation
+1475	1735	
+1739	2156	Quality_of_life
+2160	2497	Capacity_and_resources

@@ -1,0 +1,11 @@
+0	84	
+88	209	
+213	598	Security_and_defense
+602	1031	Crime_and_punishment
+1035	1249	Crime_and_punishment
+1253	1576	Economic
+1580	2092	Crime_and_punishment
+2096	2251	
+2255	2624	Political	Public_opinion	Crime_and_punishment
+2628	2987	Quality_of_life	Public_opinion
+2991	3269	Crime_and_punishment

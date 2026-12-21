@@ -1,0 +1,5 @@
+0	55	
+59	509	Political
+513	1110	Political	Fairness_and_equality
+1114	1768	
+1772	2083	Quality_of_life

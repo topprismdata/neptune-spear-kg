@@ -1,0 +1,10 @@
+0	91	
+95	578	Legality_Constitutionality_and_jurisprudence
+582	809	Legality_Constitutionality_and_jurisprudence
+813	1165	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation
+1169	1630	Legality_Constitutionality_and_jurisprudence	Health_and_safety
+1634	2153	
+2157	2447	Health_and_safety
+2451	2854	Health_and_safety
+2858	3403	
+3407	3939	Political	Security_and_defense

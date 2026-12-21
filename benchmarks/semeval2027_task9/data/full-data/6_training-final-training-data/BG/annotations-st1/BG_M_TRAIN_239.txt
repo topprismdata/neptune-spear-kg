@@ -1,0 +1,11 @@
+0	59	
+63	593	Health_and_safety
+597	1040	
+1044	1550	Health_and_safety
+1554	2028	
+2032	2491	Policy_prescription_and_evaluation
+2495	3010	
+3014	3535	
+3539	3922	
+3926	4307	Policy_prescription_and_evaluation
+4311	4624	

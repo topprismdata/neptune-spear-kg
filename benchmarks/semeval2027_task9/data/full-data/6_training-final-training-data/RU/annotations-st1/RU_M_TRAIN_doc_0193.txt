@@ -1,0 +1,16 @@
+0	77	Political	Crime_and_punishment
+80	366	Security_and_defense	Political	Crime_and_punishment
+368	389	
+391	738	Security_and_defense	Political	Crime_and_punishment
+740	793	External_regulation_and_reputation	Security_and_defense	Political
+795	1099	External_regulation_and_reputation	Security_and_defense	Political	Crime_and_punishment
+1101	1415	External_regulation_and_reputation	Political
+1417	1527	External_regulation_and_reputation	Political
+1529	1659	Crime_and_punishment
+1661	1850	Security_and_defense	Crime_and_punishment
+1852	1889	External_regulation_and_reputation	Political
+1891	2191	External_regulation_and_reputation	Security_and_defense	Political
+2193	2508	External_regulation_and_reputation	Political	Security_and_defense
+2510	2590	Political
+2592	2803	Political
+2805	3092	Political	Security_and_defense

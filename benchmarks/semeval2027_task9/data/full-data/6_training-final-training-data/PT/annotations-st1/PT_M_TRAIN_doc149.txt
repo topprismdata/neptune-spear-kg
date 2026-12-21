@@ -1,0 +1,5 @@
+0	77	Economic
+80	499	Economic	Capacity_and_resources
+501	786	Economic
+788	1220	Economic	Capacity_and_resources
+1222	1796	Economic	Capacity_and_resources

@@ -1,0 +1,9 @@
+0	57	
+61	537	
+541	909	Legality_Constitutionality_and_jurisprudence
+913	1366	Morality
+1370	1631	Legality_Constitutionality_and_jurisprudence
+1635	1999	
+2003	2443	Political
+2447	2751	
+2755	3313	

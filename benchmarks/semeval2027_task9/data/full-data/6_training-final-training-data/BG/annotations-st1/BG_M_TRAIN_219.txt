@@ -1,0 +1,11 @@
+0	43	
+47	471	Legality_Constitutionality_and_jurisprudence	Morality
+475	848	Policy_prescription_and_evaluation
+852	1332	
+1336	1688	Morality	Political
+1692	2388	
+2392	2882	
+2886	3423	Morality	Political
+3427	3863	Morality
+3867	4258	Legality_Constitutionality_and_jurisprudence	Morality
+4262	4711	Policy_prescription_and_evaluation	Morality

@@ -1,0 +1,11 @@
+0	66	Legality_Constitutionality_and_jurisprudence
+70	863	Security_and_defense
+867	1159	Security_and_defense
+1163	1668	
+1672	2052	
+2056	2416	Legality_Constitutionality_and_jurisprudence
+2420	2894	
+2898	3143	
+3147	3678	Crime_and_punishment
+3682	3966	Health_and_safety
+3970	4222	

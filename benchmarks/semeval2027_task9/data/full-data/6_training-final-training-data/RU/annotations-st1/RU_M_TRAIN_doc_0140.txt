@@ -1,0 +1,5 @@
+0	118	External_regulation_and_reputation	Political
+121	774	Political	Security_and_defense
+776	1413	External_regulation_and_reputation	Political	Security_and_defense
+1415	2032	Political	Public_opinion
+2034	2525	External_regulation_and_reputation	Political

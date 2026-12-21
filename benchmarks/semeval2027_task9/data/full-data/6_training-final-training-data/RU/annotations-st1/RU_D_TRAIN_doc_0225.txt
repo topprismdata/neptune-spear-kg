@@ -1,0 +1,6 @@
+0	140	Capacity_and_resources
+143	1101	Cultural_identity	Capacity_and_resources	Political
+1103	1231	Capacity_and_resources
+1233	1699	Capacity_and_resources	Security_and_defense	Public_opinion
+1701	1869	
+1871	2515	Policy_prescription_and_evaluation	Economic	Capacity_and_resources	Security_and_defense	Public_opinion

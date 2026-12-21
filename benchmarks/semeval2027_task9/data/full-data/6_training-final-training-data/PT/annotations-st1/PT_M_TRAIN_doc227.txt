@@ -1,0 +1,11 @@
+0	72	Capacity_and_resources
+75	284	Capacity_and_resources
+287	588	Capacity_and_resources
+590	854	Capacity_and_resources
+856	1202	Capacity_and_resources
+1204	1532	Capacity_and_resources
+1534	1768	Capacity_and_resources
+1770	1940	Capacity_and_resources
+1942	2042	Capacity_and_resources
+2044	2298	Capacity_and_resources
+2300	2414	Capacity_and_resources

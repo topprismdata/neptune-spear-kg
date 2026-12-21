@@ -1,0 +1,11 @@
+0	109	
+112	434	Policy_prescription_and_evaluation	Economic
+436	555	Economic
+557	609	Economic
+611	1097	Legality_Constitutionality_and_jurisprudence	Economic
+1099	1496	Legality_Constitutionality_and_jurisprudence	Economic
+1498	1540	
+1542	2083	Policy_prescription_and_evaluation	Economic	Security_and_defense
+2085	2282	Legality_Constitutionality_and_jurisprudence	Economic
+2284	2500	Legality_Constitutionality_and_jurisprudence	Economic
+2502	2766	Legality_Constitutionality_and_jurisprudence	Economic	Capacity_and_resources

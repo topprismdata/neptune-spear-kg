@@ -1,0 +1,6 @@
+0	89	
+93	426	Political
+430	1140	External_regulation_and_reputation	Political
+1144	1680	
+1684	2041	Morality
+2045	2490	

@@ -1,0 +1,5 @@
+0	122	Policy_prescription_and_evaluation	External_regulation_and_reputation
+125	367	Policy_prescription_and_evaluation	Political
+369	835	Policy_prescription_and_evaluation	Political
+837	1291	External_regulation_and_reputation	Capacity_and_resources
+1293	1441	

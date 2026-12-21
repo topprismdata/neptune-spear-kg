@@ -1,0 +1,6 @@
+0	107	
+111	897	Crime_and_punishment
+901	1415	
+1419	1884	External_regulation_and_reputation
+1888	2490	Security_and_defense
+2494	3257	Crime_and_punishment

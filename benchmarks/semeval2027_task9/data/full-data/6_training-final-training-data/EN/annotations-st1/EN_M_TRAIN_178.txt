@@ -1,0 +1,7 @@
+0	87	
+91	212	
+216	695	Crime_and_punishment
+699	968	Crime_and_punishment
+972	1468	Legality_Constitutionality_and_jurisprudence
+1472	1695	
+1699	2082	Economic

@@ -1,0 +1,10 @@
+0	51	Capacity_and_resources
+56	246	Capacity_and_resources
+252	670	Legality_Constitutionality_and_jurisprudence	Capacity_and_resources
+674	689	
+693	1015	Capacity_and_resources
+1019	1282	Capacity_and_resources
+1286	1307	
+1311	1655	Capacity_and_resources
+1659	1782	Security_and_defense
+1786	1906	Capacity_and_resources

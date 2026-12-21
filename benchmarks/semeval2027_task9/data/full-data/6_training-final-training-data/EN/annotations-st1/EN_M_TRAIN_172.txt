@@ -1,0 +1,9 @@
+0	99	
+103	1061	Economic	Fairness_and_equality
+1065	1368	Fairness_and_equality
+1372	1659	Policy_prescription_and_evaluation
+1663	2082	Policy_prescription_and_evaluation
+2086	2319	Policy_prescription_and_evaluation
+2323	2642	Policy_prescription_and_evaluation	Crime_and_punishment
+2646	3102	Policy_prescription_and_evaluation	Political	Security_and_defense
+3106	3331	Public_opinion

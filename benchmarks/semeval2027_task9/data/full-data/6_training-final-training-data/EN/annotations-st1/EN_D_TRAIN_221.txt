@@ -1,0 +1,11 @@
+0	79	
+83	621	Policy_prescription_and_evaluation	Morality
+625	1366	Political
+1370	1645	Quality_of_life
+1649	2201	Legality_Constitutionality_and_jurisprudence
+2205	2528	Policy_prescription_and_evaluation
+2532	2871	Legality_Constitutionality_and_jurisprudence
+2875	3351	Morality
+3355	3781	Legality_Constitutionality_and_jurisprudence
+3785	4085	Crime_and_punishment
+4089	4403	

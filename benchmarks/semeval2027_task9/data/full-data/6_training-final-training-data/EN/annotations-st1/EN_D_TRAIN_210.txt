@@ -1,0 +1,6 @@
+0	68	
+72	479	External_regulation_and_reputation	Security_and_defense
+483	834	Political
+838	1588	Security_and_defense	Crime_and_punishment
+1592	2247	Legality_Constitutionality_and_jurisprudence	Morality	Capacity_and_resources
+2251	2918	Quality_of_life	Security_and_defense

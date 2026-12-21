@@ -1,0 +1,12 @@
+0	57	Morality	Political
+60	202	External_regulation_and_reputation	Political
+204	222	
+224	461	External_regulation_and_reputation	Security_and_defense	Political
+463	668	External_regulation_and_reputation	Political
+670	786	
+788	996	Morality	Security_and_defense	Political
+998	1301	External_regulation_and_reputation	Security_and_defense
+1303	1668	External_regulation_and_reputation	Political
+1670	1850	External_regulation_and_reputation	Political
+1852	1944	External_regulation_and_reputation	Political
+1946	2119	External_regulation_and_reputation	Political

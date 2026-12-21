@@ -1,0 +1,11 @@
+0	75	
+79	758	Morality
+762	1255	Crime_and_punishment
+1259	1650	Security_and_defense	Crime_and_punishment
+1654	2243	Morality
+2247	2785	
+2789	3328	Morality	Health_and_safety
+3332	3715	Crime_and_punishment
+3719	4160	
+4164	4519	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+4523	4918	Health_and_safety

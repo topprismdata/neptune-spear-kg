@@ -1,0 +1,8 @@
+0	55	
+59	584	Political
+588	1024	
+1028	1295	
+1299	1657	Morality	Political
+1661	2092	Capacity_and_resources	Political
+2096	2341	
+2345	2533	

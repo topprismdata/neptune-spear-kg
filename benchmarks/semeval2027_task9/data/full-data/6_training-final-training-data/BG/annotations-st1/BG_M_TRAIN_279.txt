@@ -1,0 +1,7 @@
+0	53	
+57	428	
+432	741	Cultural_identity
+745	1012	Crime_and_punishment
+1016	1290	Health_and_safety
+1294	1581	Fairness_and_equality
+1585	2167	Economic

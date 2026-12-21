@@ -1,0 +1,11 @@
+0	93	
+97	765	Political	Public_opinion
+769	1026	Public_opinion
+1030	1238	Public_opinion
+1242	2033	Public_opinion
+2037	2427	Public_opinion
+2431	2606	Political	Public_opinion
+2610	3048	
+3052	3339	Policy_prescription_and_evaluation
+3343	3670	Morality	Fairness_and_equality
+3674	4183	Security_and_defense

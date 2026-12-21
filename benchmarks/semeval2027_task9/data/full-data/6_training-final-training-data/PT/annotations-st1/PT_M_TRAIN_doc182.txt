@@ -1,0 +1,10 @@
+0	71	Capacity_and_resources
+74	195	Economic	Capacity_and_resources
+198	442	Capacity_and_resources
+444	653	Economic	Capacity_and_resources
+655	942	Capacity_and_resources
+944	1152	Capacity_and_resources
+1154	1439	Legality_Constitutionality_and_jurisprudence	Capacity_and_resources
+1441	1763	Capacity_and_resources
+1765	2036	Capacity_and_resources
+2038	2175	Economic	Capacity_and_resources

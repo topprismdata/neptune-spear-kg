@@ -1,0 +1,6 @@
+0	74	
+78	760	Legality_Constitutionality_and_jurisprudence	Security_and_defense
+764	1239	Policy_prescription_and_evaluation	Political
+1243	1697	Political
+1701	2198	Security_and_defense
+2202	2804	Legality_Constitutionality_and_jurisprudence	Political

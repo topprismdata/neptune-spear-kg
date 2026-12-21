@@ -1,0 +1,7 @@
+0	81	Capacity_and_resources	Security_and_defense
+84	290	Capacity_and_resources	Security_and_defense
+292	617	Security_and_defense
+619	762	Security_and_defense
+764	1199	Capacity_and_resources	Security_and_defense
+1201	1564	Capacity_and_resources	Security_and_defense
+1566	1810	Capacity_and_resources

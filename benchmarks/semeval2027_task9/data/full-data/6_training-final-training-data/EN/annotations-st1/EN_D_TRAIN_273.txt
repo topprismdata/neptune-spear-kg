@@ -1,0 +1,11 @@
+0	93	
+97	362	Policy_prescription_and_evaluation
+366	833	Policy_prescription_and_evaluation
+837	1272	
+1276	1672	Fairness_and_equality
+1676	1920	
+1924	2153	Economic
+2157	2478	Morality
+2482	2767	Economic
+2771	2921	
+2925	3296	

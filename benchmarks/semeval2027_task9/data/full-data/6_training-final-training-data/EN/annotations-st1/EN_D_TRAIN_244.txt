@@ -1,0 +1,10 @@
+0	86	Crime_and_punishment
+90	728	Security_and_defense	Crime_and_punishment
+732	1105	Legality_Constitutionality_and_jurisprudence
+1109	1348	Morality
+1352	1837	Health_and_safety
+1841	2109	Crime_and_punishment
+2113	2390	
+2394	2743	Crime_and_punishment
+2747	3162	Crime_and_punishment
+3166	3449	Political

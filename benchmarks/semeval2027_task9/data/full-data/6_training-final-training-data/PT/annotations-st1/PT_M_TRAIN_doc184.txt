@@ -1,0 +1,9 @@
+0	63	Capacity_and_resources
+66	259	Capacity_and_resources
+262	494	Economic	Capacity_and_resources
+496	742	Capacity_and_resources
+744	940	Capacity_and_resources
+942	1287	Capacity_and_resources
+1289	1549	Capacity_and_resources
+1551	1774	Capacity_and_resources
+1776	2055	Economic	Capacity_and_resources

@@ -1,0 +1,12 @@
+0	64	Economic	Public_opinion
+67	253	Economic	Public_opinion
+255	507	Economic	Public_opinion
+509	773	Economic	Public_opinion
+775	1125	Economic	Public_opinion
+1127	1467	Economic
+1469	1804	Economic	Public_opinion
+1806	2045	Economic	Public_opinion
+2047	2448	Quality_of_life	Health_and_safety	Public_opinion
+2450	2607	Economic	Public_opinion
+2609	2915	Capacity_and_resources	Public_opinion
+2917	3299	Economic	Capacity_and_resources	Public_opinion

@@ -1,0 +1,11 @@
+0	109	
+113	698	Security_and_defense
+702	1138	
+1142	1557	Security_and_defense	Crime_and_punishment
+1561	1933	Security_and_defense
+1937	2537	Crime_and_punishment
+2541	2849	
+2853	3345	
+3349	3738	Crime_and_punishment
+3742	4129	Security_and_defense
+4133	4750	

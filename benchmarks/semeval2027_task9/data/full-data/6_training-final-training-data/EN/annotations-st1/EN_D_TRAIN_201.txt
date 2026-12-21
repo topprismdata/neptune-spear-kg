@@ -1,0 +1,8 @@
+0	81	
+85	475	Legality_Constitutionality_and_jurisprudence
+479	731	Crime_and_punishment
+735	1054	Policy_prescription_and_evaluation
+1058	1436	Security_and_defense
+1440	1662	Political
+1666	1903	
+1907	2274	Fairness_and_equality

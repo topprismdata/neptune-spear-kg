@@ -8,6 +8,11 @@ data/
 !data/meta.json
 !data/phase1.json
 !data/phase2.json
+# SemEval Task 9: small annotation txts are committed for CUDA-node reproducibility
+!benchmarks/semeval2027_task9/data/
+!benchmarks/semeval2027_task9/data/**/
+!benchmarks/semeval2027_task9/data/**/*.txt
+!benchmarks/semeval2027_task9/data/**/*.md
 !data/phase3.json
 !data/phase4.json
 !data/phase5.json
@@ -25,3 +30,6 @@ raw/
 # Local credentials — never commit
 .crunchdao/
 **/.crunchdao/token
+# SemEval Task 9: keep annotation txts, ignore raw corpora + zips (CUDA node re-downloads from Codabench)
+benchmarks/semeval2027_task9/data/**/*.zip
+benchmarks/semeval2027_task9/data/**/raw-documents/

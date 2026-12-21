@@ -1,0 +1,6 @@
+0	56	
+60	395	Health_and_safety
+399	775	
+779	1221	Morality	Quality_of_life
+1225	1625	Quality_of_life
+1629	2064	Security_and_defense	Crime_and_punishment

@@ -1,0 +1,11 @@
+0	99	Legality_Constitutionality_and_jurisprudence	Morality
+103	595	Political
+599	944	Fairness_and_equality
+948	1405	Policy_prescription_and_evaluation	Crime_and_punishment
+1409	1882	Legality_Constitutionality_and_jurisprudence	Fairness_and_equality
+1886	2311	Morality
+2315	2795	Legality_Constitutionality_and_jurisprudence	Health_and_safety
+2799	3220	Quality_of_life
+3224	3595	
+3599	3919	
+3923	4563	Legality_Constitutionality_and_jurisprudence	Health_and_safety

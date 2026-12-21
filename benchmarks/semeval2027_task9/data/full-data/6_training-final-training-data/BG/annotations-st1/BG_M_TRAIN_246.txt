@@ -1,0 +1,11 @@
+0	57	
+61	557	
+561	1065	Crime_and_punishment
+1069	1565	
+1569	2029	Security_and_defense
+2033	2478	
+2482	2866	
+2870	3411	Crime_and_punishment
+3415	4002	Crime_and_punishment
+4006	4628	
+4632	5324	Economic

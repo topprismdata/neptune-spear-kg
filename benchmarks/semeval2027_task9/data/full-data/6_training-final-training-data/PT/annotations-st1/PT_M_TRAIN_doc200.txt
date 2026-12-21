@@ -1,0 +1,11 @@
+0	80	Economic	Political
+83	262	Economic
+265	507	Economic	Political
+509	755	Economic	Political
+757	1105	Economic	Political
+1107	1305	Economic
+1307	1683	
+1685	1897	Economic
+1899	2142	Economic
+2144	2285	Political
+2287	2657	Political

@@ -1,0 +1,12 @@
+0	116	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+119	470	Legality_Constitutionality_and_jurisprudence	Morality	Fairness_and_equality
+472	933	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+935	967	
+969	1121	Health_and_safety	Crime_and_punishment
+1123	1342	Morality	Crime_and_punishment
+1344	1513	
+1515	1635	Economic	Crime_and_punishment
+1637	1877	
+1879	2297	Policy_prescription_and_evaluation	Fairness_and_equality
+2299	2509	Morality	Fairness_and_equality
+2511	2836	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment

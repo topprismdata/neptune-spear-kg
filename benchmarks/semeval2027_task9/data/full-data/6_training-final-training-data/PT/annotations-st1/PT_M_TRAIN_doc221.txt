@@ -1,0 +1,7 @@
+0	60	
+63	321	
+323	717	Economic	Capacity_and_resources
+719	992	Capacity_and_resources
+994	1307	Economic
+1309	1782	Capacity_and_resources
+1784	1931	Capacity_and_resources

@@ -1,0 +1,8 @@
+0	55	
+59	619	Crime_and_punishment
+623	763	Morality
+767	1063	Morality	Political
+1067	1442	
+1446	1679	Political
+1683	2260	Political
+2264	2538	

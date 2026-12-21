@@ -1,0 +1,18 @@
+0	77	Capacity_and_resources	Security_and_defense
+80	324	Policy_prescription_and_evaluation	Capacity_and_resources	Security_and_defense
+326	383	Security_and_defense	Political
+385	433	Policy_prescription_and_evaluation	Security_and_defense
+435	719	Capacity_and_resources	Security_and_defense
+721	759	Security_and_defense
+761	844	Security_and_defense
+846	917	Security_and_defense
+919	1099	Security_and_defense
+1101	1155	Security_and_defense
+1157	1479	Legality_Constitutionality_and_jurisprudence	Security_and_defense	Crime_and_punishment
+1481	1604	External_regulation_and_reputation	Security_and_defense
+1606	1749	Health_and_safety	Security_and_defense
+1751	1903	Economic	Security_and_defense
+1905	1940	Security_and_defense
+1942	2029	Security_and_defense	Political
+2031	2303	Policy_prescription_and_evaluation	Security_and_defense
+2305	2443	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Security_and_defense

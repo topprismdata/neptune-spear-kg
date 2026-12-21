@@ -1,0 +1,11 @@
+0	97	
+101	857	Morality	Health_and_safety	Crime_and_punishment
+861	1282	Crime_and_punishment
+1286	1795	Crime_and_punishment
+1799	2309	Health_and_safety
+2313	2683	Morality
+2687	3005	Public_opinion
+3009	3271	Security_and_defense
+3275	3743	Crime_and_punishment
+3747	4136	
+4140	4688	Health_and_safety

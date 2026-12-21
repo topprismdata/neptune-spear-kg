@@ -1,0 +1,11 @@
+0	81	Cultural_identity
+84	297	Cultural_identity
+299	502	Cultural_identity
+504	696	
+698	984	Cultural_identity
+986	1317	Cultural_identity
+1319	1677	Cultural_identity	Political
+1679	2051	Morality	Quality_of_life	Political	Crime_and_punishment
+2053	2336	Political	Crime_and_punishment
+2338	2588	Cultural_identity
+2590	2718	Cultural_identity

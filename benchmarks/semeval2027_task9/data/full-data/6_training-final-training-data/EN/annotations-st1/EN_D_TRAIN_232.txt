@@ -1,0 +1,9 @@
+0	81	
+85	487	Legality_Constitutionality_and_jurisprudence
+491	854	Political	Crime_and_punishment
+858	1277	Legality_Constitutionality_and_jurisprudence
+1281	1673	Legality_Constitutionality_and_jurisprudence
+1677	1905	
+1909	2367	Political
+2371	2718	Legality_Constitutionality_and_jurisprudence
+2722	3208	Legality_Constitutionality_and_jurisprudence
