@@ -96,6 +96,7 @@ def main():
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--max-len", type=int, default=256)
+    ap.add_argument("--thresh", type=float, default=0.25)
     ap.add_argument("--out", default="results/xlmr_en")
     args = ap.parse_args()
 
@@ -119,7 +120,12 @@ def main():
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
     total = len(train_dl) * args.epochs
     sched = get_linear_schedule_with_warmup(opt, int(total * 0.1), total)
-    bce = torch.nn.BCEWithLogitsLoss()
+    # class imbalance: upweight rare frames (sqrt-inverse frequency, capped) so BCE
+    # does not collapse to all-zero predictions under a 0.5 threshold
+    frame_ct = Counter(f for p in train for f in p.frames)
+    weights = torch.tensor([min(8.0, (len(train) / max(1, frame_ct.get(f, 1))) ** 0.5) for f in FRAMES14])
+    print("[st1] pos_weight:", {f: round(w, 2) for f, w in zip(FRAMES14, weights.tolist())})
+    bce = torch.nn.BCEWithLogitsLoss(pos_weight=weights.to(device))
 
     best = {"f1": 0.0, "epoch": -1}
     history = []
@@ -146,13 +152,14 @@ def main():
                 logits = model(**batch).logits
                 all_logits.append(logits.cpu())
                 all_labels.append(batch["labels"].cpu())
-        p, r, f = micro_f1_from_logits(torch.cat(all_logits), torch.cat(all_labels))
+        p, r, f = micro_f1_from_logits(torch.cat(all_logits), torch.cat(all_labels), args.thresh)
         history.append({"epoch": ep, "train_loss": running / len(train_dl), "val_micro_f1": f, "val_p": p, "val_r": r, "secs": round(time.time() - t0)})
         print(f"[st1] epoch {ep}: loss={running / len(train_dl):.4f} val_micro_f1={f:.4f} (P={p:.3f} R={r:.3f}) {history[-1]['secs']}s")
+        # always keep the last epoch too, so thresholds can be swept post-hoc
+        model.save_pretrained(out)
+        tok.save_pretrained(out)
         if f > best["f1"]:
-            best = {"f1": f, "epoch": ep}
-            model.save_pretrained(out)
-            tok.save_pretrained(out)
+            best = {"f1": f, "epoch": ep, "thresh": args.thresh}
     (out / "history.json").write_text(json.dumps({"history": history, "best": best}, indent=2))
     print(f"[st1] BEST val_micro_f1={best['f1']:.4f} @ epoch {best['epoch']} -> {out}")
 
