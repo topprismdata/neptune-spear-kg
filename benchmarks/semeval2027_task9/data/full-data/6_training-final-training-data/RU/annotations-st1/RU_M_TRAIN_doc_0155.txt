@@ -1,9 +1,0 @@
-0	68	Economic
-71	312	Economic
-314	839	Economic
-841	1038	Economic
-1040	1377	Economic	Capacity_and_resources	Public_opinion
-1379	1603	Economic	Capacity_and_resources
-1605	1875	Economic	Capacity_and_resources
-1877	2366	Economic	Capacity_and_resources
-2368	2608	Capacity_and_resources	Quality_of_life

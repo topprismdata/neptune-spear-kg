@@ -1,9 +1,0 @@
-0	106	Policy_prescription_and_evaluation	Health_and_safety
-109	311	Policy_prescription_and_evaluation	Health_and_safety
-313	655	Policy_prescription_and_evaluation	Health_and_safety
-657	951	
-953	1157	Health_and_safety
-1159	1336	
-1338	1548	
-1550	1751	Policy_prescription_and_evaluation	Health_and_safety
-1753	1907	Health_and_safety	Crime_and_punishment

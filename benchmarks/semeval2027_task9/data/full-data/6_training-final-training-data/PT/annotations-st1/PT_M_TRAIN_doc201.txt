@@ -1,8 +1,0 @@
-0	81	Economic
-84	246	Economic
-249	634	Economic
-636	1075	Capacity_and_resources
-1077	1428	Economic	Quality_of_life
-1430	1704	Economic
-1706	1985	Capacity_and_resources
-1987	2217	

@@ -1,8 +1,0 @@
-0	85	Political
-89	439	Political
-443	818	Security_and_defense	Political
-822	1630	Political	Fairness_and_equality
-1634	1915	Fairness_and_equality
-1919	2275	Political	Public_opinion
-2279	2625	Quality_of_life	Fairness_and_equality
-2629	2969	Quality_of_life	Political	Fairness_and_equality

@@ -1,9 +1,0 @@
-0	69	Policy_prescription_and_evaluation
-72	314	Capacity_and_resources	Security_and_defense
-316	389	
-391	506	Legality_Constitutionality_and_jurisprudence
-508	808	Capacity_and_resources
-810	871	
-873	1283	Policy_prescription_and_evaluation	External_regulation_and_reputation	Security_and_defense
-1285	1593	Policy_prescription_and_evaluation	External_regulation_and_reputation	Security_and_defense	Crime_and_punishment
-1595	1953	Policy_prescription_and_evaluation	Economic	External_regulation_and_reputation	Security_and_defense

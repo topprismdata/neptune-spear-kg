@@ -1,7 +1,0 @@
-0	84	
-88	450	Economic	Political
-454	718	Political
-722	1142	Economic
-1146	1473	Economic	Political
-1477	1581	
-1585	2006	Morality	Quality_of_life

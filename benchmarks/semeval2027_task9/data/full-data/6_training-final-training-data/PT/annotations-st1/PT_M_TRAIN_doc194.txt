@@ -1,6 +1,0 @@
-0	73	Capacity_and_resources
-76	425	Political
-428	618	Political
-620	1058	Capacity_and_resources	Political
-1060	1415	Political
-1417	1537	Economic

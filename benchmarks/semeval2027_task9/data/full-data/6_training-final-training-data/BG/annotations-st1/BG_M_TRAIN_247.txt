@@ -1,8 +1,0 @@
-0	78	
-82	242	Economic
-246	426	
-430	922	Political	Crime_and_punishment
-926	1518	
-1522	1877	Capacity_and_resources
-1881	2378	Morality	Political
-2382	3014	Political

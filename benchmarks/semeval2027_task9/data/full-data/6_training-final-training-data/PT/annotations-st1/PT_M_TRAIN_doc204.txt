@@ -1,8 +1,0 @@
-0	90	Capacity_and_resources
-93	272	Cultural_identity	Capacity_and_resources
-275	400	Quality_of_life
-402	581	Cultural_identity	Capacity_and_resources
-583	949	Cultural_identity	Capacity_and_resources	Quality_of_life
-951	1202	Capacity_and_resources
-1204	1481	Capacity_and_resources
-1483	1564	

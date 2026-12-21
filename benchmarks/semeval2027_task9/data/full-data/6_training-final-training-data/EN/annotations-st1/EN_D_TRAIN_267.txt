@@ -1,9 +1,0 @@
-0	80	
-84	428	Legality_Constitutionality_and_jurisprudence
-432	870	Policy_prescription_and_evaluation
-874	1496	
-1500	1900	Legality_Constitutionality_and_jurisprudence	Political
-1904	2219	Fairness_and_equality
-2223	2512	Fairness_and_equality
-2516	2747	Fairness_and_equality
-2751	2941	

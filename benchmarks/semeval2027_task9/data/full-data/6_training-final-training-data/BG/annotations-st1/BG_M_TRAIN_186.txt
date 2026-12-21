@@ -1,6 +1,0 @@
-0	93	
-97	539	Political	Public_opinion
-543	837	
-841	1094	Public_opinion
-1098	1390	
-1394	2785	Policy_prescription_and_evaluation	Political	Public_opinion

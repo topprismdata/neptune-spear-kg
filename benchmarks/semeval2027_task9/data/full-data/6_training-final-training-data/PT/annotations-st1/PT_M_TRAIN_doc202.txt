@@ -1,9 +1,0 @@
-0	50	Capacity_and_resources
-53	219	Capacity_and_resources
-222	394	
-396	698	Capacity_and_resources
-700	1162	
-1164	1512	
-1514	1772	
-1774	1983	
-1985	2118	Capacity_and_resources

@@ -1,9 +1,0 @@
-0	99	Crime_and_punishment
-102	177	Crime_and_punishment
-180	388	Crime_and_punishment
-390	719	Economic	Quality_of_life	Crime_and_punishment
-721	1073	Crime_and_punishment
-1075	1302	Crime_and_punishment
-1304	1649	Economic	Health_and_safety
-1651	2231	Economic	Crime_and_punishment
-2233	2457	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment

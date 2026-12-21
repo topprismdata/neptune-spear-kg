@@ -1,7 +1,0 @@
-0	84	
-88	303	
-307	627	Economic	Political	Fairness_and_equality
-631	1239	Political
-1243	1819	
-1823	2452	Political	Public_opinion
-2456	3063	

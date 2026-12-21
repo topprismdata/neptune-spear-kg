@@ -1,6 +1,0 @@
-0	101	Economic	Capacity_and_resources
-104	491	Economic	Capacity_and_resources
-494	804	Economic	Capacity_and_resources
-806	1037	
-1039	1479	Economic	Capacity_and_resources
-1481	1761	Economic	Capacity_and_resources

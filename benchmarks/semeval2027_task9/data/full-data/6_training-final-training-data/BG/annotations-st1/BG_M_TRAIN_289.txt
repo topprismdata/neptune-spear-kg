@@ -1,6 +1,0 @@
-0	84	
-88	369	Health_and_safety	Crime_and_punishment
-373	837	
-841	1235	Quality_of_life
-1239	1708	
-1712	2057	

@@ -1,9 +1,0 @@
-0	66	
-69	264	Quality_of_life	Security_and_defense
-266	554	Capacity_and_resources
-556	1128	Capacity_and_resources	Quality_of_life
-1130	1353	Capacity_and_resources
-1355	1962	Capacity_and_resources	Quality_of_life	Public_opinion
-1964	1998	
-2000	2118	Capacity_and_resources	Security_and_defense
-2120	2477	Economic	Capacity_and_resources	Quality_of_life	Public_opinion

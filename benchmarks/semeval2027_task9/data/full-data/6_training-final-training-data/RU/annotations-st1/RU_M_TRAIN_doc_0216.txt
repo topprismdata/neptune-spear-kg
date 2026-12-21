@@ -1,7 +1,0 @@
-0	75	Economic	Capacity_and_resources	Security_and_defense
-78	222	Economic	Capacity_and_resources	Security_and_defense
-224	662	Economic	External_regulation_and_reputation	Capacity_and_resources	Security_and_defense
-664	1073	Economic	Quality_of_life	Capacity_and_resources	Security_and_defense	Fairness_and_equality	Crime_and_punishment
-1075	1356	Economic	Capacity_and_resources	Public_opinion
-1358	1796	Economic	Capacity_and_resources	Security_and_defense
-1798	2435	Policy_prescription_and_evaluation	Health_and_safety	Capacity_and_resources	Security_and_defense

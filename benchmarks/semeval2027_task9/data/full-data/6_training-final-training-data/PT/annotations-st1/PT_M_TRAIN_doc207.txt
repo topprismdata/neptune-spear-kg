@@ -1,9 +1,0 @@
-0	82	Economic	Political
-85	327	Economic	Political
-329	575	Economic	Political
-577	925	Economic	Political
-927	1125	Economic
-1127	1154	Economic
-1156	1376	Economic
-1378	1621	Economic
-1623	1763	Political

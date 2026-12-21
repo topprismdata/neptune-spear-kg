@@ -1,7 +1,0 @@
-0	57	
-61	516	Crime_and_punishment
-520	959	
-963	1563	Crime_and_punishment
-1567	2069	Economic
-2073	2480	
-2484	2990	

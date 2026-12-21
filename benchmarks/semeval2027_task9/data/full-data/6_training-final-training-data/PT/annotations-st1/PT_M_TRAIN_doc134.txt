@@ -1,9 +1,0 @@
-0	66	Capacity_and_resources
-69	791	Legality_Constitutionality_and_jurisprudence	Capacity_and_resources
-793	1266	Legality_Constitutionality_and_jurisprudence	Capacity_and_resources
-1269	1292	
-1295	1803	Capacity_and_resources
-1805	2503	Legality_Constitutionality_and_jurisprudence	Capacity_and_resources
-2506	2530	
-2533	3189	Capacity_and_resources
-3191	3818	Legality_Constitutionality_and_jurisprudence	Economic	Capacity_and_resources

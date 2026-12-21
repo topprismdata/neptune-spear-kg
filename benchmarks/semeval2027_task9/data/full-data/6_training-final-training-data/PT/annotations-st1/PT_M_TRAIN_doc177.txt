@@ -1,7 +1,0 @@
-0	83	Health_and_safety	Capacity_and_resources
-86	408	Health_and_safety	Capacity_and_resources
-410	1079	Health_and_safety	Capacity_and_resources
-1081	1798	Health_and_safety	Capacity_and_resources	Fairness_and_equality
-1800	2260	Health_and_safety	Capacity_and_resources	Quality_of_life
-2262	2579	Policy_prescription_and_evaluation	Health_and_safety
-2581	2999	Policy_prescription_and_evaluation	Health_and_safety

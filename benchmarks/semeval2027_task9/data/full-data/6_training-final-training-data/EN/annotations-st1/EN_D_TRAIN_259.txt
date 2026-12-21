@@ -1,9 +1,0 @@
-0	118	
-122	693	Legality_Constitutionality_and_jurisprudence
-697	1373	Morality	Political
-1377	1808	Legality_Constitutionality_and_jurisprudence
-1812	2300	Health_and_safety	Political
-2304	2742	Political	Crime_and_punishment
-2746	3192	Legality_Constitutionality_and_jurisprudence	Political
-3196	3557	Political	Fairness_and_equality
-3561	4152	Legality_Constitutionality_and_jurisprudence	Political

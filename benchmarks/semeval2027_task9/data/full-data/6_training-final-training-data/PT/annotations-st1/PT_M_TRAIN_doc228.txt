@@ -1,6 +1,0 @@
-0	60	
-63	261	
-263	544	Economic	Capacity_and_resources	Quality_of_life
-546	1093	Cultural_identity	Capacity_and_resources
-1095	1529	Policy_prescription_and_evaluation	Cultural_identity	Capacity_and_resources
-1531	2117	

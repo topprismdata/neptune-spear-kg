@@ -1,6 +1,0 @@
-0	73	
-77	334	Political
-338	883	Morality
-887	1563	
-1567	2196	Morality	Political
-2200	2542	Public_opinion

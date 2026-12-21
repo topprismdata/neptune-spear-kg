@@ -1,7 +1,0 @@
-0	98	
-102	701	Policy_prescription_and_evaluation	Political
-705	1052	Legality_Constitutionality_and_jurisprudence	Political
-1056	1998	Political
-2002	2559	Policy_prescription_and_evaluation	Security_and_defense	Political
-2563	3559	Health_and_safety	Quality_of_life	Political
-3563	3907	Political

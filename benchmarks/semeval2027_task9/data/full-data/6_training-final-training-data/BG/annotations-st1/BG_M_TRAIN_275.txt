@@ -1,9 +1,0 @@
-0	55	
-59	455	Security_and_defense
-459	1176	Morality	Quality_of_life
-1180	1697	
-1701	2131	
-2135	2716	Policy_prescription_and_evaluation	Political
-2720	3136	Legality_Constitutionality_and_jurisprudence
-3140	3593	Quality_of_life
-3597	3840	

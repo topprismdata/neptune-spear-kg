@@ -1,6 +1,0 @@
-0	96	
-100	270	
-274	612	Political
-616	1495	Morality	Political
-1499	1755	
-1759	2058	

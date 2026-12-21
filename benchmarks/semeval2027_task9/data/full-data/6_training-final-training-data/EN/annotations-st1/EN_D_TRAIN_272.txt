@@ -1,8 +1,0 @@
-0	125	
-129	606	Legality_Constitutionality_and_jurisprudence	Quality_of_life	Fairness_and_equality
-610	881	Policy_prescription_and_evaluation
-885	1298	
-1302	1640	Legality_Constitutionality_and_jurisprudence
-1644	2024	Legality_Constitutionality_and_jurisprudence	Security_and_defense
-2028	2480	Health_and_safety
-2484	2978	Health_and_safety	Quality_of_life

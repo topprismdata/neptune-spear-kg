@@ -1,5 +1,0 @@
-0	86	
-90	1294	Policy_prescription_and_evaluation	Morality	Security_and_defense
-1298	1657	
-1661	2271	External_regulation_and_reputation
-2275	3201	Morality

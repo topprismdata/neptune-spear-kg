@@ -1,8 +1,0 @@
-0	111	
-115	514	Crime_and_punishment
-518	893	Crime_and_punishment
-897	1198	
-1202	1440	Morality	Health_and_safety
-1444	1903	Quality_of_life
-1907	2195	
-2199	2550	Crime_and_punishment

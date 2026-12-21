@@ -1,7 +1,0 @@
-0	95	
-99	713	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Health_and_safety
-717	1074	Legality_Constitutionality_and_jurisprudence
-1078	1369	Legality_Constitutionality_and_jurisprudence
-1373	1589	Crime_and_punishment
-1593	1974	
-1978	2340	Legality_Constitutionality_and_jurisprudence

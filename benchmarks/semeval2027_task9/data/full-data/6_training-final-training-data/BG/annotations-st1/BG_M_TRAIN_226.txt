@@ -1,9 +1,0 @@
-0	81	
-85	378	Economic
-382	754	Security_and_defense
-758	1181	Economic	Security_and_defense
-1185	1524	External_regulation_and_reputation
-1528	1916	Policy_prescription_and_evaluation
-1920	2336	
-2340	2683	Economic
-2687	3097	Policy_prescription_and_evaluation

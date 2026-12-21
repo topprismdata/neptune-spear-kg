@@ -1,8 +1,0 @@
-0	108	
-112	520	Political
-524	720	Political
-724	1302	Security_and_defense	Political
-1306	1531	Crime_and_punishment
-1535	1845	Legality_Constitutionality_and_jurisprudence
-1849	2198	Quality_of_life
-2202	2860	Quality_of_life

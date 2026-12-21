@@ -1,7 +1,0 @@
-0	99	Economic
-102	323	Economic
-325	501	Economic
-503	858	Economic
-860	1079	Economic
-1081	1331	Economic
-1333	1584	Economic

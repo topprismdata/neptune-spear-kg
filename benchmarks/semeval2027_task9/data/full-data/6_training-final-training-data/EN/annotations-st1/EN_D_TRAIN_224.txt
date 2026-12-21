@@ -1,6 +1,0 @@
-0	68	
-72	700	Capacity_and_resources
-704	974	Capacity_and_resources
-978	1987	Legality_Constitutionality_and_jurisprudence	Political
-1991	2493	Quality_of_life
-2497	3097	Policy_prescription_and_evaluation	Political

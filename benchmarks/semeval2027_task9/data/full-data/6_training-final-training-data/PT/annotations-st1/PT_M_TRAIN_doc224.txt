@@ -1,8 +1,0 @@
-0	59	Cultural_identity
-61	224	Capacity_and_resources
-227	446	Cultural_identity
-448	944	Capacity_and_resources
-946	1305	Cultural_identity
-1307	1664	Cultural_identity
-1666	2045	Cultural_identity
-2047	2160	Economic

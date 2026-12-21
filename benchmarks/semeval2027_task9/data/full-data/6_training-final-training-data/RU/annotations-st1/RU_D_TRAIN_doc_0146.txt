@@ -1,8 +1,0 @@
-0	88	Economic	Quality_of_life
-91	309	Economic	Quality_of_life
-311	616	Economic	Quality_of_life
-618	903	Economic	Quality_of_life
-905	1240	Economic	Quality_of_life
-1242	1544	Economic	Quality_of_life	Health_and_safety
-1546	1802	Economic	Health_and_safety	Quality_of_life
-1804	2044	Economic	Quality_of_life

@@ -1,6 +1,0 @@
-0	68	
-72	869	
-873	1209	
-1213	1648	Policy_prescription_and_evaluation	Political
-1652	2048	Fairness_and_equality	Crime_and_punishment
-2052	2926	Capacity_and_resources	Political	Crime_and_punishment

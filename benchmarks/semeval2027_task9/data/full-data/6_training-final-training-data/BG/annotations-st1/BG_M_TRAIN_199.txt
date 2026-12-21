@@ -1,9 +1,0 @@
-0	58	
-62	540	Political
-544	898	
-902	1097	
-1101	1432	
-1436	1863	
-1867	2273	
-2277	2594	Fairness_and_equality
-2598	2771	Fairness_and_equality

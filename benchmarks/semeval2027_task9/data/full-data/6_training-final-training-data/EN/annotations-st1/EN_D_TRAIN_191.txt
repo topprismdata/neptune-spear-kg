@@ -1,6 +1,0 @@
-0	91	
-95	855	Legality_Constitutionality_and_jurisprudence	Morality	Fairness_and_equality
-859	1857	Legality_Constitutionality_and_jurisprudence	Morality
-1861	2569	
-2573	3343	Legality_Constitutionality_and_jurisprudence	Quality_of_life
-3347	4380	Quality_of_life	Fairness_and_equality

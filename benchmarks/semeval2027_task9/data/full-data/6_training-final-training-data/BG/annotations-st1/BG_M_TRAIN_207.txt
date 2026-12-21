@@ -1,7 +1,0 @@
-0	118	
-122	517	Quality_of_life	Political
-521	752	
-756	1213	Morality
-1217	1572	Political
-1576	1933	External_regulation_and_reputation	Political
-1937	2185	

@@ -1,8 +1,0 @@
-0	89	
-93	1039	Legality_Constitutionality_and_jurisprudence
-1043	1642	Legality_Constitutionality_and_jurisprudence
-1646	2417	
-2421	2867	Legality_Constitutionality_and_jurisprudence
-2871	3268	
-3272	4003	Legality_Constitutionality_and_jurisprudence	Political
-4007	4252	Policy_prescription_and_evaluation	Political

@@ -1,9 +1,0 @@
-0	57	Capacity_and_resources
-60	316	Policy_prescription_and_evaluation	Capacity_and_resources
-318	578	Capacity_and_resources
-580	725	Capacity_and_resources
-727	975	Capacity_and_resources
-977	1193	
-1195	1242	Policy_prescription_and_evaluation
-1244	1462	Policy_prescription_and_evaluation	Capacity_and_resources
-1464	1722	Capacity_and_resources

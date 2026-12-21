@@ -1,7 +1,0 @@
-0	100	Security_and_defense
-103	545	External_regulation_and_reputation	Security_and_defense
-548	745	Security_and_defense
-747	1083	Capacity_and_resources	Security_and_defense
-1085	1320	Economic	Health_and_safety	Security_and_defense
-1322	1741	Capacity_and_resources	Security_and_defense
-1743	2000	External_regulation_and_reputation	Security_and_defense

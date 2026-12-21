@@ -1,8 +1,0 @@
-0	69	
-73	537	Political	Crime_and_punishment
-541	1048	Political
-1052	1661	Crime_and_punishment
-1665	2622	Capacity_and_resources
-2626	3382	Crime_and_punishment
-3386	3905	
-3909	4357	Political

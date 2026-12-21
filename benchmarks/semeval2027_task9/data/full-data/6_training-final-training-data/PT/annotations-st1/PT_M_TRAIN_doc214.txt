@@ -1,8 +1,0 @@
-0	39	
-42	300	
-303	645	Economic	Capacity_and_resources
-647	898	Capacity_and_resources
-900	1213	Economic
-1215	1687	Capacity_and_resources
-1689	1837	Capacity_and_resources
-1839	2185	Capacity_and_resources

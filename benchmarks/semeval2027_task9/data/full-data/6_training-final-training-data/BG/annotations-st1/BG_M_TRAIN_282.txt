@@ -1,7 +1,0 @@
-0	68	
-72	457	
-461	754	Health_and_safety
-758	1335	Political
-1339	1610	Security_and_defense
-1614	2008	Security_and_defense
-2012	2487	

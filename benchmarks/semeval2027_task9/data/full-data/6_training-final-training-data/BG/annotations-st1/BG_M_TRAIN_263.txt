@@ -1,7 +1,0 @@
-0	69	
-73	444	
-448	1102	Political	Crime_and_punishment
-1106	1585	
-1589	2130	Political
-2134	2617	Morality
-2621	3115	

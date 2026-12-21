@@ -1,5 +1,0 @@
-0	87	
-91	593	Economic
-597	1116	Economic
-1120	1812	Morality
-1816	2469	Cultural_identity

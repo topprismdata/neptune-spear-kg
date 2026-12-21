@@ -1,8 +1,0 @@
-0	99	
-103	334	Crime_and_punishment
-338	640	
-644	1274	Crime_and_punishment
-1278	1554	Crime_and_punishment
-1558	1957	Crime_and_punishment
-1961	2169	Health_and_safety
-2173	2605	

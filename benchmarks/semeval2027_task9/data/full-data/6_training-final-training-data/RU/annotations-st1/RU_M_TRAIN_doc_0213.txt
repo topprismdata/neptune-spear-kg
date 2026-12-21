@@ -1,9 +1,0 @@
-0	53	Morality	Political
-56	334	Morality	External_regulation_and_reputation	Political
-336	569	Morality	External_regulation_and_reputation	Political
-571	1037	Legality_Constitutionality_and_jurisprudence	Morality	Political	Crime_and_punishment
-1039	1432	Morality	External_regulation_and_reputation	Security_and_defense	Political	Crime_and_punishment
-1434	1726	Economic	External_regulation_and_reputation	Political	Crime_and_punishment
-1728	2017	Morality	Political
-2019	2311	Morality	Political	Crime_and_punishment
-2313	2694	Morality	External_regulation_and_reputation	Security_and_defense	Political

@@ -1,8 +1,0 @@
-0	143	
-147	523	Legality_Constitutionality_and_jurisprudence	Economic
-527	808	
-812	1432	Quality_of_life	Capacity_and_resources
-1436	1601	Economic
-1605	1912	Policy_prescription_and_evaluation
-1916	2185	Economic
-2189	2595	

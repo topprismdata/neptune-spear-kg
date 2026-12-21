@@ -1,9 +1,0 @@
-0	65	
-69	444	Morality
-448	876	Morality	Health_and_safety
-880	1280	
-1284	1688	Morality	Health_and_safety
-1692	1984	
-1988	2354	
-2358	2587	
-2591	3024	Political

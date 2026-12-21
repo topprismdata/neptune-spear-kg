@@ -1,9 +1,0 @@
-0	69	Health_and_safety
-72	248	Health_and_safety
-251	483	Health_and_safety
-485	701	Health_and_safety
-703	882	Health_and_safety
-884	1071	Health_and_safety
-1073	1226	Health_and_safety
-1228	1393	Health_and_safety
-1395	1567	Health_and_safety

@@ -1,9 +1,0 @@
-0	71	
-75	398	
-402	631	Legality_Constitutionality_and_jurisprudence	Fairness_and_equality
-635	1048	Morality
-1052	1328	
-1332	1719	
-1723	2003	Political
-2007	2160	
-2164	2558	

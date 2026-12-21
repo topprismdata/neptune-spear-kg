@@ -1,9 +1,0 @@
-0	108	Fairness_and_equality	Crime_and_punishment
-111	206	Capacity_and_resources
-208	317	Crime_and_punishment
-319	415	Quality_of_life	Crime_and_punishment
-417	795	Economic	Capacity_and_resources	Fairness_and_equality	Crime_and_punishment
-797	1138	Legality_Constitutionality_and_jurisprudence	Economic	Health_and_safety	Quality_of_life	Crime_and_punishment
-1140	1460	Security_and_defense	Crime_and_punishment
-1462	1673	Capacity_and_resources	Public_opinion	Crime_and_punishment
-1675	1902	Policy_prescription_and_evaluation	Morality	Security_and_defense

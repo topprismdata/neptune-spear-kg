@@ -1,8 +1,0 @@
-0	91	Morality	Political
-95	555	Morality
-559	674	Crime_and_punishment
-678	1091	Health_and_safety	Security_and_defense
-1095	1365	Public_opinion
-1369	1542	Morality	Crime_and_punishment
-1546	1819	Morality	Fairness_and_equality
-1823	2116	Public_opinion

@@ -1,9 +1,0 @@
-0	72	
-76	405	Quality_of_life
-409	563	Quality_of_life
-567	955	Quality_of_life	Fairness_and_equality
-959	1560	Capacity_and_resources
-1564	1969	
-1973	2413	Morality	Quality_of_life
-2417	2816	Quality_of_life
-2820	3007	Morality

@@ -1,9 +1,0 @@
-0	47	
-51	289	
-293	585	Public_opinion
-589	819	
-823	1156	
-1160	1466	Morality
-1470	1869	Morality
-1873	2381	Health_and_safety
-2385	2662	Fairness_and_equality

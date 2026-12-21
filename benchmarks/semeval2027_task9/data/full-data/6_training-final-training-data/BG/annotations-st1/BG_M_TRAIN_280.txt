@@ -1,9 +1,0 @@
-0	75	
-79	392	
-396	691	
-695	1062	
-1066	2023	Security_and_defense
-2027	2573	Morality	Crime_and_punishment
-2577	2976	Cultural_identity
-2980	3442	
-3446	3965	Morality

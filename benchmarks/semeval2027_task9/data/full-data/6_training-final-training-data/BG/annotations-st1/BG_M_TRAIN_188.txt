@@ -1,7 +1,0 @@
-0	73	
-77	513	Legality_Constitutionality_and_jurisprudence	Morality	Political
-517	899	Political
-903	1384	Public_opinion
-1388	1800	Morality
-1804	2091	Morality
-2095	2523	

@@ -1,8 +1,0 @@
-0	57	
-61	366	
-370	679	
-683	1052	Morality
-1056	1419	Policy_prescription_and_evaluation
-1423	1862	
-1866	2256	Crime_and_punishment
-2260	2522	

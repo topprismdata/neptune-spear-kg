@@ -1,7 +1,0 @@
-0	73	
-77	518	Policy_prescription_and_evaluation	Political
-522	1085	Morality	Quality_of_life
-1089	1851	Policy_prescription_and_evaluation	Political
-1855	2375	Policy_prescription_and_evaluation
-2379	3563	Policy_prescription_and_evaluation
-3567	4100	Morality

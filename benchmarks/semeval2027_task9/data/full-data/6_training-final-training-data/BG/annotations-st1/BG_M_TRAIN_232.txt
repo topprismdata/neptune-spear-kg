@@ -1,9 +1,0 @@
-0	81	
-85	405	
-409	718	
-722	1006	Political
-1010	1408	
-1412	1912	Security_and_defense
-1916	2338	Political
-2342	2751	
-2755	3079	Policy_prescription_and_evaluation

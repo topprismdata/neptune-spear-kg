@@ -1,8 +1,0 @@
-0	137	Political
-140	369	Economic
-371	924	Policy_prescription_and_evaluation	Cultural_identity	Fairness_and_equality
-926	1498	Policy_prescription_and_evaluation	Morality	Political
-1500	2001	Economic	Political
-2003	2264	Security_and_defense
-2266	2366	Political
-2368	2684	Morality	Political

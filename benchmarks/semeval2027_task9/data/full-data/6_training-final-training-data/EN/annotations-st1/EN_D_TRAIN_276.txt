@@ -1,8 +1,0 @@
-0	91	
-95	468	Health_and_safety	Public_opinion
-472	783	
-787	1051	Political
-1055	1647	Legality_Constitutionality_and_jurisprudence
-1651	2327	Legality_Constitutionality_and_jurisprudence
-2331	2801	Legality_Constitutionality_and_jurisprudence	Fairness_and_equality
-2805	3107	Security_and_defense

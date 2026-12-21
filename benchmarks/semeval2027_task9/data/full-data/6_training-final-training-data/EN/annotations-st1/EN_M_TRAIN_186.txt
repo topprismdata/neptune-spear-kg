@@ -1,7 +1,0 @@
-0	84	Political	Public_opinion
-88	745	Political	Public_opinion
-749	1104	Political	Public_opinion	Crime_and_punishment
-1108	1522	Political	Public_opinion	Crime_and_punishment
-1526	2020	Policy_prescription_and_evaluation	Political
-2024	2698	Political	Public_opinion
-2702	2985	Political	Public_opinion	Crime_and_punishment

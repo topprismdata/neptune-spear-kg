@@ -1,9 +1,0 @@
-0	78	Health_and_safety	Capacity_and_resources
-81	318	Health_and_safety	Capacity_and_resources
-320	685	Health_and_safety	Capacity_and_resources
-687	953	Health_and_safety	Capacity_and_resources
-955	1213	Health_and_safety
-1215	1486	Health_and_safety	Capacity_and_resources
-1488	1751	Health_and_safety	Capacity_and_resources
-1753	2051	Health_and_safety	Capacity_and_resources
-2053	2330	Health_and_safety
