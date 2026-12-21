@@ -28,9 +28,12 @@
    - **AgentRisk (SemEval 2027 Task 10)**: registered **all 4 subtasks** on codabench.org (`18508` S1 risk level, `18509` S2a harm domain, `18510` S2b risk driver, `18674` S3 policy intervention) — instant approval, dev phase open, quota 30/day each. Deadline `01-31`.
    - **✅ AgentRisk Google team form SUBMITTED (2026-12-20 late)**: user joined the Discord server from desktop app; form filled (ONSO-Research / Hongbin Guo / TopPrism / onso-research / Industry / size 1 / all 4 subtasks / heard=SemEval site / privacy ack + Discord declaration) and response recorded ("Your response has been recorded"). Note: Google Forms invisible reCAPTCHA silently blocks scripted submit clicks on this form — real mouse clickAt eventually landed; for future Google Forms, prefer a human click on the final button.
    - Next: when Task 9 approval + data drop → build harness (reuse `checkthat2027/ct27_metrics.py` framing metrics; 14-frame multilabel port). AgentRisk data already accessible via Codabench dev pages.
-6. **First Live Settlements (`2026-12-21`)**:
-   - **Metaculus (`hyperion911-bot`)**: `Post 46720` (*Avengers: Doomsday* opening weekend) resolves `12/21`; 10 remaining `metaculus-cup-fall-2026` posts resolve by `12/31`.
-   - **Manifold Paper Trader scored 2026-12-20**: `Resolved=1, Pending=4`; Brier `Market 0.2549 vs ONSO 0.2643`; PnL `M$+0.00 on M$0.00 staked` (`Dune: Part Three NO` resolved). Re-run `--score` after `12/21 07:59 BJT`.
+6. **First Live Settlements (`2026-12-21 22:16 BJT`)**:
+   - **Metaculus `Post 46720` (Doomsday record)**: NOT yet resolved (`resolution=None`) despite the announced `12/21` — box-office data lags; forecast stays. Bot in dry-run prepared `Post 47049` (PLA ADIZ incursions, prior 55%→66.9%) — submit on next live run.
+   - **Manifold scored 12-21**: `Resolved=2, Pending=3` (`Dune: Part Three NO` settled); Brier `Market 0.1752 vs ONSO 0.1781` (ONSO −0.003, tight); PnL `M$+0.00 on M$0.00 staked`. Cup posts resolve by `12/31`.
+   - **Scheduler fixed**: overnight `sleep` job died → installed system-level `launchd` `com.topprism.morning-settle` (08:00 daily → `scripts/morning_settle_1221.sh`, log `benchmarks/manifold/launchd_settle.log`).
+   - **✉️ Emails 12-21**: CLEF 2027 Labs registration confirmation received ✅; **SemEval Task 9 Subtask 1 ACCEPTED** + admins released FINAL training data (BG/EN/PT/RU, 100 docs/lang + revised labels, on Codabench Files; old folders deleted) and **test phase postponed ≥1 week** (was 1/12 → new dates TBA at propaganda.math.unipd.it/semeval2027task9); Subtask 2a/2b approval emails pending; FRI bucket still no reply.
+   - **NEXT (Task 9)**: download EN training data from Codabench → build framing harness (`checkthat2027/ct27_metrics.py` port to 14-frame multilabel) → CUDA baseline.
 
 ---
 
