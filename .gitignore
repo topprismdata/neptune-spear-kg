@@ -13,6 +13,8 @@ data/
 !benchmarks/semeval2027_task9/data/**/
 !benchmarks/semeval2027_task9/data/**/*.txt
 !benchmarks/semeval2027_task9/data/**/*.md
+benchmarks/semeval2027_task9/data/**/raw-documents/
+benchmarks/semeval2027_task9/data/**/*.zip
 !data/phase3.json
 !data/phase4.json
 !data/phase5.json
