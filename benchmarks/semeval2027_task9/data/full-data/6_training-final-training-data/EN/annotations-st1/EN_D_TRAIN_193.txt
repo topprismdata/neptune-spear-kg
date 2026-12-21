@@ -1,0 +1,6 @@
+0	93	
+97	663	Political
+667	1123	Legality_Constitutionality_and_jurisprudence	Cultural_identity
+1127	1380	Legality_Constitutionality_and_jurisprudence
+1384	1816	Legality_Constitutionality_and_jurisprudence	Political	Crime_and_punishment
+1820	2201	Legality_Constitutionality_and_jurisprudence

@@ -1,0 +1,11 @@
+0	77	
+81	806	Fairness_and_equality
+810	909	Morality
+913	1374	Policy_prescription_and_evaluation	Quality_of_life	Political
+1378	1836	Legality_Constitutionality_and_jurisprudence
+1840	2400	Morality	Crime_and_punishment
+2404	2785	
+2789	2990	
+2994	3436	Morality	Health_and_safety
+3440	3880	Health_and_safety
+3884	4134	Quality_of_life	Health_and_safety

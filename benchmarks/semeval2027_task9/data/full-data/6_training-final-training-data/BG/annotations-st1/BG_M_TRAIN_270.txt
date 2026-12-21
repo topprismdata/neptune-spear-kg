@@ -1,0 +1,11 @@
+0	78	
+82	407	Security_and_defense	Crime_and_punishment
+411	951	Health_and_safety
+955	1605	Capacity_and_resources
+1609	2053	
+2057	2651	Security_and_defense
+2655	3176	Security_and_defense
+3180	3716	Legality_Constitutionality_and_jurisprudence	Political
+3720	4180	
+4184	4710	
+4714	4954	External_regulation_and_reputation

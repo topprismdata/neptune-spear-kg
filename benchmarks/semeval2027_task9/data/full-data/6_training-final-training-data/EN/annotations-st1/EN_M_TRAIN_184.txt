@@ -1,0 +1,7 @@
+0	79	
+83	706	Legality_Constitutionality_and_jurisprudence	Political
+710	931	Political	Crime_and_punishment
+935	1274	Crime_and_punishment
+1278	1699	Legality_Constitutionality_and_jurisprudence	Political
+1703	2066	
+2070	2335	Policy_prescription_and_evaluation	Political

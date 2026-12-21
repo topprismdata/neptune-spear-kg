@@ -1,0 +1,11 @@
+0	82	Crime_and_punishment
+86	595	Crime_and_punishment
+599	834	Political
+838	1225	
+1229	1646	
+1650	2042	Morality
+2046	2387	
+2391	3010	
+3014	3397	
+3401	3840	Political
+3844	4014	

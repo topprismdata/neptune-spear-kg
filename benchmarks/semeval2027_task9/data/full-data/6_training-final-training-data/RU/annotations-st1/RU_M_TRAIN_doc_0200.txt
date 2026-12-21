@@ -1,0 +1,17 @@
+0	82	
+85	340	Quality_of_life
+342	384	Quality_of_life
+386	677	Quality_of_life
+679	811	Quality_of_life
+813	850	Quality_of_life
+852	1089	Quality_of_life
+1091	1301	Quality_of_life
+1303	1330	Cultural_identity
+1332	1565	Cultural_identity
+1567	1855	Cultural_identity	Quality_of_life
+1857	1896	
+1898	2224	Cultural_identity	Quality_of_life
+2226	2419	Cultural_identity	Quality_of_life
+2421	2441	Economic
+2443	2744	Economic
+2746	2909	Economic

@@ -1,0 +1,10 @@
+0	63	Capacity_and_resources
+66	380	Capacity_and_resources
+383	416	Capacity_and_resources
+419	680	Capacity_and_resources
+682	994	Economic	Capacity_and_resources
+996	1259	
+1262	1298	Capacity_and_resources
+1301	1530	Capacity_and_resources
+1532	1819	Capacity_and_resources
+1821	2230	Economic	Capacity_and_resources

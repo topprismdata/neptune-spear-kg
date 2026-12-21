@@ -1,0 +1,11 @@
+0	81	
+85	493	
+497	1583	Morality	Quality_of_life	Fairness_and_equality	Crime_and_punishment
+1587	1962	Morality	Quality_of_life
+1966	2565	Quality_of_life
+2569	3153	Cultural_identity	Quality_of_life
+3157	3560	Capacity_and_resources	Fairness_and_equality
+3564	3925	Health_and_safety
+3929	4370	Morality
+4374	4832	Policy_prescription_and_evaluation	Morality
+4836	5196	

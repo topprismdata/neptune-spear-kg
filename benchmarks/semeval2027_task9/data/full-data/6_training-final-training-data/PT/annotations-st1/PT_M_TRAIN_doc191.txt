@@ -1,0 +1,10 @@
+0	85	Political
+88	247	Capacity_and_resources	Political
+250	502	Capacity_and_resources	Political
+504	663	Capacity_and_resources	Political
+665	860	Capacity_and_resources
+862	1074	Economic
+1076	1279	Capacity_and_resources
+1281	1920	Capacity_and_resources
+1922	2160	Capacity_and_resources	Quality_of_life
+2162	2333	Political

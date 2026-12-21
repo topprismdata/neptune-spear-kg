@@ -1,0 +1,6 @@
+0	61	
+65	428	
+432	1389	Political
+1393	2379	Political
+2383	2830	Legality_Constitutionality_and_jurisprudence	Morality	Political
+2834	3789	

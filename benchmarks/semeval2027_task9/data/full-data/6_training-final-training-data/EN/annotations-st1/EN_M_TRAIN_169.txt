@@ -1,0 +1,12 @@
+0	75	
+79	596	Economic	Security_and_defense
+600	881	Quality_of_life
+885	1089	
+1093	1607	Health_and_safety
+1611	1857	Security_and_defense
+1861	2190	
+2194	2475	Crime_and_punishment
+2479	2701	Crime_and_punishment
+2705	3077	Crime_and_punishment
+3081	3853	Legality_Constitutionality_and_jurisprudence
+3857	4318	Crime_and_punishment

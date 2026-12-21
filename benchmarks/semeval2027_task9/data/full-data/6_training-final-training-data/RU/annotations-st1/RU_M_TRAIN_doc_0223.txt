@@ -1,0 +1,17 @@
+0	107	Capacity_and_resources
+110	333	Economic	Capacity_and_resources
+335	554	Policy_prescription_and_evaluation	Capacity_and_resources	Security_and_defense
+556	939	Capacity_and_resources	Security_and_defense
+941	1100	Economic	Capacity_and_resources
+1102	1344	Economic	Capacity_and_resources	Quality_of_life
+1346	1463	Capacity_and_resources
+1465	1677	Economic	Capacity_and_resources
+1679	1707	
+1709	1879	Economic	Capacity_and_resources
+1881	2051	Economic	Capacity_and_resources	Security_and_defense
+2053	2336	Policy_prescription_and_evaluation	Economic	Capacity_and_resources	Security_and_defense
+2338	2442	Capacity_and_resources	Security_and_defense
+2444	2456	
+2458	2585	Economic	Capacity_and_resources
+2587	2748	Economic	Capacity_and_resources
+2750	2908	Economic	Capacity_and_resources

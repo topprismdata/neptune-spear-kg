@@ -1,0 +1,11 @@
+0	78	External_regulation_and_reputation	Crime_and_punishment
+81	423	External_regulation_and_reputation	Health_and_safety	Political	Crime_and_punishment
+425	437	
+439	821	External_regulation_and_reputation	Political	Crime_and_punishment
+823	933	Crime_and_punishment
+935	1176	Political	Crime_and_punishment
+1178	1455	External_regulation_and_reputation	Crime_and_punishment
+1457	1891	Health_and_safety	Crime_and_punishment
+1893	2287	Health_and_safety	Crime_and_punishment
+2289	2316	External_regulation_and_reputation
+2318	2561	Legality_Constitutionality_and_jurisprudence	Health_and_safety	Crime_and_punishment

@@ -1,0 +1,11 @@
+0	72	Policy_prescription_and_evaluation	Capacity_and_resources
+75	287	Policy_prescription_and_evaluation	Capacity_and_resources
+289	564	Policy_prescription_and_evaluation	Capacity_and_resources
+566	927	Health_and_safety	Capacity_and_resources	Political
+929	1113	Health_and_safety	Capacity_and_resources
+1115	1408	Capacity_and_resources
+1410	1570	Capacity_and_resources
+1572	1753	Policy_prescription_and_evaluation	Capacity_and_resources
+1755	2022	Policy_prescription_and_evaluation	Capacity_and_resources
+2024	2184	Policy_prescription_and_evaluation
+2186	2297	Political

@@ -1,0 +1,6 @@
+0	85	
+89	1160	Quality_of_life	Capacity_and_resources
+1164	2161	Health_and_safety
+2165	2813	Quality_of_life
+2817	3716	Economic	External_regulation_and_reputation	Capacity_and_resources
+3720	4721	Economic	Capacity_and_resources	Health_and_safety	Quality_of_life	Security_and_defense	Public_opinion

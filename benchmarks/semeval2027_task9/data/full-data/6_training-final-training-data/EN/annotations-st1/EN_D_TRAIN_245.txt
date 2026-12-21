@@ -1,0 +1,11 @@
+0	65	
+69	713	Security_and_defense	Public_opinion
+717	1556	Quality_of_life	Political	Security_and_defense
+1560	1907	Political
+1911	2490	Legality_Constitutionality_and_jurisprudence
+2494	2974	
+2978	3336	Public_opinion
+3340	3865	Legality_Constitutionality_and_jurisprudence
+3869	4394	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation
+4398	5027	Political	Crime_and_punishment
+5031	5595	Political

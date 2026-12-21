@@ -1,0 +1,7 @@
+0	122	Capacity_and_resources
+125	611	Policy_prescription_and_evaluation	Capacity_and_resources
+613	1047	Policy_prescription_and_evaluation	Capacity_and_resources
+1049	1483	Health_and_safety	Capacity_and_resources	Fairness_and_equality
+1485	2027	Policy_prescription_and_evaluation	Economic	Health_and_safety	Capacity_and_resources
+2029	2302	Capacity_and_resources	Quality_of_life
+2304	2679	Capacity_and_resources	Quality_of_life

@@ -1,0 +1,17 @@
+0	80	Public_opinion
+83	292	Economic	Public_opinion
+294	482	Public_opinion
+484	655	Public_opinion
+657	775	Public_opinion
+777	884	Public_opinion
+886	1095	Quality_of_life	Public_opinion
+1097	1263	Economic	Public_opinion
+1265	1440	Economic	Public_opinion
+1442	1555	Quality_of_life	Public_opinion
+1557	1692	Public_opinion
+1694	1934	Economic	Public_opinion
+1936	2259	Quality_of_life	Public_opinion
+2261	2506	Capacity_and_resources	Public_opinion
+2508	2653	Capacity_and_resources	Public_opinion
+2655	2861	Capacity_and_resources	Public_opinion
+2863	3151	Policy_prescription_and_evaluation	Public_opinion

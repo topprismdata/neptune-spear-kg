@@ -1,0 +1,8 @@
+0	89	Political
+92	263	Political
+266	744	Capacity_and_resources	Political
+746	1246	Legality_Constitutionality_and_jurisprudence	Capacity_and_resources	Political
+1248	1615	Capacity_and_resources	Political
+1617	2058	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Capacity_and_resources
+2060	2626	Capacity_and_resources	Political
+2628	3085	Policy_prescription_and_evaluation	Capacity_and_resources

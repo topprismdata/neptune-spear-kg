@@ -1,0 +1,9 @@
+0	61	Capacity_and_resources
+64	150	Capacity_and_resources
+153	306	Capacity_and_resources
+308	562	Health_and_safety	Capacity_and_resources
+564	673	Capacity_and_resources
+675	1000	Capacity_and_resources
+1002	1248	Capacity_and_resources
+1250	1547	Health_and_safety	Capacity_and_resources
+1549	1762	Capacity_and_resources

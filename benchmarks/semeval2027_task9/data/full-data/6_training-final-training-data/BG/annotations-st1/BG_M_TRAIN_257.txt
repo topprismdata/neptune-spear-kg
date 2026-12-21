@@ -1,0 +1,9 @@
+0	86	
+90	741	Political
+745	1260	Capacity_and_resources
+1264	1639	Health_and_safety
+1643	2138	Health_and_safety	Quality_of_life
+2142	2605	
+2609	3157	Security_and_defense
+3161	3458	Policy_prescription_and_evaluation
+3462	3649	

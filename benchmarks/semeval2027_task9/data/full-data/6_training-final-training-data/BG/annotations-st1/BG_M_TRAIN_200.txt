@@ -1,0 +1,11 @@
+0	66	
+70	380	
+384	522	Cultural_identity
+526	853	
+857	1254	
+1258	1678	
+1682	1956	
+1960	2316	
+2320	2643	Political
+2647	2979	
+2983	3458	Legality_Constitutionality_and_jurisprudence

@@ -1,0 +1,1745 @@
+BG_M_TRAIN_73.txt	0	56	Political	Public_opinion
+BG_M_TRAIN_73.txt	60	755	Security_and_defense	Public_opinion
+BG_M_TRAIN_73.txt	759	1410	Economic	Political	Public_opinion
+BG_M_TRAIN_73.txt	1414	1777	Economic	Political
+BG_M_TRAIN_73.txt	1781	2084	
+BG_M_TRAIN_73.txt	2088	2876	External_regulation_and_reputation	Quality_of_life
+BG_M_TRAIN_73.txt	2880	3316	External_regulation_and_reputation	Political
+BG_M_TRAIN_73.txt	3320	3791	
+BG_M_TRAIN_73.txt	3795	4082	Political	Public_opinion
+BG_M_TRAIN_73.txt	4086	4411	
+BG_M_TRAIN_73.txt	4415	4829	Policy_prescription_and_evaluation	External_regulation_and_reputation	Political
+BG_M_TRAIN_267.txt	0	86	
+BG_M_TRAIN_267.txt	90	1294	Policy_prescription_and_evaluation	Morality	Security_and_defense
+BG_M_TRAIN_267.txt	1298	1657	
+BG_M_TRAIN_267.txt	1661	2271	External_regulation_and_reputation
+BG_M_TRAIN_267.txt	2275	3201	Morality
+BG_M_TRAIN_81.txt	0	58	
+BG_M_TRAIN_81.txt	62	355	Security_and_defense
+BG_M_TRAIN_81.txt	359	603	
+BG_M_TRAIN_81.txt	607	1994	Morality	Capacity_and_resources	Security_and_defense	Political
+BG_M_TRAIN_275.txt	0	55	
+BG_M_TRAIN_275.txt	59	455	Security_and_defense
+BG_M_TRAIN_275.txt	459	1176	Morality	Quality_of_life
+BG_M_TRAIN_275.txt	1180	1697	
+BG_M_TRAIN_275.txt	1701	2131	
+BG_M_TRAIN_275.txt	2135	2716	Policy_prescription_and_evaluation	Political
+BG_M_TRAIN_275.txt	2720	3136	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_275.txt	3140	3593	Quality_of_life
+BG_M_TRAIN_275.txt	3597	3840	
+BG_M_TRAIN_186.txt	0	93	
+BG_M_TRAIN_186.txt	97	539	Political	Public_opinion
+BG_M_TRAIN_186.txt	543	837	
+BG_M_TRAIN_186.txt	841	1094	Public_opinion
+BG_M_TRAIN_186.txt	1098	1390	
+BG_M_TRAIN_186.txt	1394	2785	Policy_prescription_and_evaluation	Political	Public_opinion
+BG_M_TRAIN_30.txt	0	88	
+BG_M_TRAIN_30.txt	92	573	
+BG_M_TRAIN_30.txt	577	1375	Legality_Constitutionality_and_jurisprudence	Fairness_and_equality
+BG_M_TRAIN_30.txt	1379	2072	Political
+BG_M_TRAIN_30.txt	2076	2569	
+BG_M_TRAIN_224.txt	0	55	
+BG_M_TRAIN_224.txt	59	619	Crime_and_punishment
+BG_M_TRAIN_224.txt	623	763	Morality
+BG_M_TRAIN_224.txt	767	1063	Morality	Political
+BG_M_TRAIN_224.txt	1067	1442	
+BG_M_TRAIN_224.txt	1446	1679	Political
+BG_M_TRAIN_224.txt	1683	2260	Political
+BG_M_TRAIN_224.txt	2264	2538	
+BG_M_TRAIN_283.txt	0	88	
+BG_M_TRAIN_283.txt	92	482	Quality_of_life	Fairness_and_equality
+BG_M_TRAIN_283.txt	486	1434	Quality_of_life	Crime_and_punishment
+BG_M_TRAIN_283.txt	1438	2078	Policy_prescription_and_evaluation	Fairness_and_equality
+BG_M_TRAIN_194.txt	0	58	
+BG_M_TRAIN_194.txt	62	478	
+BG_M_TRAIN_194.txt	482	815	
+BG_M_TRAIN_194.txt	819	1174	Morality
+BG_M_TRAIN_194.txt	1178	1498	Morality
+BG_M_TRAIN_194.txt	1502	1777	
+BG_M_TRAIN_194.txt	1781	2130	External_regulation_and_reputation
+BG_M_TRAIN_194.txt	2134	2553	Legality_Constitutionality_and_jurisprudence	External_regulation_and_reputation
+BG_M_TRAIN_194.txt	2557	2810	
+BG_M_TRAIN_194.txt	2814	3215	
+BG_M_TRAIN_216.txt	0	59	
+BG_M_TRAIN_216.txt	63	403	
+BG_M_TRAIN_216.txt	407	585	Crime_and_punishment
+BG_M_TRAIN_216.txt	589	799	
+BG_M_TRAIN_216.txt	803	1124	Security_and_defense
+BG_M_TRAIN_216.txt	1128	1486	Crime_and_punishment
+BG_M_TRAIN_216.txt	1490	1934	Capacity_and_resources	Public_opinion
+BG_M_TRAIN_216.txt	1938	2278	Quality_of_life
+BG_M_TRAIN_216.txt	2282	2720	
+BG_M_TRAIN_240.txt	0	57	
+BG_M_TRAIN_240.txt	61	471	Legality_Constitutionality_and_jurisprudence	Political
+BG_M_TRAIN_240.txt	475	1509	Morality
+BG_M_TRAIN_240.txt	1513	2166	
+BG_M_TRAIN_240.txt	2170	2707	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_240.txt	2711	3022	
+BG_M_TRAIN_240.txt	3026	3454	
+BG_M_TRAIN_240.txt	3458	3741	Political
+BG_M_TRAIN_240.txt	3745	4067	
+BG_M_TRAIN_240.txt	4071	4511	
+BG_M_TRAIN_240.txt	4515	5023	
+BG_M_TRAIN_65.txt	0	64	Capacity_and_resources
+BG_M_TRAIN_65.txt	68	534	Capacity_and_resources
+BG_M_TRAIN_65.txt	538	722	
+BG_M_TRAIN_65.txt	726	1088	Quality_of_life	Capacity_and_resources
+BG_M_TRAIN_65.txt	1092	1412	
+BG_M_TRAIN_65.txt	1416	1752	Capacity_and_resources
+BG_M_TRAIN_65.txt	1756	2275	Capacity_and_resources
+BG_M_TRAIN_65.txt	2279	2627	Capacity_and_resources	Quality_of_life
+BG_M_TRAIN_22.txt	0	65	
+BG_M_TRAIN_22.txt	69	687	Policy_prescription_and_evaluation
+BG_M_TRAIN_22.txt	691	1406	Policy_prescription_and_evaluation	Security_and_defense
+BG_M_TRAIN_22.txt	1410	2074	Policy_prescription_and_evaluation	Security_and_defense
+BG_M_TRAIN_22.txt	2078	2675	
+BG_M_TRAIN_22.txt	2679	3253	Economic
+BG_M_TRAIN_259.txt	0	73	
+BG_M_TRAIN_259.txt	77	768	
+BG_M_TRAIN_259.txt	772	1618	Political
+BG_M_TRAIN_259.txt	1622	2052	
+BG_M_TRAIN_259.txt	2056	2339	Political
+BG_M_TRAIN_259.txt	2343	2693	
+BG_M_TRAIN_259.txt	2697	3183	Political
+BG_M_TRAIN_259.txt	3187	3456	
+BG_M_TRAIN_57.txt	0	64	
+BG_M_TRAIN_57.txt	68	631	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_57.txt	635	994	Legality_Constitutionality_and_jurisprudence	Political	Crime_and_punishment
+BG_M_TRAIN_57.txt	998	1748	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_57.txt	1752	2086	Security_and_defense
+BG_M_TRAIN_57.txt	2090	2526	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_14.txt	0	60	
+BG_M_TRAIN_14.txt	64	271	
+BG_M_TRAIN_14.txt	275	469	
+BG_M_TRAIN_14.txt	473	768	Public_opinion
+BG_M_TRAIN_14.txt	772	1009	
+BG_M_TRAIN_14.txt	1013	1229	
+BG_M_TRAIN_14.txt	1233	1425	
+BG_M_TRAIN_14.txt	1429	1610	External_regulation_and_reputation
+BG_M_TRAIN_14.txt	1614	1839	
+BG_M_TRAIN_14.txt	1843	2046	
+BG_M_TRAIN_14.txt	2050	2190	
+BG_M_TRAIN_14.txt	2194	2494	
+BG_M_TRAIN_14.txt	2498	2629	Morality
+BG_M_TRAIN_14.txt	2633	2716	
+BG_M_TRAIN_14.txt	2720	2821	
+BG_M_TRAIN_14.txt	2825	2924	Economic
+BG_M_TRAIN_14.txt	2928	3088	
+BG_M_TRAIN_14.txt	3092	3169	
+BG_M_TRAIN_14.txt	3173	3346	
+BG_M_TRAIN_14.txt	3350	3506	Security_and_defense
+BG_M_TRAIN_14.txt	3510	3755	
+BG_M_TRAIN_14.txt	3759	3954	
+BG_M_TRAIN_14.txt	3958	4127	
+BG_M_TRAIN_14.txt	4131	4288	
+BG_M_TRAIN_14.txt	4292	4621	
+BG_M_TRAIN_100.txt	0	71	
+BG_M_TRAIN_100.txt	75	303	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_100.txt	307	579	Health_and_safety
+BG_M_TRAIN_100.txt	583	992	Crime_and_punishment
+BG_M_TRAIN_100.txt	996	1613	Health_and_safety	Crime_and_punishment
+BG_M_TRAIN_100.txt	1617	1805	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_49.txt	0	54	
+BG_M_TRAIN_49.txt	58	779	
+BG_M_TRAIN_49.txt	783	1293	Policy_prescription_and_evaluation
+BG_M_TRAIN_49.txt	1297	1592	
+BG_M_TRAIN_49.txt	1596	1793	
+BG_M_TRAIN_49.txt	1797	2295	External_regulation_and_reputation
+BG_M_TRAIN_49.txt	2299	3074	
+BG_M_TRAIN_232.txt	0	81	
+BG_M_TRAIN_232.txt	85	405	
+BG_M_TRAIN_232.txt	409	718	
+BG_M_TRAIN_232.txt	722	1006	Political
+BG_M_TRAIN_232.txt	1010	1408	
+BG_M_TRAIN_232.txt	1412	1912	Security_and_defense
+BG_M_TRAIN_232.txt	1916	2338	Political
+BG_M_TRAIN_232.txt	2342	2751	
+BG_M_TRAIN_232.txt	2755	3079	Policy_prescription_and_evaluation
+BG_TRAIL_4.txt	0	53	Crime_and_punishment
+BG_TRAIL_4.txt	59	243	Crime_and_punishment
+BG_TRAIL_4.txt	249	536	
+BG_TRAIL_4.txt	542	591	
+BG_TRAIL_4.txt	597	916	Morality	Crime_and_punishment
+BG_TRAIL_4.txt	922	986	
+BG_TRAIL_4.txt	992	1766	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_29.txt	0	40	
+BG_M_TRAIN_29.txt	44	971	External_regulation_and_reputation
+BG_M_TRAIN_29.txt	975	1348	Morality
+BG_M_TRAIN_29.txt	1352	1851	Morality
+BG_M_TRAIN_29.txt	1855	3012	
+BG_M_TRAIN_29.txt	3016	4218	External_regulation_and_reputation	Political
+BG_M_TRAIN_29.txt	4222	4503	Morality
+BG_M_TRAIN_29.txt	4507	4834	Political
+BG_M_TRAIN_29.txt	4838	5162	
+BG_M_TRAIN_29.txt	5166	7031	
+BG_M_TRAIN_29.txt	7035	7800	
+BG_M_TRAIN_7.txt	0	46	
+BG_M_TRAIN_7.txt	50	267	External_regulation_and_reputation
+BG_M_TRAIN_7.txt	271	646	Policy_prescription_and_evaluation
+BG_M_TRAIN_7.txt	650	996	External_regulation_and_reputation
+BG_M_TRAIN_7.txt	1000	1650	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_7.txt	1654	1896	External_regulation_and_reputation
+BG_M_TRAIN_7.txt	1900	2308	
+BG_M_TRAIN_7.txt	2312	2754	External_regulation_and_reputation
+BG_M_TRAIN_7.txt	2758	3439	External_regulation_and_reputation
+BG_M_TRAIN_7.txt	3443	3835	Policy_prescription_and_evaluation
+BG_M_TRAIN_7.txt	3839	4381	Policy_prescription_and_evaluation
+BG_M_TRAIN_7.txt	4385	4848	External_regulation_and_reputation
+BG_M_TRAIN_50.txt	0	78	
+BG_M_TRAIN_50.txt	82	803	
+BG_M_TRAIN_50.txt	807	1317	Policy_prescription_and_evaluation
+BG_M_TRAIN_50.txt	1321	1616	
+BG_M_TRAIN_50.txt	1620	1817	
+BG_M_TRAIN_50.txt	1821	2319	External_regulation_and_reputation
+BG_M_TRAIN_50.txt	2323	3096	
+BG_M_TRAIN_198.txt	0	55	
+BG_M_TRAIN_198.txt	59	584	Political
+BG_M_TRAIN_198.txt	588	1024	
+BG_M_TRAIN_198.txt	1028	1295	
+BG_M_TRAIN_198.txt	1299	1657	Morality	Political
+BG_M_TRAIN_198.txt	1661	2092	Capacity_and_resources	Political
+BG_M_TRAIN_198.txt	2096	2341	
+BG_M_TRAIN_198.txt	2345	2533	
+BG_M_TRAIN_252.txt	0	122	
+BG_M_TRAIN_252.txt	126	359	Crime_and_punishment
+BG_M_TRAIN_252.txt	363	632	
+BG_M_TRAIN_252.txt	636	1153	Policy_prescription_and_evaluation
+BG_M_TRAIN_252.txt	1157	1624	
+BG_M_TRAIN_252.txt	1628	2195	
+BG_M_TRAIN_252.txt	2199	2674	Policy_prescription_and_evaluation
+BG_M_TRAIN_252.txt	2678	3157	Policy_prescription_and_evaluation
+BG_M_TRAIN_252.txt	3161	3625	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_34.txt	0	46	Policy_prescription_and_evaluation
+BG_M_TRAIN_34.txt	50	345	Policy_prescription_and_evaluation
+BG_M_TRAIN_34.txt	349	645	Policy_prescription_and_evaluation	Capacity_and_resources	Quality_of_life
+BG_M_TRAIN_34.txt	649	1335	Health_and_safety	Quality_of_life	Capacity_and_resources
+BG_M_TRAIN_34.txt	1339	1883	Health_and_safety	Security_and_defense
+BG_M_TRAIN_34.txt	1887	2244	Fairness_and_equality
+BG_M_TRAIN_34.txt	2248	2538	Legality_Constitutionality_and_jurisprudence	Morality
+BG_M_TRAIN_34.txt	2542	2797	Legality_Constitutionality_and_jurisprudence	Fairness_and_equality
+BG_M_TRAIN_34.txt	2801	3607	Morality	Fairness_and_equality
+BG_M_TRAIN_34.txt	3611	4029	External_regulation_and_reputation
+BG_M_TRAIN_34.txt	4033	4375	Political
+BG_M_TRAIN_247.txt	0	78	
+BG_M_TRAIN_247.txt	82	242	Economic
+BG_M_TRAIN_247.txt	246	426	
+BG_M_TRAIN_247.txt	430	922	Political	Crime_and_punishment
+BG_M_TRAIN_247.txt	926	1518	
+BG_M_TRAIN_247.txt	1522	1877	Capacity_and_resources
+BG_M_TRAIN_247.txt	1881	2378	Morality	Political
+BG_M_TRAIN_247.txt	2382	3014	Political
+BG_M_TRAIN_204.txt	0	48	
+BG_M_TRAIN_204.txt	52	816	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_204.txt	820	1182	
+BG_M_TRAIN_204.txt	1186	1581	Morality	Political
+BG_M_TRAIN_204.txt	1585	2283	
+BG_M_TRAIN_204.txt	2287	2643	
+BG_M_TRAIN_204.txt	2647	3117	Crime_and_punishment
+BG_M_TRAIN_204.txt	3121	3494	
+BG_M_TRAIN_204.txt	3498	4026	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Morality
+BG_M_TRAIN_204.txt	4030	4244	
+BG_M_TRAIN_204.txt	4248	4538	
+BG_M_TRAIN_77.txt	0	28	Cultural_identity
+BG_M_TRAIN_77.txt	32	510	Legality_Constitutionality_and_jurisprudence	Political
+BG_M_TRAIN_77.txt	514	966	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation
+BG_M_TRAIN_77.txt	970	1304	Legality_Constitutionality_and_jurisprudence	Cultural_identity
+BG_M_TRAIN_77.txt	1308	1541	Political	Public_opinion
+BG_M_TRAIN_77.txt	1545	2332	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Political
+BG_M_TRAIN_77.txt	2336	2702	Legality_Constitutionality_and_jurisprudence	Political
+BG_M_TRAIN_77.txt	2706	3507	Morality
+BG_M_TRAIN_77.txt	3511	3882	Quality_of_life
+BG_M_TRAIN_77.txt	3886	4529	Legality_Constitutionality_and_jurisprudence	Political
+BG_M_TRAIN_77.txt	4533	4849	Morality	Political
+BG_M_TRAIN_4.txt	0	108	Economic
+BG_M_TRAIN_4.txt	112	925	Economic
+BG_M_TRAIN_4.txt	929	1226	Capacity_and_resources
+BG_M_TRAIN_4.txt	1230	1855	Capacity_and_resources
+BG_M_TRAIN_4.txt	1859	2684	
+BG_M_TRAIN_4.txt	2688	3118	Economic
+BG_M_TRAIN_61.txt	0	103	Morality	Crime_and_punishment
+BG_M_TRAIN_61.txt	107	477	Morality	Crime_and_punishment
+BG_M_TRAIN_61.txt	481	757	
+BG_M_TRAIN_61.txt	761	1167	Morality
+BG_M_TRAIN_61.txt	1171	1464	Morality
+BG_M_TRAIN_61.txt	1468	1961	
+BG_M_TRAIN_61.txt	1965	2255	Crime_and_punishment
+BG_M_TRAIN_61.txt	2259	2710	Crime_and_punishment
+BG_M_TRAIN_61.txt	2714	2934	Fairness_and_equality
+BG_M_TRAIN_61.txt	2938	3256	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_61.txt	3260	3731	Policy_prescription_and_evaluation
+BG_M_TRAIN_104.txt	0	53	
+BG_M_TRAIN_104.txt	57	928	Legality_Constitutionality_and_jurisprudence	Political
+BG_M_TRAIN_104.txt	932	1265	
+BG_M_TRAIN_104.txt	1269	1585	Legality_Constitutionality_and_jurisprudence	Political
+BG_M_TRAIN_104.txt	1589	1799	Political
+BG_M_TRAIN_104.txt	1803	2304	Capacity_and_resources	Political
+BG_M_TRAIN_104.txt	2308	2842	Capacity_and_resources	Political
+BG_M_TRAIN_93.txt	0	76	Security_and_defense
+BG_M_TRAIN_93.txt	80	515	
+BG_M_TRAIN_93.txt	519	942	Policy_prescription_and_evaluation	Security_and_defense
+BG_M_TRAIN_93.txt	946	1441	Policy_prescription_and_evaluation	Economic	External_regulation_and_reputation
+BG_M_TRAIN_96.txt	0	57	
+BG_M_TRAIN_96.txt	61	390	
+BG_M_TRAIN_96.txt	394	1610	Economic	External_regulation_and_reputation	Political	Crime_and_punishment
+BG_M_TRAIN_96.txt	1614	1873	
+BG_M_TRAIN_96.txt	1877	2524	Policy_prescription_and_evaluation	Economic	External_regulation_and_reputation
+BG_M_TRAIN_96.txt	2528	3194	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Economic	Political
+BG_M_TRAIN_96.txt	3198	3612	Policy_prescription_and_evaluation	Economic
+BG_M_TRAIN_96.txt	3616	3993	Policy_prescription_and_evaluation	Economic	External_regulation_and_reputation	Political
+BG_M_TRAIN_96.txt	3997	4473	Economic	Political
+BG_M_TRAIN_96.txt	4477	5285	Policy_prescription_and_evaluation	Economic	External_regulation_and_reputation	Political
+BG_M_TRAIN_96.txt	5289	6061	Policy_prescription_and_evaluation	Economic	External_regulation_and_reputation
+BG_M_TRAIN_271.txt	0	63	
+BG_M_TRAIN_271.txt	67	1008	
+BG_M_TRAIN_271.txt	1012	1535	Security_and_defense	Political
+BG_M_TRAIN_271.txt	1539	1941	Security_and_defense
+BG_M_TRAIN_271.txt	1945	2513	External_regulation_and_reputation
+BG_M_TRAIN_271.txt	2517	3129	Policy_prescription_and_evaluation
+BG_M_TRAIN_228.txt	0	61	
+BG_M_TRAIN_228.txt	65	428	
+BG_M_TRAIN_228.txt	432	1389	Political
+BG_M_TRAIN_228.txt	1393	2379	Political
+BG_M_TRAIN_228.txt	2383	2830	Legality_Constitutionality_and_jurisprudence	Morality	Political
+BG_M_TRAIN_228.txt	2834	3789	
+BG_M_TRAIN_53.txt	0	62	Political
+BG_M_TRAIN_53.txt	66	719	Political
+BG_M_TRAIN_53.txt	723	1030	Political
+BG_M_TRAIN_53.txt	1034	1409	Cultural_identity
+BG_M_TRAIN_53.txt	1413	2125	
+BG_M_TRAIN_53.txt	2129	2664	Morality	Political
+BG_M_TRAIN_53.txt	2668	3153	Crime_and_punishment
+BG_M_TRAIN_53.txt	3157	3277	
+BG_M_TRAIN_10.txt	0	80	
+BG_M_TRAIN_10.txt	84	175	
+BG_M_TRAIN_10.txt	179	571	
+BG_M_TRAIN_10.txt	575	865	Health_and_safety
+BG_M_TRAIN_10.txt	869	980	
+BG_M_TRAIN_10.txt	984	1434	Policy_prescription_and_evaluation	Quality_of_life
+BG_M_TRAIN_10.txt	1438	2024	
+BG_M_TRAIN_10.txt	2028	2485	
+BG_M_TRAIN_10.txt	2489	2646	
+BG_M_TRAIN_10.txt	2650	2798	
+BG_M_TRAIN_10.txt	2802	3023	Crime_and_punishment
+BG_M_TRAIN_213.txt	0	47	
+BG_M_TRAIN_213.txt	51	289	
+BG_M_TRAIN_213.txt	293	585	Public_opinion
+BG_M_TRAIN_213.txt	589	819	
+BG_M_TRAIN_213.txt	823	1156	
+BG_M_TRAIN_213.txt	1160	1466	Morality
+BG_M_TRAIN_213.txt	1470	1869	Morality
+BG_M_TRAIN_213.txt	1873	2381	Health_and_safety
+BG_M_TRAIN_213.txt	2385	2662	Fairness_and_equality
+BG_M_TRAIN_243.txt	0	121	
+BG_M_TRAIN_243.txt	125	464	Economic
+BG_M_TRAIN_243.txt	468	1391	Economic	Crime_and_punishment
+BG_M_TRAIN_243.txt	1395	1793	
+BG_M_TRAIN_243.txt	1797	2379	Political
+BG_M_TRAIN_243.txt	2383	3394	Morality
+BG_M_TRAIN_200.txt	0	66	
+BG_M_TRAIN_200.txt	70	380	
+BG_M_TRAIN_200.txt	384	522	Cultural_identity
+BG_M_TRAIN_200.txt	526	853	
+BG_M_TRAIN_200.txt	857	1254	
+BG_M_TRAIN_200.txt	1258	1678	
+BG_M_TRAIN_200.txt	1682	1956	
+BG_M_TRAIN_200.txt	1960	2316	
+BG_M_TRAIN_200.txt	2320	2643	Political
+BG_M_TRAIN_200.txt	2647	2979	
+BG_M_TRAIN_200.txt	2983	3458	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_256.txt	0	73	
+BG_M_TRAIN_256.txt	77	386	
+BG_M_TRAIN_256.txt	390	626	Political
+BG_M_TRAIN_256.txt	630	1035	
+BG_M_TRAIN_256.txt	1039	1157	
+BG_M_TRAIN_256.txt	1161	1490	
+BG_M_TRAIN_256.txt	1494	1712	Morality	Political
+BG_M_TRAIN_256.txt	1716	2354	
+BG_M_TRAIN_256.txt	2358	2606	
+BG_M_TRAIN_256.txt	2610	3066	Morality	Political	Public_opinion
+BG_M_TRAIN_256.txt	3070	3242	
+BG_M_TRAIN_239.txt	0	59	
+BG_M_TRAIN_239.txt	63	593	Health_and_safety
+BG_M_TRAIN_239.txt	597	1040	
+BG_M_TRAIN_239.txt	1044	1550	Health_and_safety
+BG_M_TRAIN_239.txt	1554	2028	
+BG_M_TRAIN_239.txt	2032	2491	Policy_prescription_and_evaluation
+BG_M_TRAIN_239.txt	2495	3010	
+BG_M_TRAIN_239.txt	3014	3535	
+BG_M_TRAIN_239.txt	3539	3922	
+BG_M_TRAIN_239.txt	3926	4307	Policy_prescription_and_evaluation
+BG_M_TRAIN_239.txt	4311	4624	
+BG_M_TRAIN_85.txt	0	58	
+BG_M_TRAIN_85.txt	62	395	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Political
+BG_M_TRAIN_85.txt	399	900	Political
+BG_M_TRAIN_85.txt	904	1287	Political
+BG_M_TRAIN_85.txt	1291	1993	Policy_prescription_and_evaluation	Political
+BG_M_TRAIN_85.txt	1997	2414	Political	Public_opinion
+BG_M_TRAIN_85.txt	2418	3135	Political	Public_opinion
+BG_M_TRAIN_85.txt	3139	3390	Policy_prescription_and_evaluation	Political
+BG_M_TRAIN_85.txt	3394	4185	Political	Public_opinion
+BG_M_TRAIN_85.txt	4189	4651	Morality	Political
+BG_M_TRAIN_85.txt	4655	5006	
+BG_M_TRAIN_68.txt	0	56	Crime_and_punishment
+BG_M_TRAIN_68.txt	60	355	Crime_and_punishment
+BG_M_TRAIN_68.txt	359	829	Capacity_and_resources	Crime_and_punishment
+BG_M_TRAIN_68.txt	833	1086	Security_and_defense
+BG_M_TRAIN_68.txt	1090	1408	
+BG_M_TRAIN_68.txt	1412	1659	Crime_and_punishment
+BG_M_TRAIN_68.txt	1663	1852	
+BG_M_TRAIN_68.txt	1856	2276	Policy_prescription_and_evaluation	Capacity_and_resources
+BG_M_TRAIN_42.txt	0	70	
+BG_M_TRAIN_42.txt	74	363	Security_and_defense
+BG_M_TRAIN_42.txt	367	695	Policy_prescription_and_evaluation
+BG_M_TRAIN_42.txt	699	1012	
+BG_M_TRAIN_42.txt	1016	1418	Policy_prescription_and_evaluation
+BG_M_TRAIN_42.txt	1422	1690	Policy_prescription_and_evaluation
+BG_M_TRAIN_42.txt	1694	1990	
+BG_M_TRAIN_42.txt	1994	2372	
+BG_M_TRAIN_42.txt	2376	2545	
+BG_M_TRAIN_42.txt	2549	2820	Policy_prescription_and_evaluation	Security_and_defense
+BG_TRAIL_1.txt	0	78	Security_and_defense
+BG_TRAIL_1.txt	84	390	Security_and_defense
+BG_TRAIL_1.txt	396	559	Economic	Quality_of_life
+BG_TRAIL_1.txt	565	740	Economic
+BG_TRAIL_1.txt	746	928	Economic
+BG_M_TRAIN_260.txt	0	81	
+BG_M_TRAIN_260.txt	85	392	
+BG_M_TRAIN_260.txt	396	789	Cultural_identity
+BG_M_TRAIN_260.txt	793	1215	
+BG_M_TRAIN_260.txt	1219	1595	Quality_of_life
+BG_M_TRAIN_260.txt	1599	2041	
+BG_M_TRAIN_260.txt	2045	2347	Cultural_identity
+BG_M_TRAIN_25.txt	0	50	
+BG_M_TRAIN_25.txt	54	829	Crime_and_punishment
+BG_M_TRAIN_25.txt	833	1328	Crime_and_punishment
+BG_M_TRAIN_25.txt	1332	2042	Policy_prescription_and_evaluation	External_regulation_and_reputation
+BG_M_TRAIN_25.txt	2046	2314	
+BG_M_TRAIN_25.txt	2318	2610	
+BG_M_TRAIN_25.txt	2614	2902	
+BG_M_TRAIN_25.txt	2906	3301	Policy_prescription_and_evaluation
+BG_M_TRAIN_38.txt	0	67	
+BG_M_TRAIN_38.txt	71	379	
+BG_M_TRAIN_38.txt	383	717	
+BG_M_TRAIN_38.txt	721	1133	
+BG_M_TRAIN_38.txt	1137	1816	Health_and_safety	Crime_and_punishment
+BG_M_TRAIN_38.txt	1820	2014	Crime_and_punishment
+BG_M_TRAIN_38.txt	2018	2292	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_38.txt	2296	2426	
+BG_M_TRAIN_38.txt	2430	3106	
+BG_M_TRAIN_38.txt	3110	3571	Quality_of_life
+BG_M_TRAIN_38.txt	3575	3921	
+BG_M_TRAIN_195.txt	0	32	
+BG_M_TRAIN_195.txt	36	543	
+BG_M_TRAIN_195.txt	547	763	Public_opinion
+BG_M_TRAIN_195.txt	767	1209	Political
+BG_M_TRAIN_195.txt	1213	1571	Political
+BG_M_TRAIN_195.txt	1575	1936	
+BG_M_TRAIN_195.txt	1940	2312	
+BG_M_TRAIN_195.txt	2316	2872	Political
+BG_M_TRAIN_195.txt	2876	3309	
+BG_M_TRAIN_195.txt	3313	3572	
+BG_M_TRAIN_195.txt	3576	3738	
+BG_M_TRAIN_13.txt	0	53	
+BG_M_TRAIN_13.txt	57	269	External_regulation_and_reputation
+BG_M_TRAIN_13.txt	273	1040	External_regulation_and_reputation
+BG_M_TRAIN_13.txt	1044	1359	
+BG_M_TRAIN_13.txt	1363	1633	
+BG_M_TRAIN_13.txt	1637	2164	
+BG_M_TRAIN_13.txt	2168	2292	
+BG_M_TRAIN_13.txt	2296	2536	
+BG_M_TRAIN_13.txt	2540	2790	Public_opinion
+BG_M_TRAIN_13.txt	2794	3027	
+BG_M_TRAIN_13.txt	3031	3186	
+BG_M_TRAIN_13.txt	3190	3360	
+BG_M_TRAIN_13.txt	3364	3705	
+BG_M_TRAIN_13.txt	3709	3854	Political
+BG_M_TRAIN_13.txt	3858	4163	Economic
+BG_M_TRAIN_13.txt	4167	4378	Security_and_defense
+BG_M_TRAIN_13.txt	4382	4477	
+BG_M_TRAIN_13.txt	4481	4530	
+BG_M_TRAIN_13.txt	4534	4626	
+BG_M_TRAIN_13.txt	4630	4719	
+BG_M_TRAIN_13.txt	4723	4816	
+BG_M_TRAIN_13.txt	4820	4869	
+BG_M_TRAIN_13.txt	4873	4962	
+BG_M_TRAIN_13.txt	4966	5027	
+BG_M_TRAIN_13.txt	5031	5125	
+BG_M_TRAIN_13.txt	5129	5168	
+BG_M_TRAIN_13.txt	5172	5249	
+BG_M_TRAIN_56.txt	0	65	
+BG_M_TRAIN_56.txt	69	653	Legality_Constitutionality_and_jurisprudence	Political
+BG_M_TRAIN_56.txt	657	1168	Crime_and_punishment
+BG_M_TRAIN_56.txt	1172	1724	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_56.txt	1728	2317	Crime_and_punishment
+BG_M_TRAIN_56.txt	2321	2631	Crime_and_punishment
+BG_M_TRAIN_207.txt	0	118	
+BG_M_TRAIN_207.txt	122	517	Quality_of_life	Political
+BG_M_TRAIN_207.txt	521	752	
+BG_M_TRAIN_207.txt	756	1213	Morality
+BG_M_TRAIN_207.txt	1217	1572	Political
+BG_M_TRAIN_207.txt	1576	1933	External_regulation_and_reputation	Political
+BG_M_TRAIN_207.txt	1937	2185	
+BG_M_TRAIN_231.txt	0	115	
+BG_M_TRAIN_231.txt	119	678	Economic	Capacity_and_resources
+BG_M_TRAIN_231.txt	682	1200	Cultural_identity	Quality_of_life
+BG_M_TRAIN_231.txt	1204	1783	Cultural_identity
+BG_M_TRAIN_231.txt	1787	2087	Economic
+BG_M_TRAIN_231.txt	2091	2644	Policy_prescription_and_evaluation
+BG_M_TRAIN_231.txt	2648	3121	
+BG_M_TRAIN_231.txt	3125	3731	Policy_prescription_and_evaluation	Capacity_and_resources
+BG_M_TRAIN_231.txt	3735	4272	Political
+BG_M_TRAIN_80.txt	0	49	
+BG_M_TRAIN_80.txt	53	230	Policy_prescription_and_evaluation	Economic	Political
+BG_M_TRAIN_80.txt	234	1613	Policy_prescription_and_evaluation	Economic	Capacity_and_resources	Fairness_and_equality	Crime_and_punishment
+BG_M_TRAIN_80.txt	1617	2259	Morality	Public_opinion	Crime_and_punishment
+BG_M_TRAIN_80.txt	2263	3477	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Morality	Fairness_and_equality	Crime_and_punishment
+BG_M_TRAIN_80.txt	3481	3927	Political	Security_and_defense	Public_opinion
+BG_M_TRAIN_31.txt	0	72	Public_opinion	Fairness_and_equality
+BG_M_TRAIN_31.txt	76	330	Fairness_and_equality
+BG_M_TRAIN_31.txt	334	641	
+BG_M_TRAIN_31.txt	645	1443	Legality_Constitutionality_and_jurisprudence	Fairness_and_equality
+BG_M_TRAIN_31.txt	1447	2141	Political
+BG_M_TRAIN_31.txt	2145	2636	
+BG_M_TRAIN_66.txt	0	48	
+BG_M_TRAIN_66.txt	52	481	Political
+BG_M_TRAIN_66.txt	485	787	Economic	Political
+BG_M_TRAIN_66.txt	791	1972	Policy_prescription_and_evaluation	Economic	Morality	Political
+BG_M_TRAIN_66.txt	1976	3052	Morality	Economic	Political
+BG_M_TRAIN_66.txt	3056	3715	Political
+BG_M_TRAIN_66.txt	3719	4513	Legality_Constitutionality_and_jurisprudence	Political
+BG_M_TRAIN_66.txt	4517	5065	Political	Public_opinion
+BG_M_TRAIN_66.txt	5069	5426	Economic	Political
+BG_M_TRAIN_66.txt	5430	5711	Morality
+BG_M_TRAIN_66.txt	5715	5995	Morality
+BG_M_TRAIN_258.txt	0	83	
+BG_M_TRAIN_258.txt	87	299	
+BG_M_TRAIN_258.txt	303	821	Capacity_and_resources
+BG_M_TRAIN_258.txt	825	1046	
+BG_M_TRAIN_258.txt	1050	1319	
+BG_M_TRAIN_258.txt	1323	1539	
+BG_M_TRAIN_258.txt	1543	1884	
+BG_M_TRAIN_258.txt	1888	2156	Security_and_defense
+BG_M_TRAIN_258.txt	2160	2636	
+BG_M_TRAIN_258.txt	2640	2803	
+BG_M_TRAIN_258.txt	2807	3326	Security_and_defense	Political
+BG_M_TRAIN_8.txt	0	50	
+BG_M_TRAIN_8.txt	54	188	
+BG_M_TRAIN_8.txt	192	544	External_regulation_and_reputation
+BG_M_TRAIN_8.txt	548	769	
+BG_M_TRAIN_8.txt	773	788	External_regulation_and_reputation
+BG_M_TRAIN_8.txt	792	1287	External_regulation_and_reputation
+BG_M_TRAIN_8.txt	1291	1537	Policy_prescription_and_evaluation
+BG_M_TRAIN_8.txt	1541	1567	
+BG_M_TRAIN_8.txt	1571	1901	
+BG_M_TRAIN_8.txt	1905	2204	External_regulation_and_reputation
+BG_M_TRAIN_8.txt	2208	2394	Political
+BG_M_TRAIN_8.txt	2398	2912	External_regulation_and_reputation
+BG_M_TRAIN_8.txt	2916	3218	Morality
+BG_M_TRAIN_8.txt	3222	3438	Morality
+BG_M_TRAIN_8.txt	3442	3482	
+BG_M_TRAIN_8.txt	3486	3634	
+BG_M_TRAIN_8.txt	3638	3971	External_regulation_and_reputation
+BG_M_TRAIN_8.txt	3975	4115	Political
+BG_M_TRAIN_8.txt	4119	4527	External_regulation_and_reputation
+BG_M_TRAIN_8.txt	4531	4557	
+BG_M_TRAIN_8.txt	4561	4597	
+BG_M_TRAIN_8.txt	4601	5097	Policy_prescription_and_evaluation
+BG_M_TRAIN_8.txt	5101	5447	Policy_prescription_and_evaluation
+BG_M_TRAIN_8.txt	5451	5804	Economic
+BG_M_TRAIN_8.txt	5808	5875	
+BG_M_TRAIN_8.txt	5879	6254	Political	Public_opinion
+BG_M_TRAIN_215.txt	0	96	
+BG_M_TRAIN_215.txt	100	270	
+BG_M_TRAIN_215.txt	274	612	Political
+BG_M_TRAIN_215.txt	616	1495	Morality	Political
+BG_M_TRAIN_215.txt	1499	1755	
+BG_M_TRAIN_215.txt	1759	2058	
+BG_M_TRAIN_23.txt	0	53	
+BG_M_TRAIN_23.txt	57	401	
+BG_M_TRAIN_23.txt	405	809	
+BG_M_TRAIN_23.txt	813	1076	Crime_and_punishment
+BG_M_TRAIN_23.txt	1080	1333	External_regulation_and_reputation
+BG_M_TRAIN_23.txt	1337	1704	
+BG_M_TRAIN_23.txt	1708	2039	Political
+BG_M_TRAIN_23.txt	2043	2589	Economic
+BG_M_TRAIN_23.txt	2593	3405	Policy_prescription_and_evaluation
+BG_M_TRAIN_23.txt	3409	3767	Political
+BG_M_TRAIN_23.txt	3771	4197	Crime_and_punishment
+BG_M_TRAIN_278.txt	0	64	
+BG_M_TRAIN_278.txt	68	1664	Policy_prescription_and_evaluation	Fairness_and_equality
+BG_M_TRAIN_278.txt	1668	2075	
+BG_M_TRAIN_278.txt	2079	3141	
+BG_M_TRAIN_278.txt	3145	3827	Morality
+BG_M_TRAIN_278.txt	3831	4480	Morality	Political
+BG_M_TRAIN_264.txt	0	80	
+BG_M_TRAIN_264.txt	84	548	Morality
+BG_M_TRAIN_264.txt	552	919	
+BG_M_TRAIN_264.txt	923	1422	
+BG_M_TRAIN_264.txt	1426	2047	
+BG_M_TRAIN_264.txt	2051	2395	
+BG_M_TRAIN_264.txt	2399	2806	
+BG_M_TRAIN_264.txt	2810	2975	Morality
+BG_M_TRAIN_264.txt	2979	3421	Capacity_and_resources
+BG_M_TRAIN_264.txt	3425	3648	
+BG_M_TRAIN_264.txt	3652	4017	
+BG_M_TRAIN_46.txt	0	54	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_46.txt	58	632	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_46.txt	636	1047	Policy_prescription_and_evaluation
+BG_M_TRAIN_46.txt	1051	2011	Legality_Constitutionality_and_jurisprudence	Security_and_defense
+BG_M_TRAIN_46.txt	2015	2527	
+BG_M_TRAIN_235.txt	0	109	
+BG_M_TRAIN_235.txt	113	698	Security_and_defense
+BG_M_TRAIN_235.txt	702	1138	
+BG_M_TRAIN_235.txt	1142	1557	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_235.txt	1561	1933	Security_and_defense
+BG_M_TRAIN_235.txt	1937	2537	Crime_and_punishment
+BG_M_TRAIN_235.txt	2541	2849	
+BG_M_TRAIN_235.txt	2853	3345	
+BG_M_TRAIN_235.txt	3349	3738	Crime_and_punishment
+BG_M_TRAIN_235.txt	3742	4129	Security_and_defense
+BG_M_TRAIN_235.txt	4133	4750	
+BG_M_TRAIN_89.txt	0	64	Policy_prescription_and_evaluation	Security_and_defense
+BG_M_TRAIN_89.txt	68	561	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_89.txt	565	681	
+BG_M_TRAIN_89.txt	685	1238	Policy_prescription_and_evaluation	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_89.txt	1242	1904	Policy_prescription_and_evaluation	Capacity_and_resources	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_89.txt	1908	2511	Policy_prescription_and_evaluation	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_89.txt	2515	3304	Policy_prescription_and_evaluation	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_89.txt	3308	3690	Policy_prescription_and_evaluation
+BG_M_TRAIN_89.txt	3694	4286	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_17.txt	0	79	
+BG_M_TRAIN_17.txt	83	446	
+BG_M_TRAIN_17.txt	450	651	
+BG_M_TRAIN_17.txt	655	1054	Political
+BG_M_TRAIN_17.txt	1058	1096	
+BG_M_TRAIN_17.txt	1100	1530	Economic
+BG_M_TRAIN_17.txt	1534	1826	
+BG_M_TRAIN_17.txt	1830	2338	Economic
+BG_M_TRAIN_17.txt	2342	2640	
+BG_M_TRAIN_17.txt	2644	3112	
+BG_M_TRAIN_17.txt	3116	3167	
+BG_M_TRAIN_17.txt	3171	3466	
+BG_M_TRAIN_17.txt	3470	4200	Policy_prescription_and_evaluation
+BG_M_TRAIN_17.txt	4204	4799	Economic
+BG_M_TRAIN_17.txt	4803	5134	Economic
+BG_M_TRAIN_17.txt	5138	5376	Economic
+BG_M_TRAIN_17.txt	5380	5588	
+BG_M_TRAIN_185.txt	0	104	
+BG_M_TRAIN_185.txt	108	607	Economic
+BG_M_TRAIN_185.txt	611	1181	Economic
+BG_M_TRAIN_185.txt	1185	1682	Economic
+BG_M_TRAIN_185.txt	1686	2160	Quality_of_life
+BG_M_TRAIN_185.txt	2164	2611	Economic	Quality_of_life
+BG_M_TRAIN_185.txt	2615	3041	Economic	Quality_of_life
+BG_M_TRAIN_185.txt	3045	3680	Quality_of_life
+BG_M_TRAIN_185.txt	3684	4247	Economic
+BG_M_TRAIN_185.txt	4251	4660	Economic	Quality_of_life
+BG_M_TRAIN_185.txt	4664	4919	Quality_of_life
+BG_M_TRAIN_94.txt	0	55	
+BG_M_TRAIN_94.txt	59	412	Security_and_defense
+BG_M_TRAIN_94.txt	416	779	Policy_prescription_and_evaluation	Security_and_defense
+BG_M_TRAIN_94.txt	783	1044	
+BG_M_TRAIN_94.txt	1048	1395	Policy_prescription_and_evaluation	Economic	External_regulation_and_reputation
+BG_M_TRAIN_94.txt	1399	1867	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_94.txt	1871	2086	
+BG_M_TRAIN_51.txt	0	52	Crime_and_punishment
+BG_M_TRAIN_51.txt	56	337	Crime_and_punishment
+BG_M_TRAIN_51.txt	341	745	Health_and_safety	Crime_and_punishment
+BG_M_TRAIN_51.txt	749	993	
+BG_M_TRAIN_51.txt	997	1252	
+BG_M_TRAIN_51.txt	1256	1612	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_51.txt	1616	2097	
+BG_M_TRAIN_51.txt	2101	2417	
+BG_M_TRAIN_51.txt	2421	2958	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_51.txt	2962	3389	Crime_and_punishment
+BG_M_TRAIN_51.txt	3393	3521	
+BG_M_TRAIN_221.txt	0	57	
+BG_M_TRAIN_221.txt	61	366	
+BG_M_TRAIN_221.txt	370	679	
+BG_M_TRAIN_221.txt	683	1052	Morality
+BG_M_TRAIN_221.txt	1056	1419	Policy_prescription_and_evaluation
+BG_M_TRAIN_221.txt	1423	1862	
+BG_M_TRAIN_221.txt	1866	2256	Crime_and_punishment
+BG_M_TRAIN_221.txt	2260	2522	
+BG_M_TRAIN_229.txt	0	80	
+BG_M_TRAIN_229.txt	84	436	
+BG_M_TRAIN_229.txt	440	845	
+BG_M_TRAIN_229.txt	849	1014	Political
+BG_M_TRAIN_229.txt	1018	1297	Security_and_defense
+BG_M_TRAIN_229.txt	1301	1719	Policy_prescription_and_evaluation
+BG_M_TRAIN_229.txt	1723	1944	Policy_prescription_and_evaluation	Quality_of_life
+BG_M_TRAIN_229.txt	1948	2091	
+BG_M_TRAIN_229.txt	2095	2606	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_229.txt	2610	2977	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_229.txt	2981	3511	Political	Security_and_defense
+BG_TRAIL_2.txt	0	60	Political
+BG_TRAIL_2.txt	66	157	Political	Crime_and_punishment
+BG_TRAIL_2.txt	163	346	Political
+BG_TRAIL_2.txt	352	571	
+BG_TRAIL_2.txt	577	906	Political	Crime_and_punishment
+BG_M_TRAIN_18.txt	0	38	
+BG_M_TRAIN_18.txt	42	201	Political
+BG_M_TRAIN_18.txt	205	257	
+BG_M_TRAIN_18.txt	261	491	External_regulation_and_reputation
+BG_M_TRAIN_18.txt	495	1038	
+BG_M_TRAIN_18.txt	1042	1089	
+BG_M_TRAIN_18.txt	1093	1628	External_regulation_and_reputation
+BG_M_TRAIN_18.txt	1632	1899	
+BG_M_TRAIN_18.txt	1903	2189	Political
+BG_M_TRAIN_18.txt	2193	2603	Policy_prescription_and_evaluation
+BG_M_TRAIN_18.txt	2607	3037	
+BG_M_TRAIN_18.txt	3041	3276	
+BG_M_TRAIN_246.txt	0	57	
+BG_M_TRAIN_246.txt	61	557	
+BG_M_TRAIN_246.txt	561	1065	Crime_and_punishment
+BG_M_TRAIN_246.txt	1069	1565	
+BG_M_TRAIN_246.txt	1569	2029	Security_and_defense
+BG_M_TRAIN_246.txt	2033	2478	
+BG_M_TRAIN_246.txt	2482	2866	
+BG_M_TRAIN_246.txt	2870	3411	Crime_and_punishment
+BG_M_TRAIN_246.txt	3415	4002	Crime_and_punishment
+BG_M_TRAIN_246.txt	4006	4628	
+BG_M_TRAIN_246.txt	4632	5324	Economic
+BG_M_TRAIN_203.txt	0	102	
+BG_M_TRAIN_203.txt	106	342	Economic
+BG_M_TRAIN_203.txt	346	825	Economic	Political
+BG_M_TRAIN_203.txt	829	1037	External_regulation_and_reputation
+BG_M_TRAIN_203.txt	1041	1491	
+BG_M_TRAIN_203.txt	1495	1765	
+BG_M_TRAIN_203.txt	1769	2100	Political
+BG_M_TRAIN_203.txt	2104	2800	Public_opinion
+BG_M_TRAIN_203.txt	2804	3334	Security_and_defense
+BG_M_TRAIN_203.txt	3338	3790	Capacity_and_resources
+BG_M_TRAIN_203.txt	3794	4343	Security_and_defense
+BG_M_TRAIN_253.txt	0	65	
+BG_M_TRAIN_253.txt	69	774	Quality_of_life	Fairness_and_equality
+BG_M_TRAIN_253.txt	778	1412	Quality_of_life
+BG_M_TRAIN_253.txt	1416	2409	Quality_of_life	Fairness_and_equality
+BG_M_TRAIN_253.txt	2413	2881	Fairness_and_equality
+BG_M_TRAIN_253.txt	2885	3632	Fairness_and_equality
+BG_M_TRAIN_253.txt	3636	3995	
+BG_M_TRAIN_253.txt	3999	4212	
+BG_M_TRAIN_289.txt	0	84	
+BG_M_TRAIN_289.txt	88	369	Health_and_safety	Crime_and_punishment
+BG_M_TRAIN_289.txt	373	837	
+BG_M_TRAIN_289.txt	841	1235	Quality_of_life
+BG_M_TRAIN_289.txt	1239	1708	
+BG_M_TRAIN_289.txt	1712	2057	
+BG_M_TRAIN_52.txt	0	51	Crime_and_punishment
+BG_M_TRAIN_52.txt	55	346	Crime_and_punishment
+BG_M_TRAIN_52.txt	350	623	Crime_and_punishment
+BG_M_TRAIN_52.txt	627	1064	Crime_and_punishment
+BG_M_TRAIN_52.txt	1068	1559	
+BG_M_TRAIN_52.txt	1563	2052	Health_and_safety	Crime_and_punishment
+BG_M_TRAIN_52.txt	2056	2438	
+BG_M_TRAIN_52.txt	2442	2977	Crime_and_punishment
+BG_M_TRAIN_52.txt	2981	3597	
+BG_M_TRAIN_78.txt	0	68	Cultural_identity
+BG_M_TRAIN_78.txt	72	420	Cultural_identity
+BG_M_TRAIN_78.txt	424	845	Economic	Morality	Cultural_identity
+BG_M_TRAIN_78.txt	849	1236	Public_opinion
+BG_M_TRAIN_78.txt	1240	1830	Economic	Morality	Cultural_identity	Public_opinion
+BG_M_TRAIN_78.txt	1834	2080	
+BG_M_TRAIN_78.txt	2084	2497	Cultural_identity	Political	Public_opinion
+BG_M_TRAIN_270.txt	0	78	
+BG_M_TRAIN_270.txt	82	407	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_270.txt	411	951	Health_and_safety
+BG_M_TRAIN_270.txt	955	1605	Capacity_and_resources
+BG_M_TRAIN_270.txt	1609	2053	
+BG_M_TRAIN_270.txt	2057	2651	Security_and_defense
+BG_M_TRAIN_270.txt	2655	3176	Security_and_defense
+BG_M_TRAIN_270.txt	3180	3716	Legality_Constitutionality_and_jurisprudence	Political
+BG_M_TRAIN_270.txt	3720	4180	
+BG_M_TRAIN_270.txt	4184	4710	
+BG_M_TRAIN_270.txt	4714	4954	External_regulation_and_reputation
+BG_M_TRAIN_220.txt	0	50	
+BG_M_TRAIN_220.txt	54	754	
+BG_M_TRAIN_220.txt	758	1100	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_220.txt	1104	1486	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_220.txt	1490	1669	
+BG_M_TRAIN_220.txt	1673	2200	
+BG_M_TRAIN_220.txt	2204	2643	Political
+BG_M_TRAIN_236.txt	0	72	
+BG_M_TRAIN_236.txt	76	327	
+BG_M_TRAIN_236.txt	331	496	
+BG_M_TRAIN_236.txt	500	755	
+BG_M_TRAIN_236.txt	759	1269	Economic
+BG_M_TRAIN_236.txt	1273	1773	
+BG_M_TRAIN_236.txt	1777	1961	Quality_of_life
+BG_M_TRAIN_236.txt	1965	2587	Economic
+BG_M_TRAIN_280.txt	0	75	
+BG_M_TRAIN_280.txt	79	392	
+BG_M_TRAIN_280.txt	396	691	
+BG_M_TRAIN_280.txt	695	1062	
+BG_M_TRAIN_280.txt	1066	2023	Security_and_defense
+BG_M_TRAIN_280.txt	2027	2573	Morality	Crime_and_punishment
+BG_M_TRAIN_280.txt	2577	2976	Cultural_identity
+BG_M_TRAIN_280.txt	2980	3442	
+BG_M_TRAIN_280.txt	3446	3965	Morality
+BG_M_TRAIN_28.txt	0	74	
+BG_M_TRAIN_28.txt	78	555	
+BG_M_TRAIN_28.txt	559	1300	External_regulation_and_reputation
+BG_M_TRAIN_28.txt	1304	1808	External_regulation_and_reputation
+BG_M_TRAIN_28.txt	1812	2195	Crime_and_punishment
+BG_M_TRAIN_263.txt	0	69	
+BG_M_TRAIN_263.txt	73	444	
+BG_M_TRAIN_263.txt	448	1102	Political	Crime_and_punishment
+BG_M_TRAIN_263.txt	1106	1585	
+BG_M_TRAIN_263.txt	1589	2130	Political
+BG_M_TRAIN_263.txt	2134	2617	Morality
+BG_M_TRAIN_263.txt	2621	3115	
+BG_M_TRAIN_3.txt	0	53	Crime_and_punishment
+BG_M_TRAIN_3.txt	57	382	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_3.txt	386	1826	Quality_of_life	Crime_and_punishment
+BG_M_TRAIN_3.txt	1830	2960	Quality_of_life	Crime_and_punishment
+BG_M_TRAIN_3.txt	2964	3510	Legality_Constitutionality_and_jurisprudence	Economic
+BG_M_TRAIN_3.txt	3514	3837	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_279.txt	0	53	
+BG_M_TRAIN_279.txt	57	428	
+BG_M_TRAIN_279.txt	432	741	Cultural_identity
+BG_M_TRAIN_279.txt	745	1012	Crime_and_punishment
+BG_M_TRAIN_279.txt	1016	1290	Health_and_safety
+BG_M_TRAIN_279.txt	1294	1581	Fairness_and_equality
+BG_M_TRAIN_279.txt	1585	2167	Economic
+BG_M_TRAIN_88.txt	0	51	Crime_and_punishment
+BG_M_TRAIN_88.txt	55	306	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_88.txt	310	895	Crime_and_punishment
+BG_M_TRAIN_88.txt	899	1234	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_88.txt	1238	1568	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_88.txt	1572	2248	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_210.txt	0	59	
+BG_M_TRAIN_210.txt	63	588	Morality
+BG_M_TRAIN_210.txt	592	1023	
+BG_M_TRAIN_210.txt	1027	1337	Health_and_safety
+BG_M_TRAIN_210.txt	1341	1690	
+BG_M_TRAIN_210.txt	1694	1959	Political
+BG_M_TRAIN_210.txt	1963	2288	
+BG_M_TRAIN_210.txt	2292	3348	Morality	Crime_and_punishment
+BG_M_TRAIN_210.txt	3352	3965	
+BG_M_TRAIN_210.txt	3969	4518	
+BG_M_TRAIN_210.txt	4522	4813	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_45.txt	0	54	
+BG_M_TRAIN_45.txt	58	498	
+BG_M_TRAIN_45.txt	502	782	Policy_prescription_and_evaluation
+BG_M_TRAIN_45.txt	786	1263	
+BG_M_TRAIN_45.txt	1267	1619	
+BG_M_TRAIN_45.txt	1623	1956	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation
+BG_M_TRAIN_45.txt	1960	2231	Policy_prescription_and_evaluation
+BG_M_TRAIN_45.txt	2235	2627	Policy_prescription_and_evaluation
+BG_M_TRAIN_45.txt	2631	3273	Quality_of_life
+BG_M_TRAIN_45.txt	3277	3833	
+BG_M_TRAIN_219.txt	0	43	
+BG_M_TRAIN_219.txt	47	471	Legality_Constitutionality_and_jurisprudence	Morality
+BG_M_TRAIN_219.txt	475	848	Policy_prescription_and_evaluation
+BG_M_TRAIN_219.txt	852	1332	
+BG_M_TRAIN_219.txt	1336	1688	Morality	Political
+BG_M_TRAIN_219.txt	1692	2388	
+BG_M_TRAIN_219.txt	2392	2882	
+BG_M_TRAIN_219.txt	2886	3423	Morality	Political
+BG_M_TRAIN_219.txt	3427	3863	Morality
+BG_M_TRAIN_219.txt	3867	4258	Legality_Constitutionality_and_jurisprudence	Morality
+BG_M_TRAIN_219.txt	4262	4711	Policy_prescription_and_evaluation	Morality
+BG_M_TRAIN_191.txt	0	63	
+BG_M_TRAIN_191.txt	67	216	
+BG_M_TRAIN_191.txt	220	542	Crime_and_punishment
+BG_M_TRAIN_191.txt	546	875	
+BG_M_TRAIN_191.txt	879	1127	
+BG_M_TRAIN_191.txt	1131	1455	Crime_and_punishment
+BG_M_TRAIN_191.txt	1459	1664	
+BG_M_TRAIN_191.txt	1668	2431	Health_and_safety	Capacity_and_resources	Security_and_defense
+BG_M_TRAIN_191.txt	2435	2800	Policy_prescription_and_evaluation
+BG_M_TRAIN_191.txt	2804	2936	
+BG_M_TRAIN_62.txt	0	86	
+BG_M_TRAIN_62.txt	90	650	Economic	Public_opinion
+BG_M_TRAIN_62.txt	654	1105	Economic
+BG_M_TRAIN_62.txt	1109	1394	
+BG_M_TRAIN_62.txt	1398	1755	Political	Public_opinion
+BG_M_TRAIN_62.txt	1759	2161	Morality	Political
+BG_M_TRAIN_62.txt	2165	2736	Morality	Political
+BG_M_TRAIN_62.txt	2740	3059	External_regulation_and_reputation	Political
+BG_M_TRAIN_24.txt	0	65	
+BG_M_TRAIN_24.txt	69	434	Crime_and_punishment
+BG_M_TRAIN_24.txt	438	903	Security_and_defense
+BG_M_TRAIN_24.txt	907	1975	Quality_of_life	Crime_and_punishment
+BG_M_TRAIN_67.txt	0	45	
+BG_M_TRAIN_67.txt	49	757	Economic	Political
+BG_M_TRAIN_67.txt	761	1125	Political
+BG_M_TRAIN_67.txt	1129	1663	Economic
+BG_M_TRAIN_67.txt	1667	2295	Policy_prescription_and_evaluation	Economic	Fairness_and_equality
+BG_M_TRAIN_67.txt	2299	2792	Economic
+BG_M_TRAIN_67.txt	2796	3211	Political
+BG_M_TRAIN_67.txt	3215	3963	Policy_prescription_and_evaluation	External_regulation_and_reputation
+BG_M_TRAIN_189.txt	0	54	
+BG_M_TRAIN_189.txt	58	552	
+BG_M_TRAIN_189.txt	556	978	Political
+BG_M_TRAIN_189.txt	982	1560	Morality
+BG_M_TRAIN_189.txt	1564	1996	
+BG_M_TRAIN_189.txt	2000	2621	Political
+BG_M_TRAIN_189.txt	2625	3162	Political
+BG_M_TRAIN_189.txt	3166	3524	Morality
+BG_M_TRAIN_189.txt	3528	3867	
+BG_M_TRAIN_189.txt	3871	4224	Political
+BG_M_TRAIN_189.txt	4228	4538	
+BG_M_TRAIN_41.txt	0	79	
+BG_M_TRAIN_41.txt	83	670	Security_and_defense
+BG_M_TRAIN_41.txt	674	1028	Policy_prescription_and_evaluation
+BG_M_TRAIN_41.txt	1032	1554	
+BG_M_TRAIN_41.txt	1558	1954	Health_and_safety	Security_and_defense
+BG_M_TRAIN_41.txt	1958	2478	Policy_prescription_and_evaluation	Security_and_defense
+BG_M_TRAIN_84.txt	0	74	
+BG_M_TRAIN_84.txt	78	599	Policy_prescription_and_evaluation	Capacity_and_resources	Security_and_defense	Political
+BG_M_TRAIN_84.txt	603	850	Capacity_and_resources	Security_and_defense
+BG_M_TRAIN_84.txt	854	1505	Policy_prescription_and_evaluation	Economic	Capacity_and_resources	Political	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_84.txt	1509	1729	Policy_prescription_and_evaluation	Security_and_defense
+BG_M_TRAIN_84.txt	1733	2939	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Economic	Political
+BG_M_TRAIN_242.txt	0	72	
+BG_M_TRAIN_242.txt	76	353	Political
+BG_M_TRAIN_242.txt	357	776	Capacity_and_resources
+BG_M_TRAIN_242.txt	780	1098	Economic
+BG_M_TRAIN_242.txt	1102	1361	Political
+BG_M_TRAIN_242.txt	1365	1988	Economic
+BG_M_TRAIN_242.txt	1992	2149	
+BG_M_TRAIN_242.txt	2153	2340	
+BG_M_TRAIN_257.txt	0	86	
+BG_M_TRAIN_257.txt	90	741	Political
+BG_M_TRAIN_257.txt	745	1260	Capacity_and_resources
+BG_M_TRAIN_257.txt	1264	1639	Health_and_safety
+BG_M_TRAIN_257.txt	1643	2138	Health_and_safety	Quality_of_life
+BG_M_TRAIN_257.txt	2142	2605	
+BG_M_TRAIN_257.txt	2609	3157	Security_and_defense
+BG_M_TRAIN_257.txt	3161	3458	Policy_prescription_and_evaluation
+BG_M_TRAIN_257.txt	3462	3649	
+BG_M_TRAIN_268.txt	0	56	
+BG_M_TRAIN_268.txt	60	395	Health_and_safety
+BG_M_TRAIN_268.txt	399	775	
+BG_M_TRAIN_268.txt	779	1221	Morality	Quality_of_life
+BG_M_TRAIN_268.txt	1225	1625	Quality_of_life
+BG_M_TRAIN_268.txt	1629	2064	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_274.txt	0	89	
+BG_M_TRAIN_274.txt	93	426	Political
+BG_M_TRAIN_274.txt	430	1140	External_regulation_and_reputation	Political
+BG_M_TRAIN_274.txt	1144	1680	
+BG_M_TRAIN_274.txt	1684	2041	Morality
+BG_M_TRAIN_274.txt	2045	2490	
+BG_M_TRAIN_225.txt	0	55	
+BG_M_TRAIN_225.txt	59	558	Morality	Political
+BG_M_TRAIN_225.txt	562	750	Political
+BG_M_TRAIN_225.txt	754	960	
+BG_M_TRAIN_225.txt	964	1113	
+BG_M_TRAIN_225.txt	1117	1388	Political
+BG_M_TRAIN_225.txt	1392	1531	Political
+BG_M_TRAIN_225.txt	1535	1893	Political
+BG_M_TRAIN_225.txt	1897	2245	
+BG_M_TRAIN_225.txt	2249	2650	Political	Crime_and_punishment
+BG_M_TRAIN_225.txt	2654	2923	
+BG_M_TRAIN_99.txt	0	94	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_99.txt	98	887	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_99.txt	891	1299	Health_and_safety
+BG_M_TRAIN_99.txt	1303	1832	Crime_and_punishment
+BG_M_TRAIN_99.txt	1836	2129	Health_and_safety	Crime_and_punishment
+BG_M_TRAIN_99.txt	2133	2281	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_90.txt	0	53	
+BG_M_TRAIN_90.txt	57	790	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_90.txt	794	1223	Crime_and_punishment
+BG_M_TRAIN_90.txt	1227	1842	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_90.txt	1846	2199	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation
+BG_M_TRAIN_90.txt	2203	2646	Crime_and_punishment
+BG_M_TRAIN_208.txt	0	39	
+BG_M_TRAIN_208.txt	43	640	
+BG_M_TRAIN_208.txt	644	1171	Health_and_safety	Political
+BG_M_TRAIN_208.txt	1175	1540	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_208.txt	1544	2005	Security_and_defense
+BG_M_TRAIN_208.txt	2009	2524	External_regulation_and_reputation
+BG_M_TRAIN_208.txt	2528	2794	
+BG_M_TRAIN_208.txt	2798	3062	
+BG_M_TRAIN_208.txt	3066	3359	Economic
+BG_M_TRAIN_208.txt	3363	3604	
+BG_M_TRAIN_208.txt	3608	3942	
+BG_M_TRAIN_9.txt	0	86	Quality_of_life
+BG_M_TRAIN_9.txt	90	483	Policy_prescription_and_evaluation
+BG_M_TRAIN_9.txt	487	616	
+BG_M_TRAIN_9.txt	620	900	External_regulation_and_reputation
+BG_M_TRAIN_9.txt	904	1605	External_regulation_and_reputation
+BG_M_TRAIN_9.txt	1609	2025	Morality
+BG_M_TRAIN_9.txt	2029	2476	Economic
+BG_M_TRAIN_9.txt	2480	3593	External_regulation_and_reputation
+BG_M_TRAIN_9.txt	3597	4679	Security_and_defense
+BG_M_TRAIN_39.txt	0	86	
+BG_M_TRAIN_39.txt	90	573	
+BG_M_TRAIN_39.txt	577	937	
+BG_M_TRAIN_39.txt	941	1337	
+BG_M_TRAIN_39.txt	1341	1680	Crime_and_punishment
+BG_M_TRAIN_39.txt	1684	1949	Health_and_safety
+BG_M_TRAIN_39.txt	1953	2200	
+BG_M_TRAIN_39.txt	2204	2426	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_39.txt	2430	3178	
+BG_M_TRAIN_39.txt	3182	3471	Crime_and_punishment
+BG_M_TRAIN_196.txt	0	55	
+BG_M_TRAIN_196.txt	59	509	Political
+BG_M_TRAIN_196.txt	513	1110	Political	Fairness_and_equality
+BG_M_TRAIN_196.txt	1114	1768	
+BG_M_TRAIN_196.txt	1772	2083	Quality_of_life
+BG_M_TRAIN_249.txt	0	63	
+BG_M_TRAIN_249.txt	67	567	
+BG_M_TRAIN_249.txt	571	822	Economic
+BG_M_TRAIN_249.txt	826	1207	
+BG_M_TRAIN_249.txt	1211	1535	Economic
+BG_M_TRAIN_249.txt	1539	1935	Policy_prescription_and_evaluation
+BG_M_TRAIN_249.txt	1939	2208	
+BG_M_TRAIN_249.txt	2212	2563	
+BG_M_TRAIN_249.txt	2567	3108	Policy_prescription_and_evaluation
+BG_M_TRAIN_249.txt	3112	3427	Morality	Economic	Political
+BG_M_TRAIN_214.txt	0	45	
+BG_M_TRAIN_214.txt	49	741	Political
+BG_M_TRAIN_214.txt	745	1136	Public_opinion
+BG_M_TRAIN_214.txt	1140	1358	
+BG_M_TRAIN_214.txt	1362	1661	
+BG_M_TRAIN_214.txt	1665	1953	
+BG_M_TRAIN_214.txt	1957	2341	Morality
+BG_M_TRAIN_83.txt	0	71	
+BG_M_TRAIN_83.txt	75	496	Quality_of_life	Political	Security_and_defense
+BG_M_TRAIN_83.txt	500	952	Security_and_defense	Political	Crime_and_punishment
+BG_M_TRAIN_83.txt	956	1181	Crime_and_punishment
+BG_M_TRAIN_83.txt	1185	1466	Economic	Crime_and_punishment
+BG_M_TRAIN_83.txt	1470	1941	
+BG_M_TRAIN_83.txt	1945	2232	
+BG_M_TRAIN_83.txt	2236	2657	Crime_and_punishment
+BG_M_TRAIN_83.txt	2661	3720	Political	Crime_and_punishment
+BG_M_TRAIN_83.txt	3724	4108	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_83.txt	4112	4583	Crime_and_punishment
+BG_M_TRAIN_250.txt	0	80	
+BG_M_TRAIN_250.txt	84	535	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_250.txt	539	839	Morality
+BG_M_TRAIN_250.txt	843	1461	Morality	Public_opinion
+BG_M_TRAIN_250.txt	1465	2124	Public_opinion
+BG_M_TRAIN_71.txt	0	56	
+BG_M_TRAIN_71.txt	60	424	
+BG_M_TRAIN_71.txt	428	801	Security_and_defense
+BG_M_TRAIN_71.txt	805	1303	Crime_and_punishment
+BG_M_TRAIN_71.txt	1307	1514	
+BG_M_TRAIN_71.txt	1518	2411	Health_and_safety	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_71.txt	2415	3068	Crime_and_punishment
+BG_M_TRAIN_206.txt	0	71	
+BG_M_TRAIN_206.txt	75	398	
+BG_M_TRAIN_206.txt	402	631	Legality_Constitutionality_and_jurisprudence	Fairness_and_equality
+BG_M_TRAIN_206.txt	635	1048	Morality
+BG_M_TRAIN_206.txt	1052	1328	
+BG_M_TRAIN_206.txt	1332	1719	
+BG_M_TRAIN_206.txt	1723	2003	Political
+BG_M_TRAIN_206.txt	2007	2160	
+BG_M_TRAIN_206.txt	2164	2558	
+BG_M_TRAIN_184.txt	0	68	
+BG_M_TRAIN_184.txt	72	869	
+BG_M_TRAIN_184.txt	873	1209	
+BG_M_TRAIN_184.txt	1213	1648	Policy_prescription_and_evaluation	Political
+BG_M_TRAIN_184.txt	1652	2048	Fairness_and_equality	Crime_and_punishment
+BG_M_TRAIN_184.txt	2052	2926	Capacity_and_resources	Political	Crime_and_punishment
+BG_M_TRAIN_218.txt	0	73	
+BG_M_TRAIN_218.txt	77	334	Political
+BG_M_TRAIN_218.txt	338	883	Morality
+BG_M_TRAIN_218.txt	887	1563	
+BG_M_TRAIN_218.txt	1567	2196	Morality	Political
+BG_M_TRAIN_218.txt	2200	2542	Public_opinion
+BG_M_TRAIN_281.txt	0	104	
+BG_M_TRAIN_281.txt	108	746	Health_and_safety
+BG_M_TRAIN_281.txt	750	1079	Quality_of_life
+BG_M_TRAIN_281.txt	1083	1594	
+BG_M_TRAIN_281.txt	1598	2009	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_281.txt	2013	2817	Political
+BG_M_TRAIN_281.txt	2821	3391	
+BG_M_TRAIN_281.txt	3395	3722	Morality
+BG_M_TRAIN_281.txt	3726	4232	
+BG_M_TRAIN_281.txt	4236	4517	External_regulation_and_reputation	Security_and_defense
+BG_M_TRAIN_281.txt	4521	5306	
+BG_M_TRAIN_16.txt	0	65	
+BG_M_TRAIN_16.txt	69	284	Crime_and_punishment
+BG_M_TRAIN_16.txt	288	802	
+BG_M_TRAIN_16.txt	806	1111	Security_and_defense
+BG_M_TRAIN_16.txt	1115	1399	
+BG_M_TRAIN_16.txt	1403	1557	
+BG_M_TRAIN_16.txt	1561	1660	
+BG_M_TRAIN_16.txt	1664	1945	
+BG_M_TRAIN_16.txt	1949	2215	
+BG_M_TRAIN_16.txt	2219	2395	
+BG_M_TRAIN_16.txt	2399	2654	Crime_and_punishment
+BG_M_TRAIN_32.txt	0	45	
+BG_M_TRAIN_32.txt	49	345	
+BG_M_TRAIN_32.txt	349	683	Political
+BG_M_TRAIN_32.txt	687	1078	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_32.txt	1082	1708	
+BG_M_TRAIN_32.txt	1712	2123	Political	Security_and_defense
+BG_M_TRAIN_32.txt	2127	2315	
+BG_M_TRAIN_32.txt	2319	2677	Security_and_defense
+BG_M_TRAIN_32.txt	2681	3061	
+BG_M_TRAIN_59.txt	0	54	Policy_prescription_and_evaluation	Political
+BG_M_TRAIN_59.txt	58	589	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation
+BG_M_TRAIN_59.txt	593	1032	Morality	Quality_of_life	Health_and_safety
+BG_M_TRAIN_59.txt	1036	1407	Policy_prescription_and_evaluation	Crime_and_punishment
+BG_M_TRAIN_59.txt	1411	1690	External_regulation_and_reputation
+BG_M_TRAIN_265.txt	0	106	
+BG_M_TRAIN_265.txt	110	606	Morality
+BG_M_TRAIN_265.txt	610	1056	
+BG_M_TRAIN_265.txt	1060	1548	Political
+BG_M_TRAIN_265.txt	1552	2021	Quality_of_life
+BG_M_TRAIN_222.txt	0	28	Quality_of_life
+BG_M_TRAIN_222.txt	32	220	
+BG_M_TRAIN_222.txt	224	682	
+BG_M_TRAIN_222.txt	686	1290	Quality_of_life	Capacity_and_resources
+BG_M_TRAIN_222.txt	1294	1769	
+BG_M_TRAIN_222.txt	1773	1955	
+BG_M_TRAIN_222.txt	1959	2290	Economic
+BG_M_TRAIN_222.txt	2294	2863	
+BG_M_TRAIN_222.txt	2867	3190	Policy_prescription_and_evaluation
+BG_M_TRAIN_222.txt	3194	3515	
+BG_M_TRAIN_222.txt	3519	3934	Morality	Crime_and_punishment
+BG_M_TRAIN_20.txt	0	47	
+BG_M_TRAIN_20.txt	51	655	External_regulation_and_reputation
+BG_M_TRAIN_20.txt	659	1375	Policy_prescription_and_evaluation
+BG_M_TRAIN_20.txt	1379	1742	
+BG_M_TRAIN_20.txt	1746	2119	Economic
+BG_M_TRAIN_63.txt	0	63	
+BG_M_TRAIN_63.txt	67	428	Security_and_defense	Political
+BG_M_TRAIN_63.txt	432	823	External_regulation_and_reputation
+BG_M_TRAIN_63.txt	827	1054	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_63.txt	1058	1312	
+BG_M_TRAIN_63.txt	1316	1621	Economic	Capacity_and_resources
+BG_M_TRAIN_63.txt	1625	2106	External_regulation_and_reputation	Security_and_defense
+BG_M_TRAIN_63.txt	2110	2471	Security_and_defense	Political
+BG_M_TRAIN_47.txt	0	36	
+BG_M_TRAIN_47.txt	40	605	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_47.txt	609	1301	Legality_Constitutionality_and_jurisprudence	Security_and_defense
+BG_M_TRAIN_47.txt	1305	1892	Policy_prescription_and_evaluation	Health_and_safety	Quality_of_life
+BG_M_TRAIN_5.txt	0	112	External_regulation_and_reputation
+BG_M_TRAIN_5.txt	116	353	External_regulation_and_reputation
+BG_M_TRAIN_5.txt	357	568	Cultural_identity
+BG_M_TRAIN_5.txt	572	959	Cultural_identity
+BG_M_TRAIN_5.txt	963	1186	
+BG_M_TRAIN_5.txt	1190	1758	External_regulation_and_reputation
+BG_M_TRAIN_5.txt	1762	2364	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_5.txt	2368	3043	External_regulation_and_reputation
+BG_M_TRAIN_5.txt	3047	5300	Legality_Constitutionality_and_jurisprudence	Cultural_identity	External_regulation_and_reputation	Crime_and_punishment
+BG_M_TRAIN_234.txt	0	84	
+BG_M_TRAIN_234.txt	88	450	Economic	Political
+BG_M_TRAIN_234.txt	454	718	Political
+BG_M_TRAIN_234.txt	722	1142	Economic
+BG_M_TRAIN_234.txt	1146	1473	Economic	Political
+BG_M_TRAIN_234.txt	1477	1581	
+BG_M_TRAIN_234.txt	1585	2006	Morality	Quality_of_life
+BG_M_TRAIN_277.txt	0	107	
+BG_M_TRAIN_277.txt	111	897	Crime_and_punishment
+BG_M_TRAIN_277.txt	901	1415	
+BG_M_TRAIN_277.txt	1419	1884	External_regulation_and_reputation
+BG_M_TRAIN_277.txt	1888	2490	Security_and_defense
+BG_M_TRAIN_277.txt	2494	3257	Crime_and_punishment
+BG_M_TRAIN_237.txt	0	65	
+BG_M_TRAIN_237.txt	69	444	Morality
+BG_M_TRAIN_237.txt	448	876	Morality	Health_and_safety
+BG_M_TRAIN_237.txt	880	1280	
+BG_M_TRAIN_237.txt	1284	1688	Morality	Health_and_safety
+BG_M_TRAIN_237.txt	1692	1984	
+BG_M_TRAIN_237.txt	1988	2354	
+BG_M_TRAIN_237.txt	2358	2587	
+BG_M_TRAIN_237.txt	2591	3024	Political
+BG_M_TRAIN_262.txt	0	62	
+BG_M_TRAIN_262.txt	66	429	
+BG_M_TRAIN_262.txt	433	885	Legality_Constitutionality_and_jurisprudence	Political
+BG_M_TRAIN_262.txt	889	1264	
+BG_M_TRAIN_262.txt	1268	1637	
+BG_M_TRAIN_262.txt	1641	1768	
+BG_M_TRAIN_262.txt	1772	2080	Security_and_defense
+BG_M_TRAIN_262.txt	2084	2423	
+BG_M_TRAIN_262.txt	2427	2863	Legality_Constitutionality_and_jurisprudence	Morality	Fairness_and_equality
+BG_M_TRAIN_262.txt	2867	3209	
+BG_M_TRAIN_254.txt	0	76	
+BG_M_TRAIN_254.txt	80	349	
+BG_M_TRAIN_254.txt	353	1100	Morality	Crime_and_punishment
+BG_M_TRAIN_254.txt	1104	1488	Crime_and_punishment
+BG_M_TRAIN_254.txt	1492	1923	
+BG_M_TRAIN_254.txt	1927	2193	
+BG_M_TRAIN_254.txt	2197	2813	
+BG_M_TRAIN_254.txt	2817	3232	
+BG_M_TRAIN_254.txt	3236	3895	Morality	Security_and_defense
+BG_M_TRAIN_254.txt	3899	4324	Political
+BG_M_TRAIN_254.txt	4328	5135	
+BG_M_TRAIN_211.txt	0	68	
+BG_M_TRAIN_211.txt	72	321	Health_and_safety
+BG_M_TRAIN_211.txt	325	728	Crime_and_punishment
+BG_M_TRAIN_211.txt	732	1054	
+BG_M_TRAIN_211.txt	1058	1261	
+BG_M_TRAIN_211.txt	1265	1495	
+BG_M_TRAIN_211.txt	1499	1782	
+BG_M_TRAIN_211.txt	1786	1955	
+BG_M_TRAIN_211.txt	1959	2247	
+BG_M_TRAIN_211.txt	2251	2510	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_87.txt	0	70	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_87.txt	74	410	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_87.txt	414	678	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_87.txt	682	997	Crime_and_punishment
+BG_M_TRAIN_87.txt	1001	1573	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_87.txt	1577	2225	Policy_prescription_and_evaluation	Capacity_and_resources	Security_and_defense
+BG_M_TRAIN_79.txt	0	68	
+BG_M_TRAIN_79.txt	72	513	Policy_prescription_and_evaluation	Political
+BG_M_TRAIN_79.txt	517	797	Policy_prescription_and_evaluation
+BG_M_TRAIN_79.txt	801	1079	
+BG_M_TRAIN_79.txt	1083	1538	Policy_prescription_and_evaluation	Morality	Cultural_identity	Political
+BG_M_TRAIN_79.txt	1542	2168	Policy_prescription_and_evaluation	Cultural_identity	Political
+BG_M_TRAIN_79.txt	2172	3362	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	External_regulation_and_reputation	Security_and_defense	Fairness_and_equality
+BG_M_TRAIN_79.txt	3366	3656	Policy_prescription_and_evaluation	Cultural_identity	Fairness_and_equality
+BG_M_TRAIN_79.txt	3660	4792	Quality_of_life	Security_and_defense	Political
+BG_M_TRAIN_79.txt	4796	5660	Policy_prescription_and_evaluation	Cultural_identity	Capacity_and_resources	Quality_of_life	Security_and_defense	Fairness_and_equality
+BG_M_TRAIN_79.txt	5664	6036	Policy_prescription_and_evaluation	Capacity_and_resources
+BG_TRAIL_3.txt	0	52	Health_and_safety	Public_opinion
+BG_TRAIL_3.txt	58	510	Policy_prescription_and_evaluation	Health_and_safety	Public_opinion
+BG_TRAIL_3.txt	516	819	Health_and_safety	Public_opinion
+BG_TRAIL_3.txt	825	994	Health_and_safety
+BG_TRAIL_3.txt	1000	1205	Health_and_safety
+BG_TRAIL_3.txt	1211	1446	Political
+BG_TRAIL_3.txt	1452	1559	Policy_prescription_and_evaluation
+BG_TRAIL_3.txt	1565	1814	Crime_and_punishment
+BG_TRAIL_3.txt	1820	1968	Public_opinion
+BG_M_TRAIN_44.txt	0	72	
+BG_M_TRAIN_44.txt	76	527	Political
+BG_M_TRAIN_44.txt	531	1249	Security_and_defense
+BG_M_TRAIN_44.txt	1253	2185	External_regulation_and_reputation
+BG_M_TRAIN_44.txt	2189	2839	Political
+BG_M_TRAIN_44.txt	2843	3385	
+BG_M_TRAIN_44.txt	3389	3855	Policy_prescription_and_evaluation
+BG_M_TRAIN_44.txt	3859	4980	External_regulation_and_reputation	Capacity_and_resources	Political
+BG_M_TRAIN_44.txt	4984	5374	
+BG_M_TRAIN_44.txt	5378	6058	External_regulation_and_reputation	Political
+BG_M_TRAIN_44.txt	6062	6318	
+BG_M_TRAIN_19.txt	0	70	External_regulation_and_reputation
+BG_M_TRAIN_19.txt	74	282	
+BG_M_TRAIN_19.txt	286	1085	Security_and_defense
+BG_M_TRAIN_19.txt	1089	1294	
+BG_M_TRAIN_19.txt	1298	1722	
+BG_M_TRAIN_19.txt	1726	2045	
+BG_M_TRAIN_19.txt	2049	2464	
+BG_M_TRAIN_19.txt	2468	3147	Policy_prescription_and_evaluation
+BG_M_TRAIN_19.txt	3151	3434	
+BG_M_TRAIN_19.txt	3438	3632	Security_and_defense
+BG_M_TRAIN_19.txt	3636	3710	
+BG_M_TRAIN_19.txt	3714	4087	
+BG_M_TRAIN_19.txt	4091	4283	External_regulation_and_reputation
+BG_M_TRAIN_19.txt	4287	4562	External_regulation_and_reputation
+BG_M_TRAIN_19.txt	4566	4831	
+BG_M_TRAIN_19.txt	4835	5614	External_regulation_and_reputation
+BG_M_TRAIN_199.txt	0	58	
+BG_M_TRAIN_199.txt	62	540	Political
+BG_M_TRAIN_199.txt	544	898	
+BG_M_TRAIN_199.txt	902	1097	
+BG_M_TRAIN_199.txt	1101	1432	
+BG_M_TRAIN_199.txt	1436	1863	
+BG_M_TRAIN_199.txt	1867	2273	
+BG_M_TRAIN_199.txt	2277	2594	Fairness_and_equality
+BG_M_TRAIN_199.txt	2598	2771	Fairness_and_equality
+BG_M_TRAIN_288.txt	0	64	
+BG_M_TRAIN_288.txt	68	519	Policy_prescription_and_evaluation
+BG_M_TRAIN_288.txt	523	1046	Policy_prescription_and_evaluation
+BG_M_TRAIN_288.txt	1050	1432	
+BG_M_TRAIN_288.txt	1436	1903	
+BG_M_TRAIN_288.txt	1907	2513	Fairness_and_equality
+BG_M_TRAIN_288.txt	2517	2975	
+BG_M_TRAIN_288.txt	2979	3609	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_288.txt	3613	4266	Security_and_defense
+BG_M_TRAIN_288.txt	4270	4887	
+BG_M_TRAIN_288.txt	4891	5415	Security_and_defense
+BG_M_TRAIN_27.txt	0	67	
+BG_M_TRAIN_27.txt	71	1052	External_regulation_and_reputation
+BG_M_TRAIN_27.txt	1056	1790	Security_and_defense
+BG_M_TRAIN_27.txt	1794	2508	Security_and_defense
+BG_M_TRAIN_27.txt	2512	3234	
+BG_M_TRAIN_27.txt	3238	3503	Crime_and_punishment
+BG_M_TRAIN_202.txt	0	87	
+BG_M_TRAIN_202.txt	91	593	Economic
+BG_M_TRAIN_202.txt	597	1116	Economic
+BG_M_TRAIN_202.txt	1120	1812	Morality
+BG_M_TRAIN_202.txt	1816	2469	Cultural_identity
+BG_M_TRAIN_245.txt	0	90	
+BG_M_TRAIN_245.txt	94	604	
+BG_M_TRAIN_245.txt	608	928	
+BG_M_TRAIN_245.txt	932	1502	Political
+BG_M_TRAIN_245.txt	1506	1847	
+BG_M_TRAIN_245.txt	1851	2166	Capacity_and_resources
+BG_M_TRAIN_245.txt	2170	2999	Economic	Capacity_and_resources	Security_and_defense
+BG_M_TRAIN_273.txt	0	84	
+BG_M_TRAIN_273.txt	88	303	
+BG_M_TRAIN_273.txt	307	627	Economic	Political	Fairness_and_equality
+BG_M_TRAIN_273.txt	631	1239	Political
+BG_M_TRAIN_273.txt	1243	1819	
+BG_M_TRAIN_273.txt	1823	2452	Political	Public_opinion
+BG_M_TRAIN_273.txt	2456	3063	
+BG_M_TRAIN_226.txt	0	81	
+BG_M_TRAIN_226.txt	85	378	Economic
+BG_M_TRAIN_226.txt	382	754	Security_and_defense
+BG_M_TRAIN_226.txt	758	1181	Economic	Security_and_defense
+BG_M_TRAIN_226.txt	1185	1524	External_regulation_and_reputation
+BG_M_TRAIN_226.txt	1528	1916	Policy_prescription_and_evaluation
+BG_M_TRAIN_226.txt	1920	2336	
+BG_M_TRAIN_226.txt	2340	2683	Economic
+BG_M_TRAIN_226.txt	2687	3097	Policy_prescription_and_evaluation
+BG_M_TRAIN_290.txt	0	79	
+BG_M_TRAIN_290.txt	83	341	Crime_and_punishment
+BG_M_TRAIN_290.txt	345	1057	Crime_and_punishment
+BG_M_TRAIN_290.txt	1061	1230	
+BG_M_TRAIN_290.txt	1234	1697	
+BG_M_TRAIN_290.txt	1701	2226	
+BG_M_TRAIN_290.txt	2230	2886	
+BG_M_TRAIN_290.txt	2890	3522	Morality
+BG_M_TRAIN_290.txt	3526	3962	Morality
+BG_M_TRAIN_290.txt	3966	4402	Crime_and_punishment
+BG_M_TRAIN_290.txt	4406	4850	
+BG_M_TRAIN_2.txt	0	59	Security_and_defense
+BG_M_TRAIN_2.txt	63	231	Security_and_defense
+BG_M_TRAIN_2.txt	235	479	Security_and_defense
+BG_M_TRAIN_2.txt	483	734	
+BG_M_TRAIN_2.txt	738	914	Economic
+BG_M_TRAIN_2.txt	918	1252	Economic
+BG_M_TRAIN_2.txt	1256	1827	Morality	Health_and_safety
+BG_M_TRAIN_2.txt	1831	2278	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_2.txt	2282	2696	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_2.txt	2700	3206	Security_and_defense
+BG_M_TRAIN_2.txt	3210	3431	
+BG_M_TRAIN_2.txt	3435	3647	Fairness_and_equality
+BG_M_TRAIN_2.txt	3651	4194	Policy_prescription_and_evaluation
+BG_M_TRAIN_2.txt	4198	4725	Quality_of_life
+BG_M_TRAIN_2.txt	4729	5058	Economic
+BG_M_TRAIN_209.txt	0	58	
+BG_M_TRAIN_209.txt	62	582	
+BG_M_TRAIN_209.txt	586	874	Political
+BG_M_TRAIN_209.txt	878	1291	
+BG_M_TRAIN_209.txt	1295	1785	Political
+BG_M_TRAIN_209.txt	1789	2114	
+BG_M_TRAIN_209.txt	2118	2457	Security_and_defense
+BG_M_TRAIN_209.txt	2461	2914	Policy_prescription_and_evaluation
+BG_M_TRAIN_209.txt	2918	3447	
+BG_M_TRAIN_209.txt	3451	3683	Political
+BG_M_TRAIN_209.txt	3687	4053	External_regulation_and_reputation	Security_and_defense
+BG_M_TRAIN_192.txt	0	63	
+BG_M_TRAIN_192.txt	67	147	
+BG_M_TRAIN_192.txt	151	258	
+BG_M_TRAIN_192.txt	262	297	
+BG_M_TRAIN_192.txt	301	839	Political
+BG_M_TRAIN_192.txt	843	1122	Political
+BG_M_TRAIN_192.txt	1126	1170	
+BG_M_TRAIN_192.txt	1174	1412	
+BG_M_TRAIN_192.txt	1416	1462	
+BG_M_TRAIN_192.txt	1466	1728	Policy_prescription_and_evaluation
+BG_M_TRAIN_192.txt	1732	2023	
+BG_M_TRAIN_12.txt	0	49	
+BG_M_TRAIN_12.txt	53	814	Political
+BG_M_TRAIN_12.txt	818	1716	Political
+BG_M_TRAIN_12.txt	1720	2110	
+BG_M_TRAIN_12.txt	2114	2539	
+BG_M_TRAIN_12.txt	2543	2593	
+BG_M_TRAIN_55.txt	0	65	
+BG_M_TRAIN_55.txt	69	559	External_regulation_and_reputation	Political
+BG_M_TRAIN_55.txt	563	880	Political
+BG_M_TRAIN_55.txt	884	1213	Security_and_defense	Political
+BG_M_TRAIN_55.txt	1217	1675	Economic	External_regulation_and_reputation	Political
+BG_M_TRAIN_91.txt	0	57	
+BG_M_TRAIN_91.txt	61	370	Policy_prescription_and_evaluation	External_regulation_and_reputation	Crime_and_punishment
+BG_M_TRAIN_91.txt	374	893	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Security_and_defense
+BG_M_TRAIN_91.txt	897	1321	Quality_of_life
+BG_M_TRAIN_91.txt	1325	1871	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	External_regulation_and_reputation
+BG_M_TRAIN_72.txt	0	60	
+BG_M_TRAIN_72.txt	64	478	Morality	Crime_and_punishment
+BG_M_TRAIN_72.txt	482	1130	Crime_and_punishment
+BG_M_TRAIN_72.txt	1134	1636	Crime_and_punishment
+BG_M_TRAIN_72.txt	1640	2277	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_72.txt	2281	2611	Policy_prescription_and_evaluation
+BG_M_TRAIN_72.txt	2615	3016	Crime_and_punishment
+BG_M_TRAIN_72.txt	3020	3200	
+BG_M_TRAIN_72.txt	3204	3353	
+BG_M_TRAIN_188.txt	0	73	
+BG_M_TRAIN_188.txt	77	513	Legality_Constitutionality_and_jurisprudence	Morality	Political
+BG_M_TRAIN_188.txt	517	899	Political
+BG_M_TRAIN_188.txt	903	1384	Public_opinion
+BG_M_TRAIN_188.txt	1388	1800	Morality
+BG_M_TRAIN_188.txt	1804	2091	Morality
+BG_M_TRAIN_188.txt	2095	2523	
+BG_M_TRAIN_102.txt	0	71	
+BG_M_TRAIN_102.txt	75	722	Legality_Constitutionality_and_jurisprudence	Morality
+BG_M_TRAIN_102.txt	726	983	Morality
+BG_M_TRAIN_102.txt	987	1367	Legality_Constitutionality_and_jurisprudence	Morality
+BG_M_TRAIN_102.txt	1371	1949	
+BG_M_TRAIN_102.txt	1953	2576	Legality_Constitutionality_and_jurisprudence	Political
+BG_M_TRAIN_102.txt	2580	3088	Political
+BG_M_TRAIN_102.txt	3092	3384	
+BG_M_TRAIN_269.txt	0	59	
+BG_M_TRAIN_269.txt	63	409	Security_and_defense
+BG_M_TRAIN_269.txt	413	804	Security_and_defense
+BG_M_TRAIN_269.txt	808	1415	Political
+BG_M_TRAIN_269.txt	1419	1929	
+BG_M_TRAIN_269.txt	1933	2212	External_regulation_and_reputation
+BG_M_TRAIN_269.txt	2216	2683	Political
+BG_M_TRAIN_269.txt	2687	3183	
+BG_M_TRAIN_269.txt	3187	3651	External_regulation_and_reputation	Health_and_safety	Security_and_defense
+BG_M_TRAIN_230.txt	0	82	
+BG_M_TRAIN_230.txt	86	749	Political
+BG_M_TRAIN_230.txt	753	1641	
+BG_M_TRAIN_230.txt	1645	2535	Policy_prescription_and_evaluation
+BG_M_TRAIN_230.txt	2539	3643	Morality	Political
+BG_M_TRAIN_230.txt	3647	4205	
+BG_M_TRAIN_230.txt	4209	4606	Political
+BG_M_TRAIN_230.txt	4610	4824	
+BG_M_TRAIN_48.txt	0	49	
+BG_M_TRAIN_48.txt	53	935	
+BG_M_TRAIN_48.txt	939	1449	Policy_prescription_and_evaluation
+BG_M_TRAIN_48.txt	1453	1748	
+BG_M_TRAIN_48.txt	1752	1949	
+BG_M_TRAIN_48.txt	1953	2451	External_regulation_and_reputation
+BG_M_TRAIN_48.txt	2455	2849	
+BG_M_TRAIN_48.txt	2853	3483	Political
+BG_M_TRAIN_48.txt	3487	3929	Policy_prescription_and_evaluation
+BG_M_TRAIN_48.txt	3933	4958	
+BG_M_TRAIN_233.txt	0	60	
+BG_M_TRAIN_233.txt	64	232	
+BG_M_TRAIN_233.txt	236	673	
+BG_M_TRAIN_233.txt	677	1078	Security_and_defense
+BG_M_TRAIN_233.txt	1082	1349	Political
+BG_M_TRAIN_233.txt	1353	1853	
+BG_M_TRAIN_233.txt	1857	2082	
+BG_M_TRAIN_266.txt	0	80	
+BG_M_TRAIN_266.txt	84	676	External_regulation_and_reputation
+BG_M_TRAIN_266.txt	680	1427	Security_and_defense
+BG_M_TRAIN_266.txt	1431	2065	External_regulation_and_reputation
+BG_M_TRAIN_266.txt	2069	2355	
+BG_M_TRAIN_266.txt	2359	2881	External_regulation_and_reputation
+BG_M_TRAIN_266.txt	2885	3183	
+BG_M_TRAIN_266.txt	3187	3433	
+BG_M_TRAIN_266.txt	3437	3824	Policy_prescription_and_evaluation	Political
+BG_M_TRAIN_266.txt	3828	4241	Health_and_safety
+BG_M_TRAIN_223.txt	0	143	
+BG_M_TRAIN_223.txt	147	523	Legality_Constitutionality_and_jurisprudence	Economic
+BG_M_TRAIN_223.txt	527	808	
+BG_M_TRAIN_223.txt	812	1432	Quality_of_life	Capacity_and_resources
+BG_M_TRAIN_223.txt	1436	1601	Economic
+BG_M_TRAIN_223.txt	1605	1912	Policy_prescription_and_evaluation
+BG_M_TRAIN_223.txt	1916	2185	Economic
+BG_M_TRAIN_223.txt	2189	2595	
+BG_M_TRAIN_58.txt	0	99	
+BG_M_TRAIN_58.txt	103	266	
+BG_M_TRAIN_58.txt	270	642	Crime_and_punishment
+BG_M_TRAIN_58.txt	646	900	Security_and_defense
+BG_M_TRAIN_58.txt	904	1158	Policy_prescription_and_evaluation
+BG_M_TRAIN_58.txt	1162	1518	
+BG_M_TRAIN_58.txt	1522	1857	Policy_prescription_and_evaluation	Security_and_defense
+BG_M_TRAIN_58.txt	1861	2127	Security_and_defense	Political	Crime_and_punishment
+BG_M_TRAIN_58.txt	2131	2533	Policy_prescription_and_evaluation	Security_and_defense	Political
+BG_M_TRAIN_187.txt	0	82	
+BG_M_TRAIN_187.txt	86	470	Political
+BG_M_TRAIN_187.txt	474	913	Political
+BG_M_TRAIN_187.txt	917	1272	
+BG_M_TRAIN_187.txt	1276	1566	Public_opinion
+BG_M_TRAIN_187.txt	1570	1918	
+BG_M_TRAIN_187.txt	1922	2221	Political
+BG_M_TRAIN_187.txt	2225	2492	
+BG_M_TRAIN_187.txt	2496	2835	
+BG_M_TRAIN_187.txt	2839	3079	
+BG_M_TRAIN_187.txt	3083	3382	Policy_prescription_and_evaluation	Political
+BG_M_TRAIN_248.txt	0	109	
+BG_M_TRAIN_248.txt	113	505	
+BG_M_TRAIN_248.txt	509	1042	Capacity_and_resources	Fairness_and_equality	Public_opinion
+BG_M_TRAIN_248.txt	1046	1374	Economic	Cultural_identity
+BG_M_TRAIN_248.txt	1378	1819	
+BG_M_TRAIN_248.txt	1823	2284	Health_and_safety
+BG_M_TRAIN_248.txt	2288	2686	
+BG_M_TRAIN_248.txt	2690	3010	Morality	Cultural_identity
+BG_M_TRAIN_248.txt	3014	3387	
+BG_M_TRAIN_248.txt	3391	3847	
+BG_M_TRAIN_248.txt	3851	4161	
+BG_M_TRAIN_251.txt	0	77	
+BG_M_TRAIN_251.txt	81	673	Policy_prescription_and_evaluation
+BG_M_TRAIN_251.txt	677	1042	Policy_prescription_and_evaluation
+BG_M_TRAIN_251.txt	1046	1497	
+BG_M_TRAIN_251.txt	1501	2018	
+BG_M_TRAIN_251.txt	2022	2408	Morality
+BG_M_TRAIN_251.txt	2412	3000	Security_and_defense
+BG_M_TRAIN_6.txt	0	37	Security_and_defense
+BG_M_TRAIN_6.txt	41	188	Security_and_defense
+BG_M_TRAIN_6.txt	192	450	Security_and_defense
+BG_M_TRAIN_6.txt	454	833	External_regulation_and_reputation
+BG_M_TRAIN_6.txt	837	1313	
+BG_M_TRAIN_6.txt	1317	1700	Capacity_and_resources
+BG_M_TRAIN_6.txt	1704	1999	Capacity_and_resources
+BG_M_TRAIN_6.txt	2003	2423	Security_and_defense	Political
+BG_M_TRAIN_6.txt	2427	2739	Public_opinion
+BG_M_TRAIN_6.txt	2743	3009	Security_and_defense
+BG_M_TRAIN_6.txt	3013	3228	Security_and_defense
+BG_M_TRAIN_6.txt	3232	3510	Capacity_and_resources
+BG_M_TRAIN_6.txt	3514	3955	
+BG_M_TRAIN_6.txt	3959	4428	Capacity_and_resources
+BG_M_TRAIN_197.txt	0	61	
+BG_M_TRAIN_197.txt	65	394	Political
+BG_M_TRAIN_197.txt	398	820	Policy_prescription_and_evaluation
+BG_M_TRAIN_197.txt	824	1337	Political
+BG_M_TRAIN_197.txt	1341	1791	Policy_prescription_and_evaluation	Political
+BG_M_TRAIN_197.txt	1795	2030	Policy_prescription_and_evaluation	Fairness_and_equality
+BG_M_TRAIN_197.txt	2034	2502	Policy_prescription_and_evaluation
+BG_M_TRAIN_197.txt	2506	2762	
+BG_M_TRAIN_197.txt	2766	2991	
+BG_M_TRAIN_197.txt	2995	3205	Political
+BG_M_TRAIN_15.txt	0	49	
+BG_M_TRAIN_15.txt	53	433	
+BG_M_TRAIN_15.txt	437	639	
+BG_M_TRAIN_15.txt	643	1025	Political
+BG_M_TRAIN_15.txt	1029	1409	Economic
+BG_M_TRAIN_15.txt	1413	1705	
+BG_M_TRAIN_15.txt	1709	2176	Economic
+BG_M_TRAIN_15.txt	2180	2475	
+BG_M_TRAIN_15.txt	2479	2975	
+BG_M_TRAIN_15.txt	2979	3288	
+BG_M_TRAIN_15.txt	3292	4007	Policy_prescription_and_evaluation
+BG_M_TRAIN_70.txt	0	39	
+BG_M_TRAIN_70.txt	43	468	Legality_Constitutionality_and_jurisprudence	Political
+BG_M_TRAIN_70.txt	472	723	
+BG_M_TRAIN_70.txt	727	1016	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_70.txt	1020	2259	Political
+BG_M_TRAIN_70.txt	2263	2599	Political	Public_opinion
+BG_M_TRAIN_70.txt	2603	3147	Political	Public_opinion
+BG_M_TRAIN_70.txt	3151	3363	Political
+BG_TRAIL_5.txt	0	103	Health_and_safety	Security_and_defense
+BG_TRAIL_5.txt	109	400	Health_and_safety	Security_and_defense
+BG_TRAIL_5.txt	406	839	Health_and_safety	Crime_and_punishment
+BG_TRAIL_5.txt	845	2775	Health_and_safety	Capacity_and_resources	Quality_of_life	Crime_and_punishment
+BG_M_TRAIN_33.txt	0	85	
+BG_M_TRAIN_33.txt	89	779	External_regulation_and_reputation
+BG_M_TRAIN_33.txt	783	1383	Policy_prescription_and_evaluation
+BG_M_TRAIN_33.txt	1387	1524	
+BG_M_TRAIN_33.txt	1528	1856	
+BG_M_TRAIN_33.txt	1860	2151	
+BG_M_TRAIN_33.txt	2155	2770	Policy_prescription_and_evaluation	Political
+BG_M_TRAIN_33.txt	2774	3108	
+BG_M_TRAIN_33.txt	3112	3761	
+BG_M_TRAIN_33.txt	3765	4033	Health_and_safety	Security_and_defense
+BG_M_TRAIN_33.txt	4037	4794	External_regulation_and_reputation
+BG_M_TRAIN_76.txt	0	36	Cultural_identity
+BG_M_TRAIN_76.txt	40	497	Legality_Constitutionality_and_jurisprudence	Political
+BG_M_TRAIN_76.txt	501	932	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation
+BG_M_TRAIN_76.txt	936	1235	Legality_Constitutionality_and_jurisprudence	Cultural_identity
+BG_M_TRAIN_76.txt	1239	1462	Political	Public_opinion
+BG_M_TRAIN_76.txt	1466	2184	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Political
+BG_M_TRAIN_76.txt	2188	2535	Legality_Constitutionality_and_jurisprudence	Political
+BG_M_TRAIN_76.txt	2539	3290	Morality
+BG_M_TRAIN_76.txt	3294	3645	Quality_of_life
+BG_M_TRAIN_76.txt	3649	4259	Legality_Constitutionality_and_jurisprudence	Political
+BG_M_TRAIN_76.txt	4263	4576	Morality	Political
+BG_M_TRAIN_205.txt	0	98	
+BG_M_TRAIN_205.txt	102	809	Political
+BG_M_TRAIN_205.txt	813	1265	Public_opinion
+BG_M_TRAIN_205.txt	1269	1980	Political
+BG_M_TRAIN_205.txt	1984	2506	Policy_prescription_and_evaluation
+BG_M_TRAIN_205.txt	2510	2909	
+BG_M_TRAIN_205.txt	2913	3295	
+BG_M_TRAIN_205.txt	3299	3748	Political
+BG_M_TRAIN_205.txt	3752	4330	
+BG_M_TRAIN_205.txt	4334	4706	
+BG_M_TRAIN_205.txt	4710	5099	
+BG_M_TRAIN_21.txt	0	50	External_regulation_and_reputation
+BG_M_TRAIN_21.txt	54	352	Economic
+BG_M_TRAIN_21.txt	356	641	
+BG_M_TRAIN_21.txt	645	898	
+BG_M_TRAIN_21.txt	902	1355	
+BG_M_TRAIN_21.txt	1359	1722	Economic	Political
+BG_M_TRAIN_64.txt	0	52	
+BG_M_TRAIN_64.txt	56	800	Health_and_safety
+BG_M_TRAIN_64.txt	804	1225	Health_and_safety
+BG_M_TRAIN_64.txt	1229	2093	Policy_prescription_and_evaluation	Morality
+BG_M_TRAIN_64.txt	2097	2913	Policy_prescription_and_evaluation	Political
+BG_M_TRAIN_64.txt	2917	3260	Political
+BG_M_TRAIN_64.txt	3264	3752	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_64.txt	3756	4847	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Fairness_and_equality
+BG_M_TRAIN_64.txt	4851	5209	Political
+BG_M_TRAIN_64.txt	5213	5786	
+BG_M_TRAIN_64.txt	5790	6814	Health_and_safety
+BG_M_TRAIN_217.txt	0	42	
+BG_M_TRAIN_217.txt	46	863	Political
+BG_M_TRAIN_217.txt	867	1565	Morality
+BG_M_TRAIN_217.txt	1569	1983	Political
+BG_M_TRAIN_217.txt	1987	2072	
+BG_M_TRAIN_217.txt	2076	2472	Morality
+BG_M_TRAIN_217.txt	2476	2866	Legality_Constitutionality_and_jurisprudence	Morality
+BG_M_TRAIN_217.txt	2870	3355	Policy_prescription_and_evaluation	Morality	Political
+BG_M_TRAIN_217.txt	3359	3656	Morality
+BG_M_TRAIN_217.txt	3660	3851	
+BG_M_TRAIN_282.txt	0	68	
+BG_M_TRAIN_282.txt	72	457	
+BG_M_TRAIN_282.txt	461	754	Health_and_safety
+BG_M_TRAIN_282.txt	758	1335	Political
+BG_M_TRAIN_282.txt	1339	1610	Security_and_defense
+BG_M_TRAIN_282.txt	1614	2008	Security_and_defense
+BG_M_TRAIN_282.txt	2012	2487	
+BG_M_TRAIN_86.txt	0	66	
+BG_M_TRAIN_86.txt	70	460	
+BG_M_TRAIN_86.txt	464	641	
+BG_M_TRAIN_86.txt	645	823	
+BG_M_TRAIN_86.txt	827	1230	Capacity_and_resources	Fairness_and_equality
+BG_M_TRAIN_86.txt	1234	1547	Crime_and_punishment
+BG_M_TRAIN_86.txt	1551	1839	
+BG_M_TRAIN_86.txt	1843	2219	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation
+BG_M_TRAIN_86.txt	2223	2520	Policy_prescription_and_evaluation	Capacity_and_resources
+BG_M_TRAIN_86.txt	2524	2771	Capacity_and_resources
+BG_M_TRAIN_105.txt	0	49	
+BG_M_TRAIN_105.txt	53	403	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	External_regulation_and_reputation	Crime_and_punishment
+BG_M_TRAIN_105.txt	407	1015	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Security_and_defense
+BG_M_TRAIN_105.txt	1019	1519	
+BG_M_TRAIN_105.txt	1523	2322	Legality_Constitutionality_and_jurisprudence	Security_and_defense
+BG_M_TRAIN_105.txt	2326	2757	Legality_Constitutionality_and_jurisprudence	Security_and_defense
+BG_M_TRAIN_105.txt	2761	3015	
+BG_M_TRAIN_43.txt	0	70	
+BG_M_TRAIN_43.txt	74	499	Crime_and_punishment
+BG_M_TRAIN_43.txt	503	1079	Crime_and_punishment
+BG_M_TRAIN_43.txt	1083	1528	Political
+BG_M_TRAIN_43.txt	1532	1793	
+BG_M_TRAIN_43.txt	1797	2489	Political
+BG_M_TRAIN_43.txt	2493	2951	Morality
+BG_M_TRAIN_43.txt	2955	3291	External_regulation_and_reputation
+BG_M_TRAIN_43.txt	3295	4017	Political
+BG_M_TRAIN_43.txt	4021	4291	Morality
+BG_M_TRAIN_43.txt	4295	4988	External_regulation_and_reputation
+BG_M_TRAIN_69.txt	0	59	
+BG_M_TRAIN_69.txt	63	367	Security_and_defense	Crime_and_punishment
+BG_M_TRAIN_69.txt	371	647	Crime_and_punishment
+BG_M_TRAIN_69.txt	651	1094	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation
+BG_M_TRAIN_69.txt	1098	1637	Crime_and_punishment
+BG_M_TRAIN_69.txt	1641	2118	Policy_prescription_and_evaluation	Political
+BG_M_TRAIN_69.txt	2122	2642	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+BG_M_TRAIN_69.txt	2646	2927	Political
+BG_M_TRAIN_69.txt	2931	3336	
+BG_M_TRAIN_69.txt	3340	3649	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Crime_and_punishment
+BG_M_TRAIN_69.txt	3653	4175	Political
+BG_M_TRAIN_26.txt	0	79	
+BG_M_TRAIN_26.txt	83	421	Crime_and_punishment
+BG_M_TRAIN_26.txt	425	725	
+BG_M_TRAIN_26.txt	729	898	Crime_and_punishment
+BG_M_TRAIN_26.txt	902	1275	
+BG_M_TRAIN_26.txt	1279	1807	Crime_and_punishment
+BG_M_TRAIN_26.txt	1811	2066	
+BG_M_TRAIN_26.txt	2070	2445	
+BG_M_TRAIN_26.txt	2449	2815	
+BG_M_TRAIN_26.txt	2819	3372	Health_and_safety
+BG_M_TRAIN_201.txt	0	57	
+BG_M_TRAIN_201.txt	61	516	Crime_and_punishment
+BG_M_TRAIN_201.txt	520	959	
+BG_M_TRAIN_201.txt	963	1563	Crime_and_punishment
+BG_M_TRAIN_201.txt	1567	2069	Economic
+BG_M_TRAIN_201.txt	2073	2480	
+BG_M_TRAIN_201.txt	2484	2990	
+BG_M_TRAIN_97.txt	0	67	
+BG_M_TRAIN_97.txt	71	268	Policy_prescription_and_evaluation	Quality_of_life	Political
+BG_M_TRAIN_97.txt	272	721	Policy_prescription_and_evaluation	Quality_of_life	Political
+BG_M_TRAIN_97.txt	725	1285	Capacity_and_resources	Quality_of_life
+BG_M_TRAIN_54.txt	0	71	Political
+BG_M_TRAIN_54.txt	75	434	Political
+BG_M_TRAIN_54.txt	438	732	
+BG_M_TRAIN_54.txt	736	1102	External_regulation_and_reputation	Political
+BG_M_TRAIN_54.txt	1106	1346	Political
+BG_M_TRAIN_54.txt	1350	1665	Economic	Political
+BG_M_TRAIN_227.txt	0	67	
+BG_M_TRAIN_227.txt	71	610	Political
+BG_M_TRAIN_227.txt	614	1168	Morality	Political
+BG_M_TRAIN_227.txt	1172	1525	Policy_prescription_and_evaluation
+BG_M_TRAIN_227.txt	1529	1791	
+BG_M_TRAIN_227.txt	1795	2435	Security_and_defense
+BG_M_TRAIN_227.txt	2439	2727	
+BG_M_TRAIN_227.txt	2731	3108	Morality
+BG_M_TRAIN_227.txt	3112	3655	Policy_prescription_and_evaluation	Morality	Political
+BG_M_TRAIN_227.txt	3659	3998	
+BG_M_TRAIN_227.txt	4002	4315	
+BG_M_TRAIN_272.txt	0	54	
+BG_M_TRAIN_272.txt	58	481	
+BG_M_TRAIN_272.txt	485	1123	Crime_and_punishment
+BG_M_TRAIN_272.txt	1127	1954	Health_and_safety
+BG_M_TRAIN_272.txt	1958	2893	
+BG_M_TRAIN_11.txt	0	54	
+BG_M_TRAIN_11.txt	58	161	Health_and_safety
+BG_M_TRAIN_11.txt	165	425	Policy_prescription_and_evaluation	Health_and_safety
+BG_M_TRAIN_11.txt	429	849	
+BG_M_TRAIN_11.txt	853	1432	Economic
+BG_M_TRAIN_11.txt	1436	1826	Health_and_safety	Fairness_and_equality
+BG_M_TRAIN_11.txt	1830	2158	Economic
+BG_M_TRAIN_244.txt	0	83	
+BG_M_TRAIN_244.txt	87	395	Security_and_defense
+BG_M_TRAIN_244.txt	399	761	Political
+BG_M_TRAIN_244.txt	765	1421	Political
+BG_M_TRAIN_244.txt	1425	1876	Political
+BG_M_TRAIN_244.txt	1880	2431	Political
+BG_M_TRAIN_37.txt	0	62	
+BG_M_TRAIN_37.txt	66	867	
+BG_M_TRAIN_37.txt	871	1107	
+BG_M_TRAIN_37.txt	1111	1481	
+BG_M_TRAIN_37.txt	1485	1897	Morality	Crime_and_punishment
+BG_M_TRAIN_37.txt	1901	2594	
+BG_M_TRAIN_37.txt	2598	2915	Morality
+BG_M_TRAIN_37.txt	2919	3455	
+BG_M_TRAIN_261.txt	0	74	
+BG_M_TRAIN_261.txt	78	399	Crime_and_punishment
+BG_M_TRAIN_261.txt	403	811	
+BG_M_TRAIN_261.txt	815	1256	Crime_and_punishment
+BG_M_TRAIN_261.txt	1260	1647	Policy_prescription_and_evaluation
+BG_M_TRAIN_261.txt	1651	2013	Economic
+BG_M_TRAIN_261.txt	2017	2658	Morality
+BG_M_TRAIN_261.txt	2662	3076	
+BG_M_TRAIN_261.txt	3080	3982	Economic	Quality_of_life
+BG_M_TRAIN_261.txt	3986	4504	Health_and_safety
+BG_M_TRAIN_261.txt	4508	4770	
+BG_M_TRAIN_255.txt	0	45	
+BG_M_TRAIN_255.txt	49	549	
+BG_M_TRAIN_255.txt	553	1082	Political
+BG_M_TRAIN_255.txt	1086	1382	
+BG_M_TRAIN_255.txt	1386	1794	
+BG_M_TRAIN_255.txt	1798	2075	
+BG_M_TRAIN_255.txt	2079	2453	
+BG_M_TRAIN_255.txt	2457	2762	Political
+BG_M_TRAIN_255.txt	2766	3111	
+BG_M_TRAIN_255.txt	3115	3482	
+BG_M_TRAIN_255.txt	3486	4198	Political
+BG_M_TRAIN_238.txt	0	96	
+BG_M_TRAIN_238.txt	100	760	Economic	Quality_of_life	Political
+BG_M_TRAIN_238.txt	764	1004	
+BG_M_TRAIN_238.txt	1008	1356	Economic
+BG_M_TRAIN_238.txt	1360	2013	Policy_prescription_and_evaluation	Economic
+BG_M_TRAIN_238.txt	2017	2312	
+BG_M_TRAIN_238.txt	2316	2744	
+BG_M_TRAIN_238.txt	2748	3028	
+BG_M_TRAIN_238.txt	3032	3324	
+BG_M_TRAIN_238.txt	3328	3560	
+BG_M_TRAIN_238.txt	3564	3927	
+BG_M_TRAIN_212.txt	0	37	
+BG_M_TRAIN_212.txt	41	683	Political
+BG_M_TRAIN_212.txt	687	1291	Political
+BG_M_TRAIN_212.txt	1295	1548	
+BG_M_TRAIN_212.txt	1552	1822	
+BG_M_TRAIN_212.txt	1826	2168	Morality	Quality_of_life
+BG_M_TRAIN_212.txt	2172	2395	
+BG_M_TRAIN_212.txt	2399	2672	Political
+BG_M_TRAIN_212.txt	2676	3038	
+BG_M_TRAIN_193.txt	0	57	
+BG_M_TRAIN_193.txt	61	537	
+BG_M_TRAIN_193.txt	541	909	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_193.txt	913	1366	Morality
+BG_M_TRAIN_193.txt	1370	1631	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_193.txt	1635	1999	
+BG_M_TRAIN_193.txt	2003	2443	Political
+BG_M_TRAIN_193.txt	2447	2751	
+BG_M_TRAIN_193.txt	2755	3313	
+BG_M_TRAIN_1.txt	0	69	
+BG_M_TRAIN_1.txt	73	584	Crime_and_punishment
+BG_M_TRAIN_1.txt	588	752	
+BG_M_TRAIN_1.txt	756	1311	
+BG_M_TRAIN_1.txt	1315	1486	
+BG_M_TRAIN_1.txt	1490	1726	
+BG_M_TRAIN_1.txt	1730	2012	
+BG_M_TRAIN_1.txt	2016	2351	
+BG_M_TRAIN_60.txt	0	58	
+BG_M_TRAIN_60.txt	62	432	Morality	Crime_and_punishment
+BG_M_TRAIN_60.txt	436	712	
+BG_M_TRAIN_60.txt	716	1122	Morality
+BG_M_TRAIN_60.txt	1126	1419	Morality
+BG_M_TRAIN_60.txt	1423	1916	
+BG_M_TRAIN_60.txt	1920	2210	Crime_and_punishment
+BG_M_TRAIN_60.txt	2214	2665	Crime_and_punishment
+BG_M_TRAIN_60.txt	2669	2889	Fairness_and_equality
+BG_M_TRAIN_60.txt	2893	3211	Legality_Constitutionality_and_jurisprudence
+BG_M_TRAIN_60.txt	3215	3688	Policy_prescription_and_evaluation

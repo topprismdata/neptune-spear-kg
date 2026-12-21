@@ -1,0 +1,11 @@
+0	71	
+75	465	Economic	Capacity_and_resources
+469	1343	Quality_of_life	Public_opinion
+1347	1988	Quality_of_life
+1992	2491	Economic
+2495	2947	Policy_prescription_and_evaluation	Economic
+2951	3364	Policy_prescription_and_evaluation	Economic
+3368	3891	Quality_of_life	Political	Public_opinion
+3895	4300	Capacity_and_resources
+4304	4649	Public_opinion
+4653	4999	Economic	Public_opinion

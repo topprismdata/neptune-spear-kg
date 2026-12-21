@@ -1,0 +1,205 @@
+PT_M_TRAIN_doc54.png	Health_and_safety
+PT_M_TRAIN_doc214.jpg	Economic
+PT_M_TRAIN_doc62.png	Political
+PT_M_TRAIN_doc9.png	Political
+PT_M_TRAIN_doc46.png	Political
+PT_M_TRAIN_doc176.png	Health_and_safety	Political
+PT_M_TRAIN_doc230.jpg	Capacity_and_resources
+PT_doc_2.jpg	Cultural_identity
+PT_M_TRAIN_doc206.jpg
+PT_M_TRAIN_doc11.png	Security_and_defense
+PT_M_TRAIN_doc184.jpg
+PT_M_TRAIN_doc141.png
+PT_M_TRAIN_doc117.png	Political
+PT_M_TRAIN_doc38.png	Public_opinion
+PT_M_TRAIN_doc133.png
+PT_M_TRAIN_doc168.png	Health_and_safety
+PT_M_TRAIN_doc222.jpg
+PT_M_TRAIN_doc229.jpg	Capacity_and_resources
+PT_M_TRAIN_doc69.png	Political
+PT_M_TRAIN_doc26.png	Security_and_defense
+PT_M_TRAIN_doc148.png
+PT_M_TRAIN_doc74.png	Cultural_identity
+PT_M_TRAIN_doc31.png	Capacity_and_resources	Quality_of_life
+PT_M_TRAIN_doc5.png	Political
+PT_M_TRAIN_doc202.jpg
+PT_M_TRAIN_doc110.png	Public_opinion
+PT_M_TRAIN_doc153.png
+PT_M_TRAIN_doc105.png	Political
+PT_M_TRAIN_doc196.jpg
+PT_M_TRAIN_doc180.jpg
+PT_M_TRAIN_doc15.png	Health_and_safety
+PT_M_TRAIN_doc58.png	Political	Public_opinion
+PT_M_TRAIN_doc210.jpg
+PT_M_TRAIN_doc42.png	Political
+PT_M_TRAIN_doc34.png	Security_and_defense
+PT_M_TRAIN_doc172.png	Political
+PT_M_TRAIN_doc129.png	Health_and_safety	Capacity_and_resources
+PT_M_TRAIN_doc51.png	Political
+PT_M_TRAIN_doc101.png	Political
+PT_M_TRAIN_doc187.jpg
+PT_M_TRAIN_doc161.png	External_regulation_and_reputation
+PT_M_TRAIN_doc2.png	Political
+PT_M_TRAIN_doc225.jpg
+PT_M_TRAIN_doc23.png	Political
+PT_M_TRAIN_doc19.png	Political
+PT_M_TRAIN_doc49.png	Political
+PT_M_TRAIN_doc70.png	Capacity_and_resources
+PT_M_TRAIN_doc114.png	Health_and_safety	Quality_of_life
+PT_M_TRAIN_doc144.png	Cultural_identity
+PT_M_TRAIN_doc157.png	Political
+PT_M_TRAIN_doc66.png
+PT_M_TRAIN_doc150.png	Capacity_and_resources
+PT_M_TRAIN_doc185.jpg
+PT_M_TRAIN_doc193.jpg
+PT_M_TRAIN_doc37.png	Health_and_safety	Capacity_and_resources
+PT_M_TRAIN_doc71.png	Security_and_defense
+PT_M_TRAIN_doc108.png	Capacity_and_resources
+PT_M_TRAIN_doc169.png	Health_and_safety
+PT_M_TRAIN_doc221.jpg	Capacity_and_resources
+PT_M_TRAIN_doc12.png	Cultural_identity
+PT_M_TRAIN_doc55.png	Political
+PT_M_TRAIN_doc160.png	Capacity_and_resources
+PT_M_TRAIN_doc47.png	Political
+PT_M_TRAIN_doc205.jpg
+PT_M_TRAIN_doc8.png	Security_and_defense
+PT_M_TRAIN_doc159.png
+PT_M_TRAIN_doc116.png	Political
+PT_M_TRAIN_doc142.png	Economic
+PT_M_TRAIN_doc179.png	Health_and_safety	Capacity_and_resources
+PT_M_TRAIN_doc136.png
+PT_M_TRAIN_doc165.png	Health_and_safety	Capacity_and_resources
+PT_M_TRAIN_doc61.png	Political
+PT_M_TRAIN_doc215.jpg
+PT_M_TRAIN_doc122.png	Political
+PT_doc_1.jpg	Political
+PT_M_TRAIN_doc75.png	External_regulation_and_reputation	Political
+PT_M_TRAIN_doc170.png
+PT_M_TRAIN_doc27.png	Public_opinion
+PT_M_TRAIN_doc59.png	Legality_Constitutionality_and_jurisprudence	Cultural_identity
+PT_M_TRAIN_doc171.png
+PT_M_TRAIN_doc147.png	Capacity_and_resources
+PT_M_TRAIN_doc50.png	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+PT_M_TRAIN_doc154.png	Capacity_and_resources
+PT_M_TRAIN_doc197.jpg	Political
+PT_M_TRAIN_doc104.png	Political
+PT_M_TRAIN_doc226.jpg
+PT_M_TRAIN_doc3.png	Political
+PT_M_TRAIN_doc111.png	Political
+PT_M_TRAIN_doc121.png	Political
+PT_M_TRAIN_doc137.png
+PT_M_TRAIN_doc164.png	Health_and_safety
+PT_M_TRAIN_doc200.jpg	Economic
+PT_M_TRAIN_doc16.png	Security_and_defense	Crime_and_punishment
+PT_M_TRAIN_doc209.png
+PT_M_TRAIN_doc181.jpg	Capacity_and_resources
+PT_M_TRAIN_doc48.png	Public_opinion
+PT_M_TRAIN_doc158.png
+PT_M_TRAIN_doc115.png	Political
+PT_M_TRAIN_doc22.png	Political
+PT_M_TRAIN_doc65.png
+PT_M_TRAIN_doc192.jpg
+PT_M_TRAIN_doc100.png	Political
+PT_doc_5.jpg	Cultural_identity
+PT_M_TRAIN_doc132.png
+PT_M_TRAIN_doc126.png	External_regulation_and_reputation
+PT_M_TRAIN_doc175.png	Political
+PT_M_TRAIN_doc109.png	External_regulation_and_reputation
+PT_M_TRAIN_doc211.jpg	Security_and_defense
+PT_M_TRAIN_doc28.png	Political
+PT_M_TRAIN_doc143.png	Capacity_and_resources
+PT_M_TRAIN_doc186.jpg	Political
+PT_M_TRAIN_doc107.png	Political
+PT_M_TRAIN_doc151.png	Political
+PT_M_TRAIN_doc204.jpg
+PT_M_TRAIN_doc72.png	Security_and_defense
+PT_M_TRAIN_doc21.png	Political
+PT_M_TRAIN_doc64.png	Economic
+PT_M_TRAIN_doc194.jpg
+PT_M_TRAIN_doc166.png	Health_and_safety	Capacity_and_resources
+PT_M_TRAIN_doc60.png	Political
+PT_M_TRAIN_doc123.png	Political
+PT_M_TRAIN_doc216.jpg
+PT_M_TRAIN_doc7.png	Crime_and_punishment
+PT_M_TRAIN_doc56.png	Political
+PT_M_TRAIN_doc119.png	Political
+PT_M_TRAIN_doc13.png	Security_and_defense
+PT_M_TRAIN_doc182.jpg	Capacity_and_resources
+PT_M_TRAIN_doc44.png	Health_and_safety
+PT_M_TRAIN_doc135.png	Political
+PT_M_TRAIN_doc178.png	Political
+PT_M_TRAIN_doc220.jpg
+PT_M_TRAIN_doc155.png	Economic
+PT_M_TRAIN_doc198.jpg	Political
+PT_M_TRAIN_doc112.png	Political
+PT_M_TRAIN_doc227.jpg	Capacity_and_resources
+PT_M_TRAIN_doc138.png	Capacity_and_resources
+PT_M_TRAIN_doc201.jpg
+PT_M_TRAIN_doc32.png	Political
+PT_M_TRAIN_doc163.png	Political
+PT_M_TRAIN_doc219.jpg	Cultural_identity
+PT_M_TRAIN_doc120.png	Political
+PT_M_TRAIN_doc4.png	Political
+PT_M_TRAIN_doc17.png	Political
+PT_M_TRAIN_doc189.jpg
+PT_M_TRAIN_doc146.png	Capacity_and_resources
+PT_M_TRAIN_doc68.png	Political
+PT_M_TRAIN_doc25.png	Crime_and_punishment
+PT_M_TRAIN_doc103.png	Political
+PT_doc_4.jpg	Quality_of_life
+PT_M_TRAIN_doc131.png	Political
+PT_M_TRAIN_doc208.jpg
+PT_M_TRAIN_doc174.png	Health_and_safety	Capacity_and_resources
+PT_M_TRAIN_doc191.jpg
+PT_M_TRAIN_doc212.jpg	Economic
+PT_M_TRAIN_doc36.png	Political
+PT_M_TRAIN_doc40.png	Cultural_identity
+PT_M_TRAIN_doc10.png	Security_and_defense
+PT_M_TRAIN_doc53.png
+PT_M_TRAIN_doc29.png	Cultural_identity
+PT_M_TRAIN_doc177.png	Capacity_and_resources
+PT_M_TRAIN_doc134.png
+PT_M_TRAIN_doc63.png	Political
+PT_M_TRAIN_doc223.jpg
+PT_M_TRAIN_doc167.png	Political
+PT_doc_3.jpg	Security_and_defense	Crime_and_punishment
+PT_M_TRAIN_doc213.jpg
+PT_M_TRAIN_doc20.png	Crime_and_punishment
+PT_M_TRAIN_doc124.png	Political
+PT_M_TRAIN_doc106.png	Political
+PT_M_TRAIN_doc73.png	Political
+PT_M_TRAIN_doc30.png	Security_and_defense	Crime_and_punishment
+PT_M_TRAIN_doc149.png
+PT_M_TRAIN_doc6.png	Political
+PT_M_TRAIN_doc203.jpg	Capacity_and_resources
+PT_M_TRAIN_doc195.jpg	Political
+PT_M_TRAIN_doc217.jpg
+PT_M_TRAIN_doc39.png	Political
+PT_M_TRAIN_doc152.png	Capacity_and_resources
+PT_M_TRAIN_doc118.png	Political
+PT_M_TRAIN_doc228.jpg	Political
+PT_M_TRAIN_doc183.jpg	Political
+PT_M_TRAIN_doc140.png
+PT_M_TRAIN_doc57.png	Cultural_identity
+PT_M_TRAIN_doc14.png
+PT_M_TRAIN_doc24.png
+PT_M_TRAIN_doc139.png
+PT_M_TRAIN_doc41.png	Political
+PT_M_TRAIN_doc199.jpg
+PT_M_TRAIN_doc67.png	Public_opinion
+PT_M_TRAIN_doc156.png
+PT_M_TRAIN_doc173.png	Health_and_safety	Capacity_and_resources
+PT_M_TRAIN_doc218.jpg	Capacity_and_resources
+PT_M_TRAIN_doc190.jpg
+PT_M_TRAIN_doc18.png	Public_opinion
+PT_M_TRAIN_doc188.jpg
+PT_M_TRAIN_doc145.png	External_regulation_and_reputation
+PT_M_TRAIN_doc128.png	External_regulation_and_reputation
+PT_M_TRAIN_doc102.png	Political
+PT_M_TRAIN_doc130.png	Security_and_defense
+PT_M_TRAIN_doc52.png
+PT_M_TRAIN_doc207.jpg
+PT_M_TRAIN_doc113.png	Political
+PT_M_TRAIN_doc162.png	Capacity_and_resources
+PT_M_TRAIN_doc224.jpg
+PT_M_TRAIN_doc1.png	Crime_and_punishment	Political	Public_opinion

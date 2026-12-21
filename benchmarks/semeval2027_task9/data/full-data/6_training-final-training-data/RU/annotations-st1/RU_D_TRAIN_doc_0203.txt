@@ -1,0 +1,11 @@
+0	71	Security_and_defense
+74	247	Political
+249	390	Political
+392	742	External_regulation_and_reputation	Security_and_defense
+744	925	Security_and_defense	Crime_and_punishment
+927	1046	Security_and_defense
+1048	1128	Economic
+1130	1455	Economic	Crime_and_punishment
+1457	1851	Policy_prescription_and_evaluation	Crime_and_punishment
+1853	2031	Security_and_defense
+2033	2253	Policy_prescription_and_evaluation	Economic

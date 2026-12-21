@@ -1,0 +1,8 @@
+0	88	
+92	635	Economic	External_regulation_and_reputation
+639	1030	Policy_prescription_and_evaluation
+1034	1513	Policy_prescription_and_evaluation
+1517	2077	Policy_prescription_and_evaluation	External_regulation_and_reputation
+2081	3273	Policy_prescription_and_evaluation	Political
+3277	3877	Policy_prescription_and_evaluation
+3881	4038	

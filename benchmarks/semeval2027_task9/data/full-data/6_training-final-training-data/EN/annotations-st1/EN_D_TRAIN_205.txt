@@ -1,0 +1,11 @@
+0	106	
+110	532	Quality_of_life	Fairness_and_equality
+536	1073	Health_and_safety	Quality_of_life	Fairness_and_equality
+1077	1322	Crime_and_punishment
+1326	1813	Morality	Capacity_and_resources	Quality_of_life	Political
+1817	2074	
+2078	2390	Economic
+2394	2835	Security_and_defense
+2839	3183	Health_and_safety	Security_and_defense
+3187	3592	Political
+3596	3942	Quality_of_life

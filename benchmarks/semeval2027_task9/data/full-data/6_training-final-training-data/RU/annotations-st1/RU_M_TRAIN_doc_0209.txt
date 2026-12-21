@@ -1,0 +1,11 @@
+0	60	Cultural_identity
+63	498	Cultural_identity
+500	877	Economic	Cultural_identity	Capacity_and_resources
+879	908	Cultural_identity
+910	1093	Cultural_identity	Capacity_and_resources
+1095	1283	Cultural_identity	Capacity_and_resources
+1285	1730	Cultural_identity	Capacity_and_resources
+1732	1759	Cultural_identity
+1761	2116	Cultural_identity	Capacity_and_resources	Public_opinion
+2118	2375	Cultural_identity	Public_opinion
+2377	2642	Cultural_identity	Public_opinion

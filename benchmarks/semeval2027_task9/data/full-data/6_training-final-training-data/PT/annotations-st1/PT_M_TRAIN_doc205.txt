@@ -1,0 +1,5 @@
+0	68	Capacity_and_resources
+71	258	Legality_Constitutionality_and_jurisprudence	Capacity_and_resources
+261	724	Capacity_and_resources	Security_and_defense
+726	1330	Legality_Constitutionality_and_jurisprudence	Capacity_and_resources
+1332	2589	Legality_Constitutionality_and_jurisprudence	Capacity_and_resources	Quality_of_life

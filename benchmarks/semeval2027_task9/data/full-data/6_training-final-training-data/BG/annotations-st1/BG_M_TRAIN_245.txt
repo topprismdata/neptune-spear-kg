@@ -1,0 +1,7 @@
+0	90	
+94	604	
+608	928	
+932	1502	Political
+1506	1847	
+1851	2166	Capacity_and_resources
+2170	2999	Economic	Capacity_and_resources	Security_and_defense

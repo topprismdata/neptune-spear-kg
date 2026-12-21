@@ -1,0 +1,7 @@
+0	77	
+81	673	Policy_prescription_and_evaluation
+677	1042	Policy_prescription_and_evaluation
+1046	1497	
+1501	2018	
+2022	2408	Morality
+2412	3000	Security_and_defense

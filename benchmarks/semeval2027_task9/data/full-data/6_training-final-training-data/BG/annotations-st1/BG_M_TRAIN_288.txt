@@ -1,0 +1,11 @@
+0	64	
+68	519	Policy_prescription_and_evaluation
+523	1046	Policy_prescription_and_evaluation
+1050	1432	
+1436	1903	
+1907	2513	Fairness_and_equality
+2517	2975	
+2979	3609	Legality_Constitutionality_and_jurisprudence
+3613	4266	Security_and_defense
+4270	4887	
+4891	5415	Security_and_defense

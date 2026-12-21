@@ -1,0 +1,8 @@
+0	86	Cultural_identity	Capacity_and_resources
+89	698	Policy_prescription_and_evaluation	Cultural_identity	Capacity_and_resources	Quality_of_life	Political	Fairness_and_equality
+700	1004	Cultural_identity	Capacity_and_resources	Quality_of_life
+1006	1180	Capacity_and_resources
+1182	1924	Policy_prescription_and_evaluation	Cultural_identity	Capacity_and_resources
+1926	2106	Cultural_identity
+2108	2306	Capacity_and_resources
+2308	2712	Legality_Constitutionality_and_jurisprudence	Cultural_identity	Political	Fairness_and_equality

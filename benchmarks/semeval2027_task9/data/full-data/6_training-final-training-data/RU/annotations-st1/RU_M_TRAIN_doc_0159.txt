@@ -1,0 +1,12 @@
+0	90	Political	Public_opinion
+93	438	Policy_prescription_and_evaluation	Morality	Political	Security_and_defense	Public_opinion
+440	762	Cultural_identity	Security_and_defense	Public_opinion
+764	1174	Security_and_defense	Public_opinion	Crime_and_punishment
+1176	1417	Policy_prescription_and_evaluation	Political
+1419	1773	Capacity_and_resources	Public_opinion
+1775	2102	Political
+2104	2137	Public_opinion
+2139	2302	Public_opinion
+2304	2493	Political	Public_opinion
+2495	2698	Public_opinion
+2700	2949	Economic	Capacity_and_resources	Public_opinion	Fairness_and_equality

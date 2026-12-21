@@ -1,0 +1,6 @@
+0	73	Capacity_and_resources
+77	662	
+666	1685	Capacity_and_resources
+1689	2095	Health_and_safety	Quality_of_life
+2099	3029	Capacity_and_resources
+3033	3569	Capacity_and_resources

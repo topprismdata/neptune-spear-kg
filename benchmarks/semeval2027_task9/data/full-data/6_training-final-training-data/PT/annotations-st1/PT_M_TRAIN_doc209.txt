@@ -1,0 +1,9 @@
+0	84	Capacity_and_resources
+87	261	Capacity_and_resources
+263	442	Capacity_and_resources
+444	703	Capacity_and_resources
+705	843	Economic	Capacity_and_resources
+845	1222	Capacity_and_resources
+1224	1315	Security_and_defense
+1317	1453	Capacity_and_resources
+1455	1577	Capacity_and_resources

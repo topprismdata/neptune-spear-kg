@@ -1,0 +1,11 @@
+0	96	
+100	603	Morality
+607	1088	Crime_and_punishment
+1092	1579	Security_and_defense
+1583	1827	
+1831	2119	Cultural_identity
+2123	2486	
+2490	2857	Political	Crime_and_punishment
+2861	3137	
+3141	3541	
+3545	4065	Morality	Quality_of_life

@@ -1,0 +1,9 @@
+0	58	Economic	External_regulation_and_reputation
+61	296	Economic	External_regulation_and_reputation
+298	587	Morality	External_regulation_and_reputation	Quality_of_life
+589	827	Economic	Quality_of_life
+829	1071	Economic	Quality_of_life
+1073	1292	Economic	Capacity_and_resources
+1294	1562	Security_and_defense
+1564	1748	Economic	External_regulation_and_reputation	Security_and_defense
+1750	1919	Policy_prescription_and_evaluation	Quality_of_life

@@ -1,0 +1,8 @@
+0	65	
+69	774	Quality_of_life	Fairness_and_equality
+778	1412	Quality_of_life
+1416	2409	Quality_of_life	Fairness_and_equality
+2413	2881	Fairness_and_equality
+2885	3632	Fairness_and_equality
+3636	3995	
+3999	4212	

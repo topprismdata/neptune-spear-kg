@@ -1,0 +1,8 @@
+0	80	Policy_prescription_and_evaluation
+84	704	Policy_prescription_and_evaluation	Capacity_and_resources	Political
+708	1045	Policy_prescription_and_evaluation	Capacity_and_resources
+1049	1752	Policy_prescription_and_evaluation	Economic	External_regulation_and_reputation
+1756	2005	
+2009	2336	
+2340	2604	Political	Crime_and_punishment
+2608	2901	Capacity_and_resources

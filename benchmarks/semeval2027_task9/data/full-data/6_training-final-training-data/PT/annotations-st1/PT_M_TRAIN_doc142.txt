@@ -1,0 +1,14 @@
+0	60	Capacity_and_resources
+63	286	Capacity_and_resources
+288	410	Capacity_and_resources
+412	544	Capacity_and_resources
+546	721	Capacity_and_resources
+724	795	
+798	1072	
+1074	1319	Capacity_and_resources
+1321	1594	Capacity_and_resources
+1596	1885	Capacity_and_resources
+1887	2221	
+2223	2670	Economic	Quality_of_life	Capacity_and_resources
+2672	2844	Capacity_and_resources
+2846	3189	Capacity_and_resources	Quality_of_life

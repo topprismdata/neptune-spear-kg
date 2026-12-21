@@ -1,0 +1,14 @@
+0	70	Quality_of_life
+72	272	
+275	477	Quality_of_life
+479	714	Quality_of_life
+716	962	Quality_of_life
+964	1096	
+1098	1349	Cultural_identity
+1351	1562	
+1564	1781	Cultural_identity
+1783	2005	Capacity_and_resources
+2007	2209	
+2211	2476	
+2478	2729	
+2731	2865	

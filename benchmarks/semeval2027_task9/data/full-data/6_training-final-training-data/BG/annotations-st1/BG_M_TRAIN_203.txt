@@ -1,0 +1,11 @@
+0	102	
+106	342	Economic
+346	825	Economic	Political
+829	1037	External_regulation_and_reputation
+1041	1491	
+1495	1765	
+1769	2100	Political
+2104	2800	Public_opinion
+2804	3334	Security_and_defense
+3338	3790	Capacity_and_resources
+3794	4343	Security_and_defense

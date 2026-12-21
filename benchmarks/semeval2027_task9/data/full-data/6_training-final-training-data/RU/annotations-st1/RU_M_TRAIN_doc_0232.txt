@@ -1,0 +1,17 @@
+0	95	Political
+98	226	Political
+228	314	
+316	341	
+343	621	Cultural_identity	Security_and_defense
+623	975	Legality_Constitutionality_and_jurisprudence	Economic	External_regulation_and_reputation	Political
+977	1143	External_regulation_and_reputation	Security_and_defense	Political	Public_opinion
+1145	1348	Cultural_identity	Political	Public_opinion
+1350	1398	
+1400	1558	Capacity_and_resources	Quality_of_life	Security_and_defense
+1560	1787	Cultural_identity	Capacity_and_resources	Security_and_defense
+1789	1927	Cultural_identity
+1929	2136	Cultural_identity	Capacity_and_resources
+2138	2175	
+2177	2262	Cultural_identity	Capacity_and_resources
+2264	2436	Economic	Cultural_identity	Capacity_and_resources
+2438	2635	Policy_prescription_and_evaluation	Cultural_identity	Political

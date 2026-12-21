@@ -1,0 +1,10 @@
+0	62	
+66	429	
+433	885	Legality_Constitutionality_and_jurisprudence	Political
+889	1264	
+1268	1637	
+1641	1768	
+1772	2080	Security_and_defense
+2084	2423	
+2427	2863	Legality_Constitutionality_and_jurisprudence	Morality	Fairness_and_equality
+2867	3209	

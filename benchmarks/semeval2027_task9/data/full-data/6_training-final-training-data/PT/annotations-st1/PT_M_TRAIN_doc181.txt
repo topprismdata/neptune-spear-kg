@@ -1,0 +1,11 @@
+0	79	Capacity_and_resources
+82	285	Capacity_and_resources
+287	659	Capacity_and_resources
+661	724	Security_and_defense
+726	810	Capacity_and_resources
+812	1192	Capacity_and_resources	Security_and_defense
+1194	1382	Capacity_and_resources
+1384	1667	Capacity_and_resources
+1669	1944	Capacity_and_resources
+1946	2152	
+2154	2478	Capacity_and_resources

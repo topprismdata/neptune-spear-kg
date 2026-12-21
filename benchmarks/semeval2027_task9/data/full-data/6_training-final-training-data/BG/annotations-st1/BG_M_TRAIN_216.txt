@@ -1,0 +1,9 @@
+0	59	
+63	403	
+407	585	Crime_and_punishment
+589	799	
+803	1124	Security_and_defense
+1128	1486	Crime_and_punishment
+1490	1934	Capacity_and_resources	Public_opinion
+1938	2278	Quality_of_life
+2282	2720	

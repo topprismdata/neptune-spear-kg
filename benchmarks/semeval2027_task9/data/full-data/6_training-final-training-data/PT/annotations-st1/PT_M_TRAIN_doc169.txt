@@ -1,0 +1,16 @@
+0	69	Health_and_safety
+72	292	Health_and_safety
+294	660	Health_and_safety
+662	936	Health_and_safety	Capacity_and_resources
+938	1185	Health_and_safety	Capacity_and_resources
+1187	1419	Health_and_safety	Capacity_and_resources
+1421	1631	Health_and_safety	Fairness_and_equality
+1633	1819	Health_and_safety	Capacity_and_resources
+1821	2028	Capacity_and_resources
+2030	2317	Health_and_safety	Capacity_and_resources
+2319	2576	Crime_and_punishment
+2578	2835	Capacity_and_resources
+2837	2982	Capacity_and_resources
+2984	3178	Policy_prescription_and_evaluation	Health_and_safety
+3180	3396	Health_and_safety	Capacity_and_resources
+3398	3562	Health_and_safety	Fairness_and_equality

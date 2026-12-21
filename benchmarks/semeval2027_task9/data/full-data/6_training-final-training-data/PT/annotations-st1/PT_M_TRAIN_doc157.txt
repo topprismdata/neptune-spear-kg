@@ -1,0 +1,8 @@
+0	76	Capacity_and_resources
+79	384	Capacity_and_resources
+386	628	Economic	Capacity_and_resources
+630	939	Capacity_and_resources	Security_and_defense
+941	1381	Economic	Security_and_defense
+1383	1817	Policy_prescription_and_evaluation	Economic	Capacity_and_resources
+1819	2064	Cultural_identity	Capacity_and_resources
+2066	2350	Capacity_and_resources

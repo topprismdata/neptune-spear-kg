@@ -1,0 +1,5 @@
+0	80	
+84	535	Legality_Constitutionality_and_jurisprudence
+539	839	Morality
+843	1461	Morality	Public_opinion
+1465	2124	Public_opinion

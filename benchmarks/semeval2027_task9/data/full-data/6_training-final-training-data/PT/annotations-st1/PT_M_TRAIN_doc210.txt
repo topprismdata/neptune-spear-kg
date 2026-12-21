@@ -1,0 +1,7 @@
+0	89	Health_and_safety
+92	344	Health_and_safety
+347	718	
+720	985	Health_and_safety
+987	1299	Health_and_safety
+1301	1655	Health_and_safety	Capacity_and_resources
+1657	1908	Health_and_safety	Capacity_and_resources

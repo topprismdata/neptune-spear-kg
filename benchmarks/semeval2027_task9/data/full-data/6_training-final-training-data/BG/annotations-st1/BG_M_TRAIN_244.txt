@@ -1,0 +1,6 @@
+0	83	
+87	395	Security_and_defense
+399	761	Political
+765	1421	Political
+1425	1876	Political
+1880	2431	Political

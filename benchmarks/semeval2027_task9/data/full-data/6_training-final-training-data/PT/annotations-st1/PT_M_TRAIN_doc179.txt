@@ -1,0 +1,8 @@
+0	78	Economic	Capacity_and_resources
+81	311	Economic	Capacity_and_resources
+313	520	Capacity_and_resources	Health_and_safety
+522	728	Health_and_safety	Capacity_and_resources
+730	993	Economic	Capacity_and_resources
+995	1433	Economic	Capacity_and_resources	Health_and_safety
+1435	1967	Health_and_safety	Capacity_and_resources
+1969	2376	Health_and_safety	Capacity_and_resources

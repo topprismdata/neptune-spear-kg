@@ -1,0 +1,10 @@
+0	86	Economic	Political
+89	211	Economic
+214	456	Economic	Political
+458	704	Economic	Political
+706	1054	Economic	Political
+1056	1254	Economic
+1256	1476	Economic
+1478	1721	Economic
+1723	1864	Political
+1866	2236	Political

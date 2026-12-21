@@ -1,0 +1,10 @@
+0	63	
+67	567	
+571	822	Economic
+826	1207	
+1211	1535	Economic
+1539	1935	Policy_prescription_and_evaluation
+1939	2208	
+2212	2563	
+2567	3108	Policy_prescription_and_evaluation
+3112	3427	Morality	Economic	Political

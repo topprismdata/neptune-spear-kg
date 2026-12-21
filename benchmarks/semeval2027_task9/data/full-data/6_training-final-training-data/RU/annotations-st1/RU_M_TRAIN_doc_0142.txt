@@ -1,0 +1,13 @@
+0	107	Security_and_defense
+110	558	Security_and_defense
+560	747	Security_and_defense
+749	906	Security_and_defense
+908	1023	Crime_and_punishment
+1025	1301	External_regulation_and_reputation	Security_and_defense	Crime_and_punishment
+1303	1543	Security_and_defense
+1545	1681	Security_and_defense	Crime_and_punishment
+1683	1888	External_regulation_and_reputation	Political
+1890	2139	Security_and_defense
+2141	2485	External_regulation_and_reputation	Security_and_defense
+2487	2826	External_regulation_and_reputation	Security_and_defense	Political
+2828	3068	

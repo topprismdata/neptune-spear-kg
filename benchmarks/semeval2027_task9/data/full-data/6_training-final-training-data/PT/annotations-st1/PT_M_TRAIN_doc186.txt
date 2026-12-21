@@ -1,0 +1,10 @@
+0	80	Economic	Political
+83	215	Economic
+218	442	Economic	Political
+444	690	Economic	Political
+692	1040	Economic	Political
+1042	1240	Economic
+1242	1462	Economic
+1464	1707	Economic
+1709	1850	Political
+1852	2222	Political

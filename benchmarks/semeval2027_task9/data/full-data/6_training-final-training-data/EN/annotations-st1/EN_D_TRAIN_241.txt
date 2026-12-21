@@ -1,0 +1,10 @@
+0	127	
+131	614	Security_and_defense
+618	828	Security_and_defense	Crime_and_punishment
+832	1255	Crime_and_punishment
+1259	1721	Policy_prescription_and_evaluation
+1725	1995	
+1999	2252	Policy_prescription_and_evaluation
+2256	2719	Morality	Public_opinion
+2723	2871	
+2875	3236	Policy_prescription_and_evaluation	Morality

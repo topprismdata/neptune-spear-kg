@@ -1,0 +1,8 @@
+0	96	Policy_prescription_and_evaluation	Capacity_and_resources
+99	510	Policy_prescription_and_evaluation	Capacity_and_resources
+512	884	Policy_prescription_and_evaluation	Capacity_and_resources
+886	1418	Policy_prescription_and_evaluation	Capacity_and_resources
+1420	1810	Policy_prescription_and_evaluation	Capacity_and_resources
+1812	2109	Capacity_and_resources
+2111	2450	Capacity_and_resources
+2452	2645	Policy_prescription_and_evaluation	Capacity_and_resources

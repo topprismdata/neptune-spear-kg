@@ -1,0 +1,11 @@
+0	83	
+87	299	
+303	821	Capacity_and_resources
+825	1046	
+1050	1319	
+1323	1539	
+1543	1884	
+1888	2156	Security_and_defense
+2160	2636	
+2640	2803	
+2807	3326	Security_and_defense	Political
