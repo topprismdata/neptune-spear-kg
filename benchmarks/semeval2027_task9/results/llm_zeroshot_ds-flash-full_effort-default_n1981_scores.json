@@ -1,0 +1,60 @@
+{
+ "llm": {
+  "micro_f1": 0.39777218828602223,
+  "micro_precision": 0.3376029277218664,
+  "micro_recall": 0.48404022737210317,
+  "macro_f1": 0.35441665029352887,
+  "exact_set_match": 0.14184755174154468,
+  "per_frame_f1": {
+   "Capacity_and_resources": 0.3333333333333333,
+   "Crime_and_punishment": 0.4542372881355932,
+   "Cultural_identity": 0.3708609271523179,
+   "Economic": 0.5325443786982249,
+   "External_regulation_and_reputation": 0.15517241379310345,
+   "Fairness_and_equality": 0.1839080459770115,
+   "Health_and_safety": 0.4486873508353222,
+   "Legality_Constitutionality_and_jurisprudence": 0.48973143759873616,
+   "Morality": 0.19166666666666668,
+   "Policy_prescription_and_evaluation": 0.3136363636363636,
+   "Political": 0.4536532170119956,
+   "Public_opinion": 0.417910447761194,
+   "Quality_of_life": 0.21011673151750973,
+   "Security_and_defense": 0.40637450199203184
+  },
+  "tp_fp_fn": {
+   "tp": 1107,
+   "fp": 2172,
+   "fn": 1180
+  }
+ },
+ "baseline_prior_sample": {
+  "micro_f1": 0.0931868131868132,
+  "micro_precision": 0.09368095448519664,
+  "micro_recall": 0.09269785745518146,
+  "macro_f1": 0.07758302617878762,
+  "exact_set_match": 0.08934881373043917,
+  "per_frame_f1": {
+   "Capacity_and_resources": 0.07346938775510205,
+   "Crime_and_punishment": 0.08542713567839195,
+   "Cultural_identity": 0.018018018018018018,
+   "Economic": 0.05286343612334801,
+   "External_regulation_and_reputation": 0.011695906432748539,
+   "Fairness_and_equality": 0.07692307692307693,
+   "Health_and_safety": 0.0925925925925926,
+   "Legality_Constitutionality_and_jurisprudence": 0.08785529715762273,
+   "Morality": 0.08615384615384615,
+   "Policy_prescription_and_evaluation": 0.08125,
+   "Political": 0.15066469719350073,
+   "Public_opinion": 0.04608294930875576,
+   "Quality_of_life": 0.06486486486486488,
+   "Security_and_defense": 0.1583011583011583
+  },
+  "tp_fp_fn": {
+   "tp": 212,
+   "fp": 2051,
+   "fn": 2075
+  }
+ },
+ "n": 1981,
+ "error_rate": 0.0
+}
