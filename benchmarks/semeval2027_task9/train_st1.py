@@ -61,10 +61,11 @@ def doc_stratified_split(paras: list[Paragraph], val_frac: float = 0.15, seed: i
 
 
 class ParaDataset(Dataset):
-    def __init__(self, paras, tokenizer, max_len=256):
+    def __init__(self, paras, tokenizer, max_len=256, sample_weights=None):
         self.paras = paras
         self.tok = tokenizer
         self.max_len = max_len
+        self.sample_weights = sample_weights
 
     def __len__(self):
         return len(self.paras)
@@ -75,7 +76,22 @@ class ParaDataset(Dataset):
         target = torch.zeros(len(FRAMES14))
         for f in p.frames:
             target[LABEL2I[f]] = 1.0
-        return {**{k: v.squeeze(0) for k, v in enc.items()}, "labels": target}
+        out = {**{k: v.squeeze(0) for k, v in enc.items()}, "labels": target}
+        out["weight"] = torch.tensor(self.sample_weights[i] if self.sample_weights else 1.0)
+        return out
+
+
+class WeightedBCE(torch.nn.Module):
+    """BCE where each sample carries its own weight (pseudo examples < 1)."""
+
+    def __init__(self, pos_weight=None):
+        super().__init__()
+        self.pos_weight = pos_weight
+
+    def forward(self, logits, labels, sample_w):
+        base = torch.nn.functional.binary_cross_entropy_with_logits(
+            logits, labels, pos_weight=self.pos_weight, reduction="none")
+        return (base.mean(dim=1) * sample_w).sum() / sample_w.sum()
 
 
 def micro_f1_from_logits(logits, labels, thresh=0.5):
@@ -97,6 +113,8 @@ def main():
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--max-len", type=int, default=256)
     ap.add_argument("--thresh", type=float, default=0.25)
+    ap.add_argument("--augment-pseudo", default=None, help="dev_pseudo.jsonl: LLM-labeled dev paragraphs added with weight --pseudo-weight")
+    ap.add_argument("--pseudo-weight", type=float, default=0.5)
     ap.add_argument("--out", default="results/xlmr_en")
     args = ap.parse_args()
 
@@ -107,6 +125,14 @@ def main():
 
     paras = load_en(HERE)
     train, val, val_docs = doc_stratified_split(paras)
+    train_weights = [1.0] * len(train)
+    if args.augment_pseudo:
+        from ct9_data import Paragraph
+        pseudo_rows = [json.loads(l) for l in (HERE / args.augment_pseudo).read_text().splitlines() if l.strip()]
+        pseudo_paras = [Paragraph(r["doc"], r["start"], r["end"], tuple(r["frames"]), r["text"]) for r in pseudo_rows if not r.get("error")]
+        train = train + pseudo_paras
+        train_weights += [args.pseudo_weight] * len(pseudo_paras)
+        print(f"[st1] +pseudo={len(pseudo_paras)} (weight={args.pseudo_weight})")
     print(f"[st1] train={len(train)} val={len(val)} ({len(val_docs)} val docs)")
 
     tok = AutoTokenizer.from_pretrained(args.model)
@@ -114,7 +140,7 @@ def main():
         args.model, num_labels=len(FRAMES14), problem_type="multi_label_classification"
     ).to(device)
 
-    train_dl = DataLoader(ParaDataset(train, tok, args.max_len), batch_size=args.batch, shuffle=True)
+    train_dl = DataLoader(ParaDataset(train, tok, args.max_len, train_weights), batch_size=args.batch, shuffle=True)
     val_dl = DataLoader(ParaDataset(val, tok, args.max_len), batch_size=args.batch * 2)
 
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
@@ -125,7 +151,7 @@ def main():
     frame_ct = Counter(f for p in train for f in p.frames)
     weights = torch.tensor([min(8.0, (len(train) / max(1, frame_ct.get(f, 1))) ** 0.5) for f in FRAMES14])
     print("[st1] pos_weight:", {f: round(w, 2) for f, w in zip(FRAMES14, weights.tolist())})
-    bce = torch.nn.BCEWithLogitsLoss(pos_weight=weights.to(device))
+    bce = WeightedBCE(pos_weight=weights.to(device))
 
     best = {"f1": 0.0, "epoch": -1}
     history = []
@@ -136,7 +162,7 @@ def main():
         for step, batch in enumerate(train_dl, 1):
             batch = {k: v.to(device) for k, v in batch.items()}
             logits = model(**batch).logits
-            loss = bce(logits, batch["labels"])
+            loss = bce(logits, batch["labels"], batch["weight"])
             opt.zero_grad()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -149,7 +175,7 @@ def main():
         with torch.no_grad():
             for batch in val_dl:
                 batch = {k: v.to(device) for k, v in batch.items()}
-                logits = model(**batch).logits
+                logits = model(**{k: v for k, v in batch.items() if k != "weight"}).logits
                 all_logits.append(logits.cpu())
                 all_labels.append(batch["labels"].cpu())
         p, r, f = micro_f1_from_logits(torch.cat(all_logits), torch.cat(all_labels), args.thresh)
