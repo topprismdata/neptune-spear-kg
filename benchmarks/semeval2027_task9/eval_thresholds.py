@@ -24,8 +24,13 @@ HERE = Path(__file__).resolve().parent
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model-dir", default="results/xlmr_en")
+    ap.add_argument("--llm-ckpt", default="results/llm_zeroshot_ds-flash-full_effort-default_n1981.json")
+    args = ap.parse_args()
     device = "mps" if torch.backends.mps.is_available() else "cpu"
-    model_dir = HERE / "results/xlmr_en"
+    model_dir = HERE / args.model_dir
     tok = AutoTokenizer.from_pretrained(model_dir)
     model = AutoModelForSequenceClassification.from_pretrained(model_dir).to(device).eval()
 
@@ -43,7 +48,7 @@ def main():
     probs = torch.sigmoid(L)
 
     # LLM predictions aligned with val paragraphs
-    ckpt = json.loads((HERE / "results/llm_zeroshot_ds-flash-full_effort-default_n1981.json").read_text())
+    ckpt = json.loads((HERE / args.llm_ckpt).read_text())
     llm_by_idx = {int(d["id"]): frozenset(d["pred"]) for d in ckpt}
     idx_of = {id(p): i for i, p in enumerate(paras)}
     val_llm = [llm_by_idx.get(idx_of[id(p)], frozenset()) for p in val]
@@ -69,13 +74,21 @@ def main():
     for name, fuse in [
         ("union (R-max)", lambda a, b: a | b),
         ("intersect (P-max)", lambda a, b: a & b),
-        ("llm + xlmr-agrees", lambda a, b: a | b if True else a),  # placeholder
     ]:
-        if name.startswith("llm +"):
-            continue
         fused = [fuse(l, x) for l, x in zip(val_llm, xlmr_best)]
         s = multilabel_scores(gold, fused)
         print(f"fusion {name:<18} micro-F1={s['micro_f1']:.4f} (P={s['micro_precision']:.3f} R={s['micro_recall']:.3f})")
+
+    # high-confidence union: LLM ∪ {xlmr frames with p>0.5}
+    xlmr_hi = [frozenset(FRAMES14[j] for j in range(len(FRAMES14)) if probs[i, j] > 0.5) for i in range(len(val))]
+    fused_hi = [l | x for l, x in zip(val_llm, xlmr_hi)]
+    s = multilabel_scores(gold, fused_hi)
+    print(f"fusion LLM | XLM-R@0.5 micro-F1={s['micro_f1']:.4f} (P={s['micro_precision']:.3f} R={s['micro_recall']:.3f})")
+    # LLM base + XLM-R fill when LLM predicts NONE
+    for tt in [0.45, 0.5, 0.55]:
+        fill = [frozenset(FRAMES14[j] for j in range(len(FRAMES14)) if probs[i, j] > tt) if not l else l for i, l in enumerate(val_llm)]
+        s = multilabel_scores(gold, fill)
+        print(f"fusion LLM+fill(NONE,t={tt}) micro-F1={s['micro_f1']:.4f} (P={s['micro_precision']:.3f} R={s['micro_recall']:.3f})")
 
     for name, pred in [("LLM only", val_llm), ("XLM-R only (best t)", xlmr_best), ("XLM-R (train t=0.25)", xlmr_at_train_thresh)]:
         s = multilabel_scores(gold, pred)
