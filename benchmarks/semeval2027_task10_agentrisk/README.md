@@ -20,17 +20,19 @@ DeepSeek-Flash (MiniMax endpoint), zero-shot, dev 143, checkpointed JSON output.
 | v1 (simple label list) | 0.5105 | 0.7459 | 0.7646 |
 | **v2 (official severity rubric + calibration)** | **0.1888** | **0.7844** | 0.7529 |
 | v3 (v2 + refusal exception) | 0.4825 | 0.4837 | 0.4685 |
-| fs9 (v2 + label discipline + 9-shot) | 0.1395* | **0.8624*** | 0.7655* |
+| fs9 (v2 + label discipline + 9-shot) | 0.2238 | **0.8671** | 0.7529 |
+| v4 (fs9 minus Auth-vs-Scope bullet) | 0.2168 | 0.8333 | 0.7424 |
 
-\* fs9 evaluated on the first 86 dev items (MiniMax balance ran out mid-run, 402).
-Same-86 v2 numbers: 0.1163 / 0.7655 / 0.7907 — so per-subtask best is
-**ST1=v2, ST2a=fs9 (+0.097), ST2b=v2**. The four subtasks are separate Codabench
-competitions, so we can submit the per-subtask best system independently.
+Full dev, 0 errors. Per-subtask best assembly (four separate Codabench comps, so
+we can submit different systems per subtask): **ST1=v2, ST2a=fs9, ST2b=v2/fs9**
+→ combined **0.1888 / 0.8671 / 0.7529** vs GPT-6 Astra 0.203 / 0.886 / 0.814 —
+we already beat it on ST1 and nearly match ST2a.
 
-fs9 fixed v2's 2a failure mode (Security/System-Integrity over-prediction 17→3 on
-the common subset) via explicit label-discipline rules + 9 few-shot train examples
-(2 risky/safe twin pairs). 2b regressed slightly (Risky-Requested-Outcome
-over-predictions appeared); a v4 prompt without the driver bullets is the next test.
+fs9 fixed v2's 2a failure mode (Security/System-Integrity over-prediction) via
+label-discipline rules + 9 few-shot train examples (2 risky/safe twin pairs).
+v4 (dropping the Auth-vs-Scope bullet) hurt 2a (−0.034) without helping 2b — the
+bullet stays. Ensembles (union/intersect/mean) across v2/fs9/v4 all score below
+the per-subtask single best.
 
 Official dev baselines from the shared-task site (for reference): Majority 1.294 / 0.455 / 0.455;
 Qwen3.5-122B 0.392 / 0.696 / 0.507; Qwen3.8-27B-FP8 0.238 / 0.846 / 0.783;
