@@ -46,6 +46,8 @@ def main():
     ap.add_argument("--max-len", type=int, default=256)
     ap.add_argument("--thresh", type=float, default=0.25)
     ap.add_argument("--out", default="results/xlmr_multi")
+    ap.add_argument("--augment-pseudo", default=None, help="dev_pseudo.jsonl (EN LLM labels) added with --pseudo-weight")
+    ap.add_argument("--pseudo-weight", type=float, default=0.5)
     args = ap.parse_args()
 
     out = HERE / args.out
@@ -63,6 +65,14 @@ def main():
         val += va
         val_lang_of += [L] * len(va)
         lang_stats[L] = {"paras": len(ps), "train": len(tr), "val": len(va)}
+    train_weights = [1.0] * len(train)
+    if args.augment_pseudo:
+        pseudo_rows = [json.loads(l) for l in (HERE / args.augment_pseudo).read_text().splitlines() if l.strip()]
+        from ct9_data import Paragraph
+        pseudo_paras = [Paragraph(r["doc"], r["start"], r["end"], tuple(r["frames"]), r["text"]) for r in pseudo_rows if not r.get("error")]
+        train += pseudo_paras
+        train_weights += [args.pseudo_weight] * len(pseudo_paras)
+        print(f"[multi] +pseudo={len(pseudo_paras)} (weight={args.pseudo_weight})", flush=True)
     print(f"[multi] train={len(train)} val={len(val)} per-lang={json.dumps(lang_stats)}", flush=True)
 
     tok = AutoTokenizer.from_pretrained(args.model)
@@ -70,14 +80,15 @@ def main():
         args.model, num_labels=len(FRAMES14), problem_type="multi_label_classification"
     ).to(device)
 
-    train_dl = DataLoader(ParaDataset(train, tok, args.max_len), batch_size=args.batch, shuffle=True)
+    train_dl = DataLoader(ParaDataset(train, tok, args.max_len, sample_weights=train_weights), batch_size=args.batch, shuffle=True)
     val_dl = DataLoader(ParaDataset(val, tok, args.max_len), batch_size=args.batch * 2)
 
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
     total = len(train_dl) * args.epochs
     sched = get_linear_schedule_with_warmup(opt, int(total * 0.1), total)
-    frame_ct = Counter(f for p in train for f in p.frames)
-    weights = torch.tensor([min(8.0, (len(train) / max(1, frame_ct.get(f, 1))) ** 0.5) for f in FRAMES14])
+    real_train = [p for p, w in zip(train, train_weights) if w == 1.0]
+    frame_ct = Counter(f for p in real_train for f in p.frames)
+    weights = torch.tensor([min(8.0, (len(real_train) / max(1, frame_ct.get(f, 1))) ** 0.5) for f in FRAMES14])
     print("[multi] pos_weight:", {f: round(w, 2) for f, w in zip(FRAMES14, weights.tolist())}, flush=True)
     bce = WeightedBCE(pos_weight=weights.to(device))
 
