@@ -1,0 +1,43 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 6922.26it/s]
+val paragraphs=364
+
+=== threshold sweep (XLM-R only) ===
+t=0.15  micro-F1=0.3022 (P=0.183 R=0.856) <--
+t=0.20  micro-F1=0.3357 (P=0.212 R=0.804) <--
+t=0.25  micro-F1=0.3547 (P=0.234 R=0.731) <--
+t=0.30  micro-F1=0.3701 (P=0.255 R=0.671) <--
+t=0.35  micro-F1=0.3859 (P=0.279 R=0.627) <--
+t=0.40  micro-F1=0.3915 (P=0.296 R=0.580) <--
+t=0.45  micro-F1=0.3939 (P=0.310 R=0.540) <--
+t=0.50  micro-F1=0.3975 (P=0.332 R=0.496) <--
+t=0.55  micro-F1=0.3890 (P=0.346 R=0.444)
+t=0.60  micro-F1=0.3717 (P=0.360 R=0.384)
+
+best t=0.50 f1=0.3975
+fusion union (R-max)      micro-F1=0.4032 (P=0.291 R=0.655)
+fusion intersect (P-max)  micro-F1=0.3604 (P=0.415 R=0.319)
+fusion LLM | XLM-R@0.5 micro-F1=0.4032 (P=0.291 R=0.655)
+fusion LLM+fill(NONE,t=0.45) micro-F1=0.3796 (P=0.312 R=0.486)
+fusion LLM+fill(NONE,t=0.5) micro-F1=0.3808 (P=0.313 R=0.486)
+fusion LLM+fill(NONE,t=0.55) micro-F1=0.3811 (P=0.314 R=0.486)
+=== LLM only ===
+Micro-F1  0.3789  (P=0.3139 R=0.4778)
+Macro-F1  0.3446
+Exact-set-match  0.1484
+Per-frame F1:
+  Economic                                       0.606
+  Legality_Constitutionality_and_jurisprudence   0.521
+  Crime_and_punishment                           0.454
+  Public_opinion                                 0.437
+  Health_and_safety                              0.423
+  Quality_of_life                                0.378
+  Political                                      0.362
+  Security_and_defense                           0.356
+  Cultural_identity                              0.327
+  Capacity_and_resources                         0.304
+  Fairness_and_equality                          0.255
+  Policy_prescription_and_evaluation             0.215
+  Morality                                       0.185
+  External_regulation_and_reputation             0.000
+XLM-R only (best t): micro-F1=0.3975 (P=0.332 R=0.496)
+XLM-R (train t=0.25): micro-F1=0.3547 (P=0.234 R=0.731)

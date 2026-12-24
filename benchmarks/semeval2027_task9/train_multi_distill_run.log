@@ -1,0 +1,33 @@
+[multi] device=mps model=xlm-roberta-base langs=EN,BG,PT,RU
+[multi] +pseudo=417 (weight=0.5)
+[multi] train=6789 val=1311 per-lang={"EN": {"paras": 1981, "train": 1617, "val": 364}, "BG": {"paras": 1745, "train": 1458, "val": 287}, "PT": {"paras": 2321, "train": 1919, "val": 402}, "RU": {"paras": 1636, "train": 1378, "val": 258}}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 6083.80it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[multi] pos_weight: {'Economic': 3.0, 'Capacity_and_resources': 2.69, 'Morality': 4.39, 'Fairness_and_equality': 4.94, 'Legality_Constitutionality_and_jurisprudence': 2.63, 'Policy_prescription_and_evaluation': 2.32, 'Crime_and_punishment': 2.71, 'Security_and_defense': 2.82, 'Health_and_safety': 3.39, 'Quality_of_life': 3.81, 'Cultural_identity': 6.02, 'Public_opinion': 4.59, 'Political': 2.34, 'External_regulation_and_reputation': 3.58}
+[multi] epoch 1: loss=0.6238 overall=0.3681 (P=0.237 R=0.826) per-lang={'EN': 0.294, 'BG': 0.284, 'PT': 0.4127, 'RU': 0.4343} 9546s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:04<00:00,  4.94s/it]Writing model shards: 100%|██████████| 1/1 [00:04<00:00,  4.94s/it]
+[multi] epoch 2: loss=0.4555 overall=0.4082 (P=0.270 R=0.833) per-lang={'EN': 0.3348, 'BG': 0.3056, 'PT': 0.4594, 'RU': 0.4772} 13575s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.20s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.20s/it]
+[multi] epoch 3: loss=0.3861 overall=0.4406 (P=0.302 R=0.815) per-lang={'EN': 0.3561, 'BG': 0.3384, 'PT': 0.4942, 'RU': 0.5036} 11368s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.85s/it]Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.85s/it]
+[multi] epoch 4: loss=0.3462 overall=0.4500 (P=0.311 R=0.813) per-lang={'EN': 0.3547, 'BG': 0.3459, 'PT': 0.5161, 'RU': 0.5126} 8470s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.02s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.04s/it]
+[multi] DONE best overall val_micro_f1=0.4500 -> /Users/ghb/neptune-spear-kg/benchmarks/semeval2027_task9/results/xlmr_multi_distill
