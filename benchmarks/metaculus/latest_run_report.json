@@ -1,43 +1,43 @@
 [
   {
-    "post_id": 47054,
-    "question_id": 47305,
-    "title": "Will Anthropic make a successor to Claude Opus 5.5 or Claude Fable 5.2 generally available before January 7, 2027?",
-    "close_time": "2026-12-23T03:00:00Z",
+    "post_id": 47247,
+    "question_id": 47493,
+    "title": "Will the Case-Shiller home price index for Tampa rise year over year in October 2026?",
+    "close_time": "2026-12-24T03:00:00Z",
     "model": "DeepSeek-Flash",
     "news_count": 6,
-    "prior_p": 0.95,
-    "posterior_p": 0.9895,
-    "delta_db": 6.95,
-    "prior_rationale": "Question closes 2026-12-23 with a 15-day window to Jan 7, 2027. An official Anthropic announcement of Claude Opus 5.6 (a successor to Opus 5.5) is dated Dec 21, 2026, two days before the scheduled close, so the event appears effectively already realized; residual doubt only concerns whether the release counts as full general availability through Claude.ai/API rather than a restricted rollout.",
+    "prior_p": 0.28,
+    "posterior_p": 0.1078,
+    "delta_db": -5.08,
+    "prior_rationale": "At the close, October 2026 data is not yet released. Tampa must swing from September's minus 0.16 percent annual change to positive in one month, with cooling momentum and regional divergence making a sign flip unlikely but not remote.",
     "evidence": [
       {
-        "direction": "supports",
-        "admiralty": "A1",
-        "diagnosticity": 0.95,
-        "summary": "Anthropic official blog posted Dec 21 introducing Claude Opus 5.6 and Sonnet 5.6, a direct successor to Opus 5.5."
+        "direction": "contradicts",
+        "admiralty": "A2",
+        "diagnosticity": 0.85,
+        "summary": "S&P reported Tampa September 2026 annual change at minus 0.16 percent, already below the zero threshold."
       },
       {
         "direction": "supports",
         "admiralty": "B2",
-        "diagnosticity": 0.65,
-        "summary": "The Verge reported Dec 21 that Anthropic debuted new models, corroborating an actual public launch rather than rumor."
+        "diagnosticity": 0.25,
+        "summary": "National Case-Shiller prices rose 2.1 percent year over year in late 2026, showing housing gains persist nationally."
       },
       {
-        "direction": "supports",
+        "direction": "contradicts",
         "admiralty": "B2",
-        "diagnosticity": 0.35,
-        "summary": "Release trackers had expected the next Anthropic model in early-to-mid December with rumors of an Opus 5.6."
+        "diagnosticity": 0.5,
+        "summary": "November coverage said US home prices rose but regional markets diverged, consistent with Tampa lagging."
       },
       {
         "direction": "contradicts",
         "admiralty": "C3",
-        "diagnosticity": 0.2,
-        "summary": "The Verge notes the new models carry controversial restrictions on AI research, raising a narrow GA-definition dispute."
+        "diagnosticity": 0.4,
+        "summary": "Through 2026 Case-Shiller commentary repeatedly noted cooling home price growth and underlying momentum."
       }
     ],
     "tournament": "fall-futureeval-2026",
-    "timestamp_utc": "2026-12-23T00:00:21.610523+00:00",
+    "timestamp_utc": "2026-12-24T00:00:35.502994+00:00",
     "submitted": false
   }
 ]
