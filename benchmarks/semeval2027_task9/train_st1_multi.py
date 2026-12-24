@@ -46,7 +46,7 @@ def main():
     ap.add_argument("--max-len", type=int, default=256)
     ap.add_argument("--thresh", type=float, default=0.25)
     ap.add_argument("--out", default="results/xlmr_multi")
-    ap.add_argument("--augment-pseudo", default=None, help="dev_pseudo.jsonl (EN LLM labels) added with --pseudo-weight")
+    ap.add_argument("--augment-pseudo", action="append", default=None, help="pseudo jsonl (repeatable, e.g. EN+BG dev labels) added with --pseudo-weight")
     ap.add_argument("--pseudo-weight", type=float, default=0.5)
     args = ap.parse_args()
 
@@ -67,12 +67,13 @@ def main():
         lang_stats[L] = {"paras": len(ps), "train": len(tr), "val": len(va)}
     train_weights = [1.0] * len(train)
     if args.augment_pseudo:
-        pseudo_rows = [json.loads(l) for l in (HERE / args.augment_pseudo).read_text().splitlines() if l.strip()]
         from ct9_data import Paragraph
-        pseudo_paras = [Paragraph(r["doc"], r["start"], r["end"], tuple(r["frames"]), r["text"]) for r in pseudo_rows if not r.get("error")]
-        train += pseudo_paras
-        train_weights += [args.pseudo_weight] * len(pseudo_paras)
-        print(f"[multi] +pseudo={len(pseudo_paras)} (weight={args.pseudo_weight})", flush=True)
+        for pf in args.augment_pseudo:
+            pseudo_rows = [json.loads(l) for l in (HERE / pf).read_text().splitlines() if l.strip()]
+            pseudo_paras = [Paragraph(r["doc"], r["start"], r["end"], tuple(r["frames"]), r["text"]) for r in pseudo_rows if not r.get("error")]
+            train += pseudo_paras
+            train_weights += [args.pseudo_weight] * len(pseudo_paras)
+            print(f"[multi] +pseudo[{pf}]={len(pseudo_paras)} (weight={args.pseudo_weight})", flush=True)
     print(f"[multi] train={len(train)} val={len(val)} per-lang={json.dumps(lang_stats)}", flush=True)
 
     tok = AutoTokenizer.from_pretrained(args.model)

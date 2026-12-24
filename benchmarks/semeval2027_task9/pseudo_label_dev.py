@@ -49,6 +49,11 @@ def recover_offsets(participant_path: Path) -> list[dict]:
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lang", default="EN", choices=["EN", "BG", "PT", "RU"])
+    ap.add_argument("--ckpt", default=None, help="output jsonl (default results/dev_pseudo_<lang>.jsonl)")
+    args = ap.parse_args()
     env = {}
     with open(HERE.parent.parent / ".env") as fh:
         for line in fh:
@@ -57,7 +62,8 @@ def main():
                 env[k] = v
     model, base_url, api_key = env["ONSO_FORECAST_MODEL"], env["ONSO_LLM_BASE_URL"], env["ONSO_LLM_API_KEY"]
 
-    dev_dir = HERE / "data/full-data/3_dev-set-nov-release/EN"
+    base = "5_dev-russian-release/RU" if args.lang == "RU" else f"3_dev-set-nov-release/{args.lang}"
+    dev_dir = HERE / "data/full-data" / base
     docs = load_raw_documents(dev_dir / "raw-documents")
     rows = recover_offsets(dev_dir / "subtask-1-participant.txt")
     # slice text + clean edges
@@ -70,7 +76,7 @@ def main():
         r["text"] = text
     print(f"[dev] paragraphs={len(rows)} docs={len({r['doc'] for r in rows})} suspicious={bad}")
 
-    ckpt = HERE / "results/dev_pseudo.jsonl"
+    ckpt = HERE / (args.ckpt or f"results/dev_pseudo_{args.lang}.jsonl")
     done_docs = set()
     if ckpt.exists():
         for line in ckpt.read_text().splitlines():
@@ -100,7 +106,7 @@ def main():
             n += 1
             if n % 50 == 0:
                 fh.flush()
-                print(f"[dev] {n}/{len(todo)} ({n / (time.time() - t0) * 60:.1f}/min)")
+                print(f"[dev-{args.lang}] {n}/{len(todo)} ({n / (time.time() - t0) * 60:.1f}/min)")
     err = sum(1 for line in ckpt.read_text().splitlines() if line.strip() and '"error"' in line)
     print(f"[dev] DONE total={len(rows)} errors={err}")
 
