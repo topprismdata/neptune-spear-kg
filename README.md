@@ -28,3 +28,18 @@
 ~/.pyenv/versions/3.10.14/bin/python3 scripts/build_viewer.py
 open viewer/graph.html
 ```
+
+---
+
+## Benchmarks & Competitions（预测情报赛道）
+
+本体之外，本仓库同时承载 ONSO 的对外基准测试（预测市场、时序、SemEval 情报任务）。入口路由见 [FEATURE_MAP.md](FEATURE_MAP.md)；多机协作与提交台账见 [HANDOFF.md](HANDOFF.md) / [SUBMISSIONS.md](SUBMISSIONS.md)。
+
+| 赛道 | 状态（2026-12-25） |
+|---|---|
+| **SemEval 2027 Task 9**（新闻框架分析，ST1 多标签） | EN 融合 val `0.4032`；四语言 XLM-R 蒸馏 overall `0.4500`（EN+BG 双伪标版在途）；test 窗 01-12 |
+| **AgentRisk（SemEval 2027 Task 10）**（AI 风险评估） | 组装系统 dev：ST1 MAE `0.1818`（超 GPT-6 0.203）/ 2a `0.8823` / 2b `0.7949`；test 01-10 |
+| **CLEF CheckThat! 2027 Task 2/4**（媒体画像/时序框架） | 已注册（第 20 队），等数据发布 |
+| **ForecastBench**（真实未来事件预测） | 12-20 轮已投（Stat+Hybrid 邮件通道）；bucket 待 FRI 下发 |
+| **Metaculus / Manifold**（预测市场） | bot 常驻；每日 launchd 巡检结算 |
+| **DataCrunch #2**（时序 alpha） | v2.1 权重 (0.50/0.25/0.25)；迭代 #1 收口 |

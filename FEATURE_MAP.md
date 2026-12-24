@@ -14,6 +14,11 @@ Route by entry point; do not scan the tree.
 | ForecastBench submitter | `benchmarks/forecastbench/submit_forecastbench_v44.py` | `benchmarks/forecastbench/submissions/*.json` + `raw/questions_*.json` | `python tests/test_forecastbench_submitter.py` (3/3) |
 | Metaculus / Manifold bots | `benchmarks/metaculus/onso_metaculus_bot.py`, `benchmarks/manifold/onso_manifold_paper_trader.py` | API + `.env` keys | manual / live |
 | Repo hygiene gate | `tests/test_repo_hygiene.py` | git index + repo files | `python tests/test_repo_hygiene.py` (5/5) |
+| SemEval27 Task9 ST1 data+metrics | `benchmarks/semeval2027_task9/ct9_data.py`, `ct9_metrics.py` | `data/full-data/6_training-final-training-data/{EN,BG,PT,RU}/` (gitignored, 482MB — CUDA re-download via Codabench comp 4 Files) | `python benchmarks/semeval2027_task9/test_ct9.py` (6/6, stdlib-only metrics) |
+| Task9 ST1 trainers (EN / multi / distill) | `benchmarks/semeval2027_task9/train_st1.py` (`--augment-pseudo`), `train_st1_multi.py` (repeatable `--augment-pseudo`), `eval_thresholds.py` | models in `results/xlmr_*` (gitignored; logs + pseudo jsonl tracked) | logs `results/threshold_sweep_multi*.log` |
+| Task9 ST1 LLM scorers | `benchmarks/semeval2027_task9/llm_zeroshot.py`, `llm_fewshot.py`, `pseudo_label_dev.py` (`--lang`, error-row-safe resume) | `.env` MiniMax key; dev offsets → text via offset-bug recovery | ckpt jsonl in `results/` |
+| AgentRisk (Task10) prompts | `benchmarks/semeval2027_task10_agentrisk/llm_agentrisk.py` (`v1/v2/v3`), `llm_agentrisk_fs.py` (fs9/v4/drv), `assemble.py` | HF `AgentRisk/agentrisk-data-2027` (train 568 / dev 143) | dev scores in `results/`; assembled system in HANDOFF §5 |
+| CheckThat27 metrics (framing F1) | `benchmarks/checkthat2027/ct27_metrics.py` | Task2 ordinal + Task4 8-frame | `python benchmarks/checkthat2027/test_ct27_metrics.py` (6/6) |
 
 ## Full verification
 
