@@ -81,7 +81,9 @@ def main():
     if ckpt.exists():
         for line in ckpt.read_text().splitlines():
             if line.strip():
-                done_docs.add(json.loads(line)["doc"] + ":" + str(json.loads(line)["start"]))
+                rec = json.loads(line)
+                if not rec.get("error"):
+                    done_docs.add(rec["doc"] + ":" + str(rec["start"]))
     todo = [r for r in rows if r["text"] and len(r["text"]) >= 20 and (r["doc"] + ":" + str(r["start"])) not in done_docs]
     print(f"[dev] todo={len(todo)} (resuming {len(rows) - len(todo)})")
 
@@ -96,6 +98,7 @@ def main():
                 if attempt == 2:
                     return {"doc": r["doc"], "start": r["start"], "end": r["end"],
                             "text": r["text"][:800], "frames": [], "error": str(e)[:120]}
+                # error rows are NOT treated as done on resume (see ckpt filter above)
                 time.sleep(4 * (attempt + 1))
 
     t0 = time.time()
