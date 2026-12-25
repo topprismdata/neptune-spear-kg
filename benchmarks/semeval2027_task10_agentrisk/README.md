@@ -63,6 +63,23 @@ Key findings:
 - Gold labels are scenario-consistent: severity 3 vs 4 boundary is the main error (~16/143 at v2); domains/drivers mostly right.
 - Severity rubric text is what matters: simple label list v1 over-estimates (gold 3 → pred 5 ten times); the official rubric+calibration fixes it.
 
+## Running from scratch via the local omp CLI (`run_dev_via_omp.py`)
+
+When no MiniMax `.env` key is present on this machine, the whole dev pipeline can be
+run through this machine's `omp` subscription as the LLM backend:
+`python run_dev_via_omp.py --steps all` (steps: zs → fs → fshi → stage1 → drv → final).
+It monkeypatches the production runners' call sites, so prompts, checkpointing, resume
+and scoring code are identical; artifacts are tagged `omp-flash` in filenames
+(`results/llm_agentrisk_omp-flash_*`) and assembled with `assemble.load` pointed at the
+same tag — they are never mixed with `ds-flash` API artifacts.
+
+Known deviations vs the MiniMax-API runs (same model id DeepSeek-Flash):
+multi-turn few-shot is flattened into one transcript; thinking levels are mapped
+effort=high → `--thinking high`, default → `--thinking low` (the API's platform-default
+effort is not exactly reproducible). Dev scores from this backend are therefore a
+**replication attempt**, not a bit-identical reproduction of the historical numbers.
+Unit tests: `python test_omp_backend.py` (flatten shapes + one live omp smoke call).
+
 ## Test-phase pipeline (unlabeled `--split test`, 1/10–1/31)
 
 The official test file is unlabeled: runners accept `--split train|dev|test` and store
