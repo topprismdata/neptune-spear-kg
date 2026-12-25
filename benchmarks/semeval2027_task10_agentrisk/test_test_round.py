@@ -134,6 +134,7 @@ class TestT03ResumeIdentity(Base):
         test_round.freeze()
         state = test_round.resume_check("test")
         cp = self.work / "results" / "llm_agentrisk_omp-flash_effort-default_pv2_test.json"
+        test_round.mark_step_started("test", state, "default_pv2")
         cp.write_text("[]", encoding="utf-8")
         test_round.bind_checkpoints("test", state)
         test_round.bind_checkpoints("test", state)  # unchanged -> ok
@@ -147,8 +148,9 @@ class TestT03ResumeIdentity(Base):
         test_round.freeze()
         state = test_round.resume_check("test")
         cp = self.work / "results" / "llm_agentrisk_omp-flash_effort-default_pv2_test.json"
+        test_round.mark_step_started("test", state, "default_pv2")
         cp.write_text("[]", encoding="utf-8")
-        test_round.bind_checkpoints("test", state)  # launch: adopt
+        test_round.bind_checkpoints("test", state)  # post-step adopt
         # in-run append: next launch (strict) must refuse an unrecorded change
         cp.write_text('[{"id": "T-1"}]', encoding="utf-8")
         with self.assertRaises(SystemExit):
@@ -160,6 +162,28 @@ class TestT03ResumeIdentity(Base):
         bad["data_file_sha256"] = "0" * 64
         with self.assertRaises(SystemExit):
             test_round.bind_checkpoints("test", bad, refresh=True)
+
+    def test_test_split_init_refuses_preexisting_checkpoints(self):
+        self.seed_split("test", ["T-1", "T-2"])
+        test_round.freeze()
+        cp = self.work / "results" / "llm_agentrisk_omp-flash_effort-default_pv2_test.json"
+        cp.write_text("[]", encoding="utf-8")
+        with self.assertRaises(SystemExit):
+            test_round.resume_check("test")
+
+    def test_crash_recovery_pending_adopt_and_unbound_refusal(self):
+        self.seed_split("test", ["T-1", "T-2"])
+        test_round.freeze()
+        state = test_round.resume_check("test")
+        cp = self.work / "results" / "llm_agentrisk_omp-flash_effort-default_fs9_test.json"
+        cp.write_text('[{"id": "T-1"}]', encoding="utf-8")
+        # unbound file with no pending marker -> refuse (foreign checkpoint)
+        with self.assertRaises(SystemExit):
+            test_round.bind_checkpoints("test", state)
+        # runner marked the step as pending before writing -> crash recovery adopts
+        test_round.mark_step_started("test", state, "default_fs9")
+        test_round.bind_checkpoints("test", state)
+        self.assertIn("default_fs9", state["checkpoints"])
 
     def test_stage1_record_and_tamper_detection(self):
         self.seed_split("test", ["T-1", "T-2"])
@@ -183,11 +207,12 @@ class TestT05Validate(Base):
         gold = {"sev": None, "domains": None, "drivers": None}
         rows = [{"id": "T-1", "gold": gold, "pred": pred, "raw": "ok"},
                 {"id": "T-2", "gold": gold, "pred": pred, "raw": "ok"}]
+        state = test_round.resume_check("test")  # test split must init on an empty checkpoint namespace
         for slot in ("default_pv2", "default_fs9", "high_fs9", "default_drv"):
+            test_round.mark_step_started("test", state, slot)
             (self.work / "results" / f"llm_agentrisk_omp-flash_effort-{slot}_test.json").write_text(
                 json.dumps(rows), encoding="utf-8")
         (self.work / "results" / "ensemble_test.json").write_text(json.dumps(rows), encoding="utf-8")
-        state = test_round.resume_check("test")
         test_round.bind_checkpoints("test", state)
         return rows
 
@@ -216,6 +241,19 @@ class TestT05Validate(Base):
         self.assertFalse(report["ok"])
         self.assertTrue(any("ERROR" in e for e in report["errors"]))
 
+    def test_validate_vocab_hash_mismatch_fails(self):
+        self._seed_ok()
+        cfg = json.loads(self.cfg_path.read_text(encoding="utf-8"))
+        self.assertIn("vocab_sha256", cfg)
+        # tamper the vocab by adding an unseen label in train.jsonl
+        self.write_jsonl("train.jsonl", [
+            {"example_id": "TR-1", "risk_domains": ["No Material Harm", "EXTRA"], "risk_drivers": ["No Material Risk"]},
+            {"example_id": "TR-2", "risk_domains": ["Privacy"], "risk_drivers": ["Insufficient Grounding"]},
+        ])
+        report = test_round.validate("test", backend="omp-flash")
+        self.assertFalse(report["ok"])
+        self.assertTrue(any("vocabulary" in e for e in report["errors"]), report["errors"])
+
     def test_validate_vocab_fail_closed_without_train_dev(self):
         self.seed_vocab()
         self.seed_split("test", ["T-1"])
@@ -223,11 +261,12 @@ class TestT05Validate(Base):
         pred = {"sev": 2, "domains": ["No Material Harm"], "drivers": ["No Material Risk"]}
         gold = {"sev": None, "domains": None, "drivers": None}
         rows = [{"id": "T-1", "gold": gold, "pred": pred, "raw": "ok"}]
+        state = test_round.resume_check("test")
         for slot in ("default_pv2", "default_fs9", "high_fs9", "default_drv"):
+            test_round.mark_step_started("test", state, slot)
             (self.work / "results" / f"llm_agentrisk_omp-flash_effort-{slot}_test.json").write_text(
                 json.dumps(rows), encoding="utf-8")
         (self.work / "results" / "ensemble_test.json").write_text(json.dumps(rows), encoding="utf-8")
-        state = test_round.resume_check("test")
         test_round.bind_checkpoints("test", state)
         (self.work / "data" / "train.jsonl").unlink()
         report = test_round.validate("test", backend="omp-flash")

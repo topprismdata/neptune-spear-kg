@@ -80,6 +80,23 @@ def _code_hashes() -> dict:
     return out
 
 
+def _vocab_sha() -> dict | None:
+    doms, drvs = set(), set()
+    found = False
+    for name in ("train", "dev"):
+        rows = load_data(name)
+        if rows is None:
+            continue
+        found = True
+        for r in rows:
+            doms.update(r.get("risk_domains") or [])
+            drvs.update(r.get("risk_drivers") or [])
+    if not found:
+        return None
+    return {"domains": sha256_text(json.dumps(sorted(doms))),
+            "drivers": sha256_text(json.dumps(sorted(drvs)))}
+
+
 def _git_commit() -> str:
     try:
         r = subprocess.run(["git", "rev-parse", "HEAD"], cwd=str(HERE),
@@ -100,6 +117,7 @@ def freeze(freeze_commit: str | None = None) -> dict:
         "window_calls": DEFAULT_WINDOW_CALLS,
         "prompt_hashes": _prompt_hashes(),
         "code_hashes": _code_hashes(),
+        "vocab_sha256": _vocab_sha(),
         "git_commit": _git_commit(),
         "freeze_commit": freeze_commit,
     }
@@ -202,9 +220,25 @@ def resume_check(split: str) -> dict:
             if st.get(key) != val:
                 raise SystemExit(f"T03 refusing: {key} mismatch (state={st.get(key)} now={val}) — do not mix rounds")
         return st
-    st = {"split": split, **ident, "stage1_sha256": None, "checkpoints": {}}
+    existing = [slot for slot in VARIANT_SLOTS if _ckpt_path(split, slot).exists()]
+    if existing and split == "test":
+        raise SystemExit(f"T03 refusing: test split initialization found pre-existing checkpoint(s) {existing} — "
+                         "bind newly generated checkpoints only")
+    st = {"split": split, **ident, "stage1_sha256": None, "checkpoints": {}, "pending_checkpoints": []}
+    for slot in existing:  # dev-legacy baseline adoption only
+        st["checkpoints"][slot] = {"sha256": sha256_file(_ckpt_path(split, slot)), **{
+            k: ident[k] for k in ("config_fingerprint", "data_file_sha256", "data_ids_sha256")}}
     p.write_text(json.dumps(st, indent=1) + "\n", encoding="utf-8", newline="\n")
     return st
+
+
+def mark_step_started(split: str, state: dict, slot: str) -> None:
+    """Record that the runner is about to (over)write `slot`'s checkpoint, so an interrupted
+    step can be adopted on the next launch without opening the door to foreign checkpoints."""
+    pending = state.setdefault("pending_checkpoints", [])
+    if slot not in pending:
+        pending.append(slot)
+    _state_path(split).write_text(json.dumps(state, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 def bind_checkpoints(split: str, state: dict, backend: str = "omp-flash", refresh: bool = False) -> dict:
@@ -232,7 +266,15 @@ def bind_checkpoints(split: str, state: dict, backend: str = "omp-flash", refres
                                      f"({str(rec.get('sha256'))[:12]} -> {cur[:12]})")
                 rec["sha256"] = cur
         else:
+            pending = state.get("pending_checkpoints") or []
+            if slot not in pending:
+                raise SystemExit(f"T03 refusing: checkpoint {p.name} is not bound to this run "
+                                 "(no binding and no pending step marker) — foreign checkpoint")
             bindings[slot] = {"sha256": cur, **ident}
+        pending = state.get("pending_checkpoints") or []
+        if slot in pending:
+            pending.remove(slot)
+            state["pending_checkpoints"] = pending
     _state_path(split).write_text(json.dumps(state, indent=1) + "\n", encoding="utf-8", newline="\n")
     return state
 
@@ -301,6 +343,14 @@ def validate(split: str, backend: str = "omp-flash", emit: bool = False) -> dict
     dom_vocab, drv_vocab = _vocab(split)
     if dom_vocab is None or drv_vocab is None:
         errors.append("vocabulary unavailable: data/train.jsonl and/or data/dev.jsonl missing (T05 fails closed)")
+    else:
+        frozen_vocab = cfg.get("vocab_sha256")
+        if not frozen_vocab:
+            errors.append("vocabulary not frozen in test_config.json (T05 fails closed)")
+        else:
+            cur_vocab = _vocab_sha()
+            if cur_vocab != frozen_vocab:
+                errors.append("vocabulary changed since freeze (current hash != frozen vocab_sha256)")
     for r in rows:
         rid = r.get("id")
         g = r.get("gold") or {}

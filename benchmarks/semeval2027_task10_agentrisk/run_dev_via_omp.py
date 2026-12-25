@@ -142,7 +142,10 @@ def main():
     test_round.bind_checkpoints(split, state)
     print(f"[T03] state ok: config={state['config_fingerprint'][:16]} data={state['data_file_sha256'][:12]} stage1={str(state.get('stage1_sha256'))[:12]} ckpts={sorted((state.get('checkpoints') or {}))}", flush=True)
 
+    slot_of = {"zs": "default_pv2", "fs": "default_fs9", "fshi": "high_fs9", "drv": "default_drv"}
     for step in steps:
+        if step in slot_of:
+            test_round.mark_step_started(split, state, slot_of[step])
         if step == "zs":
             argv = ["llm_agentrisk.py", "--split", split, "--prompt", "v2", "--tag", "omp-flash"] + lim + conc
             with patched(llm_agentrisk, argv, args.concurrency):
