@@ -29,7 +29,7 @@ python tests/test_repo_hygiene.py         # 5/5
 python benchmarks/semeval2027_task9/test_ct9.py      # 6/6
 python benchmarks/semeval2027_task9/test_task9_fixes.py  # 8 (venv for llm_fewshot import check)
 python benchmarks/semeval2027_task10_agentrisk/test_assemble.py  # 22
-python benchmarks/semeval2027_task10_agentrisk/test_test_round.py  # 14 (pre-flight gates T01-T03/T05)
+python benchmarks/semeval2027_task10_agentrisk/test_test_round.py  # 20 (pre-flight gates T01-T03/T05)
 python tests/test_datacrunch2_main.py     # 4/4 under pinned pandas==2.3.3 (pandas 3.x: read-only view bug, see risk)
 python tests/test_forecastbench_submitter.py
 python benchmarks/crunchdao_sb/test_sbo_v50.py

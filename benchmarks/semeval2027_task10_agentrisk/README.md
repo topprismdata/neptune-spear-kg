@@ -98,7 +98,7 @@ python test_round.py validate --split test --backend omp-flash --emit   # T05: f
 Any drift (code/prompt edited after freeze, different data ids, changed stage1 artifact) makes the runner refuse
 (`SystemExit`) rather than mix rounds. The `git_commit` recorded in `test_config.json` is the tree state when
 frozen (the parent of the commit that adds `test_config.json`). T04 full-coverage guard lives in `assemble.py`
-(`check_expected_coverage`). Tests: `python test_test_round.py` (14).
+(`check_expected_coverage`). Tests: `python test_test_round.py` (20).
 
 ## Test-phase pipeline (unlabeled `--split test`, 1/10–1/31)
 

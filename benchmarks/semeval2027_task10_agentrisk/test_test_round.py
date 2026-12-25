@@ -141,6 +141,26 @@ class TestT03ResumeIdentity(Base):
         with self.assertRaises(SystemExit):
             test_round.bind_checkpoints("test", state)
 
+    def test_bind_refresh_allows_legit_append_and_strict_launch_refuses(self):
+        import copy
+        self.seed_split("test", ["T-1", "T-2"])
+        test_round.freeze()
+        state = test_round.resume_check("test")
+        cp = self.work / "results" / "llm_agentrisk_omp-flash_effort-default_pv2_test.json"
+        cp.write_text("[]", encoding="utf-8")
+        test_round.bind_checkpoints("test", state)  # launch: adopt
+        # in-run append: next launch (strict) must refuse an unrecorded change
+        cp.write_text('[{"id": "T-1"}]', encoding="utf-8")
+        with self.assertRaises(SystemExit):
+            test_round.bind_checkpoints("test", state)
+        # post-step refresh records the new sha under the same frozen identity
+        test_round.bind_checkpoints("test", state, refresh=True)
+        # identity mismatch is still refused even with refresh
+        bad = copy.deepcopy(state)
+        bad["data_file_sha256"] = "0" * 64
+        with self.assertRaises(SystemExit):
+            test_round.bind_checkpoints("test", bad, refresh=True)
+
     def test_stage1_record_and_tamper_detection(self):
         self.seed_split("test", ["T-1", "T-2"])
         test_round.freeze()
