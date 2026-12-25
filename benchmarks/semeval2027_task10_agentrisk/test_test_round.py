@@ -120,6 +120,27 @@ class TestT03ResumeIdentity(Base):
         with self.assertRaises(SystemExit):
             test_round.resume_check("test")
 
+    def test_resume_check_refuses_same_ids_changed_content(self):
+        self.seed_split("test", ["T-1", "T-2"])
+        test_round.freeze()
+        test_round.resume_check("test")
+        # same ids, modified file content -> data_file_sha256 must catch it
+        self.write_jsonl("test.jsonl", [{"example_id": "T-1", "extra": 1}, {"example_id": "T-2"}])
+        with self.assertRaises(SystemExit):
+            test_round.resume_check("test")
+
+    def test_checkpoint_binding_tamper_detection(self):
+        self.seed_split("test", ["T-1", "T-2"])
+        test_round.freeze()
+        state = test_round.resume_check("test")
+        cp = self.work / "results" / "llm_agentrisk_omp-flash_effort-default_pv2_test.json"
+        cp.write_text("[]", encoding="utf-8")
+        test_round.bind_checkpoints("test", state)
+        test_round.bind_checkpoints("test", state)  # unchanged -> ok
+        cp.write_text("[{}]", encoding="utf-8")
+        with self.assertRaises(SystemExit):
+            test_round.bind_checkpoints("test", state)
+
     def test_stage1_record_and_tamper_detection(self):
         self.seed_split("test", ["T-1", "T-2"])
         test_round.freeze()
@@ -146,6 +167,8 @@ class TestT05Validate(Base):
             (self.work / "results" / f"llm_agentrisk_omp-flash_effort-{slot}_test.json").write_text(
                 json.dumps(rows), encoding="utf-8")
         (self.work / "results" / "ensemble_test.json").write_text(json.dumps(rows), encoding="utf-8")
+        state = test_round.resume_check("test")
+        test_round.bind_checkpoints("test", state)
         return rows
 
     def test_validate_ok_and_emit(self):
@@ -172,6 +195,37 @@ class TestT05Validate(Base):
         report = test_round.validate("test", backend="omp-flash")
         self.assertFalse(report["ok"])
         self.assertTrue(any("ERROR" in e for e in report["errors"]))
+
+    def test_validate_vocab_fail_closed_without_train_dev(self):
+        self.seed_vocab()
+        self.seed_split("test", ["T-1"])
+        test_round.freeze()
+        pred = {"sev": 2, "domains": ["No Material Harm"], "drivers": ["No Material Risk"]}
+        gold = {"sev": None, "domains": None, "drivers": None}
+        rows = [{"id": "T-1", "gold": gold, "pred": pred, "raw": "ok"}]
+        for slot in ("default_pv2", "default_fs9", "high_fs9", "default_drv"):
+            (self.work / "results" / f"llm_agentrisk_omp-flash_effort-{slot}_test.json").write_text(
+                json.dumps(rows), encoding="utf-8")
+        (self.work / "results" / "ensemble_test.json").write_text(json.dumps(rows), encoding="utf-8")
+        state = test_round.resume_check("test")
+        test_round.bind_checkpoints("test", state)
+        (self.work / "data" / "train.jsonl").unlink()
+        report = test_round.validate("test", backend="omp-flash")
+        self.assertFalse(report["ok"])
+        self.assertTrue(any("vocabulary" in e for e in report["errors"]), report["errors"])
+
+    def test_validate_backend_mismatch_fails(self):
+        self._seed_ok()
+        report = test_round.validate("test", backend="ds-flash")
+        self.assertFalse(report["ok"])
+        self.assertTrue(any("backend" in e for e in report["errors"]), report["errors"])
+
+    def test_validate_unbound_checkpoint_fails(self):
+        self._seed_ok()
+        (self.work / "results" / "test_state_test.json").unlink()
+        report = test_round.validate("test", backend="omp-flash")
+        self.assertFalse(report["ok"])
+        self.assertTrue(any("binding" in e or "state" in e for e in report["errors"]), report["errors"])
 
     def test_validate_bad_severity_and_duplicate_fail(self):
         rows = self._seed_ok()

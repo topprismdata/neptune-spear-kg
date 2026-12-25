@@ -137,9 +137,10 @@ def main():
     conc = ["--concurrency", str(args.concurrency)]
     split = args.split
 
-    # T01/T03: refuse drifted config/code/prompts and mixed resume rounds
+    # T01/T03: refuse drifted config/code/prompts, mixed resume rounds, unbound/changed checkpoints
     state = test_round.resume_check(split)
-    print(f"[T03] state ok: config={state['config_fingerprint'][:12]} ids={state['data_ids_sha256'][:12]} stage1={str(state.get('stage1_sha256'))[:12]}", flush=True)
+    test_round.bind_checkpoints(split, state)
+    print(f"[T03] state ok: config={state['config_fingerprint'][:16]} data={state['data_file_sha256'][:12]} stage1={str(state.get('stage1_sha256'))[:12]} ckpts={sorted((state.get('checkpoints') or {}))}", flush=True)
 
     for step in steps:
         if step == "zs":
@@ -171,6 +172,8 @@ def main():
                 assemble.main()
         else:
             raise SystemExit(f"unknown step: {step}")
+        if step in ("zs", "fs", "fshi", "drv", "stage1"):
+            test_round.bind_checkpoints(split, state, refresh=True)
 
 
 if __name__ == "__main__":

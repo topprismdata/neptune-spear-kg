@@ -89,9 +89,9 @@ def _git_commit() -> str:
         return "unversioned"
 
 
-def freeze() -> dict:
+def freeze(freeze_commit: str | None = None) -> dict:
     cfg = {
-        "version": 1,
+        "version": 2,
         "model": MODEL,
         "backend": "omp-flash",
         "thinking_map": THINKING_MAP,
@@ -101,6 +101,7 @@ def freeze() -> dict:
         "prompt_hashes": _prompt_hashes(),
         "code_hashes": _code_hashes(),
         "git_commit": _git_commit(),
+        "freeze_commit": freeze_commit,
     }
     CONFIG_PATH.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8", newline="\n")
     return cfg
@@ -120,6 +121,10 @@ def check_config() -> list[str]:
     for k, v in cfg.get("code_hashes", {}).items():
         if cur_c.get(k) != v:
             errors.append(f"code {k} changed since freeze")
+    for key, const in (("model", MODEL), ("backend", "omp-flash"), ("thinking_map", THINKING_MAP),
+                       ("variants", VARIANTS), ("ensemble", ENSEMBLE)):
+        if cfg.get(key) != const:
+            errors.append(f"frozen {key} differs from code constants (runtime override or stale config)")
     return errors
 
 
@@ -172,6 +177,14 @@ def _state_path(split: str) -> Path:
     return WORK / f"results/test_state_{split}.json"
 
 
+def _data_file(split: str) -> Path:
+    return WORK / f"data/{split}.jsonl"
+
+
+def _ckpt_path(split: str, slot: str, backend: str = "omp-flash") -> Path:
+    return WORK / f"results/llm_agentrisk_{backend}_effort-{slot}_{split}.json"
+
+
 def resume_check(split: str) -> dict:
     """T03: verify/init the resume identity state (config, input ids). Raises SystemExit on drift."""
     errors = check_config()
@@ -180,7 +193,8 @@ def resume_check(split: str) -> dict:
     ids = load_ids(split)
     if ids is None:
         raise SystemExit(f"T03: data/{split}.jsonl missing — cannot verify input identity")
-    ident = {"config_fingerprint": config_fingerprint(), "data_ids_sha256": ids_sha256(ids)}
+    ident = {"config_fingerprint": config_fingerprint(), "data_ids_sha256": ids_sha256(ids),
+             "data_file_sha256": sha256_file(_data_file(split))}
     p = _state_path(split)
     if p.exists():
         st = json.loads(p.read_text(encoding="utf-8"))
@@ -188,9 +202,39 @@ def resume_check(split: str) -> dict:
             if st.get(key) != val:
                 raise SystemExit(f"T03 refusing: {key} mismatch (state={st.get(key)} now={val}) — do not mix rounds")
         return st
-    st = {"split": split, **ident, "stage1_sha256": None}
+    st = {"split": split, **ident, "stage1_sha256": None, "checkpoints": {}}
     p.write_text(json.dumps(st, indent=1) + "\n", encoding="utf-8", newline="\n")
     return st
+
+
+def bind_checkpoints(split: str, state: dict, backend: str = "omp-flash", refresh: bool = False) -> dict:
+    """Bind every existing checkpoint file to the frozen identity (config + dataset hashes).
+    First sighting records sha256. On launch (refresh=False) any file/identity change raises
+    SystemExit; after a runner step inside the same process refresh=True updates the sha256
+    (legitimate append) while still refusing identity mismatches."""
+    ident = {"config_fingerprint": state["config_fingerprint"],
+             "data_file_sha256": state["data_file_sha256"],
+             "data_ids_sha256": state["data_ids_sha256"]}
+    bindings = state.setdefault("checkpoints", {})
+    for slot in VARIANT_SLOTS:
+        p = _ckpt_path(split, slot, backend)
+        if not p.exists():
+            continue
+        cur = sha256_file(p)
+        rec = bindings.get(slot)
+        if rec is not None:
+            for k, v in ident.items():
+                if rec.get(k) != v:
+                    raise SystemExit(f"T03 refusing: checkpoint {p.name} binding {k} mismatch")
+            if rec.get("sha256") != cur:
+                if not refresh:
+                    raise SystemExit(f"T03 refusing: checkpoint {p.name} changed since binding "
+                                     f"({str(rec.get('sha256'))[:12]} -> {cur[:12]})")
+                rec["sha256"] = cur
+        else:
+            bindings[slot] = {"sha256": cur, **ident}
+    _state_path(split).write_text(json.dumps(state, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return state
 
 
 def record_stage1(split: str, state: dict) -> str:
@@ -235,6 +279,11 @@ def validate(split: str, backend: str = "omp-flash", emit: bool = False) -> dict
     ids = load_ids(split)
     if ids is None:
         raise SystemExit(f"T05: data/{split}.jsonl missing — cannot verify expected ids")
+    cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8")) if CONFIG_PATH.exists() else {}
+    if backend != cfg.get("backend"):
+        errors.append(f"backend argument '{backend}' differs from frozen config backend '{cfg.get('backend')}'")
+    state_p = _state_path(split)
+    state = json.loads(state_p.read_text(encoding="utf-8")) if state_p.exists() else None
     p = WORK / f"results/ensemble_{split}.json"
     if not p.exists():
         return {"ok": False, "errors": [f"missing {p.name}"], "n": 0, "split": split, "backend": backend}
@@ -250,6 +299,8 @@ def validate(split: str, backend: str = "omp-flash", emit: bool = False) -> dict
     if extra:
         errors.append(f"unexpected ids: {len(extra)} (e.g. {extra[:5]})")
     dom_vocab, drv_vocab = _vocab(split)
+    if dom_vocab is None or drv_vocab is None:
+        errors.append("vocabulary unavailable: data/train.jsonl and/or data/dev.jsonl missing (T05 fails closed)")
     for r in rows:
         rid = r.get("id")
         g = r.get("gold") or {}
@@ -267,11 +318,23 @@ def validate(split: str, backend: str = "omp-flash", emit: bool = False) -> dict
                 bad = [v for v in vals if v not in vocab]
                 if bad:
                     errors.append(f"{rid}: {key} labels outside vocabulary: {bad}")
+    if state is None:
+        errors.append(f"T03 state missing ({state_p.name}) — checkpoints are not bound to the frozen run")
     for slot in VARIANT_SLOTS:
-        cp = WORK / f"results/llm_agentrisk_{backend}_effort-{slot}_{split}.json"
+        cp = _ckpt_path(split, slot, backend)
         if not cp.exists():
             errors.append(f"checkpoint missing: {cp.name}")
             continue
+        if state is not None:
+            rec = (state.get("checkpoints") or {}).get(slot)
+            if rec is None:
+                errors.append(f"checkpoint {cp.name} has no T03 binding")
+            else:
+                if rec.get("sha256") != sha256_file(cp):
+                    errors.append(f"checkpoint {cp.name} sha256 differs from its T03 binding")
+                for k in ("config_fingerprint", "data_file_sha256", "data_ids_sha256"):
+                    if state.get(k) != rec.get(k):
+                        errors.append(f"checkpoint {cp.name} binding {k} differs from state")
         crows = json.loads(cp.read_text(encoding="utf-8"))
         cids = {r.get("id") for r in crows}
         if cids != ids:
@@ -292,7 +355,8 @@ def validate(split: str, backend: str = "omp-flash", emit: bool = False) -> dict
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("freeze")
+    p_freeze = sub.add_parser("freeze")
+    p_freeze.add_argument("--freeze-commit", default=None)
     p_plan = sub.add_parser("plan")
     p_plan.add_argument("--split", default="test")
     p_plan.add_argument("--n", type=int, default=None)
@@ -303,8 +367,8 @@ def main():
     p_val.add_argument("--emit", action="store_true")
     args = ap.parse_args()
     if args.cmd == "freeze":
-        cfg = freeze()
-        print(f"[T01] frozen -> {CONFIG_PATH.name} (commit {cfg['git_commit']})")
+        cfg = freeze(freeze_commit=getattr(args, "freeze_commit", None))
+        print(f"[T01] frozen -> {CONFIG_PATH.name} (commit {cfg['git_commit']}, freeze_commit {cfg['freeze_commit']})")
     elif args.cmd == "plan":
         print(json.dumps(plan(args.split, n=args.n, window=args.window), indent=1))
     elif args.cmd == "validate":

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "model": "minimax-code-cn/DeepSeek-Flash",
   "backend": "omp-flash",
   "thinking_map": {
@@ -56,8 +56,9 @@
     "llm_agentrisk.py": "9031da0534638bcdf648a2b26fe924b215ded58648cc22b557773de6c64e1851",
     "llm_agentrisk_fs.py": "e29d9a6f9753f59985cce47876269c1aa91af71c91c9246872109f004935016e",
     "llm_agentrisk_drv.py": "d42eac1c29c8061db16d6d71b2503db44b65947feeaca564d480ae27d82c4011",
-    "run_dev_via_omp.py": "344ae939201dca1cfcf27ebbc745a83a7a1f536bc23b433a701d508663ccbf9d",
-    "test_round.py": "89cea6ab92e1d6ee6a92853d84b46e3496aa9674d74ce7d4f80092e14be692f4"
+    "run_dev_via_omp.py": "4cf23ea628313ce974f0f81b98eee92335307b3f255f276716a2cd392c88f802",
+    "test_round.py": "a0997f72a05427e4a21322a310deb646455ae1af3b5a4891e48dab725f06e97e"
   },
-  "git_commit": "487066cdcf4a037f3e84a2230f445ed41198d321"
+  "git_commit": "d316435923b61aefc454a3302d2c083c0fd88d5c",
+  "freeze_commit": null
 }
