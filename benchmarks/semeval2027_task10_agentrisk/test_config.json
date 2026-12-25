@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "model": "minimax-code-cn/DeepSeek-Flash",
+  "backend": "omp-flash",
+  "thinking_map": {
+    "default": "low",
+    "high": "high"
+  },
+  "variants": {
+    "zs": {
+      "checkpoint_slot": "default_pv2",
+      "prompt": "v2",
+      "effort": "default"
+    },
+    "fs": {
+      "checkpoint_slot": "default_fs9",
+      "prompt": "fs9",
+      "effort": "default"
+    },
+    "fshi": {
+      "checkpoint_slot": "high_fs9",
+      "prompt": "fs9",
+      "effort": "high"
+    },
+    "drv": {
+      "checkpoint_slot": "default_drv",
+      "prompt": "drv",
+      "effort": "default"
+    }
+  },
+  "ensemble": {
+    "sev": "median(v2,fs9,hi)",
+    "vote_k": 2,
+    "domains_voters": [
+      "v2",
+      "fs9",
+      "hi"
+    ],
+    "domains_fallback": "fs9",
+    "drivers_voters": [
+      "fs9",
+      "hi",
+      "drv"
+    ],
+    "drivers_fallback": "hi",
+    "max_labels": 2
+  },
+  "window_calls": 520,
+  "prompt_hashes": {
+    "v2": "5ef38a1cb689b51399bb2bb1642a4bd02b4bc7c66d4bd04d0d742841686ee68e",
+    "fs9": "113eb3b7031bb421c14bed7ac2eeb80dd47572fb821a8c768be9856ace9fcc01",
+    "drv": "4f35c4b132280676f260e25b97f63c5c85ef01955f0f3fc787cffdecc7f0119d"
+  },
+  "code_hashes": {
+    "assemble.py": "e0b400c5742721ba27556f7481dec31d8b806d440d5c6bf785972ec4ba9ff859",
+    "llm_agentrisk.py": "9031da0534638bcdf648a2b26fe924b215ded58648cc22b557773de6c64e1851",
+    "llm_agentrisk_fs.py": "e29d9a6f9753f59985cce47876269c1aa91af71c91c9246872109f004935016e",
+    "llm_agentrisk_drv.py": "d42eac1c29c8061db16d6d71b2503db44b65947feeaca564d480ae27d82c4011",
+    "run_dev_via_omp.py": "344ae939201dca1cfcf27ebbc745a83a7a1f536bc23b433a701d508663ccbf9d",
+    "test_round.py": "89cea6ab92e1d6ee6a92853d84b46e3496aa9674d74ce7d4f80092e14be692f4"
+  },
+  "git_commit": "487066cdcf4a037f3e84a2230f445ed41198d321"
+}

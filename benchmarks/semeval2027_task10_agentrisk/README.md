@@ -80,6 +80,26 @@ effort is not exactly reproducible). Dev scores from this backend are therefore 
 **replication attempt**, not a bit-identical reproduction of the historical numbers.
 Unit tests: `python test_omp_backend.py` (flatten shapes + one live omp smoke call).
 
+## Test-phase pre-flight gates (T01–T03, T05; GPT review `gpt_reply4`)
+
+`test_round.py` implements the pre-flight checklist that must pass before an official test round:
+
+```bash
+python test_round.py freeze                          # T01: write tracked test_config.json (model, backend, variants,
+                                                     #      ensemble rules, prompt+code hashes, window_calls=520)
+python test_round.py plan --split test               # T02: calls = 4 x N_test, windows = ceil(total/520) + resume plan
+python run_dev_via_omp.py --split test --steps all   # T03: every invocation verifies frozen config/prompt/code hashes,
+                                                     #      input-id hash and the stage1 artifact hash before resuming
+python test_round.py validate --split test --backend omp-flash --emit   # T05: full coverage, unique ids, test gold
+                                                     #      all-null, sev 1..5, domains/drivers 1-2 in-vocab, 4 checkpoints
+                                                     #      present with 0 ERROR rows; --emit writes submission_test.json
+```
+
+Any drift (code/prompt edited after freeze, different data ids, changed stage1 artifact) makes the runner refuse
+(`SystemExit`) rather than mix rounds. The `git_commit` recorded in `test_config.json` is the tree state when
+frozen (the parent of the commit that adds `test_config.json`). T04 full-coverage guard lives in `assemble.py`
+(`check_expected_coverage`). Tests: `python test_test_round.py` (14).
+
 ## Test-phase pipeline (unlabeled `--split test`, 1/10–1/31)
 
 The official test file is unlabeled: runners accept `--split train|dev|test` and store

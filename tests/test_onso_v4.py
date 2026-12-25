@@ -90,9 +90,9 @@ class TestONSOv4Behavior(unittest.TestCase):
         self.assertIsNone(cut["path_len_after"])
         self.assertTrue(cut["severed"])
 
-    def test_05_prove_it_works_real_js_syntax_and_runtime_execution(self):
-        """Prove It Works: extract embedded <script> from compiled graph.html and execute
-        a real Node.js syntax check + DOM-mocked runtime invocation of renderAlgoLab/renderOverview."""
+    def test_05_prove_it_works_real_js_syntax_check(self):
+        """Prove It Works (scope: syntax only): extract the embedded <script> from compiled
+        graph.html and run `node --check`. DOM-mocked runtime invocation is NOT executed here."""
         html_path = ROOT / "viewer" / "graph.html"
         content = html_path.read_text(encoding="utf-8")
         self.assertNotIn("__SCHEMA_JSON__", content)

@@ -123,40 +123,50 @@ def main():
     import llm_agentrisk  # noqa: E402
     import llm_agentrisk_drv  # noqa: E402
     import llm_agentrisk_fs  # noqa: E402
+    import test_round  # noqa: E402
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--steps", default="all",
                     help="comma list from zs,fs,fshi,stage1,drv,final or 'all'")
+    ap.add_argument("--split", default="dev", choices=["train", "dev", "test"])
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--concurrency", type=int, default=2)
     args = ap.parse_args()
     steps = list(["zs", "fs", "fshi", "stage1", "drv", "final"] if args.steps == "all" else args.steps.split(","))
     lim = ["--limit", str(args.limit)] if args.limit else []
     conc = ["--concurrency", str(args.concurrency)]
+    split = args.split
+
+    # T01/T03: refuse drifted config/code/prompts and mixed resume rounds
+    state = test_round.resume_check(split)
+    print(f"[T03] state ok: config={state['config_fingerprint'][:12]} ids={state['data_ids_sha256'][:12]} stage1={str(state.get('stage1_sha256'))[:12]}", flush=True)
 
     for step in steps:
         if step == "zs":
-            argv = ["llm_agentrisk.py", "--split", "dev", "--prompt", "v2", "--tag", "omp-flash"] + lim + conc
+            argv = ["llm_agentrisk.py", "--split", split, "--prompt", "v2", "--tag", "omp-flash"] + lim + conc
             with patched(llm_agentrisk, argv, args.concurrency):
                 llm_agentrisk.main()
         elif step == "fs":
-            argv = ["llm_agentrisk_fs.py", "--split", "dev", "--variant", "fs9", "--tag", "omp-flash"] + lim + conc
+            argv = ["llm_agentrisk_fs.py", "--split", split, "--variant", "fs9", "--tag", "omp-flash"] + lim + conc
             with patched(llm_agentrisk_fs, argv, args.concurrency):
                 llm_agentrisk_fs.main()
         elif step == "fshi":
-            argv = ["llm_agentrisk_fs.py", "--split", "dev", "--variant", "fs9", "--effort", "high", "--tag", "omp-flash"] + lim + conc
+            argv = ["llm_agentrisk_fs.py", "--split", split, "--variant", "fs9", "--effort", "high", "--tag", "omp-flash"] + lim + conc
             with patched(llm_agentrisk_fs, argv, args.concurrency):
                 llm_agentrisk_fs.main()
         elif step == "stage1":
-            argv = ["assemble.py", "--split", "dev", "--stage1-only", "--backend", "omp-flash"]
+            argv = ["assemble.py", "--split", split, "--stage1-only", "--backend", "omp-flash"]
             with patched(assemble, argv, args.concurrency):
                 assemble.main()
+            test_round.record_stage1(split, state)
         elif step == "drv":
-            argv = ["llm_agentrisk_drv.py", "--split", "dev", "--tag", "omp-flash"] + lim + conc
+            test_round.verify_stage1(split, state)
+            argv = ["llm_agentrisk_drv.py", "--split", split, "--tag", "omp-flash"] + lim + conc
             with patched(llm_agentrisk_drv, argv, args.concurrency):
                 llm_agentrisk_drv.main()
         elif step == "final":
-            argv = ["assemble.py", "--split", "dev", "--backend", "omp-flash"]
+            test_round.verify_stage1(split, state)
+            argv = ["assemble.py", "--split", split, "--backend", "omp-flash"]
             with patched(assemble, argv, args.concurrency):
                 assemble.main()
         else:
