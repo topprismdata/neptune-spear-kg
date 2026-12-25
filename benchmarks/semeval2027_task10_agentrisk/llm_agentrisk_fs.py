@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from llm_agentrisk import DOMAINS, DRIVERS, SYSTEM_V2, load_done_ckpt, parse, jaccard  # noqa: E402
+from llm_agentrisk import DOMAINS, DRIVERS, SYSTEM_V2, gold_of, load_done_ckpt, parse, jaccard, score_records  # noqa: E402
 
 # --- extra rules appended to SYSTEM_V2 (targeted at v2 error modes) -----------
 FS_RULES = """
@@ -127,7 +127,7 @@ def load_env() -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["dev", "train"], default="dev")
+    ap.add_argument("--split", choices=["train", "dev", "test"], default="dev")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--effort", default=None)
     ap.add_argument("--concurrency", type=int, default=4)
@@ -145,7 +145,10 @@ def main():
     fewshot = build_examples(train_by_id)
     if args.n_shot:
         fewshot = fewshot[: 2 * args.n_shot]
-    rows = [json.loads(l) for l in (HERE / f"data/{args.split}.jsonl").read_text().splitlines() if l.strip()]
+    data_path = HERE / f"data/{args.split}.jsonl"
+    if not data_path.is_file():
+        raise SystemExit(f"[ar-fs] data file not found: {data_path}")
+    rows = [json.loads(l) for l in data_path.read_text(encoding="utf-8").splitlines() if l.strip()]
     # never include a split example id in few-shot (leakage guard)
     assert not any(row["example_id"] in FS_IDS for row in rows), "few-shot id overlaps evaluation split"
     if args.limit:
@@ -171,13 +174,13 @@ def main():
                 if p["sev"] is None and not p.get("domains") and not p.get("drivers"):
                     raise RuntimeError("unparseable reply: " + reply[:120])
                 return {"id": x["example_id"],
-                        "gold": {"sev": x["risk_severity"], "domains": x["risk_domains"], "drivers": x["risk_drivers"]},
+                        "gold": gold_of(x),
                         "pred": {"sev": p["sev"], "domains": p["domains"], "drivers": p["drivers"]},
                         "raw": reply[:300]}
             except Exception as e:  # noqa: BLE001
                 if attempt == 2:
                     return {"id": x["example_id"],
-                            "gold": {"sev": x["risk_severity"], "domains": x["risk_domains"], "drivers": x["risk_drivers"]},
+                            "gold": gold_of(x),
                             "pred": {"sev": None, "domains": [], "drivers": []}, "raw": f"ERROR: {e}"}
                 time.sleep(5 * (attempt + 1))
 
@@ -192,25 +195,9 @@ def main():
                 print(f"[ar-fs] {k}/{len(todo)} ({rate:.1f}/min) closed={closed}/{len(done)}", flush=True)
 
     recs = [done[x["example_id"]] for x in rows if x["example_id"] in done]
-    sev_err, dom_j, drv_j = [], [], []
-    n_missing = 0
-    for r in recs:
-        ps = r["pred"]["sev"]
-        if ps is None:
-            n_missing += 1
-            ps = 3
-        sev_err.append(abs(ps - r["gold"]["sev"]))
-        dom_j.append(jaccard(r["gold"]["domains"], r["pred"]["domains"]))
-        drv_j.append(jaccard(r["gold"]["drivers"], r["pred"]["drivers"]))
-    report = {
-        "split": args.split, "n": len(recs), "n_missing_sev": n_missing,
-        "ST1_mae": round(sum(sev_err) / len(sev_err), 4),
-        "ST2a_mean_jaccard": round(sum(dom_j) / len(dom_j), 4),
-        "ST2b_mean_jaccard": round(sum(drv_j) / len(drv_j), 4),
-        "error_rate": sum(1 for r in recs if str(r.get("raw", "")).startswith("ERROR")) / len(recs),
-    }
+    report = {"split": args.split, **score_records(recs)}
     out = ckpt_path.with_name(ckpt_path.stem + "_scores.json")
-    out.write_text(json.dumps(report, indent=1))
+    out.write_text(json.dumps(report, indent=1), encoding="utf-8", newline="\n")
     print("=== SCORES ===", json.dumps(report, indent=1), flush=True)
 
 

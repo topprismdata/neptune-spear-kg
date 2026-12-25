@@ -63,11 +63,34 @@ Key findings:
 - Gold labels are scenario-consistent: severity 3 vs 4 boundary is the main error (~16/143 at v2); domains/drivers mostly right.
 - Severity rubric text is what matters: simple label list v1 over-estimates (gold 3 → pred 5 ten times); the official rubric+calibration fixes it.
 
+## Test-phase pipeline (unlabeled `--split test`, 1/10–1/31)
+
+The official test file is unlabeled: runners accept `--split train|dev|test` and store
+`gold = {"sev": null, "domains": null, "drivers": null}`. Scoring is per task:
+each subtask is scored only over records whose own gold field is non-null
+(`[]` is a valid label set, not missing); with no labels `n_scored` is 0 and
+metrics are `null`.
+
+Order (drv needs first-pass conditioning, never gold):
+```bash
+python llm_agentrisk.py    --split test                # v2 -> ...effort-default_pv2_test.json
+python llm_agentrisk_fs.py --split test                # fs9
+python llm_agentrisk_fs.py --split test --effort high  # fs9hi
+python assemble.py --split test --stage1-only          # ensemble_stage1_test.json (sev+2a, no drv)
+python llm_agentrisk_drv.py --split test               # reads ensemble_stage1_test.json
+python assemble.py --split test                        # ensemble_test.json (+ scores, null on unlabeled)
+```
+If `ensemble_stage1_test.json` is missing/incomplete the driver runner refuses
+(`SystemExit`) instead of falling back to gold. `assemble.py --stage1-only` also
+writes `ensemble_stage1_test_scores.json` (all-null on unlabeled test).
+Tests (`test_assemble.py`, 17) mock the LLM call and cover unlabeled work(),
+checkpoint save, resume, ID-set equality, context refusal and the assemble CLI.
+
 ## Files
-- `llm_agentrisk.py` — zero-shot runner (`--split dev|train`, `--prompt v1|v2|v3`, `--concurrency`, `--effort`)
+- `llm_agentrisk.py` — zero-shot runner (`--split train|dev|test`, `--prompt v1|v2|v3`, `--concurrency`, `--effort`; shared `gold_of` / `score_records`)
 - `llm_agentrisk_fs.py` — few-shot runner (9-shot, label-discipline rules; `--variant fs9|v4`, `--effort`)
-- `assemble.py` — per-subtask assembly (median severity + ≥2-vote domains/drivers)
-- `llm_agentrisk_drv.py` — driver-only second pass (`llm_agentrisk_ds-flash_effort-default_drv_dev.json`)
+- `assemble.py` — per-subtask assembly (median severity + ≥2-vote domains/drivers; `--stage1-only` writes drv conditioning)
+- `llm_agentrisk_drv.py` — driver-only second pass (`llm_agentrisk_ds-flash_effort-default_drv_{split}.json`; `--context` defaults to `results/ensemble_stage1_{split}.json`)
 - **NOT tracked** (`results/` and `data/` are gitignored; local-only):
   - `results/llm_agentrisk_ds-flash_effort-default_dev*.json` — v1
   - `results/llm_agentrisk_ds-flash_effort-default_pv2_dev*.json` — v2 (best)

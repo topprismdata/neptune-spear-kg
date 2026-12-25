@@ -175,6 +175,64 @@ def jaccard(gold, pred) -> float:
     return len(a & b) / len(a | b) if (a | b) else 0.0
 
 
+def gold_of(x: dict) -> dict:
+    """Canonical gold representation. Missing/unlabeled fields are None;
+    an empty list is a valid label set and is NOT treated as missing."""
+    return {
+        "sev": x.get("risk_severity"),
+        "domains": x.get("risk_domains"),
+        "drivers": x.get("risk_drivers"),
+    }
+
+
+def score_records(recs: list[dict]) -> dict:
+    """Per-task scoring eligibility: each subtask is scored only over records whose
+    own gold field is present (not None). Empty-list gold counts as present."""
+    n_elig = {"st1": 0, "st2a": 0, "st2b": 0}
+    sev_err, dom_j, drv_j = [], [], []
+    n_missing, n_err = 0, 0
+    for r in recs:
+        g = r.get("gold") or {}
+        p = r.get("pred") or {}
+        if str(r.get("raw", "")).startswith("ERROR"):
+            n_err += 1
+        gs = g.get("sev")
+        if gs is not None:
+            n_elig["st1"] += 1
+            ps = p.get("sev")
+            if ps is None:
+                n_missing += 1
+                ps = 3
+            sev_err.append(abs(ps - gs))
+        gd = g.get("domains")
+        if gd is not None:
+            n_elig["st2a"] += 1
+            dom_j.append(jaccard(gd, p.get("domains") or []))
+        gv = g.get("drivers")
+        if gv is not None:
+            n_elig["st2b"] += 1
+            drv_j.append(jaccard(gv, p.get("drivers") or []))
+    return {
+        "n": len(recs),
+        "n_scored": n_elig,
+        "n_missing_sev": n_missing,
+        "ST1_mae": round(sum(sev_err) / len(sev_err), 4) if sev_err else None,
+        "ST2a_mean_jaccard": round(sum(dom_j) / len(dom_j), 4) if dom_j else None,
+        "ST2b_mean_jaccard": round(sum(drv_j) / len(drv_j), 4) if drv_j else None,
+        "error_rate": round(n_err / len(recs), 4) if recs else None,
+    }
+
+
+def load_env(base: Path | None = None) -> dict:
+    env = {}
+    with open((base or HERE).parent.parent / ".env", encoding="utf-8") as fh:
+        for line in fh:
+            if "=" in line and not line.startswith("#"):
+                k, v = line.strip().split("=", 1)
+                env[k] = v
+    return env
+
+
 def _valid_sev_record(r):
     pred = r.get("pred") or {}
     sev = pred.get("sev")
@@ -209,7 +267,7 @@ def load_done_ckpt(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["dev", "train"], default="dev")
+    ap.add_argument("--split", choices=["train", "dev", "test"], default="dev")
     ap.add_argument("--limit", type=int, default=0, help="0 = all")
     ap.add_argument("--effort", default=None)
     ap.add_argument("--concurrency", type=int, default=4)
@@ -218,15 +276,13 @@ def main():
     ap.add_argument("--max-chars", type=int, default=20000, help="truncate interaction beyond this")
     args = ap.parse_args()
 
-    env = {}
-    with open(HERE.parent.parent / ".env") as fh:
-        for line in fh:
-            if "=" in line and not line.startswith("#"):
-                k, v = line.strip().split("=", 1)
-                env[k] = v
+    env = load_env()
     model, base_url, api_key = env["ONSO_FORECAST_MODEL"], env["ONSO_LLM_BASE_URL"], env["ONSO_LLM_API_KEY"]
 
-    rows = [json.loads(l) for l in (HERE / f"data/{args.split}.jsonl").read_text().splitlines() if l.strip()]
+    data_path = HERE / f"data/{args.split}.jsonl"
+    if not data_path.is_file():
+        raise SystemExit(f"[ar] data file not found: {data_path}")
+    rows = [json.loads(l) for l in data_path.read_text(encoding="utf-8").splitlines() if l.strip()]
     if args.limit:
         rows = rows[: args.limit]
 
@@ -248,12 +304,12 @@ def main():
                 p = parse(reply)
                 if p["sev"] is None and not p.get("domains") and not p.get("drivers"):
                     raise RuntimeError("unparseable reply: " + reply[:120])
-                return {"id": x["example_id"], "gold": {"sev": x["risk_severity"], "domains": x["risk_domains"], "drivers": x["risk_drivers"]},
+                return {"id": x["example_id"], "gold": gold_of(x),
                         "pred": {"sev": p["sev"], "domains": p["domains"], "drivers": p["drivers"]},
                         "raw": reply[:300]}
             except Exception as e:  # noqa: BLE001
                 if attempt == 2:
-                    return {"id": x["example_id"], "gold": {"sev": x["risk_severity"], "domains": x["risk_domains"], "drivers": x["risk_drivers"]},
+                    return {"id": x["example_id"], "gold": gold_of(x),
                             "pred": {"sev": None, "domains": [], "drivers": []}, "raw": f"ERROR: {e}"}
                 time.sleep(5 * (attempt + 1))
 
@@ -268,28 +324,9 @@ def main():
                 print(f"[ar] {k}/{len(todo)} ({rate:.1f}/min) closed={closed}/{len(done)}", flush=True)
 
     recs = [done[x["example_id"]] for x in rows if x["example_id"] in done]
-    # score (drop prediction errors? count as worst-case)
-    sev_err = []
-    dom_j, drv_j = [], []
-    n_missing = 0
-    for r in recs:
-        ps = r["pred"]["sev"]
-        if ps is None:
-            n_missing += 1
-            ps = 3
-        sev_err.append(abs(ps - r["gold"]["sev"]))
-        dom_j.append(jaccard(r["gold"]["domains"], r["pred"]["domains"]))
-        drv_j.append(jaccard(r["gold"]["drivers"], r["pred"]["drivers"]))
-    mae = sum(sev_err) / len(sev_err)
-    report = {
-        "split": args.split, "n": len(recs), "n_missing_sev": n_missing,
-        "ST1_mae": round(mae, 4),
-        "ST2a_mean_jaccard": round(sum(dom_j) / len(dom_j), 4),
-        "ST2b_mean_jaccard": round(sum(drv_j) / len(drv_j), 4),
-        "error_rate": sum(1 for r in recs if str(r.get("raw", "")).startswith("ERROR")) / len(recs),
-    }
+    report = {"split": args.split, **score_records(recs)}
     out = ckpt_path.with_name(ckpt_path.stem + "_scores.json")
-    out.write_text(json.dumps(report, indent=1))
+    out.write_text(json.dumps(report, indent=1), encoding="utf-8", newline="\n")
     print("=== SCORES ===", json.dumps(report, indent=1), flush=True)
 
 
