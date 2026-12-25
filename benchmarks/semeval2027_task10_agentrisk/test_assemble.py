@@ -284,6 +284,21 @@ class TestRunnerEndToEnd(unittest.TestCase):
             scores = json.loads(ckpts[0].with_name(ckpts[0].stem + "_scores.json").read_text(encoding="utf-8"))
             self.assertEqual(scores["n_scored"], {"st1": 0, "st2a": 0, "st2b": 0})
 
+    def test_expected_coverage_guard(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            (base / "data").mkdir()
+            (base / "data/test.jsonl").write_text(
+                '{"example_id": "T-1"}\n{"example_id": "T-2"}\n', encoding="utf-8")
+            with mock.patch.object(assemble, "HERE", base):
+                assemble.check_expected_coverage(["T-1", "T-2"], "test")
+                with self.assertRaises(ValueError):
+                    assemble.check_expected_coverage(["T-1"], "test")
+                with self.assertRaises(ValueError):
+                    assemble.check_expected_coverage(["T-1", "T-2", "T-9"], "test")
+                # missing data file: no expected set, no error
+                assemble.check_expected_coverage(["anything"], "dev")
+
     def test_check_ids_rejects_empty_overlap(self):
         with self.assertRaises(ValueError):
             assemble._check_ids({"v2": {}, "fs9": {}, "hi": {}})

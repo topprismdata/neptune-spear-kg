@@ -102,7 +102,7 @@ python assemble.py --split test                        # ensemble_test.json (+ s
 If `ensemble_stage1_test.json` is missing/incomplete the driver runner refuses
 (`SystemExit`) instead of falling back to gold. `assemble.py --stage1-only` also
 writes `ensemble_stage1_test_scores.json` (all-null on unlabeled test).
-Tests (`test_assemble.py`, 21) mock the LLM call and cover unlabeled work(),
+Tests (`test_assemble.py`, 22) mock the LLM call and cover unlabeled work(),
 checkpoint save, resume, ID-set equality, context refusal and the assemble CLI.
 
 ## Files

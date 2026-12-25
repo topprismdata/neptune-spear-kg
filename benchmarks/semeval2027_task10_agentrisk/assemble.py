@@ -56,6 +56,20 @@ def _check_ids(voters: dict):
     return common
 
 
+def check_expected_coverage(ids, split: str):
+    """If data/{split}.jsonl is present locally (gitignored), every expected example_id
+    must be present and no unexpected ids allowed (T04: non-empty overlap != full coverage)."""
+    p = HERE / f"data/{split}.jsonl"
+    if not p.exists():
+        return
+    expected = {json.loads(line)["example_id"] for line in p.read_text(encoding="utf-8").splitlines() if line.strip()}
+    got = set(ids)
+    missing = sorted(expected - got)
+    extra = sorted(got - expected)
+    if missing or extra:
+        raise ValueError(f"coverage mismatch vs data/{split}.jsonl: {len(missing)} missing (e.g. {missing[:5]}), {len(extra)} unexpected")
+
+
 def _gold_or_none(record: dict) -> dict:
     g = record.get("gold")
     if isinstance(g, dict):
@@ -126,6 +140,7 @@ def main():
     fs9 = load("default_fs9", args.split, backend=args.backend)
     hi = load("high_fs9", args.split, backend=args.backend)
     print(f"[assemble] backend={args.backend} n={len(v2)}")
+    check_expected_coverage(v2.keys(), args.split)
     if args.stage1_only:
         out = assemble_stage1_records(v2, fs9, hi)
         report = {"split": args.split, "stage": "stage1", **score_records(out)}
