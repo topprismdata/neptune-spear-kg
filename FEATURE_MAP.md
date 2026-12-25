@@ -17,7 +17,7 @@ Route by entry point; do not scan the tree.
 | SemEval27 Task9 ST1 data+metrics | `benchmarks/semeval2027_task9/ct9_data.py` (`load_annotations`, `load_lang_annotations`), `ct9_metrics.py` | final annotations + 400 subtask2 jpgs are tracked (3571 files ~89MB; raw-documents/ + zips ignored, re-download via Codabench) | `python benchmarks/semeval2027_task9/test_ct9.py` (6/6); `test_task9_fixes.py` (8) |
 | Task9 ST1 trainers (EN / multi / distill) | `benchmarks/semeval2027_task9/train_st1.py`, `train_st1_multi.py`, `eval_thresholds.py` (`--lang`), `train_utils.py` | models in `results/xlmr_*` (gitignored; best-epoch only + `history.json`/`training_meta.json` with weights sha256); tracked: `results/dev_pseudo_BG.jsonl` + `results/threshold_sweep_multi*.log` ONLY; EN `dev_pseudo.jsonl`, `train_multi_run.log`, distill2 log are **not tracked** | logs `results/threshold_sweep_multi*.log`; `test_task9_fixes.py` |
 | Task9 ST1 LLM scorers | `benchmarks/semeval2027_task9/llm_zeroshot.py`, `llm_fewshot.py`, `pseudo_label_dev.py`, `llm_ckpt.py` (ERROR-row-safe resume shared loader) | `.env` MiniMax key; dev offsets → text via offset-bug recovery | ckpt jsonl in `results/` (gitignored, local-only) |
-| AgentRisk (Task10) prompts | `benchmarks/semeval2027_task10_agentrisk/llm_agentrisk.py` (`v1/v2/v3`, `load_done_ckpt`, `gold_of`/`score_records`), `llm_agentrisk_fs.py`, `llm_agentrisk_drv.py`, `assemble.py` (`--stage1-only` -> drv context; unlabeled test supported) | HF `AgentRisk/agentrisk-data-2027` (train 568 / dev 143; **data/ + results/ NOT tracked**) | `python benchmarks/semeval2027_task10_agentrisk/test_assemble.py` (17, mocked E2E incl. test split); dev scores not reproducible from repo (UNVERIFIED_HISTORICAL_RESULT); assembled system in HANDOFF §1 |
+| AgentRisk (Task10) prompts | `benchmarks/semeval2027_task10_agentrisk/llm_agentrisk.py` (`v1/v2/v3`, `load_done_ckpt`, `gold_of`/`score_records`), `llm_agentrisk_fs.py`, `llm_agentrisk_drv.py`, `assemble.py` (`--stage1-only` -> drv context; unlabeled test supported) | HF `AgentRisk/agentrisk-data-2027` (train 568 / dev 143; **data/ + results/ NOT tracked**) | `python benchmarks/semeval2027_task10_agentrisk/test_assemble.py` (18, mocked E2E incl. test split); dev scores not reproducible from repo (UNVERIFIED_HISTORICAL_RESULT); assembled system in HANDOFF §1 |
 | CheckThat27 metrics (framing F1) | `benchmarks/checkthat2027/ct27_metrics.py` | Task2 ordinal + Task4 8-frame | `pytest benchmarks/checkthat2027/test_ct27_metrics.py` (6 passed) |
 
 ## Full verification
@@ -28,7 +28,7 @@ python tests/test_onso_v4.py              # 11/11 (includes exports drift + buil
 python tests/test_repo_hygiene.py         # 5/5
 python benchmarks/semeval2027_task9/test_ct9.py      # 6/6
 python benchmarks/semeval2027_task9/test_task9_fixes.py  # 8 (venv for llm_fewshot import check)
-python benchmarks/semeval2027_task10_agentrisk/test_assemble.py  # 17
+python benchmarks/semeval2027_task10_agentrisk/test_assemble.py  # 18
 python tests/test_datacrunch2_main.py     # 4/4 under pinned pandas==2.3.3 (pandas 3.x: read-only view bug, see risk)
 python tests/test_forecastbench_submitter.py
 python benchmarks/crunchdao_sb/test_sbo_v50.py

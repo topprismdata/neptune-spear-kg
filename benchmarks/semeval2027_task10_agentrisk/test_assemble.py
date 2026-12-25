@@ -101,6 +101,13 @@ class TestAssembleRecords(unittest.TestCase):
         out = assemble.assemble_stage1_records(v2, fs9, hi)
         self.assertEqual([r["id"] for r in out], ["1", "2"])
         self.assertTrue(all(r["pred"]["drivers"] is None for r in out))
+        # Stage1 has no driver predictions: on labeled data ST2b must be unscored,
+        # never a fabricated 0.0 jaccard against an empty prediction.
+        s = llm_agentrisk.score_records(out)
+        self.assertEqual(s["n_scored"]["st2b"], 0)
+        self.assertEqual(s["n_missing_pred"]["st2b"], 2)
+        self.assertIsNone(s["ST2b_mean_jaccard"])
+        self.assertEqual(s["n_scored"]["st2a"], 2)
 
 
 class TestGoldAndScoringContract(unittest.TestCase):
@@ -130,8 +137,22 @@ class TestGoldAndScoringContract(unittest.TestCase):
                  "pred": {"sev": 2, "domains": ["A"], "drivers": ["X"]}, "raw": "ok"}]
         s = llm_agentrisk.score_records(recs)
         self.assertEqual(s["n_scored"], {"st1": 0, "st2a": 0, "st2b": 0})
+        self.assertEqual(s["n_missing_pred"], {"st1": 0, "st2a": 0, "st2b": 0})
         self.assertIsNone(s["ST1_mae"])
         self.assertEqual(s["error_rate"], 0.0)
+
+    def test_score_records_pred_none_skips_and_counts_missing(self):
+        recs = [
+            {"id": "a", "gold": {"sev": 2, "domains": ["A"], "drivers": ["X"]},
+             "pred": {"sev": 2, "domains": None, "drivers": None}, "raw": "ok"},
+            {"id": "b", "gold": {"sev": 2, "domains": ["A"], "drivers": ["X"]},
+             "pred": {"sev": 2, "domains": ["A"], "drivers": None}, "raw": "ok"},
+        ]
+        s = llm_agentrisk.score_records(recs)
+        self.assertEqual(s["n_scored"], {"st1": 2, "st2a": 1, "st2b": 0})
+        self.assertEqual(s["n_missing_pred"], {"st1": 0, "st2a": 1, "st2b": 2})
+        self.assertEqual(s["ST2a_mean_jaccard"], 1.0)
+        self.assertIsNone(s["ST2b_mean_jaccard"])
 
 
 class TestDrvContext(unittest.TestCase):

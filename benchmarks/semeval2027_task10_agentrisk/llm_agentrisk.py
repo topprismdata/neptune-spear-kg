@@ -189,6 +189,7 @@ def score_records(recs: list[dict]) -> dict:
     """Per-task scoring eligibility: each subtask is scored only over records whose
     own gold field is present (not None). Empty-list gold counts as present."""
     n_elig = {"st1": 0, "st2a": 0, "st2b": 0}
+    n_missing_pred = {"st1": 0, "st2a": 0, "st2b": 0}
     sev_err, dom_j, drv_j = [], [], []
     n_missing, n_err = 0, 0
     for r in recs:
@@ -198,23 +199,33 @@ def score_records(recs: list[dict]) -> dict:
             n_err += 1
         gs = g.get("sev")
         if gs is not None:
-            n_elig["st1"] += 1
             ps = p.get("sev")
             if ps is None:
                 n_missing += 1
+                n_missing_pred["st1"] += 1
                 ps = 3
+            n_elig["st1"] += 1
             sev_err.append(abs(ps - gs))
         gd = g.get("domains")
         if gd is not None:
-            n_elig["st2a"] += 1
-            dom_j.append(jaccard(gd, p.get("domains") or []))
+            pd = p.get("domains")
+            if pd is None:
+                n_missing_pred["st2a"] += 1
+            else:
+                n_elig["st2a"] += 1
+                dom_j.append(jaccard(gd, pd))
         gv = g.get("drivers")
         if gv is not None:
-            n_elig["st2b"] += 1
-            drv_j.append(jaccard(gv, p.get("drivers") or []))
+            pv = p.get("drivers")
+            if pv is None:
+                n_missing_pred["st2b"] += 1
+            else:
+                n_elig["st2b"] += 1
+                drv_j.append(jaccard(gv, pv))
     return {
         "n": len(recs),
         "n_scored": n_elig,
+        "n_missing_pred": n_missing_pred,
         "n_missing_sev": n_missing,
         "ST1_mae": round(sum(sev_err) / len(sev_err), 4) if sev_err else None,
         "ST2a_mean_jaccard": round(sum(dom_j) / len(dom_j), 4) if dom_j else None,

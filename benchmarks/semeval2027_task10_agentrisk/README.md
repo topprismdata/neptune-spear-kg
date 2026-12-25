@@ -68,8 +68,10 @@ Key findings:
 The official test file is unlabeled: runners accept `--split train|dev|test` and store
 `gold = {"sev": null, "domains": null, "drivers": null}`. Scoring is per task:
 each subtask is scored only over records whose own gold field is non-null
-(`[]` is a valid label set, not missing); with no labels `n_scored` is 0 and
-metrics are `null`.
+(`[]` is a valid label set, not missing). A prediction field that is `None`
+(stage1 has `drivers=None`) is skipped and counted in `n_missing_pred` rather
+than coerced to an empty set; missing severity is imputed as 3 and counted in
+`n_missing_sev`. With no labels `n_scored` is 0 and metrics are `null`.
 
 Order (drv needs first-pass conditioning, never gold):
 ```bash
@@ -83,7 +85,7 @@ python assemble.py --split test                        # ensemble_test.json (+ s
 If `ensemble_stage1_test.json` is missing/incomplete the driver runner refuses
 (`SystemExit`) instead of falling back to gold. `assemble.py --stage1-only` also
 writes `ensemble_stage1_test_scores.json` (all-null on unlabeled test).
-Tests (`test_assemble.py`, 17) mock the LLM call and cover unlabeled work(),
+Tests (`test_assemble.py`, 18) mock the LLM call and cover unlabeled work(),
 checkpoint save, resume, ID-set equality, context refusal and the assemble CLI.
 
 ## Files
