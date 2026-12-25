@@ -4,6 +4,7 @@
 and builds a self-contained offline interactive Knowledge Graph viewer."""
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -681,9 +682,18 @@ def main():
         .replace("__ALGO_JSON__", safe_json_for_script(algo_payload))
     )
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(html, encoding="utf-8")
+    tmp_html = OUTPUT_PATH.with_name(OUTPUT_PATH.name + ".tmp")
+    tmp_html.write_text(html, encoding="utf-8", newline="\n")
+    os.replace(tmp_html, OUTPUT_PATH)
+
+    # Publish exports and the consistency manifest in the same build; any failure
+    # raises before success is printed (stale manifest => verify_build_consistency fails).
+    from export_standards import generate_exports, write_build_manifest  # noqa: E402
+    exports = generate_exports(all_nodes, all_edges)
+    write_build_manifest()
 
     print(f"[OK] Built ONSO v4.1 {OUTPUT_PATH} ({len(all_nodes)} nodes, {len(all_edges)} edges)")
+    print(f"[OK] Synced exports ({exports['counts']['stix21']} STIX objects, {exports['counts']['turtle']} TTL lines, {exports['counts']['cypher']} Cypher MERGE ops)")
     pre_raid = [d for d in dst_trajectory if d["phase"] <= 3][-1]
     print(f"[Pre-Raid DST/Yager] excluded_meta={dst_result['excluded_double_count_edges']} | Yager=[{pre_raid['yager_bel']*100:.1f}%, {pre_raid['yager_pl']*100:.1f}%] Ign={pre_raid['yager_ign']*100:.1f}% K={pre_raid['conflict_K']} | Dempster=[{pre_raid['dempster_bel']*100:.1f}%, {pre_raid['dempster_pl']*100:.1f}%] | Bayes={pre_raid['bayes_posterior']*100:.1f}%")
     print("[Turing-Good Popperian ACH]")

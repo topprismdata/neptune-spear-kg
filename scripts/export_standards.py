@@ -5,7 +5,9 @@
 3. Neo4j Cypher idempotent MERGE script -> exports/onso_neo4j.cypher
 """
 
+import hashlib
 import json
+import os
 import sys
 import uuid
 from pathlib import Path
@@ -43,7 +45,7 @@ def map_node_to_stix_type(node):
     return "note"
 
 
-def export_stix21(nodes, edges):
+def render_stix21(nodes, edges):
     objects = []
     id_map = {}
 
@@ -99,16 +101,21 @@ def export_stix21(nodes, edges):
         "id": deterministic_stix_id("bundle", "ONSO_V4_1_BUNDLE"),
         "objects": objects,
     }
-    out = EXPORT_DIR / "onso_stix21.json"
-    out.write_text(json.dumps(bundle, ensure_ascii=False, indent=2), encoding="utf-8")
-    return out, len(objects)
+    return json.dumps(bundle, ensure_ascii=False, indent=2), len(objects)
+
+
+def export_stix21(nodes, edges, out_dir=None):
+    text, count = render_stix21(nodes, edges)
+    out = Path(out_dir or EXPORT_DIR) / "onso_stix21.json"
+    out.write_text(text, encoding="utf-8", newline="\n")
+    return out, count
 
 
 def ttl_escape(text):
     return str(text).replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ")
 
 
-def export_rdf_turtle(nodes, edges):
+def render_rdf_turtle(nodes, edges):
     lines = [
         "@prefix onso: <https://onso.intel/ontology/v4#> .",
         "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .",
@@ -138,16 +145,21 @@ def export_rdf_turtle(nodes, edges):
             f'onso:timeWindow "{ttl_escape(e.get("time_window", ""))}" ; '
             f'onso:provenance "{ttl_escape(e.get("provenance", ""))}" .'
         )
-    out = EXPORT_DIR / "onso_kg.ttl"
-    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return out, len(lines)
+    return "\n".join(lines) + "\n", len(lines)
+
+
+def export_rdf_turtle(nodes, edges, out_dir=None):
+    text, count = render_rdf_turtle(nodes, edges)
+    out = Path(out_dir or EXPORT_DIR) / "onso_kg.ttl"
+    out.write_text(text, encoding="utf-8", newline="\n")
+    return out, count
 
 
 def cypher_escape(text):
     return str(text).replace("\\", "\\\\").replace("'", "\\'").replace("\n", " ")
 
 
-def export_neo4j_cypher(nodes, edges):
+def render_neo4j_cypher(nodes, edges):
     lines = [
         "// ONSO v4.1 Idempotent Neo4j Cypher Import Script",
         "CREATE CONSTRAINT onso_entity_id IF NOT EXISTS FOR (e:Entity) REQUIRE e.id IS UNIQUE;",
@@ -177,9 +189,111 @@ def export_neo4j_cypher(nodes, edges):
             f"r.time_window = '{cypher_escape(e.get('time_window', ''))}', "
             f"r.provenance = '{cypher_escape(e.get('provenance', ''))}';"
         )
-    out = EXPORT_DIR / "onso_neo4j.cypher"
-    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return out, len(nodes) + len(edges)
+    return "\n".join(lines) + "\n", len(nodes) + len(edges)
+
+
+def export_neo4j_cypher(nodes, edges, out_dir=None):
+    text, count = render_neo4j_cypher(nodes, edges)
+    out = Path(out_dir or EXPORT_DIR) / "onso_neo4j.cypher"
+    out.write_text(text, encoding="utf-8", newline="\n")
+    return out, count
+
+
+EXPORT_NAMES = ("onso_stix21.json", "onso_kg.ttl", "onso_neo4j.cypher")
+MANIFEST_NAME = "build_manifest.json"
+
+
+def generate_exports(nodes, edges, out_dir=None, writer=os.replace):
+    """Render all three exports first, then write staged temp files and replace targets.
+
+    Multi-file replace is not one OS transaction: if a replace fails midway the build
+    raises (never reports success) and leaves the old build manifest unchanged, so
+    verify_build_consistency() flags the partial publication. Recovery: rerun the build.
+    """
+    out = Path(out_dir or EXPORT_DIR)
+    out.mkdir(parents=True, exist_ok=True)
+    stix_text, n_stix = render_stix21(nodes, edges)
+    ttl_text, n_ttl = render_rdf_turtle(nodes, edges)
+    cypher_text, n_cypher = render_neo4j_cypher(nodes, edges)
+    staged = []
+    try:
+        for name, text in (
+            ("onso_stix21.json", stix_text),
+            ("onso_kg.ttl", ttl_text),
+            ("onso_neo4j.cypher", cypher_text),
+        ):
+            tmp = out / (name + ".tmp")
+            tmp.write_text(text, encoding="utf-8", newline="\n")
+            staged.append((tmp, out / name))
+        for tmp, dst in staged:
+            writer(tmp, dst)
+    finally:
+        for tmp, _ in staged:
+            if tmp.exists():
+                try:
+                    tmp.unlink()
+                except OSError as exc:
+                    print(f"[warn] failed to remove staging file {tmp}: {exc}", file=sys.stderr)
+    return {
+        "dir": out,
+        "stix21": out / "onso_stix21.json",
+        "turtle": out / "onso_kg.ttl",
+        "cypher": out / "onso_neo4j.cypher",
+        "counts": {"stix21": n_stix, "turtle": n_ttl, "cypher": n_cypher},
+    }
+
+
+def file_sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def default_manifest_entries(base_dir=BASE_DIR):
+    base = Path(base_dir)
+    return {
+        "viewer/graph.html": base / "viewer" / "graph.html",
+        "exports/onso_stix21.json": base / "exports" / "onso_stix21.json",
+        "exports/onso_kg.ttl": base / "exports" / "onso_kg.ttl",
+        "exports/onso_neo4j.cypher": base / "exports" / "onso_neo4j.cypher",
+    }
+
+
+def write_build_manifest(base_dir=BASE_DIR):
+    """Publish the consistency manifest last; a missing/stale manifest means a build
+    did not complete and verify_build_consistency() will report it."""
+    base = Path(base_dir)
+    entries = default_manifest_entries(base)
+    manifest = {
+        "version": 1,
+        "files": {rel: file_sha256(p) for rel, p in entries.items() if p.exists()},
+    }
+    path = base / "exports" / MANIFEST_NAME
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    os.replace(tmp, path)
+    return path
+
+
+def verify_build_consistency(base_dir=BASE_DIR):
+    base = Path(base_dir)
+    mpath = base / "exports" / MANIFEST_NAME
+    if not mpath.exists():
+        return False, ["build manifest missing (run scripts/build_viewer.py)"]
+    try:
+        manifest = json.loads(mpath.read_text(encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        return False, [f"manifest unreadable: {e}"]
+    files = manifest.get("files", {})
+    errors = []
+    for rel, p in default_manifest_entries(base).items():
+        if rel not in files:
+            errors.append(f"manifest missing entry: {rel}")
+            continue
+        if not p.exists():
+            errors.append(f"missing artifact: {rel}")
+            continue
+        if file_sha256(p) != files[rel]:
+            errors.append(f"hash mismatch (stale or partial build; rerun scripts/build_viewer.py): {rel}")
+    return (len(errors) == 0), errors
 
 
 def main():
@@ -194,13 +308,12 @@ def main():
     algo_engine.assign_admiralty_ratings(edges)
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)
 
-    stix_path, stix_cnt = export_stix21(nodes, edges)
-    ttl_path, ttl_lines = export_rdf_turtle(nodes, edges)
-    cypher_path, cypher_ops = export_neo4j_cypher(nodes, edges)
+    res = generate_exports(nodes, edges)
+    write_build_manifest()
 
-    print(f"[OK] Exported STIX 2.1: {stix_path} ({stix_cnt} STIX objects)")
-    print(f"[OK] Exported RDF Turtle: {ttl_path} ({ttl_lines} lines)")
-    print(f"[OK] Exported Neo4j Cypher: {cypher_path} ({cypher_ops} MERGE ops)")
+    print(f"[OK] Exported STIX 2.1: {res['stix21']} ({res['counts']['stix21']} STIX objects)")
+    print(f"[OK] Exported RDF Turtle: {res['turtle']} ({res['counts']['turtle']} lines)")
+    print(f"[OK] Exported Neo4j Cypher: {res['cypher']} ({res['counts']['cypher']} MERGE ops)")
 
 
 if __name__ == "__main__":

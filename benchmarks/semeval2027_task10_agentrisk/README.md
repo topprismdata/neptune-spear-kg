@@ -68,10 +68,12 @@ Key findings:
 - `llm_agentrisk_fs.py` — few-shot runner (9-shot, label-discipline rules; `--variant fs9|v4`, `--effort`)
 - `assemble.py` — per-subtask assembly (median severity + ≥2-vote domains/drivers)
 - `llm_agentrisk_drv.py` — driver-only second pass (`llm_agentrisk_ds-flash_effort-default_drv_dev.json`)
-- `results/llm_agentrisk_ds-flash_effort-default_dev*.json` — v1
-- `results/llm_agentrisk_ds-flash_effort-default_pv2_dev*.json` — v2 (best)
-- `results/llm_agentrisk_ds-flash_effort-default_pv3_dev*.json` — v3
-- `data/` — public train/dev from HF (small enough to track)
+- **NOT tracked** (`results/` and `data/` are gitignored; local-only):
+  - `results/llm_agentrisk_ds-flash_effort-default_dev*.json` — v1
+  - `results/llm_agentrisk_ds-flash_effort-default_pv2_dev*.json` — v2 (best)
+  - `results/llm_agentrisk_ds-flash_effort-default_pv3_dev*.json` — v3
+  - `data/` — public train/dev from HF (re-download; not in repo)
+  - Fresh clone cannot reproduce the dev headline (0.1818/0.8823/0.7949): **UNVERIFIED_HISTORICAL_RESULT** until these artifacts are committed.
 
 ## Next
 - ST2b residual gap (0.795 vs 0.814): RRO over-prediction (F1 0.43) + remaining Scope misses; possible fine-tune or another boundary round.

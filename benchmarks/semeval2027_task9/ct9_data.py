@@ -67,6 +67,15 @@ def load_annotations(path: str | Path, lang_prefix: str | None = None) -> list[P
     return out
 
 
+def load_lang_annotations(base: str | Path, lang: str) -> list[Paragraph]:
+    """Load final-training annotations for one language (EN/BG/PT/RU).
+
+    `base` is the benchmarks/semeval2027_task9 directory. Filters by `<LANG>_` doc prefix.
+    """
+    d = Path(base) / "data/full-data/6_training-final-training-data" / lang
+    return load_annotations(d / "subtask-1-annotations-with-paragraphs.txt", lang_prefix=lang + "_")
+
+
 def load_raw_documents(raw_dir: str | Path) -> dict[str, str]:
     """Load raw .txt documents keyed by file name."""
     d = {}

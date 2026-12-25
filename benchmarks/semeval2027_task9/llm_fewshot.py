@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ct9_data import FRAMES14, load_annotations  # noqa: E402
 from ct9_metrics import format_report, multilabel_scores  # noqa: E402
 from llm_zeroshot import parse_frames, stratified_sample  # noqa: E402
+from llm_ckpt import load_done_ckpt  # noqa: E402
 from train_st1 import doc_stratified_split, load_en  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -137,9 +138,7 @@ def main():
     effort_tag = args.effort or "default"
     ckpt_path = HERE / f"results/llm_fewshot_{args.tag}_effort-{effort_tag}_{args.split}.json"
     ckpt_path.parent.mkdir(exist_ok=True)
-    done: dict[str, dict] = {}
-    if ckpt_path.exists():
-        done = {d["id"]: d for d in json.loads(ckpt_path.read_text())}
+    done: dict[str, dict] = load_done_ckpt(ckpt_path)
     todo = [i for i in picks if str(i) not in done]
     print(f"[llm-fs] split={args.split} sample={len(picks)} done={len(done)} todo={len(todo)} model={model} effort={effort_tag}", flush=True)
 

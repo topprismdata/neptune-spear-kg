@@ -175,6 +175,38 @@ def jaccard(gold, pred) -> float:
     return len(a & b) / len(a | b) if (a | b) else 0.0
 
 
+def _valid_sev_record(r):
+    pred = r.get("pred") or {}
+    sev = pred.get("sev")
+    if isinstance(sev, bool) or not isinstance(sev, (int, float)):
+        return False
+    return float(sev).is_integer() and 1 <= float(sev) <= 5
+
+
+def load_done_ckpt(path):
+    """Load a Task10 checkpoint for resume: skip ERROR rows and invalid severity rows;
+    duplicate ids raise ValueError instead of silently collapsing."""
+    p = Path(path)
+    if not p.exists():
+        return {}
+    rows = json.loads(p.read_text(encoding="utf-8"))
+    out = {}
+    seen = set()
+    for r in rows:
+        if not isinstance(r, dict) or not all(k in r for k in ("id", "gold", "pred")):
+            raise ValueError(f"malformed checkpoint record in {p.name}")
+        rid = r["id"]
+        if rid in seen:
+            raise ValueError(f"duplicate id in checkpoint {p.name}: {rid}")
+        seen.add(rid)
+        if str(r.get("raw", "")).startswith("ERROR"):
+            continue
+        if not _valid_sev_record(r):
+            continue
+        out[rid] = r
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", choices=["dev", "train"], default="dev")
@@ -202,9 +234,7 @@ def main():
     effort_tag = (args.effort or "default") + ("_p" + args.prompt if args.prompt != "v1" else "")
     ckpt_path = HERE / f"results/llm_agentrisk_{args.tag}_effort-{effort_tag}_{args.split}.json"
     ckpt_path.parent.mkdir(exist_ok=True)
-    done: dict[str, dict] = {}
-    if ckpt_path.exists():
-        done = {d["id"]: d for d in json.loads(ckpt_path.read_text())}
+    done: dict[str, dict] = load_done_ckpt(ckpt_path)
     todo = [x for x in rows if x["example_id"] not in done]
     print(f"[ar] split={args.split} n={len(rows)} done={len(done)} todo={len(todo)} model={model} effort={effort_tag}", flush=True)
 

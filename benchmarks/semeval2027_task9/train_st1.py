@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
 import sys
 import time
@@ -23,6 +24,7 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ct9_data import FRAMES14, Paragraph, load_annotations, load_raw_documents, resolve_true_offsets  # noqa: E402
+from train_utils import finalize_training, save_if_best  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 LABEL2I = {f: i for i, f in enumerate(FRAMES14)}
@@ -153,7 +155,7 @@ def main():
     print("[st1] pos_weight:", {f: round(w, 2) for f, w in zip(FRAMES14, weights.tolist())})
     bce = WeightedBCE(pos_weight=weights.to(device))
 
-    best = {"f1": 0.0, "epoch": -1}
+    best = {"f1": -math.inf, "epoch": -1}
     history = []
     for ep in range(1, args.epochs + 1):
         model.train()
@@ -181,12 +183,16 @@ def main():
         p, r, f = micro_f1_from_logits(torch.cat(all_logits), torch.cat(all_labels), args.thresh)
         history.append({"epoch": ep, "train_loss": running / len(train_dl), "val_micro_f1": f, "val_p": p, "val_r": r, "secs": round(time.time() - t0)})
         print(f"[st1] epoch {ep}: loss={running / len(train_dl):.4f} val_micro_f1={f:.4f} (P={p:.3f} R={r:.3f}) {history[-1]['secs']}s")
-        # always keep the last epoch too, so thresholds can be swept post-hoc
-        model.save_pretrained(out)
-        tok.save_pretrained(out)
-        if f > best["f1"]:
-            best = {"f1": f, "epoch": ep, "thresh": args.thresh}
-    (out / "history.json").write_text(json.dumps({"history": history, "best": best}, indent=2))
+        # Save checkpoint ONLY when val F1 strictly improves (best checkpoint = eval target)
+        prev_best = best["f1"]
+        def _save_best():
+            model.save_pretrained(out)
+            tok.save_pretrained(out)
+        best["f1"] = save_if_best(f, prev_best, _save_best)
+        if best["f1"] > prev_best:
+            best["epoch"] = ep
+    finalize_training(out, model_name=args.model, langs=["EN"], best=best,
+                      threshold=args.thresh, history=history)
     print(f"[st1] BEST val_micro_f1={best['f1']:.4f} @ epoch {best['epoch']} -> {out}")
 
 

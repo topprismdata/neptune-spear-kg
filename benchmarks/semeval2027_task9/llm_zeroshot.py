@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ct9_data import FRAMES14, load_annotations  # noqa: E402
 from ct9_metrics import format_report, multilabel_scores  # noqa: E402
 from ct9_data import to_multilabel  # noqa: E402
+from llm_ckpt import load_done_ckpt  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 
@@ -116,9 +117,7 @@ def main():
     effort_tag = args.effort or "default"
     ckpt_path = HERE / f"results/llm_zeroshot_{args.tag}_effort-{effort_tag}_n{args.n}.json"
     ckpt_path.parent.mkdir(exist_ok=True)
-    done: dict[str, list] = {}
-    if ckpt_path.exists():
-        done = {d["id"]: d for d in json.loads(ckpt_path.read_text())}
+    done: dict[str, list] = load_done_ckpt(ckpt_path)
 
     final = HERE / "data/full-data/6_training-final-training-data/EN"
     paras = load_annotations(final / "subtask-1-annotations-with-paragraphs.txt")

@@ -2,7 +2,10 @@
 """pstack Behavior-Driven Test Suite for ONSO v4.0 (Boundary, DST/Yager, LLR ACH, Dark-Net, JS Runtime)."""
 
 import copy
+import hashlib
 import json
+import math
+import os
 import re
 import subprocess
 import sys
@@ -141,6 +144,124 @@ class TestONSOv4Behavior(unittest.TestCase):
         self.assertIn("CREATE CONSTRAINT onso_entity_id", cypher)
         self.assertIn("MERGE (n:Entity:Person {id: 'PER_OBL'})", cypher)
         self.assertIn("r.admiralty = 'A1'", cypher)
+
+        # Exports must be reproducible from data (content check, not just counts)
+        import export_standards  # noqa: E402
+        nodes_copy, edges_copy = copy.deepcopy(self.nodes), copy.deepcopy(self.edges)
+        algo_engine.assign_admiralty_ratings(edges_copy)
+        with tempfile.TemporaryDirectory() as td:
+            export_standards.generate_exports(nodes_copy, edges_copy, out_dir=td)
+            for name in ("onso_stix21.json", "onso_kg.ttl", "onso_neo4j.cypher"):
+                gen = (Path(td) / name).read_bytes().replace(b"\r\n", b"\n")
+                cur = (ROOT / "exports" / name).read_bytes().replace(b"\r\n", b"\n")
+                self.assertEqual(gen, cur, f"{name} is stale vs data")
+            edges_copy[0]["confidence"] = 0.123
+            export_standards.generate_exports(nodes_copy, edges_copy, out_dir=td)
+            self.assertNotEqual(
+                (Path(td) / "onso_kg.ttl").read_bytes().replace(b"\r\n", b"\n"),
+                (ROOT / "exports" / "onso_kg.ttl").read_bytes().replace(b"\r\n", b"\n"),
+                "export regeneration must detect count-neutral content drift",
+            )
+
+    def test_08_ach_and_dst_share_claim_evidence_filter(self):
+        cid = "CLM_PACER_IS_OBL"
+        ev, excluded = algo_engine.claim_evidence_edges(self.nodes, self.edges, cid)
+        self.assertIn("E325", excluded)
+        dst_excluded = algo_engine.run_graph_coupled_dst_vs_yager_bayes(self.nodes, self.edges, cid)["excluded_double_count_edges"]
+        self.assertEqual(excluded, dst_excluded)
+        self.assertNotIn("E325", [e["id"] for e in ev])
+
+        ach = {c["claim_id"]: c for c in algo_engine.compute_turing_good_popperian_ach(self.nodes, self.edges)}[cid]
+        self.assertEqual(ach["supports_count"], sum(1 for e in ev if e["predicate"] == "supports"))
+        self.assertEqual(ach["contradicts_count"], sum(1 for e in ev if e["predicate"] == "contradicts"))
+        self.assertEqual(ach["excluded_evidence_edges"], excluded)
+
+        # Result must equal recomputation from the filtered evidence set
+        llr = 0.0
+        for e in ev:
+            conf = max(0.05, min(0.99, float(e.get("confidence", 0.5))))
+            if e["predicate"] == "supports":
+                llr += math.log(1.0 + conf * 2.2)
+            else:
+                llr += math.log(1.0 / (1.0 + conf * 6.5))
+        self.assertAlmostEqual(ach["decibans"], round(10.0 * llr / math.log(10.0), 2), places=2)
+        self.assertAlmostEqual(ach["survival_score"], round(100.0 / (1.0 + math.exp(-llr)), 2), places=2)
+
+    def test_09_ach_handles_many_refutations_without_overflow(self):
+        nodes = [{"id": "CLM_X", "class": "Claim", "label": "extreme"}]
+        edges = [
+            {"id": f"E{i}", "source": "PER_OBL", "target": "CLM_X", "predicate": "contradicts", "confidence": 0.99}
+            for i in range(400)
+        ]
+        res = algo_engine.compute_turing_good_popperian_ach(nodes, edges)[0]
+        self.assertTrue(math.isfinite(res["decibans"]))
+        self.assertGreaterEqual(res["survival_score"], 0.0)
+        self.assertLessEqual(res["survival_score"], 100.0)
+
+    def test_10_build_entry_regenerates_exports_deterministically(self):
+        import export_standards  # noqa: E402
+        targets = [ROOT / "viewer" / "graph.html"] + [
+            ROOT / "exports" / n for n in ("onso_stix21.json", "onso_kg.ttl", "onso_neo4j.cypher")
+        ]
+        before = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in targets}
+        for _ in range(2):
+            r = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_viewer.py")],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+        after = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in targets}
+        self.assertEqual(before, after, "build output must be byte-deterministic and match committed exports/viewer")
+        ok, errors = export_standards.verify_build_consistency()
+        self.assertTrue(ok, errors)
+
+        # Write-stage failure (not just render-stage) must surface and leave no temp files
+        with tempfile.TemporaryDirectory() as td:
+            outdir = Path(td)
+            for n in ("onso_stix21.json", "onso_kg.ttl", "onso_neo4j.cypher"):
+                (outdir / n).write_text(f"OLD-{n}", encoding="utf-8")
+            calls = {"n": 0}
+            def flaky(src, dst):
+                calls["n"] += 1
+                if calls["n"] == 2:
+                    raise OSError("disk full")
+                os.replace(src, dst)
+            with self.assertRaises(OSError):
+                export_standards.generate_exports(copy.deepcopy(self.nodes), copy.deepcopy(self.edges),
+                                                  out_dir=outdir, writer=flaky)
+            self.assertFalse(list(outdir.glob("*.tmp")))
+
+    def test_11_manifest_detects_partial_update_and_recovers(self):
+        import export_standards  # noqa: E402
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            (base / "viewer").mkdir()
+            (base / "exports").mkdir()
+            (base / "viewer" / "graph.html").write_text("viewer-v1", encoding="utf-8", newline="\n")
+            for name in export_standards.EXPORT_NAMES:
+                (base / "exports" / name).write_text("v1", encoding="utf-8", newline="\n")
+            export_standards.write_build_manifest(base_dir=base)
+            ok, errors = export_standards.verify_build_consistency(base_dir=base)
+            self.assertTrue(ok, errors)
+
+            # Simulate a partial publication: first replace succeeds, second fails.
+            calls = {"n": 0}
+            def flaky(src, dst):
+                calls["n"] += 1
+                if calls["n"] == 2:
+                    raise OSError("disk full")
+                os.replace(src, dst)
+            nodes_copy, edges_copy = copy.deepcopy(self.nodes), copy.deepcopy(self.edges)
+            algo_engine.assign_admiralty_ratings(edges_copy)
+            with self.assertRaises(OSError):
+                export_standards.generate_exports(nodes_copy, edges_copy, out_dir=base / "exports", writer=flaky)
+            ok, errors = export_standards.verify_build_consistency(base_dir=base)
+            self.assertFalse(ok, "manifest must reject a partial publication")
+            self.assertTrue(any("onso_stix21.json" in e for e in errors), errors)
+
+            # Recovery: rerun full build (exports + manifest)
+            export_standards.generate_exports(nodes_copy, edges_copy, out_dir=base / "exports")
+            export_standards.write_build_manifest(base_dir=base)
+            ok, errors = export_standards.verify_build_consistency(base_dir=base)
+            self.assertTrue(ok, errors)
 
 
 if __name__ == "__main__":

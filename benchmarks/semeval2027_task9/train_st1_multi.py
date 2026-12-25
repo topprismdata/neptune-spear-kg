@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 import time
 from collections import Counter
@@ -21,19 +22,18 @@ from torch.utils.data import DataLoader
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ct9_data import FRAMES14, load_annotations  # noqa: E402
+from ct9_data import FRAMES14, load_lang_annotations  # noqa: E402
 from train_st1 import (  # noqa: E402
     ParaDataset, WeightedBCE, micro_f1_from_logits, doc_stratified_split,
 )
+from train_utils import finalize_training, save_if_best  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE / "data/full-data/6_training-final-training-data"
 
 
 def load_lang(lang: str):
-    d = BASE / lang
-    paras = load_annotations(d / "subtask-1-annotations-with-paragraphs.txt", lang_prefix=lang + "_")
-    return paras
+    return load_lang_annotations(HERE, lang)
 
 
 def main():
@@ -94,7 +94,7 @@ def main():
     bce = WeightedBCE(pos_weight=weights.to(device))
 
     history = []
-    best_f1 = 0.0
+    best = {"f1": -math.inf, "epoch": -1}
     for ep in range(1, args.epochs + 1):
         model.train()
         t0 = time.time()
@@ -138,12 +138,17 @@ def main():
                    "per_lang_f1": per_lang, "secs": round(time.time() - t0)}
         history.append(ep_info)
         print(f"[multi] epoch {ep}: loss={ep_info['train_loss']} overall={f:.4f} (P={p:.3f} R={r:.3f}) per-lang={per_lang} {ep_info['secs']}s", flush=True)
-        model.save_pretrained(out)
-        tok.save_pretrained(out)
-        if f > best_f1:
-            best_f1 = f
-        (out / "history.json").write_text(json.dumps({"history": history, "best_f1": best_f1}, indent=2))
-    print(f"[multi] DONE best overall val_micro_f1={best_f1:.4f} -> {out}", flush=True)
+        # Save checkpoint ONLY when val F1 strictly improves (best checkpoint = eval target)
+        prev_best = best["f1"]
+        def _save_best():
+            model.save_pretrained(out)
+            tok.save_pretrained(out)
+        best["f1"] = save_if_best(f, prev_best, _save_best)
+        if best["f1"] > prev_best:
+            best["epoch"] = ep
+    finalize_training(out, model_name=args.model, langs=args.langs.split(","),
+                      best=best, threshold=args.thresh, history=history)
+    print(f"[multi] DONE best overall val_micro_f1={best['f1']:.4f} @ epoch {best['epoch']} -> {out}", flush=True)
 
 
 if __name__ == "__main__":

@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from llm_agentrisk import DOMAINS, DRIVERS, SYSTEM_V2, parse, jaccard  # noqa: E402
+from llm_agentrisk import DOMAINS, DRIVERS, SYSTEM_V2, load_done_ckpt, parse, jaccard  # noqa: E402
 
 # --- extra rules appended to SYSTEM_V2 (targeted at v2 error modes) -----------
 FS_RULES = """
@@ -155,9 +155,7 @@ def main():
     effort_tag = (args.effort or "default") + f"_{args.variant}"
     ckpt_path = HERE / f"results/llm_agentrisk_{args.tag}_effort-{effort_tag}_{args.split}.json"
     ckpt_path.parent.mkdir(exist_ok=True)
-    done: dict[str, dict] = {}
-    if ckpt_path.exists():
-        done = {d["id"]: d for d in json.loads(ckpt_path.read_text())}
+    done: dict[str, dict] = load_done_ckpt(ckpt_path)
     todo = [x for x in rows if x["example_id"] not in done]
     print(f"[ar-fs] split={args.split} n={len(rows)} done={len(done)} todo={len(todo)} nshot={len(fewshot)//2} model={model}",
           flush=True)

@@ -210,23 +210,39 @@ def combine_yager(m1, m2):
     return (h, n, u), K
 
 
+def claim_evidence_edges(nodes, edges, claim_id):
+    """Frozen evidence-inclusion rule shared by DST and ACH (single source of truth).
+
+    Rule: candidate evidence = edges targeting `claim_id` with predicate `supports` or
+    `contradicts`. A `supports` edge whose source node subtype is `DecisionMaker` is a
+    second-hand recap of existing assessments (e.g. PER_MORELL's "60% confidence"
+    restatement, label visible on E325) and is excluded to prevent double counting;
+    `contradicts` edges are always kept as explicit counter-evidence.
+
+    Scope / known limitation: this is a role-based heuristic. It does not detect recaps
+    coming from other source subtypes; adding new data should mark recaps explicitly.
+    Excluded edge ids are returned so callers can audit exactly what was dropped.
+    """
+    node_map = {n["id"]: n for n in nodes}
+    excluded, ev_edges = [], []
+    for e in edges:
+        if e["target"] != claim_id or e["predicate"] not in ("supports", "contradicts"):
+            continue
+        src_node = node_map.get(e["source"], {})
+        if e["predicate"] == "supports" and src_node.get("subtype") == "DecisionMaker":
+            excluded.append(e["id"])
+            continue
+        ev_edges.append(e)
+    return ev_edges, excluded
+
+
 def run_graph_coupled_dst_vs_yager_bayes(nodes, edges, claim_id="CLM_PACER_IS_OBL"):
     """Reads independent evidence edges targeting claim_id from the KG.
     Excludes meta-assessments (OSINT commentary like Morell's 60% recap) to prevent
     double-counting the same underlying evidence in Dempster/Yager/Bayes updates."""
     node_map = {n["id"]: n for n in nodes}
-    excluded_meta = []
-    ev_edges = []
-    for e in edges:
-        if e["target"] != claim_id or e["predicate"] not in ("supports", "contradicts"):
-            continue
-        # Red Team hypothesis (contradicts) is kept as explicit counter-evidence;
-        # OSINT supports edges from DecisionMakers are subjective recaps, not new primary evidence.
-        src_node = node_map.get(e["source"], {})
-        if e["predicate"] == "supports" and src_node.get("subtype") == "DecisionMaker":
-            excluded_meta.append(e["id"])
-            continue
-        ev_edges.append(e)
+    ev_edges, excluded_meta = claim_evidence_edges(nodes, edges, claim_id)
+    ev_edges = list(ev_edges)
 
     ev_edges.sort(key=lambda e: (e.get("phase", 99), e.get("time_window", ""), e["id"]))
 
@@ -272,6 +288,14 @@ def run_graph_coupled_dst_vs_yager_bayes(nodes, edges, claim_id="CLM_PACER_IS_OB
     return {"trajectory": trajectory, "excluded_double_count_edges": excluded_meta}
 
 
+def _sigmoid_log_odds(llr: float) -> float:
+    """Numerically stable logistic sigmoid; avoids OverflowError for large |llr|."""
+    if llr >= 0.0:
+        return 1.0 / (1.0 + math.exp(-llr))
+    ex = math.exp(llr)
+    return ex / (1.0 + ex)
+
+
 def compute_turing_good_popperian_ach(nodes, edges):
     """Round 2 Fix: Replaces arbitrary magic-number linear clipping with
     Turing-Good Log-Likelihood Ratio (Weight of Evidence in Decibans) + Popperian Modus Tollens asymmetry.
@@ -282,8 +306,9 @@ def compute_turing_good_popperian_ach(nodes, edges):
     results = []
     for c in claims:
         cid = c["id"]
-        sup_edges = [e for e in edges if e["target"] == cid and e["predicate"] == "supports"]
-        con_edges = [e for e in edges if e["target"] == cid and e["predicate"] == "contradicts"]
+        ev_edges, excluded = claim_evidence_edges(nodes, edges, cid)
+        sup_edges = [e for e in ev_edges if e["predicate"] == "supports"]
+        con_edges = [e for e in ev_edges if e["predicate"] == "contradicts"]
 
         llr = 0.0  # Neutral prior log-odds = 0 (50%)
         for e in sup_edges:
@@ -299,7 +324,7 @@ def compute_turing_good_popperian_ach(nodes, edges):
 
         # Convert natural log-odds to Decibans (10 * log10(odds)) and Logistic posterior %
         decibans = round(10.0 * (llr / math.log(10.0)), 2)
-        posterior_pct = round((1.0 / (1.0 + math.exp(-llr))) * 100.0, 2)
+        posterior_pct = round(_sigmoid_log_odds(llr) * 100.0, 2)
 
         verdict = (
             "高存活 (经受证伪检验)" if posterior_pct >= 70.0
@@ -313,6 +338,7 @@ def compute_turing_good_popperian_ach(nodes, edges):
             "decibans": decibans,
             "survival_score": posterior_pct,
             "verdict": verdict,
+            "excluded_evidence_edges": excluded,
         })
     results.sort(key=lambda x: x["survival_score"], reverse=True)
     return results
