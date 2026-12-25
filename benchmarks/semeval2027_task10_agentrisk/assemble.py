@@ -47,6 +47,9 @@ def _check_ids(voters: dict):
     sets = [set(x) for x in voters.values()]
     common = set.intersection(*sets)
     union = set.union(*sets)
+    if not common:
+        names = ",".join(voters)
+        raise ValueError(f"no overlapping ids across voters ({names}) — checkpoint family/backend mismatch or empty checkpoints")
     if common != union:
         missing = sorted(union - common)
         raise ValueError(f"input id sets differ: {len(missing)} ids missing from at least one voter (e.g. {missing[:5]})")
