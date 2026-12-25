@@ -78,17 +78,6 @@ def omp_llm(messages, effort=None, timeout=300):
 
 
 @contextmanager
-def omp_tags(assemble_module):
-    """Point assemble.load at the omp-flash checkpoints (backend self-identification)."""
-    old = assemble_module.load
-    assemble_module.load = lambda tag, split: old("omp-flash", split)
-    try:
-        yield
-    finally:
-        assemble_module.load = old
-
-
-@contextmanager
 def patched(module, argv, concurrency):
     old_argv, old_env = sys.argv, getattr(module, "load_env", None)
     sys.argv = argv
@@ -159,16 +148,16 @@ def main():
             with patched(llm_agentrisk_fs, argv, args.concurrency):
                 llm_agentrisk_fs.main()
         elif step == "stage1":
-            argv = ["assemble.py", "--split", "dev", "--stage1-only"]
-            with patched(assemble, argv, args.concurrency), omp_tags(assemble):
+            argv = ["assemble.py", "--split", "dev", "--stage1-only", "--backend", "omp-flash"]
+            with patched(assemble, argv, args.concurrency):
                 assemble.main()
         elif step == "drv":
             argv = ["llm_agentrisk_drv.py", "--split", "dev", "--tag", "omp-flash"] + lim + conc
             with patched(llm_agentrisk_drv, argv, args.concurrency):
                 llm_agentrisk_drv.main()
         elif step == "final":
-            argv = ["assemble.py", "--split", "dev"]
-            with patched(assemble, argv, args.concurrency), omp_tags(assemble):
+            argv = ["assemble.py", "--split", "dev", "--backend", "omp-flash"]
+            with patched(assemble, argv, args.concurrency):
                 assemble.main()
         else:
             raise SystemExit(f"unknown step: {step}")

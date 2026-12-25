@@ -284,6 +284,32 @@ class TestRunnerEndToEnd(unittest.TestCase):
             scores = json.loads(ckpts[0].with_name(ckpts[0].stem + "_scores.json").read_text(encoding="utf-8"))
             self.assertEqual(scores["n_scored"], {"st1": 0, "st2a": 0, "st2b": 0})
 
+    def test_load_backend_selects_checkpoint_family(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            (base / "results").mkdir()
+            captured = []
+            real = llm_agentrisk.load_done_ckpt
+            llm_agentrisk.load_done_ckpt = lambda p: captured.append(str(p)) or {}
+            try:
+                with mock.patch.object(assemble, "HERE", base):
+                    assemble.load("default_pv2", "dev")
+                    assemble.load("default_pv2", "dev", backend="omp-flash")
+            finally:
+                llm_agentrisk.load_done_ckpt = real
+            self.assertTrue(captured[0].endswith("llm_agentrisk_ds-flash_effort-default_pv2_dev.json"))
+            self.assertTrue(captured[1].endswith("llm_agentrisk_omp-flash_effort-default_pv2_dev.json"))
+
+    def test_stage1_cli_backend_omp_flash_assembles_full_dev(self):
+        ckpt = ROOT / "results/llm_agentrisk_omp-flash_effort-default_pv2_dev.json"
+        if not ckpt.exists():
+            self.skipTest("omp-flash checkpoints not present on this machine")
+        with mock.patch.object(sys, "argv", ["assemble.py", "--split", "dev", "--stage1-only", "--backend", "omp-flash"]):
+            assemble.main()
+        scores = json.loads((ROOT / "results/ensemble_stage1_dev_scores.json").read_text(encoding="utf-8"))
+        self.assertEqual(scores["n"], 143)
+        self.assertGreater(scores["n_scored"]["st1"], 0)
+
     def test_assemble_cli_unlabeled_stage1_then_final(self):
         from llm_agentrisk import gold_of
         def ckpt(i, sev, dom, drv):

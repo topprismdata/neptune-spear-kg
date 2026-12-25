@@ -35,9 +35,12 @@ def jac(g, p) -> float:
     return len(a & b) / len(a | b) if (a | b) else 0.0
 
 
-def load(tag: str, split: str):
+def load(tag: str, split: str, backend: str = "ds-flash"):
+    """Load one runner checkpoint. `tag` is the effort/model variant slot
+    (default_pv2 / default_fs9 / high_fs9 / default_drv); `backend` picks the
+    checkpoint family (ds-flash = MiniMax API, omp-flash = local omp CLI rerun)."""
     from llm_agentrisk import load_done_ckpt
-    return load_done_ckpt(HERE / f"results/llm_agentrisk_ds-flash_effort-{tag}_{split}.json")
+    return load_done_ckpt(HERE / f"results/llm_agentrisk_{backend}_effort-{tag}_{split}.json")
 
 
 def _check_ids(voters: dict):
@@ -112,12 +115,14 @@ def main():
     ap.add_argument("--split", choices=["train", "dev", "test"], default="dev")
     ap.add_argument("--stage1-only", action="store_true",
                     help="write ensemble_stage1_{split}.json (conditioning input for drv)")
+    ap.add_argument("--backend", default="ds-flash",
+                    help="checkpoint family: ds-flash (MiniMax API) or omp-flash (local omp CLI rerun)")
     args = ap.parse_args()
 
-    v2 = load("default_pv2", args.split)
-    fs9 = load("default_fs9", args.split)
-    hi = load("high_fs9", args.split)
-    print(f"[assemble] n={len(v2)}")
+    v2 = load("default_pv2", args.split, backend=args.backend)
+    fs9 = load("default_fs9", args.split, backend=args.backend)
+    hi = load("high_fs9", args.split, backend=args.backend)
+    print(f"[assemble] backend={args.backend} n={len(v2)}")
     if args.stage1_only:
         out = assemble_stage1_records(v2, fs9, hi)
         report = {"split": args.split, "stage": "stage1", **score_records(out)}
@@ -125,7 +130,7 @@ def main():
         (HERE / f"results/ensemble_stage1_{args.split}_scores.json").write_text(json.dumps(report, indent=1), encoding="utf-8", newline="\n")
         print("=== ASSEMBLED (stage1) ===", json.dumps(report, indent=1))
         return
-    drv = load("default_drv", args.split)
+    drv = load("default_drv", args.split, backend=args.backend)
     out = assemble_records(v2, fs9, hi, drv)
     report = {"split": args.split, "stage": "final", **score_records(out)}
     (HERE / f"results/ensemble_{args.split}.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
