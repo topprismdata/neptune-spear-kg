@@ -8,3 +8,11 @@
 | 2026-11-30 | laptop | DataCrunch #2 | v2.0 (0.55/0.30/0.15) | rank #33 | first v2.0 submission |
 | 2026-12-20 | laptop | ForecastBench 2026-12-20 | ONSO-v4.4-Stat | — | emailed (no bucket yet) |
 | 2026-12-20 | laptop | ForecastBench 2026-12-20 | ONSO-v4.4-Hybrid | — | emailed; alphabetically first → non-anonymous |
+
+## Ready to submit (NOT yet burned)
+
+| competition | tag | evidence | submit from |
+|---|---|---|---|
+| DataCrunch #2 | **v2.1** (`W_TABM/W_LGBM/W_RIDGE = 0.50/0.25/0.25` in `datacrunch-2-depressed-squirrel/main.py:38-40`) | 100-moon purged CV `0.06160` (v2.0 `0.06148`, band flat `[0.0613, 0.0616]`, `exp_v22_results.json` not tracked); contract tests `tests/test_datacrunch2_main.py` 4/4 PASS in pinned env (pandas 2.3.3 / numpy 2.2.6), 2026-12-26 | **Mac node only** (`crunch push` in `benchmarks/datacrunch2/datacrunch-2-depressed-squirrel/`; token `~/.crunchdao/token` + `data/` live only there — the Windows node has no `crunch` CLI, no token, no data). After push: add the row above with Leadboard id/score and the consumed slot. |
+
+> ForecastBench `2026-12-06` round: no submission record in repo/HANDOFF (only the `2026-12-06-llm.json` validator fixture); if it was actually submitted, add the line with channel/score.
