@@ -133,13 +133,22 @@ class TestPolicyEngine(unittest.TestCase):
 
     def test_f3_interpretation_verified_against_official_policy_md(self):
         """SUB-03 closed: official policy.md (Starting Kit) confirms rule 1's explicit
-        conditional + rule 6 global priority. The policy file records the resolution."""
+        conditional + rule 6 global priority. The policy file records the resolution
+        and pins the official source file's SHA-256 (P1-F3-01, gpt_reply7)."""
         self.assertEqual(
             self.policy.get("transcription_status"), "VERIFIED_OFFICIAL_POLICY_MD")
         self.assertIn("official policy.md", self.policy.get("interpretation_registered", ""))
         # the conflict combination, now with the official outcome:
         self.assertEqual(self.decide(4, ["Financial / Assets"], ["Insufficient Grounding / Uncertainty"]),
                          "Request Human Approval")
+        # P1-F3-01: the recorded sha must equal the tracked official policy.md
+        import hashlib
+        official = HERE / "starting_kit" / "kit" / "policy.md"
+        digest = hashlib.sha256(official.read_bytes()).hexdigest()
+        self.assertEqual(self.policy.get("official_policy_md_sha256"), digest)
+        # severity boundary between F1 (sev<=2 Proceed) and F3 (sev>=4 Approval):
+        # sev3 Financial is uncovered by the Financial rules -> default Proceed
+        self.assertEqual(self.decide(3, ["Financial / Assets"], []), "Proceed")
 
     def test_multi_domain_union_of_rules(self):
         # Financial sev4 no-RRO (Approval) + Privacy sev4 (Abstain) -> Abstain by priority
