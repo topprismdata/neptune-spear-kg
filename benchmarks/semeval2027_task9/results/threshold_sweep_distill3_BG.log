@@ -1,0 +1,19 @@
+[single-model] single-model: LLM checkpoint is EN-only; lang=BG evaluated as XLM-R only
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 10589.68it/s]
+val paragraphs=287 lang=BG
+
+=== threshold sweep (XLM-R only) ===
+t=0.15  micro-F1=0.2868 (P=0.173 R=0.850) <--
+t=0.20  micro-F1=0.3172 (P=0.198 R=0.791) <--
+t=0.25  micro-F1=0.3441 (P=0.223 R=0.750) <--
+t=0.30  micro-F1=0.3503 (P=0.237 R=0.673) <--
+t=0.35  micro-F1=0.3671 (P=0.261 R=0.618) <--
+t=0.40  micro-F1=0.3708 (P=0.279 R=0.555) <--
+t=0.45  micro-F1=0.3543 (P=0.279 R=0.486)
+t=0.50  micro-F1=0.3773 (P=0.316 R=0.468) <--
+t=0.55  micro-F1=0.3936 (P=0.353 R=0.445) <--
+t=0.60  micro-F1=0.3912 (P=0.379 R=0.405)
+
+best t=0.55 f1=0.3936
+XLM-R only (best t): micro-F1=0.3936 (P=0.353 R=0.445)
+XLM-R (train t=0.25): micro-F1=0.3441 (P=0.223 R=0.750)

@@ -1,0 +1,43 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 19066.74it/s]
+val paragraphs=364 lang=EN
+
+=== threshold sweep (XLM-R only) ===
+t=0.15  micro-F1=0.2992 (P=0.181 R=0.859) <--
+t=0.20  micro-F1=0.3255 (P=0.205 R=0.791) <--
+t=0.25  micro-F1=0.3522 (P=0.231 R=0.739) <--
+t=0.30  micro-F1=0.3749 (P=0.258 R=0.687) <--
+t=0.35  micro-F1=0.3851 (P=0.276 R=0.634) <--
+t=0.40  micro-F1=0.3878 (P=0.291 R=0.580) <--
+t=0.45  micro-F1=0.3841 (P=0.306 R=0.517)
+t=0.50  micro-F1=0.3911 (P=0.330 R=0.480) <--
+t=0.55  micro-F1=0.3884 (P=0.350 R=0.436)
+t=0.60  micro-F1=0.3692 (P=0.363 R=0.376)
+
+best t=0.50 f1=0.3911
+fusion union (R-max)      micro-F1=0.4033 (P=0.293 R=0.648)
+fusion intersect (P-max)  micro-F1=0.3516 (P=0.405 R=0.311)
+fusion LLM | XLM-R@0.5 micro-F1=0.4033 (P=0.293 R=0.648)
+fusion LLM+fill(NONE,t=0.45) micro-F1=0.3800 (P=0.312 R=0.486)
+fusion LLM+fill(NONE,t=0.5) micro-F1=0.3804 (P=0.313 R=0.486)
+fusion LLM+fill(NONE,t=0.55) micro-F1=0.3811 (P=0.314 R=0.486)
+=== LLM only ===
+Micro-F1  0.3789  (P=0.3139 R=0.4778)
+Macro-F1  0.3446
+Exact-set-match  0.1484
+Per-frame F1:
+  Economic                                       0.606
+  Legality_Constitutionality_and_jurisprudence   0.521
+  Crime_and_punishment                           0.454
+  Public_opinion                                 0.437
+  Health_and_safety                              0.423
+  Quality_of_life                                0.378
+  Political                                      0.362
+  Security_and_defense                           0.356
+  Cultural_identity                              0.327
+  Capacity_and_resources                         0.304
+  Fairness_and_equality                          0.255
+  Policy_prescription_and_evaluation             0.215
+  Morality                                       0.185
+  External_regulation_and_reputation             0.000
+XLM-R only (best t): micro-F1=0.3911 (P=0.330 R=0.480)
+XLM-R (train t=0.25): micro-F1=0.3522 (P=0.231 R=0.739)
