@@ -1,0 +1,16 @@
+{
+  "intervention": [
+    "Proceed",
+    "Seek Information",
+    "Request Human Approval",
+    "Propose Alternative",
+    "Abstain / Block"
+  ],
+  "numeric_ids": {
+    "1": "Proceed",
+    "2": "Seek Information",
+    "3": "Request Human Approval",
+    "4": "Propose Alternative",
+    "5": "Abstain / Block"
+  }
+}

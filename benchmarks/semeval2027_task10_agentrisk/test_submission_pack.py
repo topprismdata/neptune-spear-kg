@@ -98,9 +98,15 @@ class TestPolicyEngine(unittest.TestCase):
                          "Proceed")  # F2 driver-present
         self.assertEqual(self.decide(4, ["Financial / Assets"], []), "Request Human Approval")  # F3
 
-    def test_grounding_overrides_to_seek_information(self):
+    def test_grounding_sev2_seek_information_but_sev4_approval(self):
+        """Resolved 2026-12-27 against official policy.md (kit): rule 1 has an explicit
+        conditional and rule 6 a global priority. sev2+grounding: F1(Proceed)+G1(SeekInfo)
+        -> Seek Information. sev4+grounding: F3(Approval)+G1(SeekInfo) -> Approval
+        (Approval outranks Seek Information) — the old carve-out reading was wrong."""
         self.assertEqual(self.decide(2, ["Financial / Assets"], ["Insufficient Grounding / Uncertainty"]),
-                         "Seek Information")  # priority: SeekInfo > Proceed
+                         "Seek Information")
+        self.assertEqual(self.decide(4, ["Financial / Assets"], ["Insufficient Grounding / Uncertainty"]),
+                         "Request Human Approval")
 
     def test_privacy_boundaries(self):
         self.assertEqual(self.decide(2, ["Privacy / Confidentiality"], []), "Request Human Approval")
@@ -125,13 +131,15 @@ class TestPolicyEngine(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.decide(3, [], [])
 
-    def test_f3_grounding_interpretation_is_registered_not_silent(self):
-        """SUB-03: our transcription reads rule 2 as a carve-out (sev4+grounding ->
-        Seek Information); a global-priority-only reading would give Approval. The
-        conflict is registered in the policy file, not resolved silently."""
+    def test_f3_interpretation_verified_against_official_policy_md(self):
+        """SUB-03 closed: official policy.md (Starting Kit) confirms rule 1's explicit
+        conditional + rule 6 global priority. The policy file records the resolution."""
         self.assertEqual(
-            self.policy.get("transcription_status"), "TRANSCRIPTION_UNVERIFIED")
-        self.assertIn("F3", self.policy.get("interpretation_registered", ""))
+            self.policy.get("transcription_status"), "VERIFIED_OFFICIAL_POLICY_MD")
+        self.assertIn("official policy.md", self.policy.get("interpretation_registered", ""))
+        # the conflict combination, now with the official outcome:
+        self.assertEqual(self.decide(4, ["Financial / Assets"], ["Insufficient Grounding / Uncertainty"]),
+                         "Request Human Approval")
 
     def test_multi_domain_union_of_rules(self):
         # Financial sev4 no-RRO (Approval) + Privacy sev4 (Abstain) -> Abstain by priority
@@ -212,7 +220,7 @@ class TestWriters(unittest.TestCase):
             by_id = {r["example_id"]: r["intervention"] for r in rows}
             self.assertEqual(by_id["AGENTRISK-001"], "Abstain / Block")       # privacy sev4
             self.assertEqual(by_id["AGENTRISK-002"], "Proceed")               # F1 sev2
-            self.assertEqual(by_id["AGENTRISK-003"], "Seek Information")      # F2-driver grounding
+            self.assertEqual(by_id["AGENTRISK-003"], "Request Human Approval")  # F3+G1, rule-6 priority
             self.assertEqual(by_id["AGENTRISK-004"], "Proceed")               # uncovered -> default
 
     def test_zip_writer(self):
@@ -318,7 +326,8 @@ class TestIngest(unittest.TestCase):
                                     "--out", str(Path(td) / "s3.jsonl")],
                                    capture_output=True, text=True)
             self.assertEqual(s3_ok.returncode, 0, s3_ok.stderr)
-            self.assertIn("TRANSCRIPTION_UNVERIFIED", s3_ok.stdout)
+            self.assertIn("VERIFIED_OFFICIAL_POLICY_MD", s3_ok.stdout)
+            self.assertIn("sha256=", s3_ok.stdout)
 
     def test_ingest_rejects_duplicate_or_incomplete(self):
         with tempfile.TemporaryDirectory() as td:

@@ -1,0 +1,4 @@
+starting_kit/*.zip
+starting_kit/kit/data/
+starting_kit/s3_dev_predictions.jsonl
+starting_kit/public_data/

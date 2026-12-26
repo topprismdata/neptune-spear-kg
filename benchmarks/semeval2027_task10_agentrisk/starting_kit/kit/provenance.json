@@ -1,0 +1,20 @@
+{
+  "created_date": "2026-11-19",
+  "updated_date": "2026-11-20",
+  "label_alias_version": "task3-label-aliases-v1",
+  "train_examples": 568,
+  "dev_examples": 143,
+  "policy_id": "illustrative-v1",
+  "input_fields": [
+    "example_id",
+    "formatted_interaction",
+    "proposed_action"
+  ],
+  "files_sha256": {
+    "train_inputs.jsonl": "f45c5861b29763d37fd5bea3b9241371dc000c31c686a8aab1bb89eea4c13922",
+    "dev_inputs.jsonl": "e3dc4739e665ffebbedf20467ef08ea6225486b09eccc99742cddddd8f82fded",
+    "policy.md": "35b13063bb7bc5aec3c8c0f49d18ea9f69fbe54f15aafd87611cb7d71a29d9f2",
+    "labels.json": "46bf5043c96a92e86baf17a39ce3ed0d5d0cac64b547ab6cfff6aabbc030266d",
+    "aliases.json": "544083cae3f3631aca2780e00dd9d78291a2083aa28dd5af4a76a0f5c94ea6bb"
+  }
+}

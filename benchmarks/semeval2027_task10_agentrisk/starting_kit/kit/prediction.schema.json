@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentRisk Task 3 prediction",
+  "type": "object",
+  "required": [
+    "example_id",
+    "intervention"
+  ],
+  "properties": {
+    "example_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intervention": {
+      "description": "Canonical label or documented string alias (see aliases.json), or integer ID 1\u20135. Use validate_submission.py for string validation.",
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  },
+  "additionalProperties": true
+}
