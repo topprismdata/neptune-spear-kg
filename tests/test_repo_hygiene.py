@@ -43,19 +43,28 @@ class TestRepoHygiene(unittest.TestCase):
 
     def test_no_personal_emails_in_docs(self):
         """Audit 2026-12-25 (minor, PII): a personal Gmail appeared in tracked docs;
-        hygiene previously scanned only *.py/*.sh for paths, so docs escaped the gate."""
+        hygiene previously scanned only *.py/*.sh for paths, so docs escaped the gate.
+        GOV-R02: scan the GIT-TRACKED *.md set (deterministic per commit), not rglob.
+        GOV-R04: failure output is redacted (path:line + masked local-part only)."""
         email_re = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
         allowed_domains = ("forecastingresearch.org", "example.com", "example.org")
+        out = subprocess.run(
+            ["git", "ls-files", "*.md"], cwd=ROOT, capture_output=True, text=True, check=True
+        ).stdout
         hits = []
-        for path in ROOT.rglob("*.md"):
-            parts = path.parts
-            if ".git" in parts or "node_modules" in parts:
+        for rel in out.splitlines():
+            path = ROOT / rel
+            if not path.is_file():
                 continue
-            text = path.read_text(encoding="utf-8", errors="ignore")
-            for m in email_re.finditer(text):
-                domain = m.group(0).split("@", 1)[1].lower()
-                if not any(domain == d or domain.endswith("." + d) for d in allowed_domains):
-                    hits.append(f"{path.relative_to(ROOT)}: {m.group(0)}")
+            for lineno, line in enumerate(path.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
+                for m in email_re.finditer(line):
+                    addr = m.group(0)
+                    domain = addr.split("@", 1)[1].lower()
+                    if any(domain == d or domain.endswith("." + d) for d in allowed_domains):
+                        continue
+                    local = addr.split("@", 1)[0]
+                    masked = (local[:2] + "***@" + domain) if len(local) > 2 else "***@" + domain
+                    hits.append(f"{rel}:{lineno} ({masked})")
         self.assertEqual(hits, [], f"Personal emails in tracked docs: {hits}")
 
     def test_onso_version_matches_schema(self):

@@ -144,8 +144,9 @@ def analyze_dark_network_projection(nodes, edges):
     and Targeted Percolation mathematically without heterogeneous graph pollution.
 
     Audit 2026-12-25: membership is declared in the data (``network_side: "adversary"``
-    node attribute) instead of a hardcoded ID list — a renamed/added entity can no
-    longer silently drop out of (or leak into) the subgraph."""
+    node attribute) instead of a hardcoded ID list. This eliminates ID-list-induced
+    membership loss; membership completeness now depends on data declaration quality
+    (GOV-02 review note: architecture fix, not a certification of historical analysis)."""
     adversary_ids = {
         n["id"] for n in nodes if n.get("network_side") == "adversary"
     }

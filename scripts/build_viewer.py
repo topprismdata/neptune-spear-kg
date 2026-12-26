@@ -664,8 +664,9 @@ def validate_kg_boundary(schema, nodes, edges):
         if e.get("intel_discipline") is not None and e.get("intel_discipline") not in valid_disciplines:
             raise ValueError(f"Invalid intel_discipline '{e.get('intel_discipline')}' on edge {eid}")
         adm = e.get("admiralty")
-        if adm is not None and not ADMIRALTY_RE.match(str(adm)):
-            raise ValueError(f"Invalid admiralty code '{adm}' on edge {eid}")
+        # GOV-R01: strict type + fullmatch ("C1\n" must NOT pass; $ alone allows it)
+        if adm is not None and not (isinstance(adm, str) and ADMIRALTY_RE.fullmatch(adm)):
+            raise ValueError(f"Invalid admiralty code on edge {eid}: {adm!r}")
         seen_edges.add(eid)
 
 

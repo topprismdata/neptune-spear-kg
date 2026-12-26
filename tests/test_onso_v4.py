@@ -65,6 +65,12 @@ class TestONSOv4Behavior(unittest.TestCase):
             bad(lambda e: e.update(intel_discipline="DREAMINT"))
         with self.assertRaises(ValueError):  # malformed admiralty code
             bad(lambda e: e.update(admiralty="Z9"))
+        with self.assertRaises(ValueError):  # trailing newline sneaks past $ (GOV-R01)
+            bad(lambda e: e.update(admiralty="C1\n"))
+        with self.assertRaises(ValueError):  # non-string admiralty (GOV-R01 strict type)
+            bad(lambda e: e.update(admiralty=13))
+        with self.assertRaises(ValueError):  # invalid f3ead_stage (GOV-R03)
+            bad(lambda e: e.update(f3ead_stage="Dream"))
 
         bad_node = copy.deepcopy(self.nodes)
         bad_node[0]["subtype"] = "Martian"
