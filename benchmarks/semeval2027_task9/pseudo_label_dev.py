@@ -16,36 +16,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ct9_data import FRAMES14, load_raw_documents  # noqa: E402
+from ct9_data import FRAMES14, load_raw_documents, recover_offsets  # noqa: E402
 from llm_zeroshot import call_llm, parse_frames  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-
-
-def recover_offsets(participant_path: Path) -> list[dict]:
-    """Return [{doc, start, end}] with true (raw-txt) offsets.
-
-    Per paragraph before this one inside the same doc, the annotation counted
-    2 extra chars, so true_start = ann_start - 2 * breaks_before.
-    """
-    rows = []
-    for line in participant_path.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        doc, s, e = line.split("\t")[:3]
-        rows.append({"doc": doc, "ann_start": int(s), "ann_end": int(e)})
-    by_doc: dict[str, list[dict]] = {}
-    for r in rows:
-        by_doc.setdefault(r["doc"], []).append(r)
-    out = []
-    for doc, rs in by_doc.items():
-        rs.sort(key=lambda r: r["ann_start"])
-        for i, r in enumerate(rs):
-            shift = 2 * i
-            r["start"] = max(0, r["ann_start"] - shift)
-            r["end"] = r["start"] + (r["ann_end"] - r["ann_start"])
-            out.append(r)
-    return out
 
 
 def main():

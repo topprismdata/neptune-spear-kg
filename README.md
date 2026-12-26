@@ -35,9 +35,9 @@ open viewer/graph.html
 
 本体之外，本仓库同时承载 ONSO 的对外基准测试（预测市场、时序、SemEval 情报任务）。入口路由见 [FEATURE_MAP.md](FEATURE_MAP.md)；多机协作与提交台账见 [HANDOFF.md](HANDOFF.md) / [SUBMISSIONS.md](SUBMISSIONS.md)。
 
-| 赛道 | 状态（2026-12-25） |
+| 赛道 | 状态（2026-12-26） |
 |---|---|
-| **SemEval 2027 Task 9**（新闻框架分析，ST1 多标签） | EN 融合 val `0.4032`；四语言 XLM-R 蒸馏 overall `0.4500`（EN+BG 双伪标版在途）；test 窗 01-12 |
+| **SemEval 2027 Task 9**（新闻框架分析，ST1 多标签） | EN 融合 val `0.4032`（d1）；四语言 EN+BG 双伪标蒸馏 overall `0.4526`（PT `0.5259`/RU `0.5240`，EN/BG 略退）；**test 工具链已就绪**（`predict_st1.py` + 提交校验，官方 trial 数据 249 段 0 错配）；dev gold 01-15，ST1/2a test `01-19→01-27`（暂定，官方站 12-26）；BG/PT/RU 阈值待重训复验 |
 | **AgentRisk（SemEval 2027 Task 10）**（AI 风险评估） | 组装系统 dev：ST1 MAE `0.1818`（超 GPT-6 0.203）/ 2a `0.8823` / 2b `0.7949`；test 01-10 |
 | **CLEF CheckThat! 2027 Task 2/4**（媒体画像/时序框架） | 已注册（第 20 队），等数据发布 |
 | **ForecastBench**（真实未来事件预测） | 12-20 轮已投（Stat+Hybrid 邮件通道）；bucket 待 FRI 下发 |
