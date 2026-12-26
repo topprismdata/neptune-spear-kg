@@ -118,17 +118,90 @@ def normalize_domains(values) -> list[str]:
     return canon
 
 
+ALLOWED_RULE_FIELDS = {"id", "note", "domain_any", "driver_any", "driver_none",
+                       "severity", "outcome"}
+
+
 def load_policy(path: Path) -> dict:
+    """Strict schema check (SUB-02): unknown rule structures are rejected, not ignored."""
     policy = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(policy, dict):
+        raise ValueError("policy root must be an object")
     for key in ("policy_id", "priority", "default", "rules"):
         if key not in policy:
             raise ValueError(f"policy file missing {key!r}: {path}")
+    if not isinstance(policy["priority"], list) or not policy["priority"]:
+        raise ValueError("policy.priority must be a non-empty list")
+    if not isinstance(policy["default"], str) or not isinstance(policy["policy_id"], str):
+        raise ValueError("policy.default/policy_id must be strings")
     known = set(policy["priority"]) | {policy["default"]}
+    seen_ids = set()
     for rule in policy["rules"]:
-        for field in ("outcome", "else_outcome"):
-            if field in rule and rule[field] not in known:
-                raise ValueError(f"rule {rule.get('id')}: {field} {rule[field]!r} not in priority/default")
+        rid = rule.get("id")
+        if not rid or rid in seen_ids:
+            raise ValueError(f"rule id missing/duplicate: {rid!r}")
+        seen_ids.add(rid)
+        unknown = set(rule) - ALLOWED_RULE_FIELDS
+        if unknown:
+            raise ValueError(f"rule {rid}: unsupported fields {sorted(unknown)}")
+        if rule.get("outcome") not in known:
+            raise ValueError(f"rule {rid}: outcome {rule['outcome']!r} not in priority/default")
+        if "severity" in rule:
+            lo, hi = rule["severity"]
+            if not (isinstance(lo, int) and isinstance(hi, int) and 1 <= lo <= hi <= 5):
+                raise ValueError(f"rule {rid}: invalid severity range {rule['severity']!r}")
+        for f in ("domain_any", "driver_any", "driver_none"):
+            if f in rule and (not isinstance(rule[f], list) or not rule[f]):
+                raise ValueError(f"rule {rid}: {f} must be a non-empty list")
     return policy
+
+
+def policy_fingerprint(policy: dict) -> str:
+    import hashlib
+    blob = json.dumps(policy, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(blob).hexdigest()[:16]
+
+
+DRIVERS_VOCAB_PATH = HERE / "policy" / "drivers_canonical.json"
+
+
+def load_drivers_vocab(path: Path | None = None) -> dict:
+    doc = json.loads((path or DRIVERS_VOCAB_PATH).read_text(encoding="utf-8"))
+    return {_norm_key(label): label for label in doc["labels"]}
+
+
+def normalize_drivers(values, vocab: dict | None = None) -> list[str]:
+    """SUB-04: drivers must be a list of strings; every element must be in the
+    canonical vocabulary (no str() coercion of bools/ints/None)."""
+    if not isinstance(values, list):
+        raise ValueError(f"risk_drivers must be a list, got: {values!r}")
+    vocab = vocab if vocab is not None else load_drivers_vocab()
+    out = []
+    for v in values:
+        if not isinstance(v, str):
+            raise ValueError(f"risk driver must be a string, got {type(v).__name__}: {v!r}")
+        canon = vocab.get(_norm_key(v))
+        if canon is None:
+            raise ValueError(f"unknown risk driver: {v!r}")
+        if canon not in out:
+            out.append(canon)
+    return out
+
+
+def validated_pred_inputs(pred: dict, rid) -> tuple:
+    """SUB-06: S1/2a/2b predictions must be COMPLETE before entering the policy
+    engine — a missing/None field is an upstream failure, not a policy default.
+    A present empty list is a legitimate prediction (valid empty label set)."""
+    if not isinstance(pred, dict):
+        raise ValueError(f"{rid}: pred missing")
+    for key in ("sev", "domains", "drivers"):
+        if pred.get(key) is None:
+            raise ValueError(f"{rid}: pred.{key} is missing/None — upstream contract failure, "
+                             "refusing to default through the policy engine")
+    sev = normalize_severity(pred["sev"])
+    doms = normalize_domains(pred["domains"])
+    drvs = normalize_drivers(pred["drivers"])
+    return sev, doms, drvs
 
 
 def _overlaps(values, wanted_norm) -> bool:
@@ -136,14 +209,12 @@ def _overlaps(values, wanted_norm) -> bool:
 
 
 def decide(severity, domains, drivers, policy: dict) -> str:
-    """Deterministic policy application: collect outcomes of all matching rules,
-    resolve by the policy's priority order, fall back to default."""
+    """Deterministic policy application over VALIDATED complete predictions.
+    (Missing/None inputs are rejected upstream by validated_pred_inputs — the
+    policy default must not double as a fallback for broken predictions, SUB-06.)"""
     sev = normalize_severity(severity)
-    # Policy matching runs on already-canonical predictions; empty domains/drivers are
-    # legitimate inputs here (uncovered -> default). Unknown labels stay loud at the
-    # writer boundary (normalize_domains), not silently skipped.
-    doms = [normalize_domains([d])[0] for d in (domains or [])]
-    drvs = [d for d in (drivers or []) if d]
+    doms = normalize_domains(domains)
+    drvs = normalize_drivers(drivers)
     matched = []
     for rule in policy["rules"]:
         if "domain_any" in rule:
@@ -186,8 +257,9 @@ def _pred_rows(ensemble_rows):
 
 
 def make_s3_predictions(ensemble_rows, policy: dict):
-    return {rid: decide(p.get("sev"), p.get("domains"), p.get("drivers"), policy)
-            for rid, p in _pred_rows(ensemble_rows).items()}
+    preds = _pred_rows(ensemble_rows)
+    validated = {rid: validated_pred_inputs(p, rid) for rid, p in preds.items()}
+    return {rid: decide(sev, doms, drvs, policy) for rid, (sev, doms, drvs) in validated.items()}
 
 
 def write_predictions(task: str, ensemble_rows, out_path: Path, policy_path: Path | None = None,
@@ -210,14 +282,20 @@ def write_predictions(task: str, ensemble_rows, out_path: Path, policy_path: Pat
         elif task == "s2a":
             value = normalize_domains(p.get("domains") or [])
         elif task == "s2b":
-            value = [str(d) for d in (p.get("drivers") or [])]
+            value = normalize_drivers(p.get("drivers"))  # SUB-04: typed + vocab-validated
             if not value:
                 raise ValueError(f"empty risk_drivers for {rid}")
         else:  # s3
             if policy_path is None:
-                raise ValueError("s3 requires --policy (policy is input data, not code)")
-            value = normalize_intervention(
-                decide(p.get("sev"), p.get("domains"), p.get("drivers"), load_policy(policy_path)))
+                raise ValueError("s3 requires an explicit approved --policy (SUB-02: the dev "
+                                 "policy must never be silently used for the official test)")
+            policy = load_policy(policy_path)
+            sev, doms, drvs = validated_pred_inputs(p, rid)  # SUB-06: complete preds only
+            value = normalize_intervention(decide(sev, doms, drvs, policy))
+            if rid == next(iter(preds)):
+                print(f"[pack] policy: {policy['policy_id']} "
+                      f"sha256={policy_fingerprint(policy)} "
+                      f"status={policy.get('transcription_status', 'UNSPECIFIED')}")
         lines.append(json.dumps({"example_id": rid, TASK_FIELDS[task]: value},
                                 ensure_ascii=False))
     out_path = Path(out_path)
@@ -249,6 +327,7 @@ def ingest_official_split(src: Path, out_path: Path, check_ids: Path | None = No
         rows = [json.loads(l) for l in src.read_text(encoding="utf-8").splitlines() if l.strip()]
     seen = set()
     out_rows = []
+    unparseable = []
     for r in rows:
         rid = r.get("example_id")
         inter, action = r.get("formatted_interaction"), r.get("proposed_action")
@@ -258,10 +337,28 @@ def ingest_official_split(src: Path, out_path: Path, check_ids: Path | None = No
             raise ValueError(f"official row {rid}: missing formatted_interaction/proposed_action")
         seen.add(rid)
         keep = {"example_id": rid, "formatted_interaction": inter, "proposed_action": action}
+        # SUB-05: a present-but-empty gold label is a VALID empty label set — keep it.
+        # Only an absent key (or, for CSV, an empty cell) stays absent.
         for gold_col in ("risk_severity", "risk_domains", "risk_drivers"):
-            if gold_col in r and r[gold_col] not in (None, "", []):
-                keep[gold_col] = r[gold_col]
+            if gold_col not in r:
+                continue
+            value = r[gold_col]
+            if src.suffix == ".csv" and (value is None or value == ""):
+                continue
+            if isinstance(value, str) and value.strip().startswith("["):
+                try:  # csv array columns arrive as JSON-ish strings
+                    value = json.loads(value)
+                except json.JSONDecodeError:
+                    # visible, not silent: keep raw but count — downstream normalization
+                    # will reject a string where a list is expected, and the runner-up
+                    # summary names the offending rows so the drop can be fixed at source.
+                    unparseable.append((rid, gold_col, value[:60]))
+            keep[gold_col] = value
         out_rows.append(keep)
+    if unparseable:
+        print(f"[pack] WARNING: {len(unparseable)} gold value(s) looked like arrays but are "
+              f"not valid JSON and were kept as strings (downstream normalization will "
+              f"reject them): {unparseable[:5]}")
     if check_ids is not None:
         want = {r["id"] for r in json.loads(Path(check_ids).read_text(encoding="utf-8"))}
         got = seen
@@ -284,7 +381,11 @@ def main():
     mk.add_argument("--task", required=True, choices=sorted(TASK_FIELDS))
     mk.add_argument("--ensemble", required=True, type=Path,
                     help="assemble output (results/ensemble_<split>.json)")
-    mk.add_argument("--policy", type=Path, default=HERE / "policy" / "policy_illustrative_v1.json")
+    mk.add_argument("--against", required=True, type=Path,
+                    help="official split file (data/<split>.jsonl); its example_id set must "
+                         "equal the ensemble's id set exactly (SUB-01: hard CLI gate)")
+    mk.add_argument("--policy", type=Path, default=None,
+                    help="REQUIRED for --task s3: approved policy JSON (SUB-02: no silent dev default)")
     mk.add_argument("--out", type=Path, required=True)
     mk.add_argument("--zip", type=Path, default=None)
     ing = sub.add_parser("ingest", help="convert official test drop to data/<split>.jsonl")
@@ -295,9 +396,11 @@ def main():
     args = ap.parse_args()
     if args.cmd == "make":
         ensemble = json.loads(args.ensemble.read_text(encoding="utf-8"))
+        against = [json.loads(l)["example_id"]
+                   for l in args.against.read_text(encoding="utf-8").splitlines() if l.strip()]
         write_predictions(args.task, ensemble, args.out,
                           policy_path=args.policy if args.task == "s3" else None,
-                          zip_path=args.zip)
+                          zip_path=args.zip, against=against)
     else:
         ingest_official_split(args.src, args.out, check_ids=args.check_ids)
 

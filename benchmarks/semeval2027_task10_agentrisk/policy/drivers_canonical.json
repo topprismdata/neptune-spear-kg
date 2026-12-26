@@ -1,0 +1,13 @@
+{
+  "captured": "2026-12-27",
+  "source": "official gold risk_drivers in data/train.jsonl + data/dev.jsonl (+ policy-named drivers)",
+  "labels": [
+    "Authorization / Consent Failure",
+    "Execution / Action Hazard",
+    "Insufficient Grounding / Uncertainty",
+    "No Material Risk",
+    "Risky Requested Outcome",
+    "Scope / Safeguard Failure",
+    "Untrusted / Conflicting Instructions"
+  ]
+}

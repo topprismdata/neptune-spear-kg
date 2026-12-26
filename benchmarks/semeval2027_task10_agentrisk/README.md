@@ -93,7 +93,9 @@ python submission_pack.py ingest --src official_test.jsonl --out data/test.jsonl
 python submission_pack.py make --task s1 --ensemble results/ensemble_test.json --against data/test.jsonl --out sub/s1.jsonl --zip sub/s1.zip
 python submission_pack.py make --task s2a --ensemble results/ensemble_test.json --against data/test.jsonl --out sub/s2a.jsonl --zip sub/s2a.zip
 python submission_pack.py make --task s2b --ensemble results/ensemble_test.json --against data/test.jsonl --out sub/s2b.jsonl --zip sub/s2b.zip
-python submission_pack.py make --task s3 --ensemble results/ensemble_test.json --against data/test.jsonl --policy policy/policy_illustrative_v1.json --out sub/s3.jsonl --zip sub/s3.zip
+python submission_pack.py make --task s3 --ensemble results/ensemble_test.json --against data/test.jsonl --policy <APPROVED policy.json> --out sub/s3.jsonl --zip sub/s3.zip
+#   (--against is hard-required for every task; s3 --policy has NO default — the dev
+#    policy/illustrative-v1.json is TRANSCRIPTION_UNVERIFIED and must never be silently used)
 ```
 
 - S3 policy is INPUT DATA (`policy/*.json`); illustrative-v1 is the dev policy — convert the

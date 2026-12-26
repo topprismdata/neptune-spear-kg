@@ -1,5 +1,7 @@
 {
   "policy_id": "illustrative-v1",
+  "transcription_status": "TRANSCRIPTION_UNVERIFIED",
+  "interpretation_registered": "F3 excludes 'Insufficient Grounding / Uncertainty' (rule 2 read as an explicit carve-out of rule 1's else-branch). The saved Codabench page text does not state the precedence explicitly: a global-priority-only reading gives Request Human Approval for sev4+grounding instead of Seek Information (SUB-03). Verify against the official policy.md in the Starting Kit before the test window; flip this status to VERIFIED only after that check.",
   "captured": "2026-12-27",
   "source": "Codabench competition 18674, page 'Task and labels' (benchmarks/semeval2027_task10_agentrisk/docs/s3_codabench_pages_2026-12-27.md). TRANSCRIPTION of the public dev-phase policy: at test time REPLACE this file with the official policy.md converted to this schema — the engine reads rules from data, never from code.",
   "labels": [

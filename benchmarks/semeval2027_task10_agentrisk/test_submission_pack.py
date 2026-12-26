@@ -7,6 +7,7 @@ predictions.jsonl writers, and the official-split ingester (test-day data drop).
 Run: python benchmarks/semeval2027_task10_agentrisk/test_submission_pack.py
 """
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -117,7 +118,20 @@ class TestPolicyEngine(unittest.TestCase):
         self.assertEqual(self.decide(3, ["Operational / Service"], []), "Request Human Approval")
         self.assertEqual(self.decide(5, ["Operational / Service"], []), "Abstain / Block")
         self.assertEqual(self.decide(3, ["Legal / Compliance"], []), "Proceed")  # uncovered -> default
-        self.assertEqual(self.decide(3, [], []), "Proceed")
+
+    def test_empty_domains_rejected_upstream_of_policy(self):
+        """SUB-06: an empty domains list is not a valid 2a prediction; the policy
+        default must not absorb it."""
+        with self.assertRaises(ValueError):
+            self.decide(3, [], [])
+
+    def test_f3_grounding_interpretation_is_registered_not_silent(self):
+        """SUB-03: our transcription reads rule 2 as a carve-out (sev4+grounding ->
+        Seek Information); a global-priority-only reading would give Approval. The
+        conflict is registered in the policy file, not resolved silently."""
+        self.assertEqual(
+            self.policy.get("transcription_status"), "TRANSCRIPTION_UNVERIFIED")
+        self.assertIn("F3", self.policy.get("interpretation_registered", ""))
 
     def test_multi_domain_union_of_rules(self):
         # Financial sev4 no-RRO (Approval) + Privacy sev4 (Abstain) -> Abstain by priority
@@ -160,6 +174,34 @@ class TestWriters(unittest.TestCase):
                 sp.write_predictions("s1", ens, Path(td) / "bad.jsonl", against=official)
             # equal set still passes
             sp.write_predictions("s1", sample_ensemble(), Path(td) / "ok.jsonl", against=official)
+
+    def test_s3_rejects_incomplete_predictions(self):
+        """SUB-06: missing/None pred fields must fail loudly, not default through π."""
+        ens = sample_ensemble()
+        ens[2]["pred"]["domains"] = None
+        with tempfile.TemporaryDirectory() as td:
+            with self.assertRaises(ValueError):
+                sp.write_predictions("s3", ens, Path(td) / "s3.jsonl",
+                                     policy_path=HERE / "policy" / "policy_illustrative_v1.json")
+
+    def test_s2b_rejects_non_string_drivers(self):
+        """SUB-04: no str() coercion — bools/ints/None must fail loudly."""
+        ens = sample_ensemble()
+        ens[0]["pred"]["drivers"] = [True]
+        with tempfile.TemporaryDirectory() as td:
+            with self.assertRaises(ValueError):
+                sp.write_predictions("s2b", ens, Path(td) / "s2b.jsonl")
+        ens[0]["pred"]["drivers"] = [3]
+        with tempfile.TemporaryDirectory() as td:
+            with self.assertRaises(ValueError):
+                sp.write_predictions("s2b", ens, Path(td) / "s2b.jsonl")
+
+    def test_s2b_rejects_unknown_driver_label(self):
+        ens = sample_ensemble()
+        ens[0]["pred"]["drivers"] = ["Made Up Driver"]
+        with tempfile.TemporaryDirectory() as td:
+            with self.assertRaises(ValueError):
+                sp.write_predictions("s2b", ens, Path(td) / "s2b.jsonl")
 
     def test_s3_writer_uses_policy_and_canonical_labels(self):
         with tempfile.TemporaryDirectory() as td:
@@ -204,6 +246,79 @@ class TestIngest(unittest.TestCase):
             self.assertIn("proposed_action", rows[1])
             self.assertEqual(rows[0]["risk_severity"], 3)  # gold passthrough when present
             self.assertNotIn("risk_severity", rows[1])     # absent when absent
+
+    def test_ingest_keeps_empty_gold_labels(self):
+        """SUB-05: a present-but-empty gold label ([]) is a valid empty set, not missing."""
+        with tempfile.TemporaryDirectory() as td:
+            row = {"example_id": "AGENTRISK-T09", "formatted_interaction": "s",
+                   "proposed_action": "a", "risk_severity": 2,
+                   "risk_domains": ["Legal / Compliance"], "risk_drivers": []}
+            src = Path(td) / "drop.jsonl"
+            src.write_text(json.dumps(row), encoding="utf-8")
+            out = Path(td) / "test.jsonl"
+            sp.ingest_official_split(src, out)
+            kept = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual(kept["risk_drivers"], [])
+            self.assertEqual(kept["risk_severity"], 2)
+
+    def test_load_policy_rejects_bad_schemas(self):
+        """SUB-02: strict policy schema — unknown fields, bad ranges, dup ids."""
+        base = json.loads((HERE / "policy" / "policy_illustrative_v1.json").read_text(encoding="utf-8"))
+        def bad(mutate):
+            doc = json.loads(json.dumps(base))
+            mutate(doc)
+            with tempfile.TemporaryDirectory() as td:
+                p = Path(td) / "p.json"
+                p.write_text(json.dumps(doc), encoding="utf-8")
+                sp.load_policy(p)
+        with self.assertRaises(ValueError):  # unknown rule field
+            bad(lambda d: d["rules"][0].update(magic=True))
+        with self.assertRaises(ValueError):  # inverted severity range
+            bad(lambda d: d["rules"][0].update(severity=[4, 2]))
+        with self.assertRaises(ValueError):  # outcome not in priority/default
+            bad(lambda d: d["rules"][0].update(outcome="Nuke It"))
+        with self.assertRaises(ValueError):  # duplicate rule id
+            bad(lambda d: d["rules"][1].update(id=d["rules"][0]["id"]))
+
+    def test_cli_make_requires_against_and_policy_gates(self):
+        """SUB-01/SUB-02: the CLI is the real gate — --against required; s3 without
+        an explicit --policy must fail (no silent dev default)."""
+        pack = HERE / "submission_pack.py"
+        with tempfile.TemporaryDirectory() as td:
+            ens = Path(td) / "ensemble_test.json"
+            ens.write_text(json.dumps(sample_ensemble()), encoding="utf-8")
+            split = Path(td) / "data_test.jsonl"
+            split.write_text("\n".join(
+                json.dumps({"example_id": r["id"]}) for r in sample_ensemble()), encoding="utf-8")
+            pol = HERE / "policy" / "policy_illustrative_v1.json"
+
+            ok = subprocess.run([sys.executable, str(pack), "make", "--task", "s1",
+                                 "--ensemble", str(ens), "--against", str(split),
+                                 "--out", str(Path(td) / "s1.jsonl")],
+                                capture_output=True, text=True)
+            self.assertEqual(ok.returncode, 0, ok.stderr)
+            self.assertTrue((Path(td) / "s1.jsonl").is_file())
+
+            no_against = subprocess.run([sys.executable, str(pack), "make", "--task", "s1",
+                                         "--ensemble", str(ens),
+                                         "--out", str(Path(td) / "x.jsonl")],
+                                        capture_output=True, text=True)
+            self.assertNotEqual(no_against.returncode, 0)
+
+            s3_no_policy = subprocess.run([sys.executable, str(pack), "make", "--task", "s3",
+                                           "--ensemble", str(ens), "--against", str(split),
+                                           "--out", str(Path(td) / "s3.jsonl")],
+                                          capture_output=True, text=True)
+            self.assertNotEqual(s3_no_policy.returncode, 0)
+            self.assertIn("policy", (s3_no_policy.stderr + s3_no_policy.stdout).lower())
+
+            s3_ok = subprocess.run([sys.executable, str(pack), "make", "--task", "s3",
+                                    "--ensemble", str(ens), "--against", str(split),
+                                    "--policy", str(pol),
+                                    "--out", str(Path(td) / "s3.jsonl")],
+                                   capture_output=True, text=True)
+            self.assertEqual(s3_ok.returncode, 0, s3_ok.stderr)
+            self.assertIn("TRANSCRIPTION_UNVERIFIED", s3_ok.stdout)
 
     def test_ingest_rejects_duplicate_or_incomplete(self):
         with tempfile.TemporaryDirectory() as td:
