@@ -22,7 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ct9_data import load_test_paragraphs  # noqa: E402
 from ct9_submission import (  # noqa: E402
-    frames_from_probs, fuse_union_hi, validate_submission, write_submission,
+    frames_from_probs, fuse_union_hi, validate_submission, write_run_meta, write_submission,
 )
 from llm_ckpt import load_done_ckpt  # noqa: E402
 from train_utils import verify_model_contract  # noqa: E402
@@ -89,18 +89,20 @@ def main(argv: list[str] | None = None) -> int:
     if not model_dir.is_dir():
         model_dir = HERE / args.model_dir
     try:
-        meta = verify_model_contract(model_dir, args.lang)
+        contract = verify_model_contract(model_dir, args.lang)
     except ValueError as exc:
         raise SystemExit(f"[predict] model contract failed: {exc}")
-    print(f"[predict] model={model_dir.name} lang={meta['langs']} best={meta.get('best', {}).get('epoch')} "
-          f"weights={str(meta.get('weights_sha256'))[:12]}", flush=True)
+    print(f"[predict] model={model_dir.name} lang={contract['langs']} "
+          f"best={contract.get('best', {}).get('epoch')} "
+          f"weights={str(contract.get('weights_sha256'))[:12]}", flush=True)
 
     paras, modes = load_test_paragraphs(args.participant, args.raw_dir, lang_prefix=None,
                                        offset_mode=args.offset_mode)
     if not paras:
         raise SystemExit("[predict] no paragraphs loaded from participant file")
+    mode_counts = {m: list(modes.values()).count(m) for m in sorted(set(modes.values()))}
     print(f"[predict] paragraphs={len(paras)} docs={len({p.doc for p in paras})} "
-          f"offset_modes={sorted(set(modes.values()))}", flush=True)
+          f"offset_mode_counts={mode_counts}", flush=True)
 
     if args.dry_run:
         return 0
@@ -123,7 +125,20 @@ def main(argv: list[str] | None = None) -> int:
     issues = validate_submission(out, args.participant)
     if issues:
         raise SystemExit(f"[predict] submission validation FAILED ({len(issues)} issues): {issues[:10]}")
-    print(f"[predict] wrote {n} rows -> {out} (validated OK)", flush=True)
+    mp = write_run_meta(out, {
+        "script": "benchmarks/semeval2027_task9/predict_st1.py",
+        "lang": args.lang,
+        "model_dir": str(model_dir),
+        "model_weights_sha256": contract.get("weights_sha256"),
+        "best": contract.get("best"),
+        "threshold": args.threshold,
+        "fusion": {"llm_ckpt": args.llm_ckpt, "llm_hi": args.llm_hi} if args.llm_ckpt else None,
+        "n_rows": n,
+        "n_docs": len({p.doc for p in paras}),
+        "offset_modes_by_doc": modes,
+        "offset_mode_counts": mode_counts,
+    })
+    print(f"[predict] wrote {n} rows -> {out} (validated OK); meta -> {mp.name}", flush=True)
     return 0
 
 

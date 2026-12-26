@@ -111,6 +111,14 @@ class TestSubmission(unittest.TestCase):
             self.assertEqual(lines[1], "EN_D_TEST_1.txt\t12\t22\t")  # NONE => trailing-tab empty field (official gold style)
             self.assertEqual(ct9_submission.validate_submission(out, part), [])
 
+    def test_write_run_meta_sidecar(self):
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "submission.txt"
+            p = ct9_submission.write_run_meta(out, {"lang": "EN", "offset_mode_counts": {"raw": 2}})
+            self.assertEqual(p.name, "submission.txt.meta.json")
+            payload = json.loads(p.read_text(encoding="utf-8"))
+            self.assertEqual(payload["offset_mode_counts"], {"raw": 2})
+
     def test_validate_catches_corruptions(self):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)

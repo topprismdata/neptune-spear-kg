@@ -10,6 +10,7 @@ The official trial gold writes NONE rows with a trailing tab
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from ct9_data import FRAMES14, FRAME_SET
@@ -77,6 +78,13 @@ def parse_submission(path: str | Path) -> list[tuple[str, int, int, tuple[str, .
         frames = tuple(f for f in parts[3:] if f != "")
         rows.append((doc, int(s), int(e), frames))
     return rows
+
+
+def write_run_meta(out_path: str | Path, meta: dict) -> Path:
+    """Write `<out>.meta.json` sidecar (audit record: args, per-doc offset modes, counts)."""
+    p = Path(str(out_path) + ".meta.json")
+    p.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return p
 
 
 def validate_submission(submission_path: str | Path, participant_path: str | Path) -> list[str]:

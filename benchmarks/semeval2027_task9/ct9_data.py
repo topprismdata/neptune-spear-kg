@@ -222,10 +222,12 @@ def load_test_paragraphs(
       - `recover` dev-release convention: annotation offsets are inflated by
                   +2 per preceding paragraph break vs LF-normalized text
     `offset_mode="auto"` picks, per document, the mode with the most clean
-    slices (ties prefer `given`). A slice is clean only when it is non-empty,
-    has no whitespace at either edge, and is bounded by whitespace in the raw
-    text (paragraph boundary). If no mode makes every paragraph of a document
-    clean, ValueError is raised — never silently return garbage text.
+    slices (ties prefer `given`). A slice is clean when it is non-empty, does
+    not start with whitespace, and its start is a paragraph boundary (preceded
+    by whitespace or at text start) — see `_slice_ok`, which deliberately
+    relaxes the end boundary because official trial gold slices can stop a char
+    early. If no mode makes every paragraph of a document clean, ValueError is
+    raised — never silently return garbage text.
     Returns (paragraphs, {doc: chosen_mode}); TestParagraph.start/end echo the
     participant file offsets.
     """
