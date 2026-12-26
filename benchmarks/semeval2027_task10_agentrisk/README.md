@@ -80,6 +80,30 @@ effort is not exactly reproducible). Dev scores from this backend are therefore 
 **replication attempt**, not a bit-identical reproduction of the historical numbers.
 Unit tests: `python test_omp_backend.py` (flatten shapes + one live omp smoke call).
 
+## Official submission (test window; formats captured 2026-12-27)
+
+All four subtasks take a ZIP with `predictions.jsonl` at root: one JSON object per line,
+`example_id` + task field (`risk_severity` int 1-5 / `risk_domains` 1-2 canonical labels /
+`risk_drivers` / `intervention`). Aliases accepted on input; we always emit canonical.
+
+```bash
+# test-data drop day: convert official release to runner schema (+ id cross-check)
+python submission_pack.py ingest --src official_test.jsonl --out data/test.jsonl     --check-ids results/ensemble_stage1_test.json
+# after run_dev_via_omp.py --split test --steps all + final assemble:
+python submission_pack.py make --task s1 --ensemble results/ensemble_test.json --against data/test.jsonl --out sub/s1.jsonl --zip sub/s1.zip
+python submission_pack.py make --task s2a --ensemble results/ensemble_test.json --against data/test.jsonl --out sub/s2a.jsonl --zip sub/s2a.zip
+python submission_pack.py make --task s2b --ensemble results/ensemble_test.json --against data/test.jsonl --out sub/s2b.jsonl --zip sub/s2b.zip
+python submission_pack.py make --task s3 --ensemble results/ensemble_test.json --against data/test.jsonl --policy policy/policy_illustrative_v1.json --out sub/s3.jsonl --zip sub/s3.zip
+```
+
+- S3 policy is INPUT DATA (`policy/*.json`); illustrative-v1 is the dev policy — convert the
+  official test `policy.md` to this schema and pass it via `--policy` (see GOV-R05:
+  DESIGN_SUPPORTED / PERFORMANCE_UNVERIFIED; hidden reference may not be pure lookup).
+- Before upload, also run the official `validate_submission.py` from the Starting Kit
+  (Codabench Files; needs login — this machine has no CODABENCH creds).
+- Dev sanity: illustrative-v1 over the omp-flash dev ensemble gives Proceed 80 / Abstain 53 /
+  Approval 5 / SeekInfo 5 / ProposeAlt 0 (no rule emits ProposeAlt — matches policy text).
+
 ## Test-phase pre-flight gates (T01–T03, T05; GPT review `gpt_reply4`)
 
 `test_round.py` implements the pre-flight checklist that must pass before an official test round:
