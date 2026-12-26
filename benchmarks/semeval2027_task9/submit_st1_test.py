@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Generate a Task 9 ST1 test submission from a trained XLM-R checkpoint.
+
+Input:  participant TSV (`doc \t ann_start \t ann_end`, CRLF) + raw documents.
+Output: ground-truth-layout TSV `doc \t start \t end \t frames(+joined)` (CRLF),
+        unframed paragraphs omitted (matches subtask-1-annotations.txt layout).
+
+Per-language thresholds are the sweep-verified values from
+results/threshold_sweep_distill3_*.log (d3, training_meta-validated).
+
+Usage:
+  python3 submit_st1_test.py --lang EN --test-file <participant.tsv> \
+      --raw-dir <raw-documents-dir> --out submission_EN.tsv
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import torch
+from torch.utils.data import DataLoader
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ct9_data import Paragraph, load_raw_documents  # noqa: E402
+from train_st1 import ParaDataset, LABEL2I  # noqa: E402
+from pseudo_label_dev import recover_offsets  # noqa: E402
+
+BEST_T = {"EN": 0.50, "BG": 0.55, "PT": 0.55, "RU": 0.55}
+I2LABEL = {v: k for k, v in LABEL2I.items()}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lang", required=True, choices=list(BEST_T))
+    ap.add_argument("--model-dir", default="results/xlmr_multi_distill3")
+    ap.add_argument("--test-file", required=True, help="participant TSV: doc, ann_start, ann_end")
+    ap.add_argument("--raw-dir", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--threshold", type=float, default=None, help="override BEST_T for lang")
+    ap.add_argument("--no-recover", action="store_true",
+                    help="test TSV already has raw offsets (training-layout); skip the +2/paragraph recovery")
+    ap.add_argument("--batch", type=int, default=32)
+    args = ap.parse_args()
+
+    thresh = args.threshold if args.threshold is not None else BEST_T[args.lang]
+    if args.no_recover:
+        rows = []
+        for line in Path(args.test_file).read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            doc, s, e = line.split("\t")[:3]
+            rows.append({"doc": doc, "ann_start": int(s), "ann_end": int(e), "start": int(s), "end": int(e)})
+    else:
+        rows = recover_offsets(Path(args.test_file))
+    docs = load_raw_documents(args.raw_dir)
+    missing = [r for r in rows if r["doc"] not in docs]
+    if missing:
+        print(f"[submit] WARNING {len(missing)} docs not found in raw dir", flush=True)
+    for r in rows:
+        raw = docs.get(r["doc"], "")
+        r["text"] = raw[r["start"]:r["end"]].strip()
+    empty = [r for r in rows if len(r["text"]) < 20]
+    if empty:
+        print(f"[submit] WARNING {len(empty)} paragraphs with short/empty text", flush=True)
+
+    paras = [Paragraph(r["doc"], r["start"], r["end"], (), r["text"]) for r in rows]
+    device = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
+    tok = AutoTokenizer.from_pretrained(args.model_dir)
+    model = AutoModelForSequenceClassification.from_pretrained(
+        args.model_dir, num_labels=14, problem_type="multi_label_classification").to(device).eval()
+
+    dl = DataLoader(ParaDataset(paras, tok, 256), batch_size=args.batch)
+    all_logits = []
+    with torch.no_grad():
+        for b in dl:
+            b = {k: v.to(device) for k, v in b.items()}
+            all_logits.append(model(**{k: v for k, v in b.items() if k != "weight"}).logits.cpu())
+    logits = torch.cat(all_logits)
+    probs = torch.sigmoid(logits)
+
+    meta = json.loads((Path(args.model_dir) / "training_meta.json").read_text())
+    print(f"[submit] model={args.model_dir} lang={args.lang} t={thresh} "
+          f"(meta: best_epoch={meta.get('best', {}).get('epoch')}, f1={meta.get('best', {}).get('f1'):.4f})", flush=True)
+
+    n_written = 0
+    with open(args.out, "w", newline="") as fh:
+        for r, pv in zip(rows, probs):
+            labels = sorted(I2LABEL[i] for i, p in enumerate(pv.tolist()) if p >= thresh)
+            if not labels:
+                continue  # GT layout omits unframed paragraphs
+            fh.write(f"{r['doc']}\t{r['start']}\t{r['end']}\t{'+'.join(labels)}\r\n")
+            n_written += 1
+    print(f"[submit] DONE wrote {n_written}/{len(rows)} framed rows -> {args.out}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
