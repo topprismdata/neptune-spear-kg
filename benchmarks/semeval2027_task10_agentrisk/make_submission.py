@@ -24,12 +24,22 @@ def combined_rows(ensemble_path: Path) -> list[dict]:
         missing = [k for k in ("sev", "domains", "drivers") if k not in pred]
         if missing:
             raise SystemExit(f"[pack] row {r.get('id')} missing pred fields {missing}")
+        sev = pred["sev"]
+        if not isinstance(sev, int) or not 1 <= sev <= 5:
+            raise SystemExit(f"[pack] row {r.get('id')} severity {sev!r} outside official schema (int 1-5)")
+        domains, drivers = list(pred["domains"]), list(pred["drivers"])
+        if not domains:
+            raise SystemExit(f"[pack] row {r.get('id')} empty risk_domains violates official schema minItems:1")
+        if len(domains) > 2 or len(set(domains)) != len(domains):
+            raise SystemExit(f"[pack] row {r.get('id')} risk_domains {domains} violates official schema (1-2, unique)")
+        if not drivers:
+            raise SystemExit(f"[pack] row {r.get('id')} empty risk_drivers violates official schema minItems:1")
         out.append(
             {
                 "example_id": str(r["id"]),
-                "risk_severity": pred["sev"],
-                "risk_domains": list(pred["domains"]),
-                "risk_drivers": list(pred["drivers"]),
+                "risk_severity": sev,
+                "risk_domains": domains,
+                "risk_drivers": drivers,
             }
         )
     return out
