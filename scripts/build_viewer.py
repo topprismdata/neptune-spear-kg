@@ -663,6 +663,8 @@ def validate_kg_boundary(schema, nodes, edges):
             raise ValueError(f"Invalid granularity '{e.get('granularity')}' on edge {eid}")
         if e.get("intel_discipline") is not None and e.get("intel_discipline") not in valid_disciplines:
             raise ValueError(f"Invalid intel_discipline '{e.get('intel_discipline')}' on edge {eid}")
+        if e.get("f3ead_stage") is not None and e.get("f3ead_stage") not in valid_stages:
+            raise ValueError(f"Invalid f3ead_stage '{e.get('f3ead_stage')}' on edge {eid}")
         adm = e.get("admiralty")
         # GOV-R01: strict type + fullmatch ("C1\n" must NOT pass; $ alone allows it)
         if adm is not None and not (isinstance(adm, str) and ADMIRALTY_RE.fullmatch(adm)):
