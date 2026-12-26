@@ -18,8 +18,9 @@ from torch.utils.data import DataLoader
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ct9_data import FRAMES14, load_lang_annotations, to_multilabel  # noqa: E402
 from ct9_metrics import format_report, multilabel_scores  # noqa: E402
+from eval_artifact import default_out_path, git_commit, new_payload, write_eval_artifact  # noqa: E402
 from train_st1 import ParaDataset, doc_stratified_split  # noqa: E402
-from train_utils import plan_eval  # noqa: E402
+from train_utils import plan_eval, verify_model_contract  # noqa: E402
 from transformers import AutoModelForSequenceClassification, AutoTokenizer  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -40,6 +41,9 @@ def main():
         raise SystemExit(f"[eval] model contract failed: {e}")
     if not plan["can_fuse"]:
         print(f"[single-model] {plan['reason']}", flush=True)
+    meta = verify_model_contract(model_dir, args.lang)
+    artifact = new_payload(args.lang, args.model_dir, meta.get("weights_sha256"),
+                           meta.get("best", {}).get("epoch"), 0, device, git_commit())
     tok = AutoTokenizer.from_pretrained(model_dir)
     model = AutoModelForSequenceClassification.from_pretrained(model_dir).to(device).eval()
 
@@ -56,6 +60,7 @@ def main():
     Y = torch.cat(labels)
     probs = torch.sigmoid(L)
 
+    artifact["val_n"] = len(val)
     gold = [frozenset(f for f in p.frames) for p in val]
     val_llm = None
     if plan["can_fuse"]:
@@ -77,6 +82,11 @@ def main():
         print(f"t={t:.2f}  micro-F1={s['micro_f1']:.4f} (P={s['micro_precision']:.3f} R={s['micro_recall']:.3f}){mark}")
         if abs(t - 0.25) < 1e-9:
             xlmr_at_train_thresh = pred
+        artifact["sweep"].append({"t": round(t, 2), "micro_f1": s["micro_f1"],
+                                  "micro_precision": s["micro_precision"],
+                                  "micro_recall": s["micro_recall"]})
+    artifact["best_t"] = best[1]
+    artifact["best_micro_f1"] = best[0]
     print(f"\nbest t={best[1]:.2f} f1={best[0]:.4f}")
 
     t_best = best[1]
@@ -88,17 +98,20 @@ def main():
         ]:
             fused = [fuse(l, x) for l, x in zip(val_llm, xlmr_best)]
             s = multilabel_scores(gold, fused)
+            artifact["fusions"][name] = s["micro_f1"]
             print(f"fusion {name:<18} micro-F1={s['micro_f1']:.4f} (P={s['micro_precision']:.3f} R={s['micro_recall']:.3f})")
 
         # high-confidence union: LLM ∪ {xlmr frames with p>0.5}
         xlmr_hi = [frozenset(FRAMES14[j] for j in range(len(FRAMES14)) if probs[i, j] > 0.5) for i in range(len(val))]
         fused_hi = [l | x for l, x in zip(val_llm, xlmr_hi)]
         s = multilabel_scores(gold, fused_hi)
+        artifact["fusions"]["LLM | XLM-R@0.5"] = s["micro_f1"]
         print(f"fusion LLM | XLM-R@0.5 micro-F1={s['micro_f1']:.4f} (P={s['micro_precision']:.3f} R={s['micro_recall']:.3f})")
         # LLM base + XLM-R fill when LLM predicts NONE
         for tt in [0.45, 0.5, 0.55]:
             fill = [frozenset(FRAMES14[j] for j in range(len(FRAMES14)) if probs[i, j] > tt) if not l else l for i, l in enumerate(val_llm)]
             s = multilabel_scores(gold, fill)
+            artifact["fusions"][f"LLM+fill(NONE,t={tt})"] = s["micro_f1"]
             print(f"fusion LLM+fill(NONE,t={tt}) micro-F1={s['micro_f1']:.4f} (P={s['micro_precision']:.3f} R={s['micro_recall']:.3f})")
 
     models = [("XLM-R only (best t)", xlmr_best), ("XLM-R (train t=0.25)", xlmr_at_train_thresh)]
@@ -106,7 +119,12 @@ def main():
         models.insert(0, ("LLM only", val_llm))
     for name, pred in models:
         s = multilabel_scores(gold, pred)
+        artifact["model_scores"][name] = s["micro_f1"]
         print(format_report(s, name) if name == "LLM only" else f"{name}: micro-F1={s['micro_f1']:.4f} (P={s['micro_precision']:.3f} R={s['micro_recall']:.3f})")
+
+    out = default_out_path(args.model_dir, args.lang)
+    write_eval_artifact(out, artifact)
+    print(f"[artifact] wrote {out}", flush=True)
 
 
 if __name__ == "__main__":
