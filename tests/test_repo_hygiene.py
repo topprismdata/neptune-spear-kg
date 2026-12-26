@@ -41,6 +41,23 @@ class TestRepoHygiene(unittest.TestCase):
                     hits.append(str(path.relative_to(ROOT)))
         self.assertEqual(hits, [], f"Hardcoded paths remain: {hits}")
 
+    def test_no_personal_emails_in_docs(self):
+        """Audit 2026-12-25 (minor, PII): a personal Gmail appeared in tracked docs;
+        hygiene previously scanned only *.py/*.sh for paths, so docs escaped the gate."""
+        email_re = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+        allowed_domains = ("forecastingresearch.org", "example.com", "example.org")
+        hits = []
+        for path in ROOT.rglob("*.md"):
+            parts = path.parts
+            if ".git" in parts or "node_modules" in parts:
+                continue
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            for m in email_re.finditer(text):
+                domain = m.group(0).split("@", 1)[1].lower()
+                if not any(domain == d or domain.endswith("." + d) for d in allowed_domains):
+                    hits.append(f"{path.relative_to(ROOT)}: {m.group(0)}")
+        self.assertEqual(hits, [], f"Personal emails in tracked docs: {hits}")
+
     def test_onso_version_matches_schema(self):
         schema = json.loads((ROOT / "ontology" / "onso_schema.json").read_text(encoding="utf-8"))
         version = schema["ontology"]["version"]  # e.g. 4.1.0

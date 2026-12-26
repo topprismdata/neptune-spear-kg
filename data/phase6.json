@@ -215,7 +215,8 @@
         "betweenness": 0.0,
         "pagerank": 0.0041,
         "constraint": 1.0
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "CLM_FAR_VS_NEAR",
@@ -802,7 +803,7 @@
       "status": "Disputed",
       "confidence": 0.92,
       "provenance": "SRC_OSINT_TWITTER",
-      "admiralty": "A2"
+      "admiralty": "C2"
     }
   ]
 }

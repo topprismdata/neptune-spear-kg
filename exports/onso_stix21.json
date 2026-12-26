@@ -4828,7 +4828,7 @@
       "target_ref": "location--121c7c25-ce46-5bb7-aa1a-aab2eb15968b",
       "description": "置于门架上方(未在手中)",
       "confidence": 98,
-      "x_admiralty_rating": "A1",
+      "x_admiralty_rating": "C1",
       "x_intel_discipline": "TACTICAL",
       "x_time_window": "2011-05-02 00:39",
       "x_provenance": "SRC_OSINT_TWITTER"
@@ -4844,7 +4844,7 @@
       "target_ref": "note--aa654475-2e44-5565-8a9f-5605ab1e70c6",
       "description": "物证促使白宫更正'手无寸铁'记录",
       "confidence": 98,
-      "x_admiralty_rating": "A1",
+      "x_admiralty_rating": "C1",
       "x_intel_discipline": "OSINT",
       "x_time_window": "2011-05-03",
       "x_provenance": "SRC_OSINT_TWITTER"
@@ -4860,7 +4860,7 @@
       "target_ref": "note--1510f0ed-9b98-509e-b693-b7ba02cae671",
       "description": "衣襟缝藏500欧元+2号码备随时逃亡",
       "confidence": 97,
-      "x_admiralty_rating": "A1",
+      "x_admiralty_rating": "C1",
       "x_intel_discipline": "DOMEX",
       "x_time_window": "2011-05-02",
       "x_provenance": "SRC_OSINT_TWITTER"
@@ -4956,7 +4956,7 @@
       "target_ref": "note--42a54001-2acc-5a61-90ff-80e6be3fcaf7",
       "description": "凌晨1点无意发推记录盘旋与巨响",
       "confidence": 100,
-      "x_admiralty_rating": "A1",
+      "x_admiralty_rating": "C1",
       "x_intel_discipline": "OSINT",
       "x_time_window": "2011-05-02 ~01:00",
       "x_provenance": "SRC_OSINT_TWITTER"
@@ -4972,7 +4972,7 @@
       "target_ref": "note--42a54001-2acc-5a61-90ff-80e6be3fcaf7",
       "description": "爆破Chalk 1巨响震碎周边窗户被发推",
       "confidence": 100,
-      "x_admiralty_rating": "A1",
+      "x_admiralty_rating": "C1",
       "x_intel_discipline": "OSINT",
       "x_time_window": "2011-05-02 01:06",
       "x_provenance": "SRC_OSINT_TWITTER"
@@ -5484,7 +5484,7 @@
       "target_ref": "note--be6513c3-ee00-5bb5-9024-f655619c9d53",
       "description": "ACH证伪4:衣襟缝藏500欧元备随时逃亡与'被软禁'矛盾",
       "confidence": 92,
-      "x_admiralty_rating": "A2",
+      "x_admiralty_rating": "C2",
       "x_intel_discipline": "INFERENCE",
       "x_time_window": "2015",
       "x_provenance": "SRC_OSINT_TWITTER"

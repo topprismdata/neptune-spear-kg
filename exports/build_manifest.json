@@ -1,9 +1,9 @@
 {
   "version": 1,
   "files": {
-    "viewer/graph.html": "f55bfa34dbf33e331ba8ff990a21564d5dcf55d5bc22a7674e8f7c3e5dc263f3",
-    "exports/onso_stix21.json": "e055452067f8702d28dd91f1272feaee1e28543c8c236c81ca797f82c0317a54",
-    "exports/onso_kg.ttl": "fd3ed885cb821081544c86e95653b8d1848289e8fba194e9f3f417dbab70968c",
-    "exports/onso_neo4j.cypher": "89f3eb7f638b0b73564f065f63bbd4049555b925fd9fb75813f79ace610439c4"
+    "viewer/graph.html": "dbd0782ea3334783ab2065f92c9399f4b43261aa4021cfaa419ef5f3ac604666",
+    "exports/onso_stix21.json": "dbf77107a0577e4302c38846b0677a0ff378d02bc14e3a03310de09af80522b3",
+    "exports/onso_kg.ttl": "edbc537fc7cafd973694baba1960e52443390325897dd6859c98646c9abead4b",
+    "exports/onso_neo4j.cypher": "6a24899cefd6053fbd53a5a008def14aca003ef39e61d02ebfac3c9c3c0e6047"
   }
 }

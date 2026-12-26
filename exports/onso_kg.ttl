@@ -481,11 +481,11 @@ onso:stmt_E520 a rdf:Statement ; rdf:subject onso:PER_AMAL ; rdf:predicate onso:
 onso:PER_OBL onso:uses_alias onso:ALI_GERONIMO .
 onso:stmt_E521 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:uses_alias ; rdf:object onso:ALI_GERONIMO ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:53" ; onso:provenance "SRC_OBAMA_MEMOIR" .
 onso:ART_BEDROOM_WEAPONS onso:located_in onso:SPC_MAIN_F3_BEDROOM .
-onso:stmt_E530 a rdf:Statement ; rdf:subject onso:ART_BEDROOM_WEAPONS ; rdf:predicate onso:located_in ; rdf:object onso:SPC_MAIN_F3_BEDROOM ; onso:admiralty "A1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:39" ; onso:provenance "SRC_OSINT_TWITTER" .
+onso:stmt_E530 a rdf:Statement ; rdf:subject onso:ART_BEDROOM_WEAPONS ; rdf:predicate onso:located_in ; rdf:object onso:SPC_MAIN_F3_BEDROOM ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:39" ; onso:provenance "SRC_OSINT_TWITTER" .
 onso:ART_BEDROOM_WEAPONS onso:supports onso:CLM_UNARMED_CORRECTION .
-onso:stmt_E531 a rdf:Statement ; rdf:subject onso:ART_BEDROOM_WEAPONS ; rdf:predicate onso:supports ; rdf:object onso:CLM_UNARMED_CORRECTION ; onso:admiralty "A1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-05-03" ; onso:provenance "SRC_OSINT_TWITTER" .
+onso:stmt_E531 a rdf:Statement ; rdf:subject onso:ART_BEDROOM_WEAPONS ; rdf:predicate onso:supports ; rdf:object onso:CLM_UNARMED_CORRECTION ; onso:admiralty "C1" ; onso:confidence "0.98"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-05-03" ; onso:provenance "SRC_OSINT_TWITTER" .
 onso:PER_OBL onso:utilized onso:ART_500_EUROS .
-onso:stmt_E532 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:utilized ; rdf:object onso:ART_500_EUROS ; onso:admiralty "A1" ; onso:confidence "0.97"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2011-05-02" ; onso:provenance "SRC_OSINT_TWITTER" .
+onso:stmt_E532 a rdf:Statement ; rdf:subject onso:PER_OBL ; rdf:predicate onso:utilized ; rdf:object onso:ART_500_EUROS ; onso:admiralty "C1" ; onso:confidence "0.97"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2011-05-02" ; onso:provenance "SRC_OSINT_TWITTER" .
 onso:EVT_F3_KILL onso:triggered onso:CLM_SHOOTER_DISPUTE .
 onso:stmt_E522 a rdf:Statement ; rdf:subject onso:EVT_F3_KILL ; rdf:predicate onso:triggered ; rdf:object onso:CLM_SHOOTER_DISPUTE ; onso:admiralty "C4" ; onso:confidence "0.5"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2012 / 2014" ; onso:provenance "SRC_SEAL_MEMOIRS" .
 onso:PER_ONEILL onso:supports onso:CLM_SHOOTER_DISPUTE .
@@ -497,9 +497,9 @@ onso:stmt_E523 a rdf:Statement ; rdf:subject onso:EVT_F3_KILL ; rdf:predicate on
 onso:EVT_SSE_LOOT onso:utilized onso:ART_SEIZED_DRIVES .
 onso:stmt_E524 a rdf:Statement ; rdf:subject onso:EVT_SSE_LOOT ; rdf:predicate onso:utilized ; rdf:object onso:ART_SEIZED_DRIVES ; onso:admiralty "B1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "DOMEX" ; onso:timeWindow "2011-05-02 00:40–00:58" ; onso:provenance "SRC_CIA_DECLASS" .
 onso:PER_SOHAIB_ATHAR onso:participated_in onso:EVT_TWITTER_LIVE .
-onso:stmt_E535 a rdf:Statement ; rdf:subject onso:PER_SOHAIB_ATHAR ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_TWITTER_LIVE ; onso:admiralty "A1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-05-02 ~01:00" ; onso:provenance "SRC_OSINT_TWITTER" .
+onso:stmt_E535 a rdf:Statement ; rdf:subject onso:PER_SOHAIB_ATHAR ; rdf:predicate onso:participated_in ; rdf:object onso:EVT_TWITTER_LIVE ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-05-02 ~01:00" ; onso:provenance "SRC_OSINT_TWITTER" .
 onso:EVT_SCUTTLE_EXFIL onso:triggered onso:EVT_TWITTER_LIVE .
-onso:stmt_E536 a rdf:Statement ; rdf:subject onso:EVT_SCUTTLE_EXFIL ; rdf:predicate onso:triggered ; rdf:object onso:EVT_TWITTER_LIVE ; onso:admiralty "A1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-05-02 01:06" ; onso:provenance "SRC_OSINT_TWITTER" .
+onso:stmt_E536 a rdf:Statement ; rdf:subject onso:EVT_SCUTTLE_EXFIL ; rdf:predicate onso:triggered ; rdf:object onso:EVT_TWITTER_LIVE ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "OSINT" ; onso:timeWindow "2011-05-02 01:06" ; onso:provenance "SRC_OSINT_TWITTER" .
 onso:EVT_SSE_LOOT onso:triggered onso:EVT_SCUTTLE_EXFIL .
 onso:stmt_E525 a rdf:Statement ; rdf:subject onso:EVT_SSE_LOOT ; rdf:predicate onso:triggered ; rdf:object onso:EVT_SCUTTLE_EXFIL ; onso:admiralty "C1" ; onso:confidence "1.0"^^xsd:decimal ; onso:intelDiscipline "TACTICAL" ; onso:timeWindow "2011-05-02 00:58" ; onso:provenance "SRC_SOF_HISTORY" .
 onso:EVT_SCUTTLE_EXFIL onso:utilized onso:ART_MH47_QRF .
@@ -563,4 +563,4 @@ onso:stmt_E617 a rdf:Statement ; rdf:subject onso:EVT_VACCINE_RUSE ; rdf:predica
 onso:ORG_PAK_ISI onso:contradicts onso:CLM_HERSH_CONSPIRACY .
 onso:stmt_E618 a rdf:Statement ; rdf:subject onso:ORG_PAK_ISI ; rdf:predicate onso:contradicts ; rdf:object onso:CLM_HERSH_CONSPIRACY ; onso:admiralty "C2" ; onso:confidence "0.94"^^xsd:decimal ; onso:intelDiscipline "INFERENCE" ; onso:timeWindow "2011 / 2015" ; onso:provenance "SRC_ABBOTTABAD_COMM_2013" .
 onso:ART_500_EUROS onso:contradicts onso:CLM_HERSH_CONSPIRACY .
-onso:stmt_E628 a rdf:Statement ; rdf:subject onso:ART_500_EUROS ; rdf:predicate onso:contradicts ; rdf:object onso:CLM_HERSH_CONSPIRACY ; onso:admiralty "A2" ; onso:confidence "0.92"^^xsd:decimal ; onso:intelDiscipline "INFERENCE" ; onso:timeWindow "2015" ; onso:provenance "SRC_OSINT_TWITTER" .
+onso:stmt_E628 a rdf:Statement ; rdf:subject onso:ART_500_EUROS ; rdf:predicate onso:contradicts ; rdf:object onso:CLM_HERSH_CONSPIRACY ; onso:admiralty "C2" ; onso:confidence "0.92"^^xsd:decimal ; onso:intelDiscipline "INFERENCE" ; onso:timeWindow "2015" ; onso:provenance "SRC_OSINT_TWITTER" .

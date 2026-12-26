@@ -129,16 +129,31 @@ def shortest_path_len(adj, start, goal, blocked=None):
     return None
 
 
+# Operational communication predicates (explicit opsec/relay chain only).
+# Audit 2026-12-25: the previous comm subgraph ("everything except affiliated_with")
+# wrongly counted kin_of (family ties) and located_in (spatial co-presence) as
+# communication. The OBL->Atiyah relay itself runs on enforces/relayed_by/resolved_to.
+COMMUNICATION_PREDICATES = {
+    "communicates_with", "relayed_by", "resolved_to", "enforces", "utilized",
+}
+
+
 def analyze_dark_network_projection(nodes, edges):
     """Round 3 Fix: Project onto the Adversary Dark Network Subgraph ONLY
     (excluding U.S. decision/intelligence/military apparatus) to test Burt Structural Hole
-    and Targeted Percolation mathematically without heterogeneous graph pollution."""
+    and Targeted Percolation mathematically without heterogeneous graph pollution.
+
+    Audit 2026-12-25: membership is declared in the data (``network_side: "adversary"``
+    node attribute) instead of a hardcoded ID list — a renamed/added entity can no
+    longer silently drop out of (or leak into) the subgraph."""
     adversary_ids = {
-        "PER_OBL", "PER_IBRAHIM", "PER_ABRAR", "PER_AMAL", "PER_KHAIRIAH", "PER_SIHAM",
-        "PER_MARYAM", "PER_BUSHRA", "PER_KHALID", "PER_ATIYAH", "PER_KSM", "PER_LIBBI",
-        "PER_GHUL", "PER_BALUCHI", "ORG_ALQAEDA", "ORG_AQAP", "ALI_ARSHAD", "ALI_KUWAITI",
-        "FAC_HAVELI", "PRO_AIRGAP", "ART_USB_LAPTOP", "LOC_PESHAWAR", "LOC_SHANGLA"
+        n["id"] for n in nodes if n.get("network_side") == "adversary"
     }
+    if not adversary_ids:
+        raise ValueError(
+            "no nodes marked network_side='adversary': dark-network projection "
+            "requires ontology-declared membership in the data, not a code list"
+        )
     sub_nodes = [n for n in nodes if n["id"] in adversary_ids]
     sub_ids = {n["id"] for n in sub_nodes}
     # Only keep operational/kin/communication/spatial links (exclude pure post-hoc US intelligence events)
@@ -151,8 +166,8 @@ def analyze_dark_network_projection(nodes, edges):
     sub_metrics = compute_sna_for_graph(sub_nodes, sub_adj)
 
     # Specifically test operational communication path between PER_OBL and PER_ATIYAH (external AQ ops)
-    # Use strict communication subgraph (excluding shared ORG_ALQAEDA membership edge to test physical comms)
-    comm_edges = [e for e in sub_edges if e["predicate"] not in ("affiliated_with",)]
+    # Strict communication subgraph: explicit opsec/relay predicates only (see COMMUNICATION_PREDICATES).
+    comm_edges = [e for e in sub_edges if e["predicate"] in COMMUNICATION_PREDICATES]
     comm_adj = build_undirected_adj(sub_nodes, comm_edges)
 
     base_dist = shortest_path_len(comm_adj, "PER_OBL", "PER_ATIYAH")
@@ -347,7 +362,11 @@ def compute_turing_good_popperian_ach(nodes, edges):
 
 SOURCE_RELIABILITY_MAP = {
     "SRC_CIA_2017_FILES": "A",
-    "SRC_OSINT_TWITTER": "A",
+    # Audit 2026-12-25: the Twitter stream mixes a bystander's real-time tweets with
+    # CBS/White-House correction reporting; edges E530-E532/E535/E536/E628 carry
+    # physical-evidence (DOMEX) and later-inference content, not first-hand tweets.
+    # Downgraded A -> C (split-the-source alternative would require re-keying data).
+    "SRC_OSINT_TWITTER": "C",
     "SRC_CIA_DECLASS": "B",
     "SRC_SENATE_TB_2009": "B",
     "SRC_SSCI_TORTURE_2014": "B",

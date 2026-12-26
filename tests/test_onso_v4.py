@@ -49,6 +49,32 @@ class TestONSOv4Behavior(unittest.TestCase):
         encoded = build_viewer.safe_json_for_script({"x": "</script><script>alert(1)</script>"})
         self.assertNotIn("</script>", encoded)
 
+        # Audit 2026-12-25 enum coverage negatives (each must raise ValueError)
+        def bad(mutate):
+            mutated = copy.deepcopy(self.edges)
+            mutate(mutated[0])
+            build_viewer.validate_kg_boundary(self.schema, self.nodes, mutated)
+
+        with self.assertRaises(ValueError):  # confidence=True (bool sneaks through isinstance int)
+            bad(lambda e: e.update(confidence=True))
+        with self.assertRaises(ValueError):  # invalid status
+            bad(lambda e: e.update(status="Rumored"))
+        with self.assertRaises(ValueError):  # invalid granularity
+            bad(lambda e: e.update(granularity="nano"))
+        with self.assertRaises(ValueError):  # invalid intel_discipline
+            bad(lambda e: e.update(intel_discipline="DREAMINT"))
+        with self.assertRaises(ValueError):  # malformed admiralty code
+            bad(lambda e: e.update(admiralty="Z9"))
+
+        bad_node = copy.deepcopy(self.nodes)
+        bad_node[0]["subtype"] = "Martian"
+        with self.assertRaises(ValueError):
+            build_viewer.validate_kg_boundary(self.schema, bad_node, self.edges)
+        bad_node2 = copy.deepcopy(self.nodes)
+        bad_node2[0]["network_side"] = "aliens"
+        with self.assertRaises(ValueError):
+            build_viewer.validate_kg_boundary(self.schema, bad_node2, self.edges)
+
     def test_02_yager_solves_zadeh_paradox_and_excludes_double_counting(self):
         # Zadeh high-conflict paradox: Yager routes conflict to ignorance
         m1 = (0.99, 0.00, 0.01)
@@ -90,9 +116,11 @@ class TestONSOv4Behavior(unittest.TestCase):
         self.assertIsNone(cut["path_len_after"])
         self.assertTrue(cut["severed"])
 
-    def test_05_prove_it_works_real_js_syntax_check(self):
-        """Prove It Works (scope: syntax only): extract the embedded <script> from compiled
-        graph.html and run `node --check`. DOM-mocked runtime invocation is NOT executed here."""
+    def test_05_prove_it_works_dom_mocked_runtime_execution(self):
+        """Prove It Works (upgraded 2026-12-27, audit minor): the embedded viewer script is
+        executed under a DOM mock (not merely syntax-checked). Assertions: payload wiring
+        (150/205), determinism-sensitive dark-net cut, no NaN in the data payload, and the
+        inspector renders a real node's detail panel through window.jumpToNode."""
         html_path = ROOT / "viewer" / "graph.html"
         content = html_path.read_text(encoding="utf-8")
         self.assertNotIn("__SCHEMA_JSON__", content)
@@ -102,14 +130,64 @@ class TestONSOv4Behavior(unittest.TestCase):
         m = re.search(r"<script>(.*?)</script>", content, re.DOTALL)
         self.assertIsNotNone(m, "Embedded <script> block missing")
         js_code = m.group(1)
+        self.assertNotRegex(js_code, r"\bNaN\b", "viewer payload contains NaN literals")
 
+        harness = r"""
+// ---- DOM/window mocks (minimal surface the viewer touches) ----
+const ctx2d = new Proxy({}, {
+  get: (t, p) => (p === "canvas" ? { width: 800, height: 600 } : (...a) => undefined),
+  set: () => true,
+});
+const elements = new Map();
+function makeEl(id) {
+  return {
+    id, style: {}, clientWidth: 800, clientHeight: 600, width: 800, height: 600,
+    parentElement: { getBoundingClientRect() { return { width: 800, height: 600, left: 0, top: 0 }; } },
+    classList: { toggle() {}, add() {}, remove() {}, contains() { return false; } },
+    innerHTML: "", textContent: "", value: "ALL",
+    onchange: null, oninput: null, onclick: null,
+    addEventListener() {}, appendChild() {},
+    querySelectorAll() { return []; },
+    getContext() { return ctx2d; },
+  };
+}
+globalThis.document = {
+  getElementById(id) {
+    if (!elements.has(id)) elements.set(id, makeEl(id));
+    return elements.get(id);
+  },
+  querySelectorAll() { return []; },
+  addEventListener() {},
+};
+globalThis.window = { devicePixelRatio: 1, addEventListener() {}, location: { href: "file:///viewer.html" } };
+globalThis.requestAnimationFrame = () => 0;
+globalThis.localStorage = { getItem() { return null; }, setItem() {} };
+// ---- viewer script under test ----
+""" + js_code + r"""
+// ---- runtime assertions (fail loudly, non-zero exit) ----
+function check(cond, msg) { if (!cond) { console.error("RUNTIME-ASSERT FAIL:", msg); process.exit(1); } }
+check(typeof SCHEMA === "object" && SCHEMA.ontology.version === "4.1.0", "schema payload wiring");
+check(Array.isArray(KG_DATA.nodes) && KG_DATA.nodes.length === 150, `nodes=${KG_DATA.nodes && KG_DATA.nodes.length}`);
+check(Array.isArray(KG_DATA.edges) && KG_DATA.edges.length === 205, `edges=${KG_DATA.edges && KG_DATA.edges.length}`);
+const cut = ALGO.dark_network.comm_cut_test;
+check(cut.path_len_before === 3, `path_len_before=${cut.path_len_before}`);
+check(cut.severed === true, "courier bridge cut severed");
+check(ALGO.popperian_ach.length >= 4, "ACH rows rendered");
+check(typeof window.jumpToNode === "function", "jumpToNode exported");
+window.jumpToNode("PER_OBL");
+const insp = elements.get("inspectorBody");
+check(insp && typeof insp.innerHTML === "string" && insp.innerHTML.length > 200,
+      `inspector rendered ${insp && insp.innerHTML.length}`);
+console.log("DOM-mock runtime OK: 150/205, cut 3->None severed, inspector renders");
+"""
         with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tf:
-            tf.write(js_code)
+            tf.write(harness)
             js_path = tf.name
 
         try:
-            chk = subprocess.run(["node", "--check", js_path], capture_output=True, text=True)
-            self.assertEqual(chk.returncode, 0, f"JS syntax error: {chk.stderr}")
+            chk = subprocess.run(["node", js_path], capture_output=True, text=True)
+            self.assertEqual(chk.returncode, 0, f"viewer runtime failure: {chk.stdout}\n{chk.stderr}")
+            self.assertIn("DOM-mock runtime OK", chk.stdout)
         finally:
             Path(js_path).unlink(missing_ok=True)
 
@@ -263,6 +341,38 @@ class TestONSOv4Behavior(unittest.TestCase):
             ok, errors = export_standards.verify_build_consistency(base_dir=base)
             self.assertTrue(ok, errors)
 
+
+    def test_12_adversary_membership_declared_in_data(self):
+        """Audit 2026-12-25: dark-network membership comes from the ontology data
+        (network_side), not a hardcoded ID list; comm subgraph uses explicit relay
+        predicates; TWITTER source reliability is C, not A."""
+        marked = {n["id"] for n in self.nodes if n.get("network_side") == "adversary"}
+        self.assertEqual(len(marked), 23)
+        self.assertIn("PER_OBL", marked)
+        self.assertNotIn("PER_MORELL", marked)  # US side must not be marked
+
+        # Engine derives membership from data; refuses silently-empty graphs
+        dn = algo_engine.analyze_dark_network_projection(self.nodes, self.edges)
+        self.assertEqual(dn["subgraph_nodes"], 23)
+        with self.assertRaises(ValueError):
+            algo_engine.analyze_dark_network_projection(
+                [{"id": "X", "class": "Person"}], [])
+
+        # Communication predicates exclude family/spatial relations
+        excluded = {"kin_of", "located_in", "resided_at", "affiliated_with"}
+        self.assertFalse(algo_engine.COMMUNICATION_PREDICATES & excluded)
+
+        # TWITTER source downgraded to C: synthetic verified tweet-edge => C1
+        self.assertEqual(algo_engine.SOURCE_RELIABILITY_MAP["SRC_OSINT_TWITTER"], "C")
+        probe = [{"id": "E_TW", "source": "PER_OBL", "target": "EVT_TWITTER_LIVE",
+                  "predicate": "participated_in", "confidence": 0.98,
+                  "provenance": "SRC_OSINT_TWITTER", "status": "Verified"}]
+        algo_engine.assign_admiralty_ratings(probe)
+        self.assertEqual(probe[0]["admiralty"], "C1")
+        # Data literals were regraded to match: E530 (conf .98, Verified) is C1 now
+        by_id = {e["id"]: e for e in self.edges}
+        self.assertEqual(by_id["E530"]["admiralty"], "C1")
+        self.assertEqual(by_id["E628"]["admiralty"], "C2")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

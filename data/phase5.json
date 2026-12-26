@@ -115,7 +115,8 @@
         "betweenness": 0.0033,
         "pagerank": 0.0048,
         "constraint": 0.5
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "PER_BUSHRA",
@@ -134,7 +135,8 @@
         "betweenness": 0.0,
         "pagerank": 0.0031,
         "constraint": 1.0
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "PER_KHALID",
@@ -154,7 +156,8 @@
         "betweenness": 0.0019,
         "pagerank": 0.0047,
         "constraint": 0.5
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "PER_ONEILL",
@@ -890,7 +893,7 @@
       "status": "Verified",
       "confidence": 0.98,
       "provenance": "SRC_OSINT_TWITTER",
-      "admiralty": "A1"
+      "admiralty": "C1"
     },
     {
       "id": "E531",
@@ -906,7 +909,7 @@
       "status": "Verified",
       "confidence": 0.98,
       "provenance": "SRC_OSINT_TWITTER",
-      "admiralty": "A1"
+      "admiralty": "C1"
     },
     {
       "id": "E532",
@@ -922,7 +925,7 @@
       "status": "Verified",
       "confidence": 0.97,
       "provenance": "SRC_OSINT_TWITTER",
-      "admiralty": "A1"
+      "admiralty": "C1"
     },
     {
       "id": "E522",
@@ -1018,7 +1021,7 @@
       "status": "Verified",
       "confidence": 1.0,
       "provenance": "SRC_OSINT_TWITTER",
-      "admiralty": "A1"
+      "admiralty": "C1"
     },
     {
       "id": "E536",
@@ -1034,7 +1037,7 @@
       "status": "Verified",
       "confidence": 1.0,
       "provenance": "SRC_OSINT_TWITTER",
-      "admiralty": "A1"
+      "admiralty": "C1"
     },
     {
       "id": "E525",

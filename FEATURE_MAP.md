@@ -13,7 +13,9 @@ Route by entry point; do not scan the tree.
 | CrunchDAO SB (SBO/ONSO v5+) | `benchmarks/crunchdao_sb/live/structural-break-real-time-onso-v44/main.py` | CrunchDAO stream format | `python benchmarks/crunchdao_sb/test_sbo_v50.py` (8/8) |
 | ForecastBench submitter | `benchmarks/forecastbench/submit_forecastbench_v44.py` | `benchmarks/forecastbench/submissions/*.json` + `raw/questions_*.json` | `python tests/test_forecastbench_submitter.py` (3/3) |
 | Metaculus / Manifold bots | `benchmarks/metaculus/onso_metaculus_bot.py`, `benchmarks/manifold/onso_manifold_paper_trader.py` | API + `.env` keys | manual / live |
-| Repo hygiene gate | `tests/test_repo_hygiene.py` | git index + repo files | `python tests/test_repo_hygiene.py` (5/5) |
+| Repo hygiene gate | `tests/test_repo_hygiene.py` | git index + repo files (incl. tracked-doc PII email scan) | `python tests/test_repo_hygiene.py` (6/6) |
+| KG boundary validator | `scripts/build_viewer.py` `validate_kg_boundary` | `data/phase*.json` vs `ontology/onso_schema.json` enums | negative cases inside `tests/test_onso_v4.py` `test_01` (subtype/stage/discipline/status/granularity/admiralty/network_side/bool-confidence) |
+| Dark-net projection | `scripts/algo_engine.py` `analyze_dark_network_projection` | membership = `network_side: "adversary"` node attribute (data-declared, no hardcoded IDs); comm subgraph = explicit relay predicates | `tests/test_onso_v4.py` `test_04`, `test_12` |
 | SemEval27 Task9 ST1 data+metrics | `benchmarks/semeval2027_task9/ct9_data.py` (`load_annotations`, `load_lang_annotations`, `parse_participant`, `recover_offsets`, `load_test_paragraphs`), `ct9_metrics.py` | final annotations + 400 subtask2 jpgs are tracked (3571 files ~89MB; raw-documents/ + zips ignored, re-download via Codabench) | `python benchmarks/semeval2027_task9/test_ct9.py` (6/6); `test_task9_fixes.py` (8) |
 | Task9 ST1 trainers (EN / multi / distill) | `benchmarks/semeval2027_task9/train_st1.py`, `train_st1_multi.py`, `eval_thresholds.py` (`--lang`), `train_utils.py`, `eval_artifact.py` | models in `results/xlmr_*` (gitignored; best-epoch only + `history.json`/`training_meta.json` with weights sha256); tracked: `results/dev_pseudo_BG.jsonl` + `results/threshold_sweep_multi*.log` + `train_multi_distill_run.log` + `train_multi_distill2_run.log`; **not tracked**: EN `dev_pseudo.jsonl`, `train_multi_run.log`, weights | logs `results/threshold_sweep_multi*.log`; `test_task9_fixes.py`; **eval artifacts auto-written** to `results/eval_<model>_<LANG>.json` (schema v2: sha256 bindings + semantic validation, atomic write; `[artifact] wrote …` on stdout); `test_eval_artifact.py` (12) |
 | Task9 ST1 test-period prediction | `benchmarks/semeval2027_task9/predict_st1.py` (CLI), `ct9_submission.py` (`write_submission`/`validate_submission`/`frames_from_probs`/`fuse_union_hi`), `ct9_data.py` (`load_test_paragraphs`; auto-detects `given` LF / `raw` CRLF-preserving / `recover` +2-per-break offsets) | needs `training_meta.json` model dir (fails closed otherwise) + test participant file + raw-documents; official test ST1 `01-19→01-27` (tentative) | `python benchmarks/semeval2027_task9/test_st1_submission.py` (13); verified on official trial data EN/BG/PT/RU 249 paras, 0 bad slices |
@@ -25,8 +27,8 @@ Route by entry point; do not scan the tree.
 
 ```bash
 python scripts/build_viewer.py            # rebuilds viewer + exports + build_manifest.json
-python tests/test_onso_v4.py              # 11/11 (includes exports drift + build determinism + manifest partial-state)
-python tests/test_repo_hygiene.py         # 5/5
+python tests/test_onso_v4.py              # 12/12 (exports drift + build determinism + manifest partial-state + data-declared adversary membership & source-grade pins)
+python tests/test_repo_hygiene.py         # 6/6
 python benchmarks/semeval2027_task9/test_ct9.py      # 6/6
 python benchmarks/semeval2027_task9/test_task9_fixes.py  # 8 (venv for llm_fewshot import check)
 python benchmarks/semeval2027_task9/test_st1_submission.py  # 13 (test-split loader + submission writer/validator + predict CLI)

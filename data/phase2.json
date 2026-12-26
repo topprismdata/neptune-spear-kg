@@ -117,7 +117,8 @@
         "betweenness": 0.0046,
         "pagerank": 0.0069,
         "constraint": 0.3333
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "PER_GHUL",
@@ -137,7 +138,8 @@
         "betweenness": 0.0,
         "pagerank": 0.0029,
         "constraint": 1.0
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "PER_LIBBI",
@@ -157,7 +159,8 @@
         "betweenness": 0.0,
         "pagerank": 0.005,
         "constraint": 0.9225
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "ALI_FAKE_JAN",
@@ -215,7 +218,8 @@
         "betweenness": 0.0006,
         "pagerank": 0.0049,
         "constraint": 0.5
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "ART_SUZUKI",

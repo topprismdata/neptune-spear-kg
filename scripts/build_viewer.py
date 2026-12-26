@@ -5,6 +5,7 @@ and builds a self-contained offline interactive Knowledge Graph viewer."""
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -610,10 +611,21 @@ def safe_json_for_script(obj):
     return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
 
 
+# Enums not defined in the schema but observed across the corpus (audit 2026-12-25:
+# the validator previously checked only class/predicate/confidence and let these
+# fields through unvalidated).
+VALID_STATUSES = {"Verified", "Disputed", "Inferred"}
+VALID_GRANULARITIES = {"macro", "micro"}
+VALID_NETWORK_SIDES = {"adversary"}
+ADMIRALTY_RE = re.compile(r"^[A-F][1-6]$")
+
+
 def validate_kg_boundary(schema, nodes, edges):
     """Boundary Discipline: Validate all external JSON data once at system entry."""
     valid_classes = set(schema["classes"].keys())
     valid_preds = set(schema["predicates"].keys())
+    valid_stages = set(schema.get("f3ead_stages", {}).keys())
+    valid_disciplines = set(schema.get("intel_disciplines", {}).keys())
     seen_nodes, seen_edges = set(), set()
 
     for n in nodes:
@@ -622,6 +634,16 @@ def validate_kg_boundary(schema, nodes, edges):
             raise ValueError(f"Invalid or duplicate node id: {nid}")
         if n.get("class") not in valid_classes:
             raise ValueError(f"Invalid class '{n.get('class')}' on node {nid}")
+        cls_def = schema["classes"].get(n.get("class"), {})
+        subtypes = cls_def.get("subtypes")
+        if subtypes and n.get("subtype") is not None and n.get("subtype") not in subtypes:
+            raise ValueError(f"Invalid subtype '{n.get('subtype')}' for class '{n.get('class')}' on node {nid}")
+        if n.get("granularity") is not None and n.get("granularity") not in VALID_GRANULARITIES:
+            raise ValueError(f"Invalid granularity '{n.get('granularity')}' on node {nid}")
+        if n.get("f3ead_stage") is not None and n.get("f3ead_stage") not in valid_stages:
+            raise ValueError(f"Invalid f3ead_stage '{n.get('f3ead_stage')}' on node {nid}")
+        if n.get("network_side") is not None and n.get("network_side") not in VALID_NETWORK_SIDES:
+            raise ValueError(f"Invalid network_side '{n.get('network_side')}' on node {nid}")
         seen_nodes.add(nid)
 
     for e in edges:
@@ -633,8 +655,17 @@ def validate_kg_boundary(schema, nodes, edges):
         if e.get("predicate") not in valid_preds:
             raise ValueError(f"Invalid predicate '{e.get('predicate')}' on edge {eid}")
         conf = e.get("confidence")
-        if not isinstance(conf, (int, float)) or not (0.0 <= conf <= 1.0):
+        if isinstance(conf, bool) or not isinstance(conf, (int, float)) or not (0.0 <= conf <= 1.0):
             raise ValueError(f"Confidence out of [0, 1] on edge {eid}: {conf}")
+        if e.get("status") is not None and e.get("status") not in VALID_STATUSES:
+            raise ValueError(f"Invalid status '{e.get('status')}' on edge {eid}")
+        if e.get("granularity") is not None and e.get("granularity") not in VALID_GRANULARITIES:
+            raise ValueError(f"Invalid granularity '{e.get('granularity')}' on edge {eid}")
+        if e.get("intel_discipline") is not None and e.get("intel_discipline") not in valid_disciplines:
+            raise ValueError(f"Invalid intel_discipline '{e.get('intel_discipline')}' on edge {eid}")
+        adm = e.get("admiralty")
+        if adm is not None and not ADMIRALTY_RE.match(str(adm)):
+            raise ValueError(f"Invalid admiralty code '{adm}' on edge {eid}")
         seen_edges.add(eid)
 
 

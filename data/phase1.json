@@ -20,7 +20,8 @@
         "betweenness": 0.3456,
         "pagerank": 0.0384,
         "constraint": 0.0795
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "PER_IBRAHIM",
@@ -41,7 +42,8 @@
         "betweenness": 0.1217,
         "pagerank": 0.024,
         "constraint": 0.0918
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "PER_AMAL",
@@ -62,7 +64,8 @@
         "betweenness": 0.002,
         "pagerank": 0.0064,
         "constraint": 0.4962
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "PER_KHAIRIAH",
@@ -82,7 +85,8 @@
         "betweenness": 0.0,
         "pagerank": 0.0027,
         "constraint": 1.0
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "PER_SIHAM",
@@ -102,7 +106,8 @@
         "betweenness": 0.0,
         "pagerank": 0.0027,
         "constraint": 1.0
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "PER_MARYAM",
@@ -122,7 +127,8 @@
         "betweenness": 0.0,
         "pagerank": 0.0027,
         "constraint": 1.0
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "PER_KSM",
@@ -142,7 +148,8 @@
         "betweenness": 0.0131,
         "pagerank": 0.0069,
         "constraint": 0.3333
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "PER_ATIYAH",
@@ -162,7 +169,8 @@
         "betweenness": 0.0273,
         "pagerank": 0.0069,
         "constraint": 0.3333
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "PER_BERNTSEN",
@@ -298,7 +306,8 @@
         "betweenness": 0.0169,
         "pagerank": 0.0063,
         "constraint": 0.4865
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "ALI_KUWAITI",
@@ -317,7 +326,8 @@
         "betweenness": 0.0452,
         "pagerank": 0.009,
         "constraint": 0.3338
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "ORG_ALQAEDA",
@@ -336,7 +346,8 @@
         "betweenness": 0.0086,
         "pagerank": 0.0047,
         "constraint": 0.5
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "ORG_DELTA_SBS",
@@ -432,7 +443,8 @@
         "betweenness": 0.0009,
         "pagerank": 0.0045,
         "constraint": 0.5
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "LOC_HARIPUR",
@@ -511,7 +523,8 @@
         "betweenness": 0.3021,
         "pagerank": 0.032,
         "constraint": 0.073
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "FAC_PMA",
@@ -687,7 +700,8 @@
         "betweenness": 0.0,
         "pagerank": 0.0028,
         "constraint": 1.0
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "PRO_LIGHT_FOOTPRINT",
@@ -725,7 +739,8 @@
         "betweenness": 0.0535,
         "pagerank": 0.0106,
         "constraint": 0.2568
-      }
+      },
+      "network_side": "adversary"
     },
     {
       "id": "PRO_ZERO_TRACE",
