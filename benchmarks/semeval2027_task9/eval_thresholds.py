@@ -18,7 +18,10 @@ from torch.utils.data import DataLoader
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ct9_data import FRAMES14, load_lang_annotations, to_multilabel  # noqa: E402
 from ct9_metrics import format_report, multilabel_scores  # noqa: E402
-from eval_artifact import default_out_path, git_commit, new_payload, write_eval_artifact  # noqa: E402
+from eval_artifact import (  # noqa: E402
+    default_out_path, filter_model_inputs, git_commit, new_payload,
+    pick_best_sweep, sha256_file, write_eval_artifact,
+)
 from train_st1 import ParaDataset, doc_stratified_split  # noqa: E402
 from train_utils import plan_eval, verify_model_contract  # noqa: E402
 from transformers import AutoModelForSequenceClassification, AutoTokenizer  # noqa: E402
@@ -42,8 +45,20 @@ def main():
     if not plan["can_fuse"]:
         print(f"[single-model] {plan['reason']}", flush=True)
     meta = verify_model_contract(model_dir, args.lang)
-    artifact = new_payload(args.lang, args.model_dir, meta.get("weights_sha256"),
-                           meta.get("best", {}).get("epoch"), 0, device, git_commit())
+    meta_path = model_dir / "training_meta.json"
+    val_data_path = (Path(HERE) / "data/full-data/6_training-final-training-data"
+                     / args.lang / "subtask-1-annotations-with-paragraphs.txt")
+    artifact = new_payload(
+        args.lang, args.model_dir, meta.get("weights_sha256"),
+        meta.get("best", {}).get("epoch"), 0, device, git_commit(),
+        training_meta_sha256=sha256_file(meta_path),
+        val_split="doc_stratified_split(val_frac=0.15, seed=7)",
+        val_data_sha256=sha256_file(val_data_path),
+    )
+    artifact["train_threshold"] = 0.25          # the train-t reference line below
+    artifact["fusion_enabled"] = plan["can_fuse"]
+    artifact["fusion_reason"] = plan["reason"]
+    artifact["max_len"] = 256                    # ParaDataset default used here
     tok = AutoTokenizer.from_pretrained(model_dir)
     model = AutoModelForSequenceClassification.from_pretrained(model_dir).to(device).eval()
 
@@ -53,7 +68,7 @@ def main():
     logits, labels = [], []
     with torch.no_grad():
         for b in val_dl:
-            b = {k: v.to(device) for k, v in b.items()}
+            b = {k: v.to(device) for k, v in filter_model_inputs(b).items()}
             logits.append(model(**b).logits.cpu())
             labels.append(b["labels"].cpu())
     L = torch.cat(logits)
@@ -85,8 +100,9 @@ def main():
         artifact["sweep"].append({"t": round(t, 2), "micro_f1": s["micro_f1"],
                                   "micro_precision": s["micro_precision"],
                                   "micro_recall": s["micro_recall"]})
-    artifact["best_t"] = best[1]
-    artifact["best_micro_f1"] = best[0]
+    # artifact best derives from the stored rows (earliest-max rule) so it is
+    # always consistent with the sweep table, including the all-zero F1 case
+    artifact["best_t"], artifact["best_micro_f1"] = pick_best_sweep(artifact["sweep"])
     print(f"\nbest t={best[1]:.2f} f1={best[0]:.4f}")
 
     t_best = best[1]
