@@ -4,7 +4,7 @@ Route by entry point; do not scan the tree.
 
 | Module | Entry | Data contract | Acceptance |
 |---|---|---|---|
-| ONSO KG (ontology + viewer) | `scripts/build_viewer.py` → `viewer/graph.html` + `exports/*` + `exports/build_manifest.json` | `ontology/onso_schema.json` + `data/meta.json` + `data/phase1..6.json` | `python scripts/build_viewer.py` → `150 nodes, 205 edges` + synced exports; `python tests/test_onso_v4.py` (11/11) |
+| ONSO KG (ontology + viewer) | `scripts/build_viewer.py` → `viewer/graph.html` + `exports/*` + `exports/build_manifest.json` | `ontology/onso_schema.json` + `data/meta.json` + `data/phase1..6.json` | `python scripts/build_viewer.py` → `150 nodes, 205 edges` + synced exports; `python tests/test_onso_v4.py` (12/12) |
 | ONSO exports | `scripts/export_standards.py` (`generate_exports` / `verify_build_consistency`) | same `data/` | `python tests/test_onso_v4.py::test_07` + `::test_10` (regen/drift/consistency) |
 | ONSO engine | `scripts/algo_engine.py` | pure functions over nodes/edges | `python tests/test_onso_v4.py` |
 | DataCrunch #2 engine | `benchmarks/datacrunch2/datacrunch-2-depressed-squirrel/main.py` (`train`/`infer`) | `Feature_*` cols, `moon`, `id`, `target` | `python tests/test_datacrunch2_main.py` (4/4) |
