@@ -59,6 +59,17 @@ def main():
     missing = [r for r in rows if r["doc"] not in docs]
     if missing:
         print(f"[submit] WARNING {len(missing)} docs not found in raw dir", flush=True)
+    n_clamped = 0
+    for r in rows:
+        raw = docs.get(r["doc"], "")
+        if raw and r["end"] > len(raw):
+            r["end"] = len(raw)
+            n_clamped += 1
+        if raw and r["start"] >= r["end"]:
+            r["start"] = max(0, r["end"] - 1)
+            n_clamped += 1
+    if n_clamped:
+        print(f"[submit] clamped {n_clamped} rows to doc bounds (tail-paragraph overshoot)", flush=True)
     for r in rows:
         raw = docs.get(r["doc"], "")
         r["text"] = raw[r["start"]:r["end"]].strip()

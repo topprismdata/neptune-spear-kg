@@ -11,6 +11,12 @@
 
 ## 1. IMMEDIATE NEXT ACTIONS (Start Here — First 60 Seconds)
 
+0. **Task 9 ST1 four-language test-submission pipeline READY + dress-rehearsed (2026-12-27)**:
+   - One command on test day (window opens `01-12 14:00 UTC`): `bash benchmarks/semeval2027_task9/run_st1_all_test.sh --data-root <official-test-root> --out-dir results/test_submission_0112` — probes offset convention per language, generates with d3 model + per-language sweep thresholds (EN .50 / BG .55 / PT .55 / RU .55), validates format.
+   - **Dress rehearsal on the four dev participant sets: ALL PASS** (EN 515/558, BG 369/455, PT 640/670, RU 545/584 rows; validators green). Caught & fixed en route: ① tail-paragraph offset overshoot in `recover_offsets` → clamp to doc bounds in `submit_st1_test.py` (`clamped 4 rows` on PT); ② RU lives in a separate release dir → driver `--ru-root` (default `data/full-data/5_dev-russian-release`).
+   - New files: `run_st1_all_test.sh` (driver), `validate_st1_submission.py` (format validator: 4 cols/CRLF/vocab/sorted/NONE-omission/doc-set/offset-bounds), `probe_offset_convention.py` (recover-vs-raw decider, exit 2 ⇒ pass `--no-recover`), `test_submission_pipeline.py` (7 fast checks, no GPU). Rehearsal logs: `rehearsal_run*.log`, outputs under `results/rehearsal_submission/` (gitignored).
+   - **Test-day caveat**: if the official test participant TSV ships raw offsets (training layout), the probe prints `RECOMMEND: RAW` → driver auto-passes `--no-recover`; if `AMBIGUOUS`, inspect manually before generating. After the four XLM-R baselines land on the leaderboard, optionally also submit EN fusion (LLM ∪ XLM-R@0.5, val +0.012) — generation script exists in `run_baselines.py` chain.
+
 1. **`v2.0` 100-moon Purged CV DONE (`exp_v22`, 2026-12-20)**: production weights `(0.55, 0.30, 0.15)` = **`0.06148`**, grid-best `(0.50, 0.25, 0.25)` = `0.06160`, HANDOFF candidate `(0.65, 0.25, 0.10)` = `0.06137` — **top-15 band flat `[0.0613, 0.0616]`, weights are NOT a lever**. Pillars: `TabM 0.05838 > Ridge 0.04882 > LGBM 0.04727 > v0.1-style 0.04452 (+38%)`. v2.0 node PROMOTED in `evolution_tree.json` (NOTE: v1.0 HWM `0.08167` was a 9-moon optimistic value; on the locked 100m protocol v2.0 wins decisively). Full 231-combo grid: `benchmarks/datacrunch2/results/exp_v22_results.json` (local-only, untracked).
 
 2. **ForecastBench `2026-12-20` round SUBMITTED ✅ (both variants emailed to `forecastbench@forecastingresearch.org` before deadline)**:
