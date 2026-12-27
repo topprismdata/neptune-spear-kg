@@ -7,6 +7,7 @@ scorer is skipped if the starting kit is absent).
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 import tempfile
 from pathlib import Path
@@ -104,9 +105,30 @@ def test_real_data_counts_if_present():
     assert CLASSES[-1] == NONE and len(CLASSES) == 15
 
 
+def test_submit_st2_generate_and_validate():
+    import importlib
+    sub = importlib.import_module("submit_st2_test")
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        part = td / "participant.txt"
+        part.write_text("imgA.jpg\nimgB.png\n", encoding="utf-8")
+        preds = td / "preds.json"
+        preds.write_text(json.dumps([
+            {"image": "imgA.jpg", "pred": ["Political"]},
+            {"image": "imgB.png", "pred": []},
+        ]), encoding="utf-8")
+        rows = [(img, ["Political"] if img == "imgA.jpg" else []) for img in ["imgA.jpg", "imgB.png"]]
+        assert sub.validate(rows, ["imgA.jpg", "imgB.png"]) == []
+        bad = sub.validate([("imgA.jpg", ["Political"])], ["imgA.jpg", "imgB.png"])
+        assert any("missing" in e for e in bad)
+        bad2 = sub.validate([("imgA.jpg", ["Bogus"])], ["imgA.jpg"])
+        assert any("invalid frame" in e for e in bad2)
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:
         fn()
         print("PASS", fn.__name__)
     print(f"ALL {len(fns)} PASS")
+
+
