@@ -8,6 +8,7 @@
 | 2026-11-30 | laptop | DataCrunch #2 | v2.0 (0.55/0.30/0.15) | rank #33 | first v2.0 submission |
 | 2026-12-20 | laptop | ForecastBench 2026-12-20 | ONSO-v4.4-Stat | — | emailed (no bucket yet) |
 | 2026-12-20 | laptop | ForecastBench 2026-12-20 | ONSO-v4.4-Hybrid | — | emailed; alphabetically first → non-anonymous |
+| 2026-12-27 | laptop | SemEval Task 9 ST2a EN (Codabench comp 8, dev) | VLM vote(v2h,v2d,v1h) | dev LB **0.4065** (rank 20/236; macro 0.3099) | submission ID **3722**; 1/30 day quota; first Codabench score; file inner name `subtask_2_best_prediction.txt` accepted (scored OK) |
 
 ## Ready to submit (NOT yet burned)
 

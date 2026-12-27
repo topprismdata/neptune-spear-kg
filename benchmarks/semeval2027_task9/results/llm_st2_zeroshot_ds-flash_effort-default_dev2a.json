@@ -1,0 +1,551 @@
+[
+ {
+  "id": "EN_M_TRAIN_100.jpg",
+  "image": "EN_M_TRAIN_100.jpg",
+  "doc": "EN_M_TRAIN_100",
+  "gold": [],
+  "pred": [
+   "Capacity_and_resources",
+   "Quality_of_life"
+  ],
+  "raw": "[\"Capacity_and_resources\", \"Quality_of_life\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_101.jpg",
+  "image": "EN_M_TRAIN_101.jpg",
+  "doc": "EN_M_TRAIN_101",
+  "gold": [],
+  "pred": [
+   "Quality_of_life"
+  ],
+  "raw": "[\"Quality_of_life\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_102.jpg",
+  "image": "EN_M_TRAIN_102.jpg",
+  "doc": "EN_M_TRAIN_102",
+  "gold": [],
+  "pred": [
+   "Health_and_safety",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Security_and_defense\", \"Health_and_safety\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_103.jpg",
+  "image": "EN_M_TRAIN_103.jpg",
+  "doc": "EN_M_TRAIN_103",
+  "gold": [],
+  "pred": [
+   "Crime_and_punishment",
+   "Political"
+  ],
+  "raw": "[\"Crime_and_punishment\", \"Political\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_105.jpg",
+  "image": "EN_M_TRAIN_105.jpg",
+  "doc": "EN_M_TRAIN_105",
+  "gold": [],
+  "pred": [
+   "Crime_and_punishment",
+   "Public_opinion"
+  ],
+  "raw": "[\"Crime_and_punishment\", \"Public_opinion\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_106.jpg",
+  "image": "EN_M_TRAIN_106.jpg",
+  "doc": "EN_M_TRAIN_106",
+  "gold": [],
+  "pred": [],
+  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+ },
+ {
+  "id": "EN_M_TRAIN_109.jpg",
+  "image": "EN_M_TRAIN_109.jpg",
+  "doc": "EN_M_TRAIN_109",
+  "gold": [],
+  "pred": [
+   "Political",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Security_and_defense\", \"Political\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_110.jpg",
+  "image": "EN_M_TRAIN_110.jpg",
+  "doc": "EN_M_TRAIN_110",
+  "gold": [],
+  "pred": [
+   "Capacity_and_resources",
+   "Economic"
+  ],
+  "raw": "[\"Economic\", \"Capacity_and_resources\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_113.jpg",
+  "image": "EN_M_TRAIN_113.jpg",
+  "doc": "EN_M_TRAIN_113",
+  "gold": [],
+  "pred": [
+   "Crime_and_punishment",
+   "Policy_prescription_and_evaluation"
+  ],
+  "raw": "[\"Crime_and_punishment\", \"Policy_prescription_and_evaluation\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_114.jpg",
+  "image": "EN_M_TRAIN_114.jpg",
+  "doc": "EN_M_TRAIN_114",
+  "gold": [],
+  "pred": [
+   "Security_and_defense"
+  ],
+  "raw": "[\"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_115.jpg",
+  "image": "EN_M_TRAIN_115.jpg",
+  "doc": "EN_M_TRAIN_115",
+  "gold": [],
+  "pred": [
+   "Health_and_safety",
+   "Morality"
+  ],
+  "raw": "[\"Health_and_safety\", \"Morality\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_116.jpg",
+  "image": "EN_M_TRAIN_116.jpg",
+  "doc": "EN_M_TRAIN_116",
+  "gold": [],
+  "pred": [
+   "Economic"
+  ],
+  "raw": "[\"Economic\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_117.jpg",
+  "image": "EN_M_TRAIN_117.jpg",
+  "doc": "EN_M_TRAIN_117",
+  "gold": [],
+  "pred": [
+   "Cultural_identity"
+  ],
+  "raw": "[\"Cultural_identity\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_118.jpg",
+  "image": "EN_M_TRAIN_118.jpg",
+  "doc": "EN_M_TRAIN_118",
+  "gold": [],
+  "pred": [],
+  "raw": ""
+ },
+ {
+  "id": "EN_M_TRAIN_119.jpg",
+  "image": "EN_M_TRAIN_119.jpg",
+  "doc": "EN_M_TRAIN_119",
+  "gold": [],
+  "pred": [
+   "Health_and_safety"
+  ],
+  "raw": "[\"Health_and_safety\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_120.jpg",
+  "image": "EN_M_TRAIN_120.jpg",
+  "doc": "EN_M_TRAIN_120",
+  "gold": [],
+  "pred": [
+   "Fairness_and_equality",
+   "Morality"
+  ],
+  "raw": "[\"Morality\", \"Fairness_and_equality\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_121.jpg",
+  "image": "EN_M_TRAIN_121.jpg",
+  "doc": "EN_M_TRAIN_121",
+  "gold": [],
+  "pred": [
+   "Political",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Political\", \"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_123.jpg",
+  "image": "EN_M_TRAIN_123.jpg",
+  "doc": "EN_M_TRAIN_123",
+  "gold": [],
+  "pred": [
+   "Cultural_identity",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Cultural_identity\", \"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_126.jpg",
+  "image": "EN_M_TRAIN_126.jpg",
+  "doc": "EN_M_TRAIN_126",
+  "gold": [],
+  "pred": [
+   "Health_and_safety"
+  ],
+  "raw": "[\"Health_and_safety\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_127.jpg",
+  "image": "EN_M_TRAIN_127.jpg",
+  "doc": "EN_M_TRAIN_127",
+  "gold": [],
+  "pred": [
+   "Health_and_safety"
+  ],
+  "raw": "[\"Health_and_safety\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_128.jpg",
+  "image": "EN_M_TRAIN_128.jpg",
+  "doc": "EN_M_TRAIN_128",
+  "gold": [],
+  "pred": [
+   "Capacity_and_resources",
+   "Economic"
+  ],
+  "raw": "[\"Economic\", \"Capacity_and_resources\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_129.jpg",
+  "image": "EN_M_TRAIN_129.jpg",
+  "doc": "EN_M_TRAIN_129",
+  "gold": [],
+  "pred": [
+   "Health_and_safety"
+  ],
+  "raw": "[\"Health_and_safety\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_131.jpg",
+  "image": "EN_M_TRAIN_131.jpg",
+  "doc": "EN_M_TRAIN_131",
+  "gold": [],
+  "pred": [],
+  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+ },
+ {
+  "id": "EN_M_TRAIN_132.jpg",
+  "image": "EN_M_TRAIN_132.jpg",
+  "doc": "EN_M_TRAIN_132",
+  "gold": [],
+  "pred": [
+   "Health_and_safety",
+   "Morality"
+  ],
+  "raw": "[\"Health_and_safety\", \"Morality\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_133.jpg",
+  "image": "EN_M_TRAIN_133.jpg",
+  "doc": "EN_M_TRAIN_133",
+  "gold": [],
+  "pred": [
+   "Crime_and_punishment",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Crime_and_punishment\", \"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_134.jpg",
+  "image": "EN_M_TRAIN_134.jpg",
+  "doc": "EN_M_TRAIN_134",
+  "gold": [],
+  "pred": [
+   "Capacity_and_resources",
+   "Quality_of_life"
+  ],
+  "raw": "[\"Capacity_and_resources\", \"Quality_of_life\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_135.jpg",
+  "image": "EN_M_TRAIN_135.jpg",
+  "doc": "EN_M_TRAIN_135",
+  "gold": [],
+  "pred": [
+   "Health_and_safety"
+  ],
+  "raw": "[\"Health_and_safety\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_136.jpg",
+  "image": "EN_M_TRAIN_136.jpg",
+  "doc": "EN_M_TRAIN_136",
+  "gold": [],
+  "pred": [],
+  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+ },
+ {
+  "id": "EN_M_TRAIN_140.jpg",
+  "image": "EN_M_TRAIN_140.jpg",
+  "doc": "EN_M_TRAIN_140",
+  "gold": [],
+  "pred": [
+   "Crime_and_punishment",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Crime_and_punishment\", \"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_143.jpg",
+  "image": "EN_M_TRAIN_143.jpg",
+  "doc": "EN_M_TRAIN_143",
+  "gold": [],
+  "pred": [],
+  "raw": ""
+ },
+ {
+  "id": "EN_M_TRAIN_144.jpg",
+  "image": "EN_M_TRAIN_144.jpg",
+  "doc": "EN_M_TRAIN_144",
+  "gold": [],
+  "pred": [
+   "Cultural_identity",
+   "Quality_of_life"
+  ],
+  "raw": "[\"Cultural_identity\", \"Quality_of_life\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_145.jpg",
+  "image": "EN_M_TRAIN_145.jpg",
+  "doc": "EN_M_TRAIN_145",
+  "gold": [],
+  "pred": [
+   "Cultural_identity",
+   "Policy_prescription_and_evaluation"
+  ],
+  "raw": "[\"Cultural_identity\", \"Policy_prescription_and_evaluation\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_146.jpg",
+  "image": "EN_M_TRAIN_146.jpg",
+  "doc": "EN_M_TRAIN_146",
+  "gold": [],
+  "pred": [
+   "Security_and_defense"
+  ],
+  "raw": "[\"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_147.jpg",
+  "image": "EN_M_TRAIN_147.jpg",
+  "doc": "EN_M_TRAIN_147",
+  "gold": [],
+  "pred": [
+   "Crime_and_punishment",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Crime_and_punishment\", \"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_148.jpg",
+  "image": "EN_M_TRAIN_148.jpg",
+  "doc": "EN_M_TRAIN_148",
+  "gold": [],
+  "pred": [
+   "Crime_and_punishment",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Crime_and_punishment\", \"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_149.jpg",
+  "image": "EN_M_TRAIN_149.jpg",
+  "doc": "EN_M_TRAIN_149",
+  "gold": [],
+  "pred": [
+   "Capacity_and_resources",
+   "Cultural_identity"
+  ],
+  "raw": "[\"Cultural_identity\", \"Capacity_and_resources\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_150.jpg",
+  "image": "EN_M_TRAIN_150.jpg",
+  "doc": "EN_M_TRAIN_150",
+  "gold": [],
+  "pred": [
+   "Political"
+  ],
+  "raw": "[\"Political\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_151.jpg",
+  "image": "EN_M_TRAIN_151.jpg",
+  "doc": "EN_M_TRAIN_151",
+  "gold": [],
+  "pred": [
+   "Crime_and_punishment",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Crime_and_punishment\", \"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_152.jpg",
+  "image": "EN_M_TRAIN_152.jpg",
+  "doc": "EN_M_TRAIN_152",
+  "gold": [],
+  "pred": [],
+  "raw": "[]"
+ },
+ {
+  "id": "EN_M_TRAIN_153.jpg",
+  "image": "EN_M_TRAIN_153.jpg",
+  "doc": "EN_M_TRAIN_153",
+  "gold": [],
+  "pred": [
+   "Security_and_defense"
+  ],
+  "raw": "[\"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_156.jpg",
+  "image": "EN_M_TRAIN_156.jpg",
+  "doc": "EN_M_TRAIN_156",
+  "gold": [],
+  "pred": [],
+  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+ },
+ {
+  "id": "EN_M_TRAIN_157.jpg",
+  "image": "EN_M_TRAIN_157.jpg",
+  "doc": "EN_M_TRAIN_157",
+  "gold": [],
+  "pred": [],
+  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+ },
+ {
+  "id": "EN_M_TRAIN_158.jpg",
+  "image": "EN_M_TRAIN_158.jpg",
+  "doc": "EN_M_TRAIN_158",
+  "gold": [],
+  "pred": [],
+  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+ },
+ {
+  "id": "EN_M_TRAIN_159.jpg",
+  "image": "EN_M_TRAIN_159.jpg",
+  "doc": "EN_M_TRAIN_159",
+  "gold": [],
+  "pred": [
+   "Political",
+   "Public_opinion"
+  ],
+  "raw": "[\"Political\", \"Public_opinion\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_160.jpg",
+  "image": "EN_M_TRAIN_160.jpg",
+  "doc": "EN_M_TRAIN_160",
+  "gold": [],
+  "pred": [],
+  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+ },
+ {
+  "id": "EN_M_TRAIN_161.jpg",
+  "image": "EN_M_TRAIN_161.jpg",
+  "doc": "EN_M_TRAIN_161",
+  "gold": [],
+  "pred": [],
+  "raw": ""
+ },
+ {
+  "id": "EN_M_TRAIN_162.jpg",
+  "image": "EN_M_TRAIN_162.jpg",
+  "doc": "EN_M_TRAIN_162",
+  "gold": [],
+  "pred": [
+   "Political"
+  ],
+  "raw": "[\"Political\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_163.jpg",
+  "image": "EN_M_TRAIN_163.jpg",
+  "doc": "EN_M_TRAIN_163",
+  "gold": [],
+  "pred": [],
+  "raw": ""
+ },
+ {
+  "id": "EN_M_TRAIN_164.jpg",
+  "image": "EN_M_TRAIN_164.jpg",
+  "doc": "EN_M_TRAIN_164",
+  "gold": [],
+  "pred": [
+   "Crime_and_punishment",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Crime_and_punishment\", \"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_166.jpg",
+  "image": "EN_M_TRAIN_166.jpg",
+  "doc": "EN_M_TRAIN_166",
+  "gold": [],
+  "pred": [
+   "Political",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Security_and_defense\", \"Political\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_93.jpg",
+  "image": "EN_M_TRAIN_93.jpg",
+  "doc": "EN_M_TRAIN_93",
+  "gold": [],
+  "pred": [],
+  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+ },
+ {
+  "id": "EN_M_TRAIN_94.jpg",
+  "image": "EN_M_TRAIN_94.jpg",
+  "doc": "EN_M_TRAIN_94",
+  "gold": [],
+  "pred": [
+   "Quality_of_life",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Quality_of_life\", \"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_96.jpg",
+  "image": "EN_M_TRAIN_96.jpg",
+  "doc": "EN_M_TRAIN_96",
+  "gold": [],
+  "pred": [
+   "Crime_and_punishment",
+   "Legality_Constitutionality_and_jurisprudence"
+  ],
+  "raw": "[\"Crime_and_punishment\", \"Legality_Constitutionality_and_jurisprudence\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_97.jpg",
+  "image": "EN_M_TRAIN_97.jpg",
+  "doc": "EN_M_TRAIN_97",
+  "gold": [],
+  "pred": [],
+  "raw": ""
+ },
+ {
+  "id": "EN_M_TRAIN_98.jpg",
+  "image": "EN_M_TRAIN_98.jpg",
+  "doc": "EN_M_TRAIN_98",
+  "gold": [],
+  "pred": [
+   "Cultural_identity"
+  ],
+  "raw": "[\"Cultural_identity\"]"
+ }
+]

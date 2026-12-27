@@ -73,7 +73,7 @@ def load_st2b_text_frames(path: str | Path) -> dict[str, frozenset[str]]:
     """Gold text framings that accompany the 2b participant: doc, start, end, frames..."""
     out: dict[str, set[str]] = {}
     for fields in _rows(path):
-        doc = fields[0]
+        doc = Path(fields[0]).stem  # the file writes "<doc>.txt"; image stems have no suffix
         frames = out.setdefault(doc, set())
         for f in fields[3:]:  # fields[1] and fields[2] are char offsets
             if f and f != "-":

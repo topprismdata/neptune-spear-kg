@@ -20,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ct2_data import FRAMES14, load_st2_train, split_by_doc  # noqa: E402
+from ct2_data import FRAMES14, load_dev_participant, load_st2_train, split_by_doc  # noqa: E402
 from ct2_metrics import micro_macro_f1  # noqa: E402
 from llm_ckpt import load_done_ckpt  # noqa: E402
 
@@ -121,6 +121,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0, help="only first N items (0=all)")
     ap.add_argument("--tag", default="ds-flash")
     ap.add_argument("--variant", choices=["v1", "v2"], default="v1")
+    ap.add_argument("--dev", choices=["2a", "2b"], default=None, help="run on the dev participant list instead of the train split")
     args = ap.parse_args()
 
     env = {}
@@ -131,30 +132,35 @@ def main() -> None:
                 env[k] = v
     model, base_url, api_key = env["ONSO_FORECAST_MODEL"], env["ONSO_LLM_BASE_URL"], env["ONSO_LLM_API_KEY"]
 
-    rows = load_st2_train("EN", DATA)
-    train, val = split_by_doc(rows, val_frac=args.val_frac, seed=args.seed)
-    items = val if args.split == "val" else rows
+    if args.dev:
+        items = load_dev_participant("EN", args.dev, DATA)
+        split_name = f"dev{args.dev}"
+    else:
+        rows = load_st2_train("EN", DATA)
+        train, val = split_by_doc(rows, val_frac=args.val_frac, seed=args.seed)
+        items = val if args.split == "val" else rows
+        split_name = args.split
     if args.limit:
         items = items[: args.limit]
 
     effort_tag = args.effort or "default"
     v_suffix = "" if args.variant == "v1" else f"_{args.variant}"
-    ckpt_path = HERE / f"results/llm_st2_zeroshot_{args.tag}{v_suffix}_effort-{effort_tag}_{args.split}.json"
+    ckpt_path = HERE / f"results/llm_st2_zeroshot_{args.tag}{v_suffix}_effort-{effort_tag}_{split_name}.json"
     ckpt_path.parent.mkdir(exist_ok=True)
     done: dict[str, dict] = load_done_ckpt(ckpt_path)
     todo = [r for r in items if r["image"] not in done]
-    print(f"[st2-vlm] items={len(items)} done={len(done)} todo={len(todo)} effort={effort_tag} split={args.split}")
+    print(f"[st2-vlm] items={len(items)} done={len(done)} todo={len(todo)} effort={effort_tag} split={split_name}")
 
     def work(r: dict) -> dict:
         text = Path(r["text_path"]).read_text(encoding="utf-8", errors="ignore") if Path(r["text_path"]).exists() else ""
         for attempt in range(3):
             try:
                 reply = call_vlm(text, r["image_path"], model, base_url, api_key, args.effort, variant=args.variant)
-                return {"id": r["image"], "image": r["image"], "doc": r["doc"], "gold": sorted(r["frames"]),
+                return {"id": r["image"], "image": r["image"], "doc": r["doc"], "gold": sorted(r.get("frames", ())),
                         "pred": sorted(parse_frames(reply)), "raw": reply[:300]}
             except Exception as e:  # noqa: BLE001
                 if attempt == 2:
-                    return {"id": r["image"], "image": r["image"], "doc": r["doc"], "gold": sorted(r["frames"]),
+                    return {"id": r["image"], "image": r["image"], "doc": r["doc"], "gold": sorted(r.get("frames", ())),
                             "pred": [], "raw": f"ERROR: {e}"}
                 time.sleep(5 * (attempt + 1))
 
@@ -166,16 +172,20 @@ def main() -> None:
                 ckpt_path.write_text(json.dumps(list(done.values()), indent=1))
                 print(f"[st2-vlm] {k}/{len(todo)} ({k / (time.time() - t0) * 60:.1f}/min)")
 
-    gold = [done[r["image"]]["gold"] for r in items if r["image"] in done]
-    pred = [done[r["image"]]["pred"] for r in items if r["image"] in done]
-    m = micro_macro_f1(pred, gold)
     errs = sum(1 for r in items if r["image"] in done and done[r["image"]]["raw"].startswith("ERROR"))
-    report = {"split": args.split, "n": len(gold), "effort": effort_tag,
-              "micro_f1": m["micro_f1"], "macro_f1": m["macro_f1"],
-              "per_class": m["per_class"], "error_rate": errs / max(1, len(gold))}
-    out = ckpt_path.with_name(ckpt_path.stem + "_scores.json")
-    out.write_text(json.dumps(report, indent=1))
-    print(f"micro-F1 {m['micro_f1']:.4f}  macro-F1 {m['macro_f1']:.4f}  errors {errs}")
+    has_gold = any(r.get("frames") for r in items)  # dev participants ship no labels
+    if has_gold:
+        gold = [done[r["image"]]["gold"] for r in items if r["image"] in done]
+        pred = [done[r["image"]]["pred"] for r in items if r["image"] in done]
+        m = micro_macro_f1(pred, gold)
+        report = {"split": split_name, "n": len(gold), "effort": effort_tag,
+                  "micro_f1": m["micro_f1"], "macro_f1": m["macro_f1"],
+                  "per_class": m["per_class"], "error_rate": errs / max(1, len(gold))}
+        out = ckpt_path.with_name(ckpt_path.stem + "_scores.json")
+        out.write_text(json.dumps(report, indent=1))
+        print(f"micro-F1 {m['micro_f1']:.4f}  macro-F1 {m['macro_f1']:.4f}  errors {errs}")
+    else:
+        print(f"no gold for split={split_name} (dev participant) — errors {errs}/{len(done)}")
 
 
 if __name__ == "__main__":
