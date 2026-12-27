@@ -27,6 +27,23 @@ from llm_ckpt import load_done_ckpt  # noqa: E402
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data/full-data"
 
+PROMPT_V2 = """You are a news-framing analyst. A news article text and its accompanying image are given below.
+Classify which framing(s) the IMAGE conveys (not the text).
+
+The 14 possible framings:
+{frames}
+
+Rules:
+- Return ONLY a JSON array of framing names from the list above, e.g. ["Political"] or ["Political", "Security_and_defense"] or [] if no framing applies.
+- Default to ONE frame. Use two frames ONLY when the image strongly and clearly conveys both.
+- If the image conveys no identifiable framing, return [].
+- Use only the exact names from the list.
+
+Article text (for context):
+\"\"\"{text}\"\"\"
+
+JSON array:"""
+
 PROMPT = """You are a news-framing analyst. A news article text and its accompanying image are given below.
 Classify which framing(s) the IMAGE conveys (not the text).
 
@@ -59,11 +76,12 @@ def encode_image(path: str) -> str:
 
 
 def call_vlm(text: str, image_path: str, model: str, base_url: str, api_key: str,
-             effort: str | None, timeout: int = 180) -> str:
+             effort: str | None, timeout: int = 180, variant: str = "v1") -> str:
+    tpl = PROMPT_V2 if variant == "v2" else PROMPT
     body = {
         "model": model,
         "messages": [{"role": "user", "content": [
-            {"type": "text", "text": PROMPT.format(frames="\n".join(FRAMES14), text=text[:2500])},
+            {"type": "text", "text": tpl.format(frames="\n".join(FRAMES14), text=text[:2500])},
             {"type": "image_url", "image_url": {"url": encode_image(image_path)}},
         ]}],
         "temperature": 0.0,
@@ -102,6 +120,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--limit", type=int, default=0, help="only first N items (0=all)")
     ap.add_argument("--tag", default="ds-flash")
+    ap.add_argument("--variant", choices=["v1", "v2"], default="v1")
     args = ap.parse_args()
 
     env = {}
@@ -119,7 +138,8 @@ def main() -> None:
         items = items[: args.limit]
 
     effort_tag = args.effort or "default"
-    ckpt_path = HERE / f"results/llm_st2_zeroshot_{args.tag}_effort-{effort_tag}_{args.split}.json"
+    v_suffix = "" if args.variant == "v1" else f"_{args.variant}"
+    ckpt_path = HERE / f"results/llm_st2_zeroshot_{args.tag}{v_suffix}_effort-{effort_tag}_{args.split}.json"
     ckpt_path.parent.mkdir(exist_ok=True)
     done: dict[str, dict] = load_done_ckpt(ckpt_path)
     todo = [r for r in items if r["image"] not in done]
@@ -129,7 +149,7 @@ def main() -> None:
         text = Path(r["text_path"]).read_text(encoding="utf-8", errors="ignore") if Path(r["text_path"]).exists() else ""
         for attempt in range(3):
             try:
-                reply = call_vlm(text, r["image_path"], model, base_url, api_key, args.effort)
+                reply = call_vlm(text, r["image_path"], model, base_url, api_key, args.effort, variant=args.variant)
                 return {"id": r["image"], "image": r["image"], "doc": r["doc"], "gold": sorted(r["frames"]),
                         "pred": sorted(parse_frames(reply)), "raw": reply[:300]}
             except Exception as e:  # noqa: BLE001
