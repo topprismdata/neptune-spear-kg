@@ -35,6 +35,7 @@ raw/
 # SemEval Task 9: keep annotation txts, ignore raw corpora + zips (CUDA node re-downloads from Codabench)
 benchmarks/semeval2027_task9/data/**/*.zip
 benchmarks/semeval2027_task9/data/**/raw-documents/
+benchmarks/semeval2027_task9/data/starter-kit-v2/
 
 # local scratch (never commit; may hold transient dumps)
 .work/
