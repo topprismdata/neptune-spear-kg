@@ -9,6 +9,7 @@
 | 2026-12-20 | laptop | ForecastBench 2026-12-20 | ONSO-v4.4-Stat | — | emailed (no bucket yet) |
 | 2026-12-20 | laptop | ForecastBench 2026-12-20 | ONSO-v4.4-Hybrid | — | emailed; alphabetically first → non-anonymous |
 | 2026-12-27 | laptop | SemEval Task 9 ST2a EN (Codabench comp 8, dev) | VLM vote(v2h,v2d,v1h) | dev LB **0.4065** (rank 20/236; macro 0.3099) | submission ID **3722**; 1/30 day quota; first Codabench score; file inner name `subtask_2_best_prediction.txt` accepted (scored OK) |
+| 2026-12-27 | laptop | SemEval Task 9 ST2b EN (Codabench comp 12, dev) | VLM vote(v2h,v2d,v1h) | dev LB **0.5217** (rank 20/235; macro 0.3938) | submission ID **3723**; 1/30 day quota; same prompt as 2a (text frames not used) |
 
 ## Ready to submit (NOT yet burned)
 

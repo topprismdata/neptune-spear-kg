@@ -1,0 +1,206 @@
+[
+ {
+  "id": "EN_M_TRAIN_104.jpg",
+  "image": "EN_M_TRAIN_104.jpg",
+  "doc": "EN_M_TRAIN_104",
+  "gold": [],
+  "pred": [],
+  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+ },
+ {
+  "id": "EN_M_TRAIN_107.jpg",
+  "image": "EN_M_TRAIN_107.jpg",
+  "doc": "EN_M_TRAIN_107",
+  "gold": [],
+  "pred": [
+   "Crime_and_punishment"
+  ],
+  "raw": "[\"Crime_and_punishment\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_108.jpg",
+  "image": "EN_M_TRAIN_108.jpg",
+  "doc": "EN_M_TRAIN_108",
+  "gold": [],
+  "pred": [
+   "Security_and_defense"
+  ],
+  "raw": "[\"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_111.jpg",
+  "image": "EN_M_TRAIN_111.jpg",
+  "doc": "EN_M_TRAIN_111",
+  "gold": [],
+  "pred": [
+   "Health_and_safety",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Health_and_safety\", \"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_112.jpg",
+  "image": "EN_M_TRAIN_112.jpg",
+  "doc": "EN_M_TRAIN_112",
+  "gold": [],
+  "pred": [
+   "Capacity_and_resources",
+   "Health_and_safety"
+  ],
+  "raw": "[\"Capacity_and_resources\", \"Health_and_safety\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_122.jpg",
+  "image": "EN_M_TRAIN_122.jpg",
+  "doc": "EN_M_TRAIN_122",
+  "gold": [],
+  "pred": [],
+  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+ },
+ {
+  "id": "EN_M_TRAIN_124.jpg",
+  "image": "EN_M_TRAIN_124.jpg",
+  "doc": "EN_M_TRAIN_124",
+  "gold": [],
+  "pred": [
+   "Economic",
+   "Quality_of_life"
+  ],
+  "raw": "[\"Quality_of_life\", \"Economic\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_125.jpg",
+  "image": "EN_M_TRAIN_125.jpg",
+  "doc": "EN_M_TRAIN_125",
+  "gold": [],
+  "pred": [
+   "Political"
+  ],
+  "raw": "[\"Political\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_130.jpg",
+  "image": "EN_M_TRAIN_130.jpg",
+  "doc": "EN_M_TRAIN_130",
+  "gold": [],
+  "pred": [
+   "Cultural_identity",
+   "Political"
+  ],
+  "raw": "[\"Cultural_identity\", \"Political\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_137.jpg",
+  "image": "EN_M_TRAIN_137.jpg",
+  "doc": "EN_M_TRAIN_137",
+  "gold": [],
+  "pred": [
+   "Health_and_safety"
+  ],
+  "raw": "[\"Health_and_safety\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_138.jpg",
+  "image": "EN_M_TRAIN_138.jpg",
+  "doc": "EN_M_TRAIN_138",
+  "gold": [],
+  "pred": [
+   "Crime_and_punishment",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Crime_and_punishment\", \"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_139.jpg",
+  "image": "EN_M_TRAIN_139.jpg",
+  "doc": "EN_M_TRAIN_139",
+  "gold": [],
+  "pred": [
+   "Political",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Political\", \"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_141.jpg",
+  "image": "EN_M_TRAIN_141.jpg",
+  "doc": "EN_M_TRAIN_141",
+  "gold": [],
+  "pred": [
+   "Security_and_defense"
+  ],
+  "raw": "[\"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_142.jpg",
+  "image": "EN_M_TRAIN_142.jpg",
+  "doc": "EN_M_TRAIN_142",
+  "gold": [],
+  "pred": [],
+  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+ },
+ {
+  "id": "EN_M_TRAIN_155.jpg",
+  "image": "EN_M_TRAIN_155.jpg",
+  "doc": "EN_M_TRAIN_155",
+  "gold": [],
+  "pred": [
+   "Political",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Security_and_defense\", \"Political\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_165.jpg",
+  "image": "EN_M_TRAIN_165.jpg",
+  "doc": "EN_M_TRAIN_165",
+  "gold": [],
+  "pred": [
+   "Security_and_defense"
+  ],
+  "raw": "[\"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_167.jpg",
+  "image": "EN_M_TRAIN_167.jpg",
+  "doc": "EN_M_TRAIN_167",
+  "gold": [],
+  "pred": [
+   "Political",
+   "Security_and_defense"
+  ],
+  "raw": "[\"Political\", \"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_168.jpg",
+  "image": "EN_M_TRAIN_168.jpg",
+  "doc": "EN_M_TRAIN_168",
+  "gold": [],
+  "pred": [
+   "Crime_and_punishment",
+   "Political"
+  ],
+  "raw": "[\"Political\", \"Crime_and_punishment\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_95.jpg",
+  "image": "EN_M_TRAIN_95.jpg",
+  "doc": "EN_M_TRAIN_95",
+  "gold": [],
+  "pred": [
+   "Security_and_defense"
+  ],
+  "raw": "[\"Security_and_defense\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_99.jpg",
+  "image": "EN_M_TRAIN_99.jpg",
+  "doc": "EN_M_TRAIN_99",
+  "gold": [],
+  "pred": [
+   "Economic",
+   "Quality_of_life"
+  ],
+  "raw": "[\"Economic\", \"Quality_of_life\"]"
+ }
+]

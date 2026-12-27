@@ -1,0 +1,118 @@
+[
+ {
+  "image": "EN_M_TRAIN_104.jpg",
+  "pred": []
+ },
+ {
+  "image": "EN_M_TRAIN_107.jpg",
+  "pred": [
+   "Crime_and_punishment"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_108.jpg",
+  "pred": [
+   "Security_and_defense"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_111.jpg",
+  "pred": []
+ },
+ {
+  "image": "EN_M_TRAIN_112.jpg",
+  "pred": [
+   "Health_and_safety"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_122.jpg",
+  "pred": []
+ },
+ {
+  "image": "EN_M_TRAIN_124.jpg",
+  "pred": [
+   "Quality_of_life"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_125.jpg",
+  "pred": [
+   "Political"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_130.jpg",
+  "pred": [
+   "Cultural_identity"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_137.jpg",
+  "pred": [
+   "Health_and_safety"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_138.jpg",
+  "pred": [
+   "Crime_and_punishment"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_139.jpg",
+  "pred": [
+   "Political",
+   "Security_and_defense"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_141.jpg",
+  "pred": [
+   "Security_and_defense"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_142.jpg",
+  "pred": []
+ },
+ {
+  "image": "EN_M_TRAIN_155.jpg",
+  "pred": [
+   "Political",
+   "Security_and_defense"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_165.jpg",
+  "pred": [
+   "Security_and_defense"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_167.jpg",
+  "pred": [
+   "Political"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_168.jpg",
+  "pred": [
+   "Crime_and_punishment",
+   "Political"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_95.jpg",
+  "pred": [
+   "Security_and_defense"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_99.jpg",
+  "pred": [
+   "Economic",
+   "Quality_of_life"
+  ]
+ }
+]
