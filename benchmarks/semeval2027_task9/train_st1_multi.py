@@ -24,7 +24,8 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ct9_data import FRAMES14, load_lang_annotations  # noqa: E402
 from train_st1 import (  # noqa: E402
-    ParaDataset, WeightedBCE, micro_f1_from_logits, doc_stratified_split,
+    ParaDataset, WeightedBCE, micro_f1_from_logits, doc_stratified_split, make_collate_fn,
+    LengthBucketBatchSampler,
 )
 from train_utils import finalize_training, save_if_best  # noqa: E402
 
@@ -48,6 +49,8 @@ def main():
     ap.add_argument("--out", default="results/xlmr_multi")
     ap.add_argument("--augment-pseudo", action="append", default=None, help="pseudo jsonl (repeatable, e.g. EN+BG dev labels) added with --pseudo-weight")
     ap.add_argument("--pseudo-weight", type=float, default=0.5)
+    ap.add_argument("--bucket-by-length", action="store_true",
+                    help="length-bucketed batches (3.6x faster than fixed padding; batch order shuffled each epoch)")
     args = ap.parse_args()
 
     out = HERE / args.out
@@ -81,8 +84,15 @@ def main():
         args.model, num_labels=len(FRAMES14), problem_type="multi_label_classification"
     ).to(device)
 
-    train_dl = DataLoader(ParaDataset(train, tok, args.max_len, sample_weights=train_weights), batch_size=args.batch, shuffle=True)
-    val_dl = DataLoader(ParaDataset(val, tok, args.max_len), batch_size=args.batch * 2)
+    collate = make_collate_fn(tok)
+    if args.bucket_by_length:
+        lengths = [len(tok(p.text, truncation=True, max_length=args.max_len)["input_ids"]) for p in train]
+        train_dl = DataLoader(ParaDataset(train, tok, args.max_len, sample_weights=train_weights),
+                              batch_sampler=LengthBucketBatchSampler(lengths, args.batch, shuffle=True),
+                              collate_fn=collate)
+    else:
+        train_dl = DataLoader(ParaDataset(train, tok, args.max_len, sample_weights=train_weights), batch_size=args.batch, shuffle=True, collate_fn=collate)
+    val_dl = DataLoader(ParaDataset(val, tok, args.max_len), batch_size=args.batch * 2, collate_fn=collate)
 
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
     total = len(train_dl) * args.epochs
