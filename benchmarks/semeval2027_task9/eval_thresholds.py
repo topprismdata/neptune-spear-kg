@@ -22,7 +22,7 @@ from eval_artifact import (  # noqa: E402
     default_out_path, filter_model_inputs, git_commit, new_payload,
     pick_best_sweep, sha256_file, write_eval_artifact,
 )
-from train_st1 import ParaDataset, doc_stratified_split  # noqa: E402
+from train_st1 import ParaDataset, doc_stratified_split, make_collate_fn  # noqa: E402
 from train_utils import plan_eval, verify_model_contract  # noqa: E402
 from transformers import AutoModelForSequenceClassification, AutoTokenizer  # noqa: E402
 
@@ -64,7 +64,7 @@ def main():
 
     paras = load_lang_annotations(HERE, args.lang)
     _, val, _ = doc_stratified_split(paras)  # same objects as paras
-    val_dl = DataLoader(ParaDataset(val, tok), batch_size=32)
+    val_dl = DataLoader(ParaDataset(val, tok), batch_size=32, collate_fn=make_collate_fn(tok))
     logits, labels = [], []
     with torch.no_grad():
         for b in val_dl:

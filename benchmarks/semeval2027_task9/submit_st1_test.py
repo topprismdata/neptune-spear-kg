@@ -25,7 +25,7 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ct9_data import Paragraph, load_raw_documents  # noqa: E402
-from train_st1 import ParaDataset, LABEL2I  # noqa: E402
+from train_st1 import ParaDataset, LABEL2I, make_collate_fn  # noqa: E402
 from pseudo_label_dev import recover_offsets  # noqa: E402
 
 BEST_T = {"EN": 0.50, "BG": 0.55, "PT": 0.55, "RU": 0.55}
@@ -83,7 +83,7 @@ def main():
     model = AutoModelForSequenceClassification.from_pretrained(
         args.model_dir, num_labels=14, problem_type="multi_label_classification").to(device).eval()
 
-    dl = DataLoader(ParaDataset(paras, tok, 256), batch_size=args.batch)
+    dl = DataLoader(ParaDataset(paras, tok, 256), batch_size=args.batch, collate_fn=make_collate_fn(tok))
     all_logits = []
     with torch.no_grad():
         for b in dl:

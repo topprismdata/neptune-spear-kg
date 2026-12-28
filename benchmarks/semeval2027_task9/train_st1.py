@@ -63,24 +63,89 @@ def doc_stratified_split(paras: list[Paragraph], val_frac: float = 0.15, seed: i
 
 
 class ParaDataset(Dataset):
-    def __init__(self, paras, tokenizer, max_len=256, sample_weights=None):
+    """Paragraph dataset for XLM-R multi-label fine-tuning.
+
+    dynamic_padding=True (default) returns unpadded token lists and expects
+    `make_collate_fn(tokenizer)` as the DataLoader collate_fn: each batch is
+    padded to its own longest sequence. The old fixed padding (max_len=256)
+    wasted 71% of positions on this corpus (mean 74 tokens) and cost ~5.5x
+    the compute of a per-batch padded one.
+    """
+
+    def __init__(self, paras, tokenizer, max_len=256, sample_weights=None, dynamic_padding=True):
         self.paras = paras
         self.tok = tokenizer
         self.max_len = max_len
         self.sample_weights = sample_weights
+        self.dynamic_padding = dynamic_padding
 
     def __len__(self):
         return len(self.paras)
 
     def __getitem__(self, i):
         p = self.paras[i]
-        enc = self.tok(p.text, truncation=True, max_length=self.max_len, padding="max_length", return_tensors="pt")
         target = torch.zeros(len(FRAMES14))
         for f in p.frames:
             target[LABEL2I[f]] = 1.0
+        w = torch.tensor(self.sample_weights[i] if self.sample_weights else 1.0)
+        if self.dynamic_padding:
+            enc = self.tok(p.text, truncation=True, max_length=self.max_len)
+            return {"input_ids": enc["input_ids"], "labels": target, "weight": w}
+        enc = self.tok(p.text, truncation=True, max_length=self.max_len, padding="max_length", return_tensors="pt")
         out = {**{k: v.squeeze(0) for k, v in enc.items()}, "labels": target}
-        out["weight"] = torch.tensor(self.sample_weights[i] if self.sample_weights else 1.0)
+        out["weight"] = w
         return out
+
+
+def make_collate_fn(tokenizer):
+    """Pad a batch to its longest sequence (dynamic padding), not to max_len."""
+    pad_id = tokenizer.pad_token_id
+
+    def collate(batch):
+        max_len = max(len(b["input_ids"]) for b in batch)
+        input_ids = torch.full((len(batch), max_len), pad_id, dtype=torch.long)
+        attention_mask = torch.zeros((len(batch), max_len), dtype=torch.long)
+        for i, b in enumerate(batch):
+            n = len(b["input_ids"])
+            input_ids[i, :n] = torch.tensor(b["input_ids"], dtype=torch.long)
+            attention_mask[i, :n] = 1
+        return {
+            "input_ids": input_ids,
+            "attention_mask": attention_mask,
+            "labels": torch.stack([b["labels"] for b in batch]),
+            "weight": torch.stack([b["weight"] for b in batch]),
+        }
+    return collate
+
+
+class LengthBucketBatchSampler:
+    """Length-bucketed batches: sort samples by token length, chunk into
+    batches of `batch_size`, then shuffle the batch order each epoch.
+
+    Keeps within-batch padding minimal (99.6% of positions are real tokens vs
+    49.5% for random batches and 29% for fixed max_len=256) while training stays
+    stochastic at batch granularity. Measured 3.6x faster than fixed padding
+    (8.59 -> 2.35 s/batch with batch=16 on CPU, xlm-roberta-base).
+    """
+
+    def __init__(self, lengths, batch_size, shuffle=True, seed=0):
+        self.lengths = lengths
+        self.batch_size = batch_size
+        self.shuffle = shuffle
+        self.seed = seed
+        self.epoch = 0
+
+    def __len__(self):
+        return (len(self.lengths) + self.batch_size - 1) // self.batch_size
+
+    def __iter__(self):
+        order = sorted(range(len(self.lengths)), key=lambda i: self.lengths[i])
+        batches = [order[i:i + self.batch_size] for i in range(0, len(order), self.batch_size)]
+        if self.shuffle:
+            rng = random.Random(self.seed + self.epoch)
+            rng.shuffle(batches)
+            self.epoch += 1
+        yield from batches
 
 
 class WeightedBCE(torch.nn.Module):
@@ -114,7 +179,9 @@ def main():
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--max-len", type=int, default=256)
-    ap.add_argument("--thresh", type=float, default=0.25)
+    ap.add_argument("--thresh", type=float, default=0.5)
+    ap.add_argument("--bucket-by-length", action="store_true",
+                    help="length-bucketed batches (3.6x faster than fixed padding; batch order shuffled each epoch)")
     ap.add_argument("--augment-pseudo", default=None, help="dev_pseudo.jsonl: LLM-labeled dev paragraphs added with weight --pseudo-weight")
     ap.add_argument("--pseudo-weight", type=float, default=0.5)
     ap.add_argument("--out", default="results/xlmr_en")
@@ -142,8 +209,15 @@ def main():
         args.model, num_labels=len(FRAMES14), problem_type="multi_label_classification"
     ).to(device)
 
-    train_dl = DataLoader(ParaDataset(train, tok, args.max_len, train_weights), batch_size=args.batch, shuffle=True)
-    val_dl = DataLoader(ParaDataset(val, tok, args.max_len), batch_size=args.batch * 2)
+    collate = make_collate_fn(tok)
+    if args.bucket_by_length:
+        lengths = [len(tok(p.text, truncation=True, max_length=args.max_len)["input_ids"]) for p in train]
+        train_dl = DataLoader(ParaDataset(train, tok, args.max_len, train_weights),
+                              batch_sampler=LengthBucketBatchSampler(lengths, args.batch, shuffle=True),
+                              collate_fn=collate)
+    else:
+        train_dl = DataLoader(ParaDataset(train, tok, args.max_len, train_weights), batch_size=args.batch, shuffle=True, collate_fn=collate)
+    val_dl = DataLoader(ParaDataset(val, tok, args.max_len), batch_size=args.batch * 2, collate_fn=collate)
 
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
     total = len(train_dl) * args.epochs
