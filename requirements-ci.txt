@@ -1,0 +1,10 @@
+# Minimal dependency set to run the full pytest suite on a clean machine.
+# CI-only: production engines pin their own requirements.
+pytest
+numpy
+pandas
+scikit-learn
+joblib
+lightgbm
+torch
+transformers
