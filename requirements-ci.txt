@@ -3,6 +3,8 @@
 pytest
 numpy
 pandas
+scipy
+requests
 scikit-learn
 joblib
 lightgbm
