@@ -10,6 +10,7 @@ Contract verified on a tiny synthetic slice (40 feature cols, 3 moons):
 
 Run: ~/.pyenv/versions/3.10.14/bin/python3 -m unittest tests/test_datacrunch2_main.py -v
 """
+import importlib.util
 import os
 import sys
 import tempfile
@@ -46,10 +47,25 @@ def _y_like(X, seed):
     return pd.DataFrame({"target": y})
 
 
+def _load_engine():
+    """Load this engine's main.py by path under a unique module name.
+
+    A bare `import main` resolves through sys.modules, which another test
+    module (benchmarks/crunchdao_sb/test_sbo_v50.py) already populates with a
+    different `main` module -> TypeError: train() takes 2 positional arguments.
+    Loading by file path keeps the suite order-independent.
+    """
+    path = os.path.join(ENGINE_DIR, "main.py")
+    spec = importlib.util.spec_from_file_location("dc2_engine_main", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 class TestDataCrunch2Engine(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        import main as engine  # noqa: local import; macOS SIGSEGV guard is inside main.py
+        engine = _load_engine()
 
         cls.engine = engine
         cls.model_dir = tempfile.mkdtemp(prefix="dc2_smoke_")
