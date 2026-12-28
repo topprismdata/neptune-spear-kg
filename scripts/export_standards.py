@@ -104,12 +104,6 @@ def render_stix21(nodes, edges):
     return json.dumps(bundle, ensure_ascii=False, indent=2), len(objects)
 
 
-def export_stix21(nodes, edges, out_dir=None):
-    text, count = render_stix21(nodes, edges)
-    out = Path(out_dir or EXPORT_DIR) / "onso_stix21.json"
-    out.write_text(text, encoding="utf-8", newline="\n")
-    return out, count
-
 
 def ttl_escape(text):
     return str(text).replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ")
@@ -148,12 +142,6 @@ def render_rdf_turtle(nodes, edges):
     return "\n".join(lines) + "\n", len(lines)
 
 
-def export_rdf_turtle(nodes, edges, out_dir=None):
-    text, count = render_rdf_turtle(nodes, edges)
-    out = Path(out_dir or EXPORT_DIR) / "onso_kg.ttl"
-    out.write_text(text, encoding="utf-8", newline="\n")
-    return out, count
-
 
 def cypher_escape(text):
     return str(text).replace("\\", "\\\\").replace("'", "\\'").replace("\n", " ")
@@ -190,13 +178,6 @@ def render_neo4j_cypher(nodes, edges):
             f"r.provenance = '{cypher_escape(e.get('provenance', ''))}';"
         )
     return "\n".join(lines) + "\n", len(nodes) + len(edges)
-
-
-def export_neo4j_cypher(nodes, edges, out_dir=None):
-    text, count = render_neo4j_cypher(nodes, edges)
-    out = Path(out_dir or EXPORT_DIR) / "onso_neo4j.cypher"
-    out.write_text(text, encoding="utf-8", newline="\n")
-    return out, count
 
 
 EXPORT_NAMES = ("onso_stix21.json", "onso_kg.ttl", "onso_neo4j.cypher")

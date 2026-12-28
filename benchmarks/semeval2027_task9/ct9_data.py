@@ -93,20 +93,6 @@ def load_raw_documents(raw_dir: str | Path, newline: str | None = None) -> dict[
     return d
 
 
-def verify_offsets(paras: list[Paragraph], docs: dict[str, str]) -> list[str]:
-    """Sanity check: paragraph text matches raw document slice. Returns issues."""
-    issues = []
-    for p in paras:
-        raw = docs.get(p.doc)
-        if raw is None:
-            issues.append(f"missing raw doc {p.doc}")
-            continue
-        slice_ = raw[p.start:p.end]
-        if slice_ != p.text:
-            issues.append(f"offset mismatch {p.doc}[{p.start}:{p.end}] ({len(slice_)} vs {len(p.text)} chars)")
-    return issues
-
-
 def resolve_true_offsets(paras: list[Paragraph], docs: dict[str, str]) -> list[tuple[Paragraph, int, int]]:
     """Return (paragraph, true_start, true_end) with offsets recomputed against raw text.
 

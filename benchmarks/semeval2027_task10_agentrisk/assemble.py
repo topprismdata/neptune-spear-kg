@@ -30,11 +30,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
-def jac(g, p) -> float:
-    a, b = set(g), set(p)
-    return len(a & b) / len(a | b) if (a | b) else 0.0
-
-
 def load(tag: str, split: str, backend: str = "ds-flash"):
     """Load one runner checkpoint. `tag` is the effort/model variant slot
     (default_pv2 / default_fs9 / high_fs9 / default_drv); `backend` picks the

@@ -204,10 +204,6 @@ def main():
         xc = (t - 0.5) * 2.0
         return torch.cat([xc, xc * xc], dim=-1)
 
-    def x_sq_only(t):
-        xc = (t - 0.5) * 2.0
-        return xc * xc
-
     def x_cubic(t):
         xc = (t - 0.5) * 2.0
         return torch.cat([xc, xc * xc * xc], dim=-1)
