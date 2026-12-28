@@ -256,12 +256,6 @@ def _pred_rows(ensemble_rows):
     return out
 
 
-def make_s3_predictions(ensemble_rows, policy: dict):
-    preds = _pred_rows(ensemble_rows)
-    validated = {rid: validated_pred_inputs(p, rid) for rid, p in preds.items()}
-    return {rid: decide(sev, doms, drvs, policy) for rid, (sev, doms, drvs) in validated.items()}
-
-
 def write_predictions(task: str, ensemble_rows, out_path: Path, policy_path: Path | None = None,
                       zip_path: Path | None = None, against: list[str] | None = None):
     """Emit official predictions.jsonl for one subtask. IDs must be unique; when
