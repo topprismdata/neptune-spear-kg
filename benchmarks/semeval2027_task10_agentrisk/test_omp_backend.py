@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Unit tests for the omp CLI backend used by run_dev_via_omp.py (no network)."""
+import shutil
 import sys
 import unittest
 from pathlib import Path
@@ -29,6 +30,7 @@ class TestFlatten(unittest.TestCase):
         self.assertLess(t.index("EXAMPLE USER:"), t.index("USER:\nQ"))
 
 
+@unittest.skipUnless(shutil.which("omp"), "omp CLI not on PATH (CI runners have no omp)")
 class TestOmpLlmSmoke(unittest.TestCase):
     def test_returns_text_for_trivial_prompt(self):
         try:
