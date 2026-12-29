@@ -11,6 +11,14 @@
 
 ## 1. IMMEDIATE NEXT ACTIONS (Start Here — First 60 Seconds)
 
+0a. **2026-12-29 results: DataCrunch v2.1 scored + AgentRisk dev submissions landed on Codabench**:
+   - **DataCrunch #2 round 52** (submission #22, round 12-27 12:00 → 01-03 12:00 UTC): run **156815** `completed successfully` (38m35s), **Score 0.0267**, `crunch run select 156815` done → OOS candidate. (Leaderboard `unranked` at check — rank updates later. Run #21/156814 failed on frozen `torch==2.13.0` vs cloud `torch<2.11`; repo rule: always `crunch push --no-pip-freeze` on this Mac.)
+   - **AgentRisk (SemEval Task 10) dev-leaderboard submissions** (Codabench, our ensembles → official scores match local dev exactly):
+     - **S1** comp 18508: submissions **1202086 / 1202087** (upload double-tap) `Finished` → **0.181818** MAE
+     - **S2a** comp 18509: submission **1202097** `Finished` → **0.882284** Jaccard
+     - **S2b** comp 18510: submission **1205311** (2026-12-29 00:02 UTC) `Submitted` — default queue slow; poll status → score
+   - All four AgentRisk dev zips live in `benchmarks/semeval2027_task10_agentrisk/results/rehearsal_pack/` (submission_s1/s2a/s2b/s3.zip, one root `predictions.jsonl`); S3 not yet submitted.
+
 0c. **SemEval Task 9 Subtask 2 (Framing in Images) — APPROVED + harness started (2026-12-27)**:
    - **All three English subtasks are `approved`** on Codabench (checked comps 4/8/12 `participant_status`): ST1 EN (4), ST2a EN (8), ST2b EN (12). (Approval emails for 2a/2b never arrived — status was verified via the Codabench API instead.)
    - **Phase windows from Codabench (authoritative for submission; differs from the website's tentative dates)**: Dev until `2027-01-12 11:59 UTC`; **Eval ST1 & 2a `2027-01-12 14:00 → 01-23 11:59 UTC`** (25 subs total, 30/day dev); **Eval 2b `2027-01-23 14:00 → 02-01 11:59 UTC`**. Task website (tentative) says 01-19 → 01-27 (ST1/2a) and 01-28 → 02-03 (2b) — **re-check both on the day; submit inside whatever window the platform shows open**.
