@@ -14,7 +14,8 @@
 | 2026-12-28 | laptop | DataCrunch #2 (round 52) | **v2.1** (`0.50/0.25/0.25`, raw features) | run **156815** completed successfully, **Score 0.0267**, selected for OOS | submission **#22** repushed with `--no-pip-freeze` (torch unpinned); 10/day quota 2 used |
 | 2026-12-28 | laptop | AgentRisk S1 (Codabench comp 18508, dev) | ensemble `median{v2,fs9,fs9hi}` | dev LB **0.181818** (MAE) | submissions **1202086 / 1202087** (double-tap) Finished; matches local dev 0.1818 exactly |
 | 2026-12-28 | laptop | AgentRisk S2a (Codabench comp 18509, dev) | ensemble `vote≥2{v2,fs9,fs9hi}` | dev LB **0.882284** (Jaccard) | submission **1202097** Finished; matches local dev 0.8823 |
-| 2026-12-29 | laptop | AgentRisk S2b (Codabench comp 18510, dev) | ensemble `vote≥2{fs9,fs9hi,drv}` | queued — submission **1205311** (`Submitted`) | default queue slow; poll until Finished |
+| 2026-12-29 | laptop | AgentRisk S2b (Codabench comp 18510, dev) | ensemble `vote≥2{fs9,fs9hi,drv}` | dev LB **0.794872** (Jaccard) | submission **1205311** Finished after ~55 min default-queue wait; matches local dev 0.7949 |
+| 2026-12-29 | laptop | AgentRisk S3 (Codabench comp 18674, dev) | policy engine over S1/2a/2b ensemble (`policy_illustrative_v1`) | queued — submissions **1205451 / 1205455** (`Submitted`) | 143 rows, vocab valid; double-tap upload; default queue slow; poll until Finished |
 
 ## Ready to submit (NOT yet burned)
 
