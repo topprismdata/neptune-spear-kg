@@ -16,8 +16,9 @@
    - **AgentRisk (SemEval Task 10) dev-leaderboard submissions** (Codabench, our ensembles → official scores match local dev exactly):
      - **S1** comp 18508: submissions **1202086 / 1202087** (upload double-tap) `Finished` → **0.181818** MAE
      - **S2a** comp 18509: submission **1202097** `Finished` → **0.882284** Jaccard
-     - **S2b** comp 18510: submission **1205311** (2026-12-29 00:02 UTC) `Submitted` — default queue slow; poll status → score
-   - All four AgentRisk dev zips live in `benchmarks/semeval2027_task10_agentrisk/results/rehearsal_pack/` (submission_s1/s2a/s2b/s3.zip, one root `predictions.jsonl`); S3 not yet submitted.
+     - **S2b** comp 18510: submission **1205311** `Finished` → **0.794872** Jaccard (after ~55 min default-queue wait)
+     - **S3** comp 18674: submissions **1205451 / 1205455** `Submitted` (08:21/08:22 UTC) — 143-row `submission_s3.zip` from the illustrative policy over the S1/2a/2b ensemble; official dev reference labels are not in the kit/pack (`dev.jsonl` lacks intervention), score pending
+   - All four AgentRisk dev zips live in `benchmarks/semeval2027_task10_agentrisk/results/rehearsal_pack/` (submission_s1/s2a/s2b/s3.zip, one root `predictions.jsonl`).
 
 0c. **SemEval Task 9 Subtask 2 (Framing in Images) — APPROVED + harness started (2026-12-27)**:
    - **All three English subtasks are `approved`** on Codabench (checked comps 4/8/12 `participant_status`): ST1 EN (4), ST2a EN (8), ST2b EN (12). (Approval emails for 2a/2b never arrived — status was verified via the Codabench API instead.)
