@@ -4,7 +4,10 @@
 # Usage:
 #   bash run_st1_all_test.sh --data-root <dir-with-<LANG>/subtask-1-participant.txt> \
 #        [--ru-root <dir-containing-RU/>] [--out-dir results/test_submission_YYYYMMDD] \
-#        [--langs EN BG PT RU] [--skip-inference]
+#        [--langs EN BG PT RU] [--skip-inference] [--with-llm]
+#
+# --with-llm: for EN/PT/RU also run llm_zeroshot_test.py and fuse by union
+#   (val 12-31: EN +0.012, PT +0.014, RU +0.031; BG is negative -> never fused).
 #
 # Default --data-root points at the dev releases (rehearsal). On test day pass the
 # official test release dir with the same per-language layout. For each language:
@@ -28,6 +31,7 @@ while [[ $# -gt 0 ]]; do
     --out-dir) OUT_DIR="$2"; shift 2;;
     --langs) LANGS="$2"; shift 2;;
     --skip-inference) SKIP=1; shift;;
+    --with-llm) WITH_LLM=1; shift;;
     *) echo "unknown arg $1"; exit 2;;
   esac
 done
@@ -50,10 +54,18 @@ for L in $LANGS; do
   EXTRA=""
   echo "$OUT" | grep -q "RECOMMEND: RAW" && EXTRA="--no-recover"
   OUT_FILE="$OUT_DIR/submission_ST1_${L}.tsv"
+  LLM_EXTRA=""
+  if [[ "${WITH_LLM:-0}" == 1 && "$L" != "BG" && "${SKIP:-0}" != 1 ]]; then
+    LLM_CKPT="$OUT_DIR/llm_zeroshot_test_${L}.json"
+    echo "=== [$L] LLM zero-shot (fusion input) ==="
+    "$PY" llm_zeroshot_test.py --lang "$L" --test-file "$PART" --raw-dir "$RAW" \
+        --out "$LLM_CKPT" $EXTRA || { echo "[$L] LLM step failed"; FAIL=1; continue; }
+    LLM_EXTRA="--llm-preds $LLM_CKPT"
+  fi
   if [[ "${SKIP:-0}" != 1 ]]; then
     echo "=== [$L] generate ==="
     "$PY" submit_st1_test.py --lang "$L" --model-dir "$MODEL" \
-        --test-file "$PART" --raw-dir "$RAW" --out "$OUT_FILE" $EXTRA || { FAIL=1; continue; }
+        --test-file "$PART" --raw-dir "$RAW" --out "$OUT_FILE" $EXTRA $LLM_EXTRA || { FAIL=1; continue; }
   else
     echo "[$L] skip inference (validating existing $OUT_FILE)"
     [[ -f "$OUT_FILE" ]] || { echo "[$L] missing output, cannot validate"; FAIL=1; continue; }

@@ -43,7 +43,16 @@ def main():
     ap.add_argument("--no-recover", action="store_true",
                     help="test TSV already has raw offsets (training-layout); skip the +2/paragraph recovery")
     ap.add_argument("--batch", type=int, default=32)
+    ap.add_argument("--llm-preds", default=None,
+                    help="LLM zero-shot ckpt from llm_zeroshot_test.py -> union fusion (LLM ∪ XLM-R). "
+                         "Val-verified gain: EN +0.012 · PT +0.014 · RU +0.031; BG is negative (do not fuse).")
     args = ap.parse_args()
+
+    llm_preds = None
+    if args.llm_preds:
+        recs = json.loads(Path(args.llm_preds).read_text())
+        llm_preds = {int(r["id"]): set(r["pred"]) for r in recs}
+        print(f"[submit] fusion=union with {len(llm_preds)} LLM preds from {args.llm_preds}", flush=True)
 
     thresh = args.threshold if args.threshold is not None else BEST_T[args.lang]
     if args.no_recover:
@@ -98,8 +107,11 @@ def main():
 
     n_written = 0
     with open(args.out, "w", newline="") as fh:
-        for r, pv in zip(rows, probs):
-            labels = sorted(I2LABEL[i] for i, p in enumerate(pv.tolist()) if p >= thresh)
+        for row_i, (r, pv) in enumerate(zip(rows, probs)):
+            label_set = {I2LABEL[j] for j, p in enumerate(pv.tolist()) if p >= thresh}
+            if llm_preds is not None and row_i in llm_preds:
+                label_set |= llm_preds[row_i]
+            labels = sorted(label_set)
             if not labels:
                 continue  # GT layout omits unframed paragraphs
             fh.write(f"{r['doc']}\t{r['start']}\t{r['end']}\t{'+'.join(labels)}\r\n")
