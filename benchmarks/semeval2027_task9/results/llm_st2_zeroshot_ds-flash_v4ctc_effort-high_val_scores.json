@@ -1,0 +1,25 @@
+{
+ "split": "val",
+ "n": 39,
+ "effort": "high",
+ "micro_f1": 0.5517241379310345,
+ "macro_f1": 0.4734432234432234,
+ "per_class": {
+  "Economic": 1.0,
+  "Capacity_and_resources": 0.0,
+  "Morality": 0.3333333333333333,
+  "Fairness_and_equality": 0.0,
+  "Legality_Constitutionality_and_jurisprudence": 1.0,
+  "Policy_prescription_and_evaluation": 0.0,
+  "Crime_and_punishment": 1.0,
+  "Security_and_defense": 0.9230769230769231,
+  "Health_and_safety": 0.0,
+  "Quality_of_life": 0.5,
+  "Cultural_identity": 0.3333333333333333,
+  "Public_opinion": 0.25,
+  "Political": 0.7619047619047619,
+  "External_regulation_and_reputation": 1.0,
+  "None": 0.0
+ },
+ "error_rate": 0.0
+}

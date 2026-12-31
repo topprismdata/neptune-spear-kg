@@ -20,7 +20,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ct2_data import FRAMES14, load_dev_participant, load_st2_train, split_by_doc  # noqa: E402
+from ct2_data import (  # noqa: E402
+    FRAMES14,
+    load_dev_participant,
+    load_st1_text_frames,
+    load_st2_train,
+    split_by_doc,
+    text_ctx_block,
+)
 from ct2_metrics import micro_macro_f1  # noqa: E402
 from llm_ckpt import load_done_ckpt  # noqa: E402
 
@@ -38,7 +45,7 @@ Rules:
 - Default to ONE frame. Use two frames ONLY when the image strongly and clearly conveys both.
 - If the image conveys no identifiable framing, return [].
 - Use only the exact names from the list.
-
+{ctx_block}
 Article text (for context):
 \"\"\"{text}\"\"\"
 
@@ -54,7 +61,7 @@ Rules:
 - Return ONLY a JSON array of framing names from the list above, e.g. ["Political"] or ["Political", "Security_and_defense"] or [] if no framing applies.
 - 0 to 2 framings maximum.
 - Use only the exact names from the list.
-
+{ctx_block}
 Article text (for context):
 \"\"\"{text}\"\"\"
 
@@ -76,12 +83,15 @@ def encode_image(path: str) -> str:
 
 
 def call_vlm(text: str, image_path: str, model: str, base_url: str, api_key: str,
-             effort: str | None, timeout: int = 180, variant: str = "v1") -> str:
+             effort: str | None, timeout: int = 180, variant: str = "v1",
+             text_ctx: str | None = None) -> str:
     tpl = PROMPT_V2 if variant == "v2" else PROMPT
+    ctx_block = ("\n" + text_ctx) if text_ctx else ""
     body = {
         "model": model,
         "messages": [{"role": "user", "content": [
-            {"type": "text", "text": tpl.format(frames="\n".join(FRAMES14), text=text[:2500])},
+            {"type": "text", "text": tpl.format(frames="\n".join(FRAMES14), text=text[:2500],
+                                                ctx_block=ctx_block)},
             {"type": "image_url", "image_url": {"url": encode_image(image_path)}},
         ]}],
         "temperature": 0.0,
@@ -122,6 +132,8 @@ def main() -> None:
     ap.add_argument("--tag", default="ds-flash")
     ap.add_argument("--variant", choices=["v1", "v2"], default="v1")
     ap.add_argument("--dev", choices=["2a", "2b"], default=None, help="run on the dev participant list instead of the train split")
+    ap.add_argument("--text-ctx", action="store_true",
+                    help="add gold text-framing context (Subtask 2b input) to the prompt")
     args = ap.parse_args()
 
     env = {}
@@ -143,19 +155,31 @@ def main() -> None:
     if args.limit:
         items = items[: args.limit]
 
+    st1_tf = load_st1_text_frames("EN", DATA) if args.text_ctx else {}
+
+    def ctx_for(r: dict) -> str | None:
+        if not args.text_ctx:
+            return None
+        seq = r.get("text_frames_seq")
+        if seq is None:  # train / val rows: use the ST1 train annotations of the same doc
+            seq = st1_tf.get(r["doc"])
+        return text_ctx_block(seq) if seq is not None else None
+
     effort_tag = args.effort or "default"
-    v_suffix = "" if args.variant == "v1" else f"_{args.variant}"
+    v_suffix = ("" if args.variant == "v1" else f"_{args.variant}") + ("tc" if args.text_ctx else "")
     ckpt_path = HERE / f"results/llm_st2_zeroshot_{args.tag}{v_suffix}_effort-{effort_tag}_{split_name}.json"
     ckpt_path.parent.mkdir(exist_ok=True)
     done: dict[str, dict] = load_done_ckpt(ckpt_path)
     todo = [r for r in items if r["image"] not in done]
-    print(f"[st2-vlm] items={len(items)} done={len(done)} todo={len(todo)} effort={effort_tag} split={split_name}")
+    print(f"[st2-vlm] items={len(items)} done={len(done)} todo={len(todo)} effort={effort_tag} "
+          f"variant={args.variant}{'+tc' if args.text_ctx else ''} split={split_name}")
 
     def work(r: dict) -> dict:
         text = Path(r["text_path"]).read_text(encoding="utf-8", errors="ignore") if Path(r["text_path"]).exists() else ""
         for attempt in range(3):
             try:
-                reply = call_vlm(text, r["image_path"], model, base_url, api_key, args.effort, variant=args.variant)
+                reply = call_vlm(text, r["image_path"], model, base_url, api_key, args.effort,
+                                 variant=args.variant, text_ctx=ctx_for(r))
                 return {"id": r["image"], "image": r["image"], "doc": r["doc"], "gold": sorted(r.get("frames", ())),
                         "pred": sorted(parse_frames(reply)), "raw": reply[:300]}
             except Exception as e:  # noqa: BLE001
