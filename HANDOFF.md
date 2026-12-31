@@ -1,6 +1,6 @@
 # ONSO & DSE v2.0 — Cross-Agent Handoff Document
 
-> **Updated**: `2026-12-26` (GPT review TASK9-ARTIFACT-GAP1 fixes; prior snapshots `2026-12-25` B01–B06, `2026-12-20`) — CLEF 2027 Labs REGISTERED (CheckThat! Task 2+4, Touché Task 1; team ONSO-Research, TopPrism); Round 2026-12-20 SUBMITTED to FRI (email channel: Stat 12:25 + Hybrid 12:31 BJT); iteration #1 CLOSED; repo on GitHub
+> **Updated**: `2026-12-31` — ForecastBench **registration APPROVED** (bucket + `Anonymous 221`; round **2027-01-03**; test upload OK); AgentRisk 4 dev submissions scored; Task 9 ST2 few-shot + Codabench HTTP API submit; ST1 multilingual LLM fusion eval; prior snapshots `2026-12-26`, `2026-12-25`, `2026-12-20`
 > **Workspace**: `/Users/ghb/neptune-spear-kg` (local only — **never write to iCloud**)
 > **NODES**: laptop macOS (coordinator, this file) + **CUDA Linux box** (training-heavy; runbook `docs/CUDA_NODE.md` — role partition, bootstrap, sync protocol). Repo is multi-machine since 2026-12-20: pull before, push after; log submissions in `SUBMISSIONS.md`.
 > **Python**: `~/.pyenv/versions/3.10.14/bin/python3` (`crunch` CLI `v14.1.0`, `torch 2.13.0` + Apple MPS, `lightgbm 4.7.0`, `sklearn 1.7.2`, `scipy 1.14.1`)
@@ -11,16 +11,17 @@
 
 ## 1. IMMEDIATE NEXT ACTIONS (Start Here — First 60 Seconds)
 
-0′. **ForecastBench — submissions were NEVER accepted (not registered); registration submitted 2026-12-31 17:40** (BLOCKER, user action done):
-   - 2026-12-31 17:34 UTC+8 FRI (Houtan Bastani) replied to the 12-20 emailed forecast set: *"You have not registered for ForecastBench per the instructions we outlined so we cannot accept your submission."* → the 12-06 and 12-20 submissions never counted (confirmed: `leaderboard_preliminary.csv` has no `ONSO` rows; only `Anonymous N` / named teams).
-   - **Correct registration path = form at `https://register.forecastbench.org/`** (sign in with Google), NOT email. User logged in with Google and submitted the registration at **2026-12-31 17:40** (replied to Houtan "I just submitted it."). Expected reply within 24 h: **GCP bucket folder + next due date + anonymous organization number**.
-   - **Submission rules (wiki §4.1/§6.1)** — after registration:
-     - filename `<due_date>.<organization>.<N>.json` (N = forecast-set number 1..3), e.g. `2027-01-03.ONSO-Research.1.json`
-     - **max 1 non-anonymous submission per round**; any extra set must be anonymous: file `<due_date>.anonymous-{N}.{i}.json`, JSON `organization` and `model_organization` = `"Anonymous {N}"`
-     - JSON has **exactly 5 top-level keys**: `organization`, `model`, `model_organization`, `question_set`, `forecasts` (no `forecast_due_date`)
+0′. **ForecastBench — ✅ REGISTRATION APPROVED 2026-12-31 (bucket + anonymous number received; next round 2027-01-03)**:
+   - **FRI approval email** (received 2026-12-31): team ONSO-Research approved. Next forecasting round: **2027-01-03** (question set 00:00 UTC; due 23:59:59 UTC).
+   - **GCS bucket folder**: `https://console.cloud.google.com/storage/browser/forecastbench-submissions-prod-submissions/cd9f5ed6/binary/2027-01-03` (`gs://forecastbench-submissions-prod-submissions/cd9f5ed6/binary/2027-01-03/`).
+   - **Anonymous team name**: `Anonymous 221`. Up to **3 submissions per round**, **at most 1 non-anonymous (public)**:
+     - public: file `{date}.{org}.1.json` (e.g. `2027-01-03.ONSO-Research.1.json`), JSON `organization` = `ONSO-Research`
+     - anonymous: file `{date}.anonymous-221.{i}.json` (i = 1..3), JSON `organization` and `model_organization` = `"Anonymous 221"`
+     - JSON has **exact 5 top-level keys**: `organization`, `model`, `model_organization`, `question_set`, `forecasts` (no `forecast_due_date`)
      - `model` name is frozen once on the leaderboard; ≥95% coverage required (we produce 100%)
-   - **Submitter fixed 2026-12-31 (`submit_forecastbench_v44.py`)**: new `submission_filename()` (`--set-number`, `--anonymous-number`), 5-key schema, tests `tests/test_forecastbench_submitter.py` 7/7 PASS. **Next round: predicted 2027-01-03 (0:00 UTC question set); do NOT submit until the registration email (bucket + anonymous number) arrives.**
-   - Planned round strategy once bucket exists: set 1 = `ONSO-v4.5-Hybrid` (abl-win, brier 0.2649 vs 0.2737) non-anonymous; set 2 = `ONSO-v4.5-Stat` anonymous (needs FRI anon number). Verify naming + `forecast_due_date` absence before upload.
+   - **Upload path verified**: no gcloud CLI / creds on laptop → use **browser relay Chrome (user's Google account) GCS console**: open bucket folder URL, then `tab.uploadFile('input[type=file]', <abs path>)` (the console page has hidden `input[type=file]`; upload auto-starts). Test file `ONSO-Research_test_upload.txt` uploaded OK 2026-12-31 23:54 UTC+8 into `2027-01-03/` ("已成功上传 1 个文件").
+   - **Historical context**: the 12-06 and 12-20 email submissions were never accepted (team was not registered until 2026-12-31 17:40 via `https://register.forecastbench.org/`, NOT email). Nothing from those rounds counts / is on the leaderboard.
+   - **Round 2027-01-03 plan**: at 00:00 UTC fetch `datasets/question_sets/2027-01-03-llm.json` → `submit_forecastbench_v44.py --round 2027-01-03 --mode hybrid --set-number 1 --org ONSO-Research` (public) + `--mode stat --set-number 2 --anonymous-number 221` (anonymous). Run `tests/test_forecastbench_submitter.py` first; verify filename + 5 keys; upload via relay; record in SUBMISSIONS.md.
 
 0a. **2026-12-29 results: DataCrunch v2.1 scored + AgentRisk dev submissions landed on Codabench**:
    - **DataCrunch #2 round 52** (submission #22, round 12-27 12:00 → 01-03 12:00 UTC): run **156815** `completed successfully` (38m35s), **Score 0.0267**, `crunch run select 156815` done → OOS candidate. (Leaderboard `unranked` at check — rank updates later. Run #21/156814 failed on frozen `torch==2.13.0` vs cloud `torch<2.11`; repo rule: always `crunch push --no-pip-freeze` on this Mac.)

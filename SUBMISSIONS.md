@@ -27,3 +27,5 @@
 (none pending — DataCrunch v2.1 pushed as submission **#21** on 2026-12-27 22:30 UTC, run **156814** scoring)
 
 > ForecastBench `2026-12-06` round: no submission record in repo/HANDOFF (only the `2026-12-06-llm.json` validator fixture); if it was actually submitted, add the line with channel/score.
+>
+> **ForecastBench registration APPROVED 2026-12-31** (FRI email): team `ONSO-Research`; anonymous name `Anonymous 221`; bucket folder `https://console.cloud.google.com/storage/browser/forecastbench-submissions-prod-submissions/cd9f5ed6/binary/2027-01-03`; next round **2027-01-03** (00:00 UTC question set, due 23:59:59 UTC); ≤3 sets/round with ≤1 public. Bucket permission verified 2026-12-31 23:54 UTC+8 with a test upload `ONSO-Research_test_upload.txt` via browser relay GCS console. The 2026-12-06 and 2026-12-20 email sets were **not accepted** (team was unregistered at the time).
