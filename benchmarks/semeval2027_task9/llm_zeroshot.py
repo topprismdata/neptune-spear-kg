@@ -21,10 +21,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ct9_data import FRAMES14, load_annotations  # noqa: E402
+from ct9_data import FRAMES14, load_annotations, load_lang_annotations  # noqa: E402
 from ct9_metrics import format_report, multilabel_scores  # noqa: E402
 from ct9_data import to_multilabel  # noqa: E402
 from llm_ckpt import load_done_ckpt  # noqa: E402
+from train_st1 import doc_stratified_split  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 
@@ -105,6 +106,10 @@ def main():
     ap.add_argument("--effort", default=None, help="reasoning_effort: none|low|high (default: platform default)")
     ap.add_argument("--concurrency", type=int, default=3)
     ap.add_argument("--tag", default="ds-flash")
+    ap.add_argument("--lang", default="EN", choices=["EN", "BG", "PT", "RU"],
+                    help="language (EN default). Multi-language uses load_lang_annotations")
+    ap.add_argument("--val-only", action="store_true",
+                    help="score only the doc-stratified val split (seed 7) — same ids as eval_thresholds.py for fusion")
     args = ap.parse_args()
 
     env = {}
@@ -115,15 +120,29 @@ def main():
                 env[k] = v
     model, base_url, api_key = env["ONSO_FORECAST_MODEL"], env["ONSO_LLM_BASE_URL"], env["ONSO_LLM_API_KEY"]
     effort_tag = args.effort or "default"
-    ckpt_path = HERE / f"results/llm_zeroshot_{args.tag}_effort-{effort_tag}_n{args.n}.json"
+    lang = args.lang.upper()
+    if args.val_only:
+        ckpt_path = HERE / f"results/llm_zeroshot_{args.tag}_effort-{effort_tag}_lang{lang}_val.json"
+    elif lang != "EN":
+        ckpt_path = HERE / f"results/llm_zeroshot_{args.tag}_effort-{effort_tag}_lang{lang}_n{args.n}.json"
+    else:
+        ckpt_path = HERE / f"results/llm_zeroshot_{args.tag}_effort-{effort_tag}_n{args.n}.json"
     ckpt_path.parent.mkdir(exist_ok=True)
     done: dict[str, list] = load_done_ckpt(ckpt_path)
 
-    final = HERE / "data/full-data/6_training-final-training-data/EN"
-    paras = load_annotations(final / "subtask-1-annotations-with-paragraphs.txt")
-    picks = stratified_sample(paras, args.n)
+    if lang == "EN":
+        final = HERE / "data/full-data/6_training-final-training-data/EN"
+        paras = load_annotations(final / "subtask-1-annotations-with-paragraphs.txt")
+    else:
+        paras = load_lang_annotations(HERE, lang)
+    if args.val_only:
+        _, val, _ = doc_stratified_split(paras)
+        val_ids = {id(p) for p in val}
+        picks = [i for i, p in enumerate(paras) if id(p) in val_ids]
+    else:
+        picks = stratified_sample(paras, args.n)
     todo = [i for i in picks if str(i) not in done]
-    print(f"[llm] sample={len(picks)} done={len(done)} todo={len(todo)} model={model} effort={effort_tag}")
+    print(f"[llm] lang={lang} val_only={args.val_only} sample={len(picks)} done={len(done)} todo={len(todo)} model={model} effort={effort_tag}")
 
     def work(i: int):
         p = paras[i]
