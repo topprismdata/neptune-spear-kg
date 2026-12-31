@@ -16,6 +16,9 @@
 | 2026-12-28 | laptop | AgentRisk S2a (Codabench comp 18509, dev) | ensemble `vote≥2{v2,fs9,fs9hi}` | dev LB **0.882284** (Jaccard) | submission **1202097** Finished; matches local dev 0.8823 |
 | 2026-12-29 | laptop | AgentRisk S2b (Codabench comp 18510, dev) | ensemble `vote≥2{fs9,fs9hi,drv}` | dev LB **0.794872** (Jaccard) | submission **1205311** Finished after ~55 min default-queue wait; matches local dev 0.7949 |
 | 2026-12-29 | laptop | AgentRisk S3 (Codabench comp 18674, dev) | policy engine over S1/2a/2b ensemble (`policy_illustrative_v1`) | dev LB **0.808960** (Macro-F1) | submissions **1205451 / 1205455** Finished (~40 min default-queue wait); 143 rows; illustrative policy scored well against official dev labels |
+| 2026-12-31 | laptop | SemEval Task 9 ST2a EN (Codabench comp 8, dev) | VLM vote(v1h,v2d,v2h) + few-shot v3fs fill for 8 moderated images | dev LB **0.4839** (macro 0.3651) | submission **4502** via Codabench HTTP API; few-shot prompt got 0/55 422 (was 8/55); old 0.4065 (sub 3722) superseded |
+| 2026-12-31 | laptop | SemEval Task 9 ST2a EN (Codabench comp 8, dev) | 4-voter vote≥2 {v1h,v2d,v2h,fsh} | dev LB **0.4320** (macro 0.3351) | submission **4505** — REJECTED (worse than vote3+fill 0.4839: few-shot is useful only as fill for moderated images) |
+| 2026-12-31 | laptop | SemEval Task 9 ST2b EN (Codabench comp 12, dev) | VLM vote(v1h,v2d,v2h) + few-shot v3fs fill for 2 moderated images | dev LB **0.6087** (macro 0.4605) | submission **4504** via Codabench HTTP API; few-shot prompt got 0/20 422 (was 2/20); old 0.5217 (sub 3723) superseded |
 
 ## Ready to submit (NOT yet burned)
 
