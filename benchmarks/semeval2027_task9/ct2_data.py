@@ -81,6 +81,50 @@ def load_st2b_text_frames(path: str | Path) -> dict[str, frozenset[str]]:
     return {doc: frozenset(v) for doc, v in out.items()}
 
 
+def load_st2b_text_frames_seq(path: str | Path) -> dict[str, list[tuple[str, ...]]]:
+    """Same file as load_st2b_text_frames but keeps one frames-tuple per row (paragraph order)."""
+    out: dict[str, list[tuple[str, ...]]] = {}
+    for fields in _rows(path):
+        doc = Path(fields[0]).stem
+        frames = tuple(sorted({f for f in fields[3:] if f and f != "-"}))
+        out.setdefault(doc, []).append(frames)
+    return out
+
+
+def load_st1_text_frames(lang: str, data_root: str | Path) -> dict[str, list[tuple[str, ...]]]:
+    """ST1 training annotations -> {doc stem: [frames per annotation row (paragraph order)]}."""
+    p = train_root(lang, data_root) / "subtask-1-annotations.txt"
+    out: dict[str, list[tuple[str, ...]]] = {}
+    for fields in _rows(p):
+        doc = Path(fields[0]).stem
+        frames = tuple(sorted({f for f in fields[3:] if f and f != "-"}))
+        out.setdefault(doc, []).append(frames)
+    return out
+
+
+def text_frame_context(paras: list[tuple[str, ...]]) -> str:
+    """One-line-per-item context string for the gold text framings of an article's paragraphs."""
+    from collections import Counter
+
+    cnt: Counter = Counter()
+    for p in paras:
+        for f in p:
+            cnt[f] += 1
+    if not cnt:
+        return "none annotated (every paragraph is annotated as having no framing)"
+    top = ", ".join(f"{f} (x{n})" for f, n in cnt.most_common())
+    seq = " | ".join("+".join(p) if p else "-" for p in paras[:24])
+    return f"- Frame counts: {top}\n- Paragraph sequence: {seq}"
+
+
+def text_ctx_block(seq: list[tuple[str, ...]]) -> str:
+    """Prompt block carrying the gold text framings of an article (Subtask 2b input)."""
+    return (
+        "Gold-standard text framings of this article's paragraphs (context ONLY — the image may "
+        "reflect these framings or convey a different one):\n" + text_frame_context(seq)
+    )
+
+
 def dev_root(lang: str, data_root: str | Path) -> Path:
     """Directory holding the dev-release folder for a language (RU is separate)."""
     root = Path(data_root)
@@ -120,10 +164,11 @@ def load_dev_participant(lang: str, variant: str, data_root: str | Path) -> list
             "text_path": str(raw / (doc + ".txt")),
         }
         if variant == "2b":
-            frames = load_st2b_text_frames(
+            seq = load_st2b_text_frames_seq(
                 droot / "subtask-1-annotations-for-subtask-2b-participant.txt"
-            ).get(doc, frozenset())
-            r["text_frames"] = tuple(sorted(frames))
+            ).get(doc, [])
+            r["text_frames_seq"] = seq
+            r["text_frames"] = tuple(sorted({f for fr in seq for f in fr}))
         rows.append(r)
     return rows
 

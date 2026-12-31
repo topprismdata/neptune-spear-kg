@@ -19,7 +19,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ct2_data import FRAMES14, load_dev_participant, load_st2_train, split_by_doc  # noqa: E402
+from ct2_data import (  # noqa: E402
+    FRAMES14,
+    load_dev_participant,
+    load_st1_text_frames,
+    load_st2_train,
+    split_by_doc,
+    text_ctx_block,
+)
 from ct2_metrics import micro_macro_f1  # noqa: E402
 from llm_ckpt import load_done_ckpt  # noqa: E402
 from llm_st2_zeroshot import encode_image, parse_frames  # noqa: E402
@@ -43,20 +50,48 @@ FRAME_GLOSSES = """- Economic: costs, benefits, financial implications, markets,
 - External_regulation_and_reputation: actions/reports of international organizations and foreign governments; international standing, image, reputation."""
 
 # Labelled train-split examples (verified labels from subtask-2-annotations.txt, EN).
-FEWSHOT = [
+FEWSHOT5 = [
     ("EN_D_TRAIN_188.jpg", ["Political"]),
     ("EN_M_TRAIN_12.jpg", ["Security_and_defense"]),
     ("EN_D_TRAIN_196.jpg", []),
     ("EN_M_TRAIN_42.jpg", ["Health_and_safety", "Quality_of_life"]),
     ("EN_M_TRAIN_20.jpg", ["Morality"]),
 ]
+# v4a: add rare-class coverage (Crime, Economic, Cultural_identity, Political+Public_opinion).
+FEWSHOT9 = FEWSHOT5 + [
+    ("EN_D_TRAIN_277.jpg", ["Crime_and_punishment"]),
+    ("EN_M_TRAIN_52.jpg", ["Economic"]),
+    ("EN_M_TRAIN_1.webp", ["Cultural_identity"]),
+    ("EN_M_TRAIN_66.jpg", ["Political", "Public_opinion"]),
+]
 
-INSTRUCTION = """You are a news-framing analyst. A news article text and its accompanying image are given.
+# variant -> (examples, glosses?, example article text?)
+VARIANTS = {
+    "v3fs": (FEWSHOT5, True, True),
+    "v4a": (FEWSHOT9, True, True),
+    "v4b": (FEWSHOT5, False, True),
+    "v4c": (FEWSHOT5, True, False),
+}
+
+INSTRUCTION_HEAD = """You are a news-framing analyst. A news article text and its accompanying image are given.
 Classify which framing(s) the IMAGE conveys (not the text).
+"""
 
+FRAMES_GLOSS_HEAD = """
 The 14 possible framings and their meanings:
 {frames}
+"""
 
+FRAMES_PLAIN_HEAD = """
+The 14 possible framings (use only these exact names):
+{frames_plain}
+"""
+
+TEXT_CTX_HEAD = """
+{ctx}
+"""
+
+INSTRUCTION_TAIL = """
 Rules:
 - Return ONLY a JSON array of framing names from the list above, e.g. ["Political"] or ["Political", "Security_and_defense"] or [] if no framing applies.
 - Default to ONE frame. Use two frames ONLY when the image strongly and clearly conveys both.
@@ -66,20 +101,39 @@ Rules:
 Some labelled examples follow."""
 
 
-def build_messages(text: str, image_path: str) -> list[dict]:
+def _instruction(glosses: bool, text_ctx: str | None) -> str:
+    s = INSTRUCTION_HEAD
+    if glosses:
+        s += FRAMES_GLOSS_HEAD.format(frames=FRAME_GLOSSES)
+    else:
+        s += FRAMES_PLAIN_HEAD.format(frames_plain=", ".join(FRAMES14))
+    if text_ctx:
+        s += TEXT_CTX_HEAD.format(ctx=text_ctx)
+    return s + INSTRUCTION_TAIL
+
+
+def build_messages(text: str, image_path: str, variant: str = "v3fs",
+                   text_ctx: str | None = None) -> list[dict]:
+    examples, glosses, use_example_text = VARIANTS.get(variant, VARIANTS["v3fs"])
     msgs = [
-        {"role": "user", "content": [{"type": "text", "text": INSTRUCTION.format(frames=FRAME_GLOSSES)}]},
+        {"role": "user", "content": [{"type": "text", "text": _instruction(glosses, text_ctx)}]},
         {"role": "assistant", "content": "OK"},
     ]
     raw = DATA / "6_training-final-training-data/EN/raw-documents"
-    for img, lab in FEWSHOT:
-        ex_text_path = raw / (Path(img).stem + ".txt")
-        ex_text = ex_text_path.read_text(encoding="utf-8", errors="ignore")[:1200] if ex_text_path.exists() else ""
-        content = [
-            {"type": "text", "text": f'Article text: """{ex_text}"""\nImage:'},
-            {"type": "image_url", "image_url": {"url": encode_image(str(raw / img))}},
-            {"type": "text", "text": "JSON array:"},
-        ]
+    for img, lab in examples:
+        if use_example_text:
+            ex_text_path = raw / (Path(img).stem + ".txt")
+            ex_text = ex_text_path.read_text(encoding="utf-8", errors="ignore")[:1200] if ex_text_path.exists() else ""
+            content = [
+                {"type": "text", "text": f'Article text: """{ex_text}"""\nImage:'},
+                {"type": "image_url", "image_url": {"url": encode_image(str(raw / img))}},
+                {"type": "text", "text": "JSON array:"},
+            ]
+        else:
+            content = [
+                {"type": "image_url", "image_url": {"url": encode_image(str(raw / img))}},
+                {"type": "text", "text": "JSON array:"},
+            ]
         msgs.append({"role": "user", "content": content})
         msgs.append({"role": "assistant", "content": json.dumps(lab, ensure_ascii=False)})
     msgs.append({
@@ -94,10 +148,11 @@ def build_messages(text: str, image_path: str) -> list[dict]:
 
 
 def call_vlm(text: str, image_path: str, model: str, base_url: str, api_key: str,
-             effort: str | None, timeout: int = 240) -> str:
+             effort: str | None, timeout: int = 240, variant: str = "v3fs",
+             text_ctx: str | None = None) -> str:
     body = {
         "model": model,
-        "messages": build_messages(text, image_path),
+        "messages": build_messages(text, image_path, variant=variant, text_ctx=text_ctx),
         "temperature": 0.0,
         "max_tokens": 1200,
     }
@@ -123,6 +178,9 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0, help="only first N items (0=all)")
     ap.add_argument("--tag", default="ds-flash")
     ap.add_argument("--dev", choices=["2a", "2b"], default=None, help="run on the dev participant list instead of the train split")
+    ap.add_argument("--variant", choices=sorted(VARIANTS), default="v3fs")
+    ap.add_argument("--text-ctx", action="store_true",
+                    help="add gold text-framing context (Subtask 2b input) to the prompt")
     args = ap.parse_args()
 
     env = {}
@@ -144,18 +202,31 @@ def main() -> None:
     if args.limit:
         items = items[: args.limit]
 
+    st1_tf = load_st1_text_frames("EN", DATA) if args.text_ctx else {}
+
+    def ctx_for(r: dict) -> str | None:
+        if not args.text_ctx:
+            return None
+        seq = r.get("text_frames_seq")
+        if seq is None:  # train / val rows: use the ST1 train annotations of the same doc
+            seq = st1_tf.get(r["doc"])
+        return text_ctx_block(seq) if seq is not None else None
+
     effort_tag = args.effort or "default"
-    ckpt_path = HERE / f"results/llm_st2_zeroshot_{args.tag}_v3fs_effort-{effort_tag}_{split_name}.json"
+    v_tag = args.variant + ("tc" if args.text_ctx else "")
+    ckpt_path = HERE / f"results/llm_st2_zeroshot_{args.tag}_{v_tag}_effort-{effort_tag}_{split_name}.json"
     ckpt_path.parent.mkdir(exist_ok=True)
     done: dict[str, dict] = load_done_ckpt(ckpt_path)
     todo = [r for r in items if r["image"] not in done]
-    print(f"[st2-fs] items={len(items)} done={len(done)} todo={len(todo)} effort={effort_tag} split={split_name}")
+    print(f"[st2-fs] items={len(items)} done={len(done)} todo={len(todo)} effort={effort_tag} "
+          f"variant={args.variant}{'+tc' if args.text_ctx else ''} split={split_name}")
 
     def work(r: dict) -> dict:
         text = Path(r["text_path"]).read_text(encoding="utf-8", errors="ignore") if Path(r["text_path"]).exists() else ""
         for attempt in range(3):
             try:
-                reply = call_vlm(text, r["image_path"], model, base_url, api_key, args.effort)
+                reply = call_vlm(text, r["image_path"], model, base_url, api_key, args.effort,
+                                 variant=args.variant, text_ctx=ctx_for(r))
                 return {"id": r["image"], "image": r["image"], "doc": r["doc"], "gold": sorted(r.get("frames", ())),
                         "pred": sorted(parse_frames(reply)), "raw": reply[:300]}
             except Exception as e:  # noqa: BLE001

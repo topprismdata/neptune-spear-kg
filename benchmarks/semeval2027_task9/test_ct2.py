@@ -124,6 +124,61 @@ def test_submit_st2_generate_and_validate():
         bad2 = sub.validate([("imgA.jpg", ["Bogus"])], ["imgA.jpg"])
         assert any("invalid frame" in e for e in bad2)
 
+
+def test_text_frame_context():
+    from ct2_data import text_ctx_block, text_frame_context
+
+    assert text_frame_context([(), ()]) == "none annotated (every paragraph is annotated as having no framing)"
+    s = text_frame_context([("Political",), ("Political", "Economic"), ()])
+    assert "Political (x2)" in s and "Economic (x1)" in s
+    assert "Political | Political+Economic | -" in s
+    assert text_ctx_block([("Political",)]).startswith("Gold-standard text framings")
+
+
+def test_st2_prompt_variants_and_text_ctx():
+    """v3fs prompt must stay byte-identical; the other variants differ in the intended way."""
+    import llm_st2_fewshot as fs
+
+    base = fs._instruction(True, None)
+    assert base.startswith("You are a news-framing analyst.")
+    assert "The 14 possible framings and their meanings:" in base
+    assert "Gold-standard text framings" not in base
+    # v4b: plain frame list, no glosses
+    plain = fs._instruction(False, None)
+    assert "meanings:" not in plain and "Economic, Capacity_and_resources" in plain
+    # text-ctx block inserted before the Rules section
+    tc = fs._instruction(True, fs.text_ctx_block([("Political",), ()]))
+    assert "Gold-standard text framings" in tc and tc.index("Gold-standard") < tc.index("Rules:")
+    # variants: v4a has 9 examples, v3fs/v4b/v4c have 5
+    assert len(fs.VARIANTS["v4a"][0]) == 9 and len(fs.VARIANTS["v3fs"][0]) == 5
+    assert fs.VARIANTS["v4b"][1] is False  # glosses off
+    assert fs.VARIANTS["v4c"][2] is False  # example article text off
+
+
+def test_assemble_st2_vote_and_error_fill():
+    from assemble_st2 import assemble
+
+    def rec(img, pred, raw="[]"):
+        return {"image": img, "pred": sorted(pred), "raw": raw}
+
+    v1 = {"a.jpg": rec("a.jpg", ["Political"]), "b.jpg": rec("b.jpg", ["Economic"]),
+          "c.jpg": rec("c.jpg", [], "ERROR: HTTP Error 422")}
+    v2 = {"a.jpg": rec("a.jpg", ["Political"]), "b.jpg": rec("b.jpg", ["Morality"]),
+          "c.jpg": rec("c.jpg", ["Health_and_safety"])}
+    v3 = {"a.jpg": rec("a.jpg", ["Political", "Economic"]), "b.jpg": rec("b.jpg", ["Economic"]),
+          "c.jpg": rec("c.jpg", ["Health_and_safety"])}
+    fill = {"c.jpg": rec("c.jpg", ["Public_opinion"])}
+    out = {p["image"]: p["pred"] for p in assemble([v1, v2, v3], fill, need=2)}
+    assert out["a.jpg"] == ["Political"]      # 2 of 3 agree
+    assert out["b.jpg"] == ["Economic"]       # 2 of 3 agree
+    assert out["c.jpg"] == ["Public_opinion"]  # voter v1 errored -> fill
+    # majority "no frame" yields []
+    n1 = {"x.jpg": rec("x.jpg", [])}
+    n2 = {"x.jpg": rec("x.jpg", [])}
+    n3 = {"x.jpg": rec("x.jpg", ["Political"])}
+    assert assemble([n1, n2, n3], None, need=2)[0]["pred"] == []
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:
