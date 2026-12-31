@@ -11,6 +11,17 @@
 
 ## 1. IMMEDIATE NEXT ACTIONS (Start Here — First 60 Seconds)
 
+0′. **ForecastBench — submissions were NEVER accepted (not registered); registration submitted 2026-12-31 17:40** (BLOCKER, user action done):
+   - 2026-12-31 17:34 UTC+8 FRI (Houtan Bastani) replied to the 12-20 emailed forecast set: *"You have not registered for ForecastBench per the instructions we outlined so we cannot accept your submission."* → the 12-06 and 12-20 submissions never counted (confirmed: `leaderboard_preliminary.csv` has no `ONSO` rows; only `Anonymous N` / named teams).
+   - **Correct registration path = form at `https://register.forecastbench.org/`** (sign in with Google), NOT email. User logged in with Google and submitted the registration at **2026-12-31 17:40** (replied to Houtan "I just submitted it."). Expected reply within 24 h: **GCP bucket folder + next due date + anonymous organization number**.
+   - **Submission rules (wiki §4.1/§6.1)** — after registration:
+     - filename `<due_date>.<organization>.<N>.json` (N = forecast-set number 1..3), e.g. `2027-01-03.ONSO-Research.1.json`
+     - **max 1 non-anonymous submission per round**; any extra set must be anonymous: file `<due_date>.anonymous-{N}.{i}.json`, JSON `organization` and `model_organization` = `"Anonymous {N}"`
+     - JSON has **exactly 5 top-level keys**: `organization`, `model`, `model_organization`, `question_set`, `forecasts` (no `forecast_due_date`)
+     - `model` name is frozen once on the leaderboard; ≥95% coverage required (we produce 100%)
+   - **Submitter fixed 2026-12-31 (`submit_forecastbench_v44.py`)**: new `submission_filename()` (`--set-number`, `--anonymous-number`), 5-key schema, tests `tests/test_forecastbench_submitter.py` 7/7 PASS. **Next round: predicted 2027-01-03 (0:00 UTC question set); do NOT submit until the registration email (bucket + anonymous number) arrives.**
+   - Planned round strategy once bucket exists: set 1 = `ONSO-v4.5-Hybrid` (abl-win, brier 0.2649 vs 0.2737) non-anonymous; set 2 = `ONSO-v4.5-Stat` anonymous (needs FRI anon number). Verify naming + `forecast_due_date` absence before upload.
+
 0a. **2026-12-29 results: DataCrunch v2.1 scored + AgentRisk dev submissions landed on Codabench**:
    - **DataCrunch #2 round 52** (submission #22, round 12-27 12:00 → 01-03 12:00 UTC): run **156815** `completed successfully` (38m35s), **Score 0.0267**, `crunch run select 156815` done → OOS candidate. (Leaderboard `unranked` at check — rank updates later. Run #21/156814 failed on frozen `torch==2.13.0` vs cloud `torch<2.11`; repo rule: always `crunch push --no-pip-freeze` on this Mac.)
    - **AgentRisk (SemEval Task 10) dev-leaderboard submissions** (Codabench, our ensembles → official scores match local dev exactly):

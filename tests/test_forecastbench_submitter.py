@@ -52,5 +52,53 @@ class TestForecastBenchSubmitter(unittest.TestCase):
             submitter.validate_submission(q_doc, sub_doc)
 
 
+class TestForecastBenchNaming(unittest.TestCase):
+    """Official wiki §4.1/§6.1 file naming + §4.2 five-key schema."""
+
+    def test_non_anonymous_filename(self):
+        self.assertEqual(
+            submitter.submission_filename("2027-01-03", "ONSO-Research", 1),
+            "2027-01-03.ONSO-Research.1.json",
+        )
+
+    def test_anonymous_filename(self):
+        self.assertEqual(
+            submitter.submission_filename("2027-01-03", "ONSO-Research", 2, anonymous_number=17),
+            "2027-01-03.anonymous-17.2.json",
+        )
+
+    def test_generate_stat_uses_official_name_and_five_keys(self):
+        import tempfile
+        from pathlib import Path
+        orig_dir = submitter.SUBMISSIONS_DIR
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                submitter.SUBMISSIONS_DIR = Path(td)
+                out = submitter.generate_submission(ROUND, mode="stat")
+                self.assertEqual(out.name, f"{ROUND}.ONSO-Research.1.json")
+                doc = json.loads(out.read_text(encoding="utf-8"))
+                self.assertEqual(
+                    sorted(doc.keys()),
+                    ["forecasts", "model", "model_organization", "organization", "question_set"],
+                )
+        finally:
+            submitter.SUBMISSIONS_DIR = orig_dir
+
+    def test_generate_anonymous_fields(self):
+        import tempfile
+        from pathlib import Path
+        orig_dir = submitter.SUBMISSIONS_DIR
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                submitter.SUBMISSIONS_DIR = Path(td)
+                out = submitter.generate_submission(ROUND, mode="stat", set_number=2, anonymous_number=17)
+                self.assertEqual(out.name, f"{ROUND}.anonymous-17.2.json")
+                doc = json.loads(out.read_text(encoding="utf-8"))
+                self.assertEqual(doc["organization"], "Anonymous 17")
+                self.assertEqual(doc["model_organization"], "Anonymous 17")
+        finally:
+            submitter.SUBMISSIONS_DIR = orig_dir
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -50,9 +50,20 @@ def ensure_question_set(round_date):
     return json.loads(local_path.read_text(encoding="utf-8"))
 
 
+def submission_filename(due_date, organization, set_number=1, anonymous_number=None):
+    """Official ForecastBench file name (wiki §4.1 / §6.1).
+
+    Non-anonymous: <due_date>.<organization>.<N>.json   (N in 1..3; only 1 may be non-anonymous)
+    Anonymous:     <due_date>.anonymous-<anon>.<N>.json (organization fields become "Anonymous <anon>")
+    """
+    if anonymous_number is not None:
+        return f"{due_date}.anonymous-{int(anonymous_number)}.{int(set_number)}.json"
+    return f"{due_date}.{organization}.{int(set_number)}.json"
+
+
 def validate_submission(q_doc, sub_doc):
     """Strict official ForecastBench submission validator. Raises AssertionError on any defect."""
-    required_top = ["organization", "model", "model_organization", "question_set", "forecast_due_date", "forecasts"]
+    required_top = ["organization", "model", "model_organization", "question_set", "forecasts"]
     for k in required_top:
         assert k in sub_doc and sub_doc[k], f"Missing top-level field: {k}"
 
@@ -81,12 +92,18 @@ def validate_submission(q_doc, sub_doc):
     return len(seen_keys)
 
 
-def generate_submission(round_date, mode="stat", organization="ONSO-Research", model_name="ONSO-v4.4", hybrid_limit=None):
+def generate_submission(round_date, mode="stat", organization="ONSO-Research", model_name="ONSO-v4.4", hybrid_limit=None,
+                        set_number=1, anonymous_number=None):
     load_dotenv()
     q_doc = ensure_question_set(round_date)
     due_date = q_doc["forecast_due_date"]
     due_dt = datetime.strptime(due_date, "%Y-%m-%d")
     questions = q_doc["questions"]
+
+    if anonymous_number is not None:
+        org_field = f"Anonymous {int(anonymous_number)}"
+    else:
+        org_field = organization
 
     stat_fn = make_onso_v42_forecaster(
         acled_r=10.0,
@@ -174,19 +191,19 @@ def generate_submission(round_date, mode="stat", organization="ONSO-Research", m
             )
             src_counts[src] += 1
 
+    # Official schema: exactly the 5 keys from the wiki §4.2 data dictionary.
     sub_doc = {
-        "organization": organization,
+        "organization": org_field,
         "model": f"{model_name}-{'Hybrid' if mode == 'hybrid' else 'Stat'}",
-        "model_organization": organization,
+        "model_organization": org_field,
         "question_set": f"{round_date}-llm.json",
-        "forecast_due_date": due_date,
         "forecasts": forecasts,
     }
 
     total_validated = validate_submission(q_doc, sub_doc)
 
     SUBMISSIONS_DIR.mkdir(parents=True, exist_ok=True)
-    out_file = SUBMISSIONS_DIR / f"{round_date}.{organization}.{sub_doc['model']}.json"
+    out_file = SUBMISSIONS_DIR / submission_filename(due_date, org_field, set_number, anonymous_number)
     out_file.write_text(json.dumps(sub_doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(f"\n[VALIDATED OK] Official ForecastBench Submission Ready!")
@@ -206,8 +223,11 @@ def main():
     ap.add_argument("--org", default="ONSO-Research", help="Organization name for ForecastBench leaderboard")
     ap.add_argument("--model", default="ONSO-v4.4", help="Model name for ForecastBench leaderboard")
     ap.add_argument("--hybrid-limit", type=int, default=None, help="Optional cap on LLM calls in hybrid mode")
+    ap.add_argument("--set-number", type=int, default=1, help="Forecast set number N in <due>.<org>.<N>.json (1..3)")
+    ap.add_argument("--anonymous-number", type=int, default=None, help="FRI-assigned anonymous number: file <due>.anonymous-<N>.<i>.json, org fields 'Anonymous <N>'")
     args = ap.parse_args()
-    generate_submission(args.round, mode=args.mode, organization=args.org, model_name=args.model, hybrid_limit=args.hybrid_limit)
+    generate_submission(args.round, mode=args.mode, organization=args.org, model_name=args.model, hybrid_limit=args.hybrid_limit,
+                        set_number=args.set_number, anonymous_number=args.anonymous_number)
 
 
 if __name__ == "__main__":
