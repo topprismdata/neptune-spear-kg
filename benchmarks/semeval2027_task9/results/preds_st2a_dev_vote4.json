@@ -1,0 +1,318 @@
+[
+ {
+  "image": "EN_M_TRAIN_100.jpg",
+  "pred": [
+   "Capacity_and_resources",
+   "Health_and_safety"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_101.jpg",
+  "pred": [
+   "Quality_of_life"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_102.jpg",
+  "pred": [
+   "Health_and_safety"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_103.jpg",
+  "pred": [
+   "Crime_and_punishment"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_105.jpg",
+  "pred": [
+   "Crime_and_punishment"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_106.jpg",
+  "pred": []
+ },
+ {
+  "image": "EN_M_TRAIN_109.jpg",
+  "pred": [
+   "Political",
+   "Security_and_defense"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_110.jpg",
+  "pred": [
+   "Capacity_and_resources",
+   "Economic"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_113.jpg",
+  "pred": [
+   "Security_and_defense"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_114.jpg",
+  "pred": [
+   "Security_and_defense"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_115.jpg",
+  "pred": [
+   "Health_and_safety"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_116.jpg",
+  "pred": [
+   "Economic"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_117.jpg",
+  "pred": [
+   "Cultural_identity"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_118.jpg",
+  "pred": [
+   "Quality_of_life"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_119.jpg",
+  "pred": [
+   "Health_and_safety"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_120.jpg",
+  "pred": [
+   "Fairness_and_equality",
+   "Morality"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_121.jpg",
+  "pred": [
+   "Political"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_123.jpg",
+  "pred": [
+   "Cultural_identity"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_126.jpg",
+  "pred": [
+   "Health_and_safety"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_127.jpg",
+  "pred": [
+   "Health_and_safety"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_128.jpg",
+  "pred": [
+   "Capacity_and_resources",
+   "Economic"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_129.jpg",
+  "pred": [
+   "Health_and_safety"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_131.jpg",
+  "pred": []
+ },
+ {
+  "image": "EN_M_TRAIN_132.jpg",
+  "pred": [
+   "Morality"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_133.jpg",
+  "pred": [
+   "Crime_and_punishment"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_134.jpg",
+  "pred": [
+   "Capacity_and_resources"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_135.jpg",
+  "pred": [
+   "Health_and_safety"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_136.jpg",
+  "pred": []
+ },
+ {
+  "image": "EN_M_TRAIN_140.jpg",
+  "pred": [
+   "Crime_and_punishment"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_143.jpg",
+  "pred": []
+ },
+ {
+  "image": "EN_M_TRAIN_144.jpg",
+  "pred": []
+ },
+ {
+  "image": "EN_M_TRAIN_145.jpg",
+  "pred": [
+   "Cultural_identity"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_146.jpg",
+  "pred": [
+   "Security_and_defense"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_147.jpg",
+  "pred": [
+   "Crime_and_punishment",
+   "Security_and_defense"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_148.jpg",
+  "pred": [
+   "Crime_and_punishment"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_149.jpg",
+  "pred": [
+   "Capacity_and_resources",
+   "Cultural_identity"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_150.jpg",
+  "pred": [
+   "Political"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_151.jpg",
+  "pred": [
+   "Crime_and_punishment"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_152.jpg",
+  "pred": []
+ },
+ {
+  "image": "EN_M_TRAIN_153.jpg",
+  "pred": [
+   "Security_and_defense"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_156.jpg",
+  "pred": []
+ },
+ {
+  "image": "EN_M_TRAIN_157.jpg",
+  "pred": []
+ },
+ {
+  "image": "EN_M_TRAIN_158.jpg",
+  "pred": []
+ },
+ {
+  "image": "EN_M_TRAIN_159.jpg",
+  "pred": [
+   "Political",
+   "Public_opinion"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_160.jpg",
+  "pred": []
+ },
+ {
+  "image": "EN_M_TRAIN_161.jpg",
+  "pred": [
+   "Crime_and_punishment"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_162.jpg",
+  "pred": [
+   "Political"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_163.jpg",
+  "pred": [
+   "Crime_and_punishment"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_164.jpg",
+  "pred": [
+   "Crime_and_punishment"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_166.jpg",
+  "pred": [
+   "Security_and_defense"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_93.jpg",
+  "pred": []
+ },
+ {
+  "image": "EN_M_TRAIN_94.jpg",
+  "pred": [
+   "Quality_of_life"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_96.jpg",
+  "pred": [
+   "Crime_and_punishment"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_97.jpg",
+  "pred": [
+   "Security_and_defense"
+  ]
+ },
+ {
+  "image": "EN_M_TRAIN_98.jpg",
+  "pred": [
+   "Cultural_identity"
+  ]
+ }
+]
