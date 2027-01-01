@@ -27,6 +27,7 @@ from ct2_data import (  # noqa: E402
     load_st2_train,
     split_by_doc,
     text_ctx_block,
+    text_frame_context,
 )
 from ct2_metrics import micro_macro_f1  # noqa: E402
 from llm_ckpt import load_done_ckpt  # noqa: E402
@@ -134,7 +135,14 @@ def main() -> None:
     ap.add_argument("--dev", choices=["2a", "2b"], default=None, help="run on the dev participant list instead of the train split")
     ap.add_argument("--text-ctx", action="store_true",
                     help="add gold text-framing context (Subtask 2b input) to the prompt")
+    ap.add_argument("--ctx-json", default=None,
+                    help="predicted paragraph-frame sequences JSON (st1_pred_ctx.py) -> "
+                         "synthesised text-ctx (implies --text-ctx, ckpt suffix _pctx)")
+    ap.add_argument("--ctx-mode", choices=["seq", "counts"], default="seq",
+                    help="ctx-json only: full paragraph sequence or frame-counts only")
     args = ap.parse_args()
+    if args.ctx_json:
+        args.text_ctx = True
 
     env = {}
     with open(HERE.parent.parent / ".env") as fh:
@@ -155,18 +163,33 @@ def main() -> None:
     if args.limit:
         items = items[: args.limit]
 
-    st1_tf = load_st1_text_frames("EN", DATA) if args.text_ctx else {}
+    pred_ctx: dict = {}
+    if args.ctx_json:
+        pred_ctx = json.loads(Path(args.ctx_json).read_text())
+    st1_tf = load_st1_text_frames("EN", DATA) if (args.text_ctx and not args.ctx_json) else {}
 
     def ctx_for(r: dict) -> str | None:
         if not args.text_ctx:
             return None
+        if args.ctx_json:
+            raw = pred_ctx.get(r["doc"])
+            if raw is None:
+                return None
+            seqp = [tuple(x) for x in raw]
+            head = ("Text framings estimated by a text classifier for this article's paragraphs "
+                    "(rough, context ONLY — the image may reflect these framings or convey a different one):\n")
+            body = text_frame_context(seqp)
+            if args.ctx_mode == "counts":
+                body = body.split("\n")[0]
+            return head + body
         seq = r.get("text_frames_seq")
         if seq is None:  # train / val rows: use the ST1 train annotations of the same doc
             seq = st1_tf.get(r["doc"])
         return text_ctx_block(seq) if seq is not None else None
 
     effort_tag = args.effort or "default"
-    v_suffix = ("" if args.variant == "v1" else f"_{args.variant}") + ("tc" if args.text_ctx else "")
+    ctx_suffix = (("pctx_" + args.ctx_mode) if args.ctx_json else ("tc" if args.text_ctx else ""))
+    v_suffix = ("" if args.variant == "v1" else f"_{args.variant}") + ctx_suffix
     ckpt_path = HERE / f"results/llm_st2_zeroshot_{args.tag}{v_suffix}_effort-{effort_tag}_{split_name}.json"
     ckpt_path.parent.mkdir(exist_ok=True)
     done: dict[str, dict] = load_done_ckpt(ckpt_path)
