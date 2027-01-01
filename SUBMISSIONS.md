@@ -31,6 +31,7 @@
 | 2027-01-01 | laptop | SemEval Task 9 ST2a EN (Codabench comp 8, dev) | VLM vote3 + predicted-counts fill | dev LB **0.4640** (macro 0.4117) | submission **4534** — worse than 4507 vote3+v4c fill 0.4960 |
 | 2027-01-01 | laptop | SemEval Task 9 ST2a EN (Codabench comp 8, dev) | VLM vote(v1h,v2d,v2h) — 8 formerly-422 images re-queried OK, no fill | dev LB **0.4480** (macro 0.3336) | submission **4535** — driver rehearsal (run_st2_all_test.sh); worse than 4507 0.4960 → 2a best stays 4507 (vote3 + v4c fill) |
 | 2027-01-01 | laptop | SemEval Task 9 ST2b EN (Codabench comp 12, dev) | VLM vote(v2d,v2tc,v4ctc) + v2tc fill — 2 formerly-422 images re-queried OK | dev LB **0.6512** (macro 0.5883) | submission **4536** — **new 2b best** (prev 4511 0.6364); driver rehearsal |
+| 2027-01-01 | laptop | SemEval Task 9 ST1 EN (Codabench comp 4, dev) | XLM-R d3 multi-distill (t=0.50), **official ST1 format** | dev LB **0.4235** (macro 0.3871; rank 51/~100) | submission **4540** — first ST1 dev submission; **found & fixed a format bug**: official scorer reads frames as separate TAB columns over ALL paragraphs (NONE = empty frame cell, offsets = participant-given); our generator had `+`-joined frames + omitted NONE rows (would have failed on test day). Fix in `submit_st1_test.py` + `validate_st1_submission.py` + tests; verified with official `scorer-subtask-1.py` |
 
 ## Ready to submit (NOT yet burned)
 

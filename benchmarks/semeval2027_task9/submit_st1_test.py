@@ -24,7 +24,7 @@ from torch.utils.data import DataLoader
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ct9_data import Paragraph, load_raw_documents  # noqa: E402
+from ct9_data import FRAMES14, Paragraph, load_raw_documents  # noqa: E402
 from train_st1 import ParaDataset, LABEL2I, make_collate_fn  # noqa: E402
 from pseudo_label_dev import recover_offsets  # noqa: E402
 
@@ -105,18 +105,22 @@ def main():
     print(f"[submit] model={args.model_dir} lang={args.lang} t={thresh} "
           f"(meta: best_epoch={meta.get('best', {}).get('epoch')}, f1={meta.get('best', {}).get('f1'):.4f})", flush=True)
 
+    # Official ST1 layout (same as subtask-1-annotations.txt, checked against the
+    # official scorer scorer-subtask-1.py): ONE ROW PER PARTICIPANT PARAGRAPH,
+    # frames are SEPARATE TAB COLUMNS (doc\tstart\tend\tframe1\tframe2...), a
+    # paragraph with no frame keeps its row with an EMPTY frame list
+    # (doc\tstart\tend\t), offsets echoed exactly as given in the participant
+    # file (gold annotations use the same convention -> scorer keys match).
     n_written = 0
     with open(args.out, "w", newline="") as fh:
         for row_i, (r, pv) in enumerate(zip(rows, probs)):
             label_set = {I2LABEL[j] for j, p in enumerate(pv.tolist()) if p >= thresh}
             if llm_preds is not None and row_i in llm_preds:
                 label_set |= llm_preds[row_i]
-            labels = sorted(label_set)
-            if not labels:
-                continue  # GT layout omits unframed paragraphs
-            fh.write(f"{r['doc']}\t{r['start']}\t{r['end']}\t{'+'.join(labels)}\r\n")
+            labels = [f for f in FRAMES14 if f in label_set]  # canonical order
+            fh.write(f"{r['doc']}\t{r['ann_start']}\t{r['ann_end']}\t" + "\t".join(labels) + "\r\n")
             n_written += 1
-    print(f"[submit] DONE wrote {n_written}/{len(rows)} framed rows -> {args.out}", flush=True)
+    print(f"[submit] DONE wrote {n_written}/{len(rows)} rows (all paragraphs; NONE = empty frame cell) -> {args.out}", flush=True)
 
 
 if __name__ == "__main__":
