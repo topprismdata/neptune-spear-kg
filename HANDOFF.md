@@ -213,3 +213,10 @@
 - **Per-frame threshold tuning tested and REJECTED**: in-sample oracle 0.4225 but 2-fold CV 0.3596 → overfits (20–30 positives/frame on val).
 - **Code**: `submit_st1_test.py --model-dir` now accepts a comma-separated list (averages probs; single string still works). `run_st1_all_test.sh` now maps per-language {MODEL,THRESH}: EN {m,m_d,m_d3}@0.45 · BG d3@0.55 · PT {m,m_d2,m_d3}@0.60 · RU {m_d,m_d2,m_d3}@0.55. Test suite 66 passed. Submissions logged in SUBMISSIONS.md (4566–4570).
 - **Test-day plan (ST1)**: use the driver (defaults = dev-LB-verified ensembles). Union fusion with LLM zero-shot remains available (--with-llm) but on dev it *hurt* EN (0.4170 < 0.4235 at the time) → do not enable fusion unless re-verified on the test release; BG never fused.
+
+### 2027-01-01 (later) — ST1 PT/RU LLM union fusion with the ensembles (dev LB)
+- Ran `llm_zeroshot_test.py` on the PT (670 paras) and RU (584 paras) dev participants (0 errors each) → union with the ensemble predictions via `submit_st1_test.py --llm-preds`.
+- **dev LB**: PT ens3 0.6038 → **0.6550** (sub 4571, +0.051); RU ens3 0.6061 → **0.6348** (sub 4574, +0.029). **EN union hurt** (0.4210 < ens3 0.4327, sub 4572; restored via 4573) → EN stays ensemble-only. BG never fused.
+- Val cross-check: PT ens 0.6488 → union 0.6652; RU ens 0.6381 → union 0.6650; EN ens 0.4094 → union 0.4099 (flat).
+- `run_st1_all_test.sh` updated: LLM fusion now DEFAULT ON for PT/RU only (`--no-llm` disables); EN/BG excluded.
+- **ST1 dev LB state (all 4 comps, 2027-01-01)**: EN 0.4327 (rank 51) · BG 0.5457 (22) · PT 0.6550 (28→will move) · RU 0.6348 (19→will move). Submissions 4566–4574 in SUBMISSIONS.md.

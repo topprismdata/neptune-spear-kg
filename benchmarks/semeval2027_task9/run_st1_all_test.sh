@@ -4,10 +4,12 @@
 # Usage:
 #   bash run_st1_all_test.sh --data-root <dir-with-<LANG>/subtask-1-participant.txt> \
 #        [--ru-root <dir-containing-RU/>] [--out-dir results/test_submission_YYYYMMDD] \
-#        [--langs EN BG PT RU] [--skip-inference] [--with-llm]
+#        [--langs EN BG PT RU] [--skip-inference] [--no-llm]
 #
-# --with-llm: for EN/PT/RU also run llm_zeroshot_test.py and fuse by union
-#   (val 12-31: EN +0.012, PT +0.014, RU +0.031; BG is negative -> never fused).
+# --with-llm (DEFAULT ON): for PT and RU also run llm_zeroshot_test.py and fuse
+#   by union (dev LB 2027-01-01: PT ens3 0.6038 -> union 0.6550; RU ens3 0.6061
+#   -> union 0.6348). EN: union hurt on dev (0.4210 < ens3 0.4327) -> NOT fused;
+#   BG: val fusion negative -> never fused. Pass --no-llm to skip LLM calls.
 #
 # Default --data-root points at the dev releases (rehearsal). On test day pass the
 # official test release dir with the same per-language layout. For each language:
@@ -15,7 +17,8 @@
 #   2. generate submission with the device-LB-verified config per language
 #      (EN ens3{m, m_d, m_d3}@0.45 · BG single d3@0.55 · PT ens3{m, m_d2, m_d3}@0.60 ·
 #       RU ens3{m_d, m_d2, m_d3}@0.55 — dev LB: 0.4327 / 0.5457 / 0.6038 / 0.6061;
-#       ensembles beat singles on EN/PT/RU, hurt BG (0.5154 < 0.5457) so BG stays single)
+#       ensembles beat singles on EN/PT/RU, hurt BG (0.5154 < 0.5457) so BG stays single.
+#       PT/RU add LLM zero-shot union -> dev LB 0.6550 / 0.6348)
 #   3. validate the output format
 # Skips a language whose participant file is missing (e.g. not yet released).
 set -u
@@ -25,6 +28,7 @@ DATA_ROOT="data/full-data/3_dev-set-nov-release"
 RU_ROOT="data/full-data/5_dev-russian-release"
 OUT_DIR="results/rehearsal_submission"
 LANGS="EN BG PT RU"
+WITH_LLM=1
 declare -A MODEL=(
   [EN]="results/xlmr_multi,results/xlmr_multi_distill,results/xlmr_multi_distill3"
   [BG]="results/xlmr_multi_distill3"
@@ -41,6 +45,7 @@ while [[ $# -gt 0 ]]; do
     --langs) LANGS="$2"; shift 2;;
     --skip-inference) SKIP=1; shift;;
     --with-llm) WITH_LLM=1; shift;;
+    --no-llm) WITH_LLM=0; shift;;
     *) echo "unknown arg $1"; exit 2;;
   esac
 done
@@ -64,7 +69,7 @@ for L in $LANGS; do
   echo "$OUT" | grep -q "RECOMMEND: RAW" && EXTRA="--no-recover"
   OUT_FILE="$OUT_DIR/submission_ST1_${L}.tsv"
   LLM_EXTRA=""
-  if [[ "${WITH_LLM:-0}" == 1 && "$L" != "BG" && "${SKIP:-0}" != 1 ]]; then
+  if [[ "${WITH_LLM:-0}" == 1 && ( "$L" == "PT" || "$L" == "RU" ) && "${SKIP:-0}" != 1 ]]; then
     LLM_CKPT="$OUT_DIR/llm_zeroshot_test_${L}.json"
     echo "=== [$L] LLM zero-shot (fusion input) ==="
     "$PY" llm_zeroshot_test.py --lang "$L" --test-file "$PART" --raw-dir "$RAW" \
