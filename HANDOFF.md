@@ -202,3 +202,14 @@
 - **PR #5** `test/pytest-collectable-pipeline` (label `test-fix`, merged): `test_submission_pipeline.py` converted to `unittest.TestCase` (pytest-collected 7 tests; was script-only "0 tests ran"). `test_round.py` is the AgentRisk gate module, NOT a test — left as-is.
 - **PR #6** `ci/minimal-gh-actions` (label `ci-wins`, merged): `.github/workflows/ci.yml` + `requirements-ci.txt` — Python 3.10, pytest 187 tests, ~4 min. Fixed 2 clean-runner gaps: missing `requests`/`scipy` deps; `omp` CLI smoke test now `skipUnless(shutil.which("omp"))`. CI green on main (run 52324387520).
 - Stale remote branches deleted (`fix/gpt-blockers`, merged PR branches). Note: `benchmarks/metaculus/latest_run_report.json` dirty working-tree artifact was left untouched (cron output, not ours).
+
+## 2027-01-01 — Task 9 ST1 XLM-R ensembles lift dev LB (EN 0.4235→0.4327, PT 0.5947→0.6038, RU 0.6002→0.6061)
+- **Idea**: average probabilities of the 4 trained multilingual XLM-R checkpoints (`xlmr_multi`, `xlmr_multi_distill`, `xlmr_multi_distill2`, `xlmr_multi_distill3`) on the ST1 paragraph multi-label task, then apply a threshold. Val (seed-7 split) sweep: EN best ens3 {m, m_d, m_d3} @0.45 **0.4094** (vs best single 0.3975); BG m+m_d3 0.4008; PT m+m_d2+m_d3 0.6488; RU m_d+m_d2+m_d3 0.6381.
+- **Dev LB verification (Codabench, per-language comps 4/3/5/6)**:
+  - EN ens3 @0.45 → **0.4327 / macro 0.4010**, sub **4566** (prev best 0.4235) ✅ **new best**
+  - BG ens2 @0.55 → 0.5154 ✗ (worse than single 0.5457 — val gain did not transfer) → restored single d3 via sub **4568** = 0.5457
+  - PT ens3 @0.60 → **0.6038 / 0.4782**, sub **4569** (prev 0.5947) ✅
+  - RU ens3 @0.55 → **0.6061 / 0.5467**, sub **4570** (prev 0.6002) ✅
+- **Per-frame threshold tuning tested and REJECTED**: in-sample oracle 0.4225 but 2-fold CV 0.3596 → overfits (20–30 positives/frame on val).
+- **Code**: `submit_st1_test.py --model-dir` now accepts a comma-separated list (averages probs; single string still works). `run_st1_all_test.sh` now maps per-language {MODEL,THRESH}: EN {m,m_d,m_d3}@0.45 · BG d3@0.55 · PT {m,m_d2,m_d3}@0.60 · RU {m_d,m_d2,m_d3}@0.55. Test suite 66 passed. Submissions logged in SUBMISSIONS.md (4566–4570).
+- **Test-day plan (ST1)**: use the driver (defaults = dev-LB-verified ensembles). Union fusion with LLM zero-shot remains available (--with-llm) but on dev it *hurt* EN (0.4170 < 0.4235 at the time) → do not enable fusion unless re-verified on the test release; BG never fused.

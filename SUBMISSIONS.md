@@ -40,6 +40,11 @@
 | 2027-01-01 | laptop | SemEval Task 9 ST1 EN (comp 4, dev) | LLM zero-shot only (DeepSeek-Flash, 558 paras) | dev LB **0.4004** (macro 0.3252) | submission **4547** — diagnostic: LLM-only < XLM-R single (0.4235) and < fusion (0.4170) on dev → union drags on dev (LLM precision lower); LB overwritten by 4547 |
 | 2027-01-01 | laptop | SemEval Task 9 ST1 EN (comp 4, dev) | XLM-R d3 (t=0.50) re-submit | dev LB **0.4235** | submission **4548** — restored best on LB after 4547 |
 | 2027-01-01 | laptop | SemEval Task 9 ST2a EN (comp 8, dev) | vote3 + v4c fill (re-submit of 4507) | dev LB **0.4960** (macro 0.4326) | submission **4549** — restored the 2a best on the LB (4535 rehearsal 0.4480 had replaced 4507) |
+| 2027-01-01 | laptop | SemEval Task 9 ST1 EN (comp 4, dev) | XLM-R **3-model ensemble** {multi, multi_distill, multi_distill3} @t=0.45 | dev LB **0.4327** (macro 0.4010) | submission **4566** — **new best** (prev 4548 0.4235); val 0.4094 vs 0.3911 single |
+| 2027-01-01 | laptop | SemEval Task 9 ST1 BG (comp 3, dev) | XLM-R 2-model ensemble {multi, multi_distill3} @t=0.55 | dev LB 0.5154 (macro 0.4337) | submission **4567** — REJECTED (belows single 0.5457; val +0.007 did not transfer) → restored by 4568 |
+| 2027-01-01 | laptop | SemEval Task 9 ST1 BG (comp 3, dev) | XLM-R d3 single (re-submit of 4543) | dev LB **0.5457** (macro 0.4654) | submission **4568** — restored BG best |
+| 2027-01-01 | laptop | SemEval Task 9 ST1 PT (comp 5, dev) | XLM-R **3-model ensemble** {multi, multi_distill2, multi_distill3} @t=0.60 | dev LB **0.6038** (macro 0.4782) | submission **4569** — **new best** (prev 4544 0.5947) |
+| 2027-01-01 | laptop | SemEval Task 9 ST1 RU (comp 6, dev) | XLM-R **3-model ensemble** {multi_distill, multi_distill2, multi_distill3} @t=0.55 | dev LB **0.6061** (macro 0.5467) | submission **4570** — **new best** (prev 4545 0.6002) |
 
 ## Ready to submit (NOT yet burned)
 

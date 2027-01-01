@@ -35,7 +35,8 @@ I2LABEL = {v: k for k, v in LABEL2I.items()}
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lang", required=True, choices=list(BEST_T))
-    ap.add_argument("--model-dir", default="results/xlmr_multi_distill3")
+    ap.add_argument("--model-dir", default="results/xlmr_multi_distill3",
+                    help="one checkpoint dir, or comma-separated dirs to average probabilities (ensemble)")
     ap.add_argument("--test-file", required=True, help="participant TSV: doc, ann_start, ann_end")
     ap.add_argument("--raw-dir", required=True)
     ap.add_argument("--out", required=True)
@@ -88,22 +89,26 @@ def main():
 
     paras = [Paragraph(r["doc"], r["start"], r["end"], (), r["text"]) for r in rows]
     device = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
-    tok = AutoTokenizer.from_pretrained(args.model_dir)
-    model = AutoModelForSequenceClassification.from_pretrained(
-        args.model_dir, num_labels=14, problem_type="multi_label_classification").to(device).eval()
-
+    model_dirs = [d.strip() for d in str(args.model_dir).split(",") if d.strip()]
+    tok = AutoTokenizer.from_pretrained(model_dirs[0])
     dl = DataLoader(ParaDataset(paras, tok, 256), batch_size=args.batch, collate_fn=make_collate_fn(tok))
-    all_logits = []
-    with torch.no_grad():
-        for b in dl:
-            b = {k: v.to(device) for k, v in b.items()}
-            all_logits.append(model(**{k: v for k, v in b.items() if k != "weight"}).logits.cpu())
-    logits = torch.cat(all_logits)
-    probs = torch.sigmoid(logits)
-
-    meta = json.loads((Path(args.model_dir) / "training_meta.json").read_text())
-    print(f"[submit] model={args.model_dir} lang={args.lang} t={thresh} "
-          f"(meta: best_epoch={meta.get('best', {}).get('epoch')}, f1={meta.get('best', {}).get('f1'):.4f})", flush=True)
+    probs_sum = None
+    for md in model_dirs:
+        model = AutoModelForSequenceClassification.from_pretrained(
+            md, num_labels=14, problem_type="multi_label_classification").to(device).eval()
+        all_logits = []
+        with torch.no_grad():
+            for b in dl:
+                b = {k: v.to(device) for k, v in b.items()}
+                all_logits.append(model(**{k: v for k, v in b.items() if k != "weight"}).logits.cpu())
+        p_md = torch.sigmoid(torch.cat(all_logits))
+        probs_sum = p_md if probs_sum is None else probs_sum + p_md
+        meta_path = Path(md) / "training_meta.json"
+        meta = json.loads(meta_path.read_text()) if meta_path.is_file() else {}
+        print(f"[submit] model={md} lang={args.lang} "
+              f"(meta: best_epoch={meta.get('best', {}).get('epoch')}, f1={meta.get('best', {}).get('f1')})", flush=True)
+    probs = probs_sum / len(model_dirs)
+    print(f"[submit] ensemble of {len(model_dirs)} models, t={thresh}", flush=True)
 
     # Official ST1 layout (same as subtask-1-annotations.txt, checked against the
     # official scorer scorer-subtask-1.py): ONE ROW PER PARTICIPANT PARAGRAPH,

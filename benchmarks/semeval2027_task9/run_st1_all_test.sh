@@ -12,7 +12,10 @@
 # Default --data-root points at the dev releases (rehearsal). On test day pass the
 # official test release dir with the same per-language layout. For each language:
 #   1. probe offset convention (recover vs raw)
-#   2. generate submission with d3 model + per-language sweep threshold
+#   2. generate submission with the device-LB-verified config per language
+#      (EN ens3{m, m_d, m_d3}@0.45 · BG single d3@0.55 · PT ens3{m, m_d2, m_d3}@0.60 ·
+#       RU ens3{m_d, m_d2, m_d3}@0.55 — dev LB: 0.4327 / 0.5457 / 0.6038 / 0.6061;
+#       ensembles beat singles on EN/PT/RU, hurt BG (0.5154 < 0.5457) so BG stays single)
 #   3. validate the output format
 # Skips a language whose participant file is missing (e.g. not yet released).
 set -u
@@ -22,7 +25,13 @@ DATA_ROOT="data/full-data/3_dev-set-nov-release"
 RU_ROOT="data/full-data/5_dev-russian-release"
 OUT_DIR="results/rehearsal_submission"
 LANGS="EN BG PT RU"
-MODEL="results/xlmr_multi_distill3"
+declare -A MODEL=(
+  [EN]="results/xlmr_multi,results/xlmr_multi_distill,results/xlmr_multi_distill3"
+  [BG]="results/xlmr_multi_distill3"
+  [PT]="results/xlmr_multi,results/xlmr_multi_distill2,results/xlmr_multi_distill3"
+  [RU]="results/xlmr_multi_distill,results/xlmr_multi_distill2,results/xlmr_multi_distill3"
+)
+declare -A THRESH=( [EN]=0.45 [BG]=0.55 [PT]=0.60 [RU]=0.55 )
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -64,7 +73,7 @@ for L in $LANGS; do
   fi
   if [[ "${SKIP:-0}" != 1 ]]; then
     echo "=== [$L] generate ==="
-    "$PY" submit_st1_test.py --lang "$L" --model-dir "$MODEL" \
+    "$PY" submit_st1_test.py --lang "$L" --model-dir "${MODEL[$L]}" --threshold "${THRESH[$L]}" \
         --test-file "$PART" --raw-dir "$RAW" --out "$OUT_FILE" $EXTRA $LLM_EXTRA || { FAIL=1; continue; }
   else
     echo "[$L] skip inference (validating existing $OUT_FILE)"
