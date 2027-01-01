@@ -1,13 +1,5 @@
 [
  {
-  "id": "EN_M_TRAIN_104.jpg",
-  "image": "EN_M_TRAIN_104.jpg",
-  "doc": "EN_M_TRAIN_104",
-  "gold": [],
-  "pred": [],
-  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
- },
- {
   "id": "EN_M_TRAIN_107.jpg",
   "image": "EN_M_TRAIN_107.jpg",
   "doc": "EN_M_TRAIN_107",
@@ -44,14 +36,6 @@
    "Health_and_safety"
   ],
   "raw": "[\"Health_and_safety\"]"
- },
- {
-  "id": "EN_M_TRAIN_122.jpg",
-  "image": "EN_M_TRAIN_122.jpg",
-  "doc": "EN_M_TRAIN_122",
-  "gold": [],
-  "pred": [],
-  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
  },
  {
   "id": "EN_M_TRAIN_124.jpg",
@@ -193,5 +177,23 @@
    "Economic"
   ],
   "raw": "[\"Economic\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_104.jpg",
+  "image": "EN_M_TRAIN_104.jpg",
+  "doc": "EN_M_TRAIN_104",
+  "gold": [],
+  "pred": [
+   "Morality"
+  ],
+  "raw": "[\"Morality\"]"
+ },
+ {
+  "id": "EN_M_TRAIN_122.jpg",
+  "image": "EN_M_TRAIN_122.jpg",
+  "doc": "EN_M_TRAIN_122",
+  "gold": [],
+  "pred": [],
+  "raw": ""
  }
 ]

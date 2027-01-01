@@ -469,63 +469,79 @@
   "image": "EN_M_TRAIN_106.jpg",
   "doc": "EN_M_TRAIN_106",
   "gold": [],
-  "pred": [],
-  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+  "pred": [
+   "Policy_prescription_and_evaluation"
+  ],
+  "raw": "[\"Policy_prescription_and_evaluation\"]"
  },
  {
   "id": "EN_M_TRAIN_131.jpg",
   "image": "EN_M_TRAIN_131.jpg",
   "doc": "EN_M_TRAIN_131",
   "gold": [],
-  "pred": [],
-  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+  "pred": [
+   "Political"
+  ],
+  "raw": "[\"Political\"]"
  },
  {
   "id": "EN_M_TRAIN_136.jpg",
   "image": "EN_M_TRAIN_136.jpg",
   "doc": "EN_M_TRAIN_136",
   "gold": [],
-  "pred": [],
-  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+  "pred": [
+   "Public_opinion"
+  ],
+  "raw": "[\"Public_opinion\"]"
  },
  {
   "id": "EN_M_TRAIN_156.jpg",
   "image": "EN_M_TRAIN_156.jpg",
   "doc": "EN_M_TRAIN_156",
   "gold": [],
-  "pred": [],
-  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+  "pred": [
+   "Political"
+  ],
+  "raw": "[\"Political\"]"
  },
  {
   "id": "EN_M_TRAIN_157.jpg",
   "image": "EN_M_TRAIN_157.jpg",
   "doc": "EN_M_TRAIN_157",
   "gold": [],
-  "pred": [],
-  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+  "pred": [
+   "Political"
+  ],
+  "raw": "[\"Political\"]"
  },
  {
   "id": "EN_M_TRAIN_158.jpg",
   "image": "EN_M_TRAIN_158.jpg",
   "doc": "EN_M_TRAIN_158",
   "gold": [],
-  "pred": [],
-  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+  "pred": [
+   "Political"
+  ],
+  "raw": "[\"Political\"]"
  },
  {
   "id": "EN_M_TRAIN_160.jpg",
   "image": "EN_M_TRAIN_160.jpg",
   "doc": "EN_M_TRAIN_160",
   "gold": [],
-  "pred": [],
-  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+  "pred": [
+   "Political"
+  ],
+  "raw": "[\"Political\"]"
  },
  {
   "id": "EN_M_TRAIN_93.jpg",
   "image": "EN_M_TRAIN_93.jpg",
   "doc": "EN_M_TRAIN_93",
   "gold": [],
-  "pred": [],
-  "raw": "ERROR: HTTP Error 422: Unprocessable Entity"
+  "pred": [
+   "Morality"
+  ],
+  "raw": "[\"Morality\"]"
  }
 ]

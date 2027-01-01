@@ -133,6 +133,8 @@ def main() -> None:
     ap.add_argument("--tag", default="ds-flash")
     ap.add_argument("--variant", choices=["v1", "v2"], default="v1")
     ap.add_argument("--dev", choices=["2a", "2b"], default=None, help="run on the dev participant list instead of the train split")
+    ap.add_argument("--dev-root", default=None,
+                    help="override directory for the dev/test release (participant txt + raw-documents)")
     ap.add_argument("--text-ctx", action="store_true",
                     help="add gold text-framing context (Subtask 2b input) to the prompt")
     ap.add_argument("--ctx-json", default=None,
@@ -153,7 +155,7 @@ def main() -> None:
     model, base_url, api_key = env["ONSO_FORECAST_MODEL"], env["ONSO_LLM_BASE_URL"], env["ONSO_LLM_API_KEY"]
 
     if args.dev:
-        items = load_dev_participant("EN", args.dev, DATA)
+        items = load_dev_participant("EN", args.dev, DATA, dev_dir=args.dev_root)
         split_name = f"dev{args.dev}"
     else:
         rows = load_st2_train("EN", DATA)

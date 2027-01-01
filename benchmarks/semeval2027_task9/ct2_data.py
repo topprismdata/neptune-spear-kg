@@ -149,9 +149,14 @@ def load_st2_train(lang: str, data_root: str | Path) -> list[dict]:
     return rows
 
 
-def load_dev_participant(lang: str, variant: str, data_root: str | Path) -> list[dict]:
-    """Dev participant list for variant '2a' or '2b' with image / text paths."""
-    droot = dev_root(lang, data_root)
+def load_dev_participant(lang: str, variant: str, data_root: str | Path,
+                         dev_dir: str | Path | None = None) -> list[dict]:
+    """Dev/test participant list for variant '2a' or '2b' with image / text paths.
+
+    `dev_dir` overrides the language dev-release directory (e.g. an official test
+    drop laid out like the dev release: participant txt + raw-documents/).
+    """
+    droot = Path(dev_dir) if dev_dir is not None else dev_root(lang, data_root)
     raw = droot / "raw-documents"
     images = load_participant(droot / f"subtask-{variant}-participant.txt")
     rows = []
