@@ -37,6 +37,9 @@
 | 2027-01-01 | laptop | SemEval Task 9 ST1 PT (Codabench comp 5, dev) | XLM-R d3 multi-distill (t=0.55), official ST1 format | dev LB **0.5947** (macro 0.4631; rank 28/29) | submission **4544** |
 | 2027-01-01 | laptop | SemEval Task 9 ST1 RU (Codabench comp 6, dev) | XLM-R d3 multi-distill (t=0.55), official ST1 format | dev LB **0.6002** (macro 0.5373; rank 19/21) | submission **4545** |
 | 2027-01-01 | laptop | SemEval Task 9 ST1 EN (Codabench comp 4, dev) | XLM-R d3 multi-distill (t=0.50) re-submit | dev LB **0.4235** (macro 0.3871) | submission **4546** — re-submitted to put the best back on the LB (Codabench keeps only the team's LAST submission: 4541 fusion had replaced 4540) |
+| 2027-01-01 | laptop | SemEval Task 9 ST1 EN (comp 4, dev) | LLM zero-shot only (DeepSeek-Flash, 558 paras) | dev LB **0.4004** (macro 0.3252) | submission **4547** — diagnostic: LLM-only < XLM-R single (0.4235) and < fusion (0.4170) on dev → union drags on dev (LLM precision lower); LB overwritten by 4547 |
+| 2027-01-01 | laptop | SemEval Task 9 ST1 EN (comp 4, dev) | XLM-R d3 (t=0.50) re-submit | dev LB **0.4235** | submission **4548** — restored best on LB after 4547 |
+| 2027-01-01 | laptop | SemEval Task 9 ST2a EN (comp 8, dev) | vote3 + v4c fill (re-submit of 4507) | dev LB **0.4960** (macro 0.4326) | submission **4549** — restored the 2a best on the LB (4535 rehearsal 0.4480 had replaced 4507) |
 
 ## Ready to submit (NOT yet burned)
 
