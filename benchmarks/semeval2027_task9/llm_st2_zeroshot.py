@@ -185,10 +185,20 @@ def main() -> None:
         seq = r.get("text_frames_seq")
         if seq is None:  # train / val rows: use the ST1 train annotations of the same doc
             seq = st1_tf.get(r["doc"])
-        return text_ctx_block(seq) if seq is not None else None
+        if seq is None:
+            return None
+        blk = text_ctx_block(seq)
+        if args.ctx_mode == "counts":  # header + frame-counts line only (drop the paragraph sequence)
+            blk = "\n".join(blk.split("\n")[:2])
+        return blk
 
     effort_tag = args.effort or "default"
-    ctx_suffix = (("pctx_" + args.ctx_mode) if args.ctx_json else ("tc" if args.text_ctx else ""))
+    if args.ctx_json:
+        ctx_suffix = "pctx_" + args.ctx_mode
+    elif args.text_ctx:
+        ctx_suffix = "tc" + ("_counts" if args.ctx_mode == "counts" else "")
+    else:
+        ctx_suffix = ""
     v_suffix = ("" if args.variant == "v1" else f"_{args.variant}") + ctx_suffix
     ckpt_path = HERE / f"results/llm_st2_zeroshot_{args.tag}{v_suffix}_effort-{effort_tag}_{split_name}.json"
     ckpt_path.parent.mkdir(exist_ok=True)
