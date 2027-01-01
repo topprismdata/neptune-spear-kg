@@ -26,6 +26,9 @@
 | 2027-01-01 | laptop | SemEval Task 9 ST2b EN (Codabench comp 12, dev) | VLM vote(v1h,v2d,v2h) + v2tc fill | dev LB **0.5957** (macro 0.4605) | submission **4512** |
 | 2027-01-01 | laptop | SemEval Task 9 ST2b EN (Codabench comp 12, dev) | VLM v2tc alone (zero-shot v2 + text-ctx) | dev LB **0.5909** (macro 0.5957) | submission **4513** |
 | 2027-01-01 | laptop | SemEval Task 9 ST2b EN (Codabench comp 12, dev) | VLM vote(v2h, v4ctc) + v2tc fill | dev LB **0.5000** (macro 0.5111) | submission **4510** |
+| 2027-01-01 | laptop | SemEval Task 9 ST2a EN (Codabench comp 8, dev) | VLM union(v2d, predicted-counts text-ctx, v4c) | dev LB **0.3974** (macro 0.3696) | submission **4532** — predicted text-ctx (ST1 d3 model → frame counts); union over-predicts |
+| 2027-01-01 | laptop | SemEval Task 9 ST2a EN (Codabench comp 8, dev) | VLM v2h + predicted-counts text-ctx alone | dev LB **0.4553** (macro 0.3805) | submission **4533** |
+| 2027-01-01 | laptop | SemEval Task 9 ST2a EN (Codabench comp 8, dev) | VLM vote3 + predicted-counts fill | dev LB **0.4640** (macro 0.4117) | submission **4534** — worse than 4507 vote3+v4c fill 0.4960 |
 
 ## Ready to submit (NOT yet burned)
 
