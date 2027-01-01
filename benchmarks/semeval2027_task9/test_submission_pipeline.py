@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Fast regression tests for the ST1 test-submission pipeline (no model inference).
 
-Covers: validator format checks (CRLF, columns, vocab, NONE omission, doc-set,
-offset bounds) and the tail-paragraph clamp contract of submit_st1_test rows.
+Official format (scorer-subtask-1.py `_read_csv_input_file`): one row per
+participant paragraph, frames as separate TAB columns, empty frame list = None,
+key set == participant key set. Also covers the tail-paragraph clamp contract.
 
 Collected by pytest (unittest classes). Also runnable directly:
     python3 test_submission_pipeline.py   (exit 0 = all pass)
@@ -44,32 +45,48 @@ class TestSubmissionPipeline(unittest.TestCase):
         (self.raw / "docB.txt").write_text("y" * 200, encoding="utf-8")
 
     def test_good_file_accepted(self):
+        # tab-separated frames in separate columns; second row is a NONE paragraph (empty frame cell)
         good = (
-            f"docA.txt\t10\t50\t{F1}+{F2}\r\n"
-            f"docB.txt\t0\t200\tEconomic\r\n"
+            f"docA.txt\t0\t100\t{F1}\t{F2}\r\n"
+            "docB.txt\t0\t200\t\r\n"
         )
         rc, out = run_val(write(self.tmp / "good.tsv", good), self.part, self.raw)
         self.assertEqual(rc, 0, out)
 
+    def test_plus_joined_frames_rejected(self):
+        """Regression: frames joined by '+' in one column are NOT the official format."""
+        bad = (f"docA.txt\t0\t100\t{F1}+{F2}\r\n" "docB.txt\t0\t200\t\r\n")
+        rc, out = run_val(write(self.tmp / "plus.tsv", bad), self.part, self.raw)
+        self.assertEqual(rc, 1, out)
+
+    def test_missing_none_row_rejected(self):
+        bad = f"docA.txt\t0\t100\t{F1}\r\n"
+        rc, out = run_val(write(self.tmp / "missing.tsv", bad), self.part, self.raw)
+        self.assertEqual(rc, 1, out)
+
     def test_unknown_frame_rejected(self):
-        rc, _ = run_val(write(self.tmp / "badframe.tsv", "docA.txt\t0\t10\tNotAFrame\r\n"), self.part, self.raw)
+        bad = "docA.txt\t0\t10\tNotAFrame\r\ndocB.txt\t0\t200\t\r\n"
+        rc, _ = run_val(write(self.tmp / "badframe.tsv", bad), self.part, self.raw)
         self.assertEqual(rc, 1)
 
-    def test_none_cell_rejected(self):
-        rc, _ = run_val(write(self.tmp / "none.tsv", "docA.txt\t0\t10\tNONE\r\n"), self.part, self.raw)
+    def test_duplicate_frame_rejected(self):
+        bad = f"docA.txt\t0\t100\t{F1}\t{F1}\r\ndocB.txt\t0\t200\t\r\n"
+        rc, _ = run_val(write(self.tmp / "dup.tsv", bad), self.part, self.raw)
         self.assertEqual(rc, 1)
 
     def test_foreign_doc_rejected(self):
-        rc, _ = run_val(write(self.tmp / "baddoc.tsv", "docZ.txt\t0\t10\tEconomic\r\n"), self.part, self.raw)
+        bad = "docA.txt\t0\t100\tPolitical\r\ndocB.txt\t0\t200\t\r\ndocZ.txt\t0\t10\tEconomic\r\n"
+        rc, _ = run_val(write(self.tmp / "baddoc.tsv", bad), self.part, self.raw)
         self.assertEqual(rc, 1)
 
     def test_out_of_range_offset_rejected(self):
-        rc, _ = run_val(write(self.tmp / "badoff.tsv", "docA.txt\t0\t999\tEconomic\r\n"), self.part, self.raw)
+        bad = "docA.txt\t0\t999\tEconomic\r\ndocB.txt\t0\t200\t\r\n"
+        rc, _ = run_val(write(self.tmp / "badoff.tsv", bad), self.part, self.raw)
         self.assertEqual(rc, 1)
 
     def test_lf_only_rejected(self):
         badlf = self.tmp / "lf.tsv"
-        badlf.write_text("docA.txt\t0\t10\tHealthcare\n", encoding="utf-8", newline="")
+        badlf.write_text("docA.txt\t0\t10\tHealthcare\ndocB.txt\t0\t200\t\n", encoding="utf-8", newline="")
         rc, _ = run_val(badlf, self.part, self.raw)
         self.assertEqual(rc, 1)
 
