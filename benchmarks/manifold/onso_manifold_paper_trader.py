@@ -180,6 +180,20 @@ def run_paper_trades(limit=5, bankroll=1000.0):
     print(f"\n[SAVED] {len(trades)} paper trades logged to {TRADES_PATH}", flush=True)
 
 
+def _get_market(market_id, attempts=3, timeout=15):
+    """Fetch one market with retries — the Manifold API intermittently drops
+    connections (RemoteDisconnected); a retry keeps the daily settle from failing."""
+    last = None
+    for i in range(attempts):
+        try:
+            return requests.get(f"{MANIFOLD_API}/market/{market_id}", timeout=timeout).json()
+        except Exception as e:  # noqa: BLE001
+            last = e
+            if i + 1 < attempts:
+                time.sleep(2 + 3 * i)
+    raise last
+
+
 def score_paper_trades():
     if not TRADES_PATH.is_file():
         print("No paper trades logged yet.")
@@ -188,7 +202,7 @@ def score_paper_trades():
     resolved, pending = 0, 0
     pnl, staked, b_mkt, b_onso = 0.0, 0.0, 0.0, 0.0
     for t in lines:
-        r = requests.get(f"{MANIFOLD_API}/market/{t['market_id']}", timeout=15).json()
+        r = _get_market(t['market_id'])
         res = r.get("resolution")
         if res not in ("YES", "NO"):
             pending += 1
