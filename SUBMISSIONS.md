@@ -45,6 +45,10 @@
 | 2027-01-01 | laptop | SemEval Task 9 ST1 BG (comp 3, dev) | XLM-R d3 single (re-submit of 4543) | dev LB **0.5457** (macro 0.4654) | submission **4568** — restored BG best |
 | 2027-01-01 | laptop | SemEval Task 9 ST1 PT (comp 5, dev) | XLM-R **3-model ensemble** {multi, multi_distill2, multi_distill3} @t=0.60 | dev LB **0.6038** (macro 0.4782) | submission **4569** — **new best** (prev 4544 0.5947) |
 | 2027-01-01 | laptop | SemEval Task 9 ST1 RU (comp 6, dev) | XLM-R **3-model ensemble** {multi_distill, multi_distill2, multi_distill3} @t=0.55 | dev LB **0.6061** (macro 0.5467) | submission **4570** — **new best** (prev 4545 0.6002) |
+| 2027-01-01 | laptop | SemEval Task 9 ST1 PT (comp 5, dev) | XLM-R ens3 {multi, multi_distill2, multi_distill3}@0.60 **∪ LLM zero-shot (670 dev paras)** | dev LB **0.6550** (macro 0.5570) | submission **4571** — **new best** (prev 4569 0.6038, **+0.051**); val union 0.6652 |
+| 2027-01-01 | laptop | SemEval Task 9 ST1 EN (comp 4, dev) | XLM-R ens3 @0.45 **∪ LLM zero-shot** | dev LB 0.4210 (macro 0.3803) | submission **4572** — REJECTED (worse than ens3 0.4327) → restored by 4573 |
+| 2027-01-01 | laptop | SemEval Task 9 ST1 EN (comp 4, dev) | XLM-R ens3 (re-submit of 4566) | dev LB **0.4327** (macro 0.4010) | submission **4573** — restored EN best (union does NOT transfer for EN) |
+| 2027-01-01 | laptop | SemEval Task 9 ST1 RU (comp 6, dev) | XLM-R ens3 {multi_distill, multi_distill2, multi_distill3}@0.55 **∪ LLM zero-shot 584 paras** | dev LB **0.6348** (macro 0.5776) | submission **4574** — **new best** (prev 4570 0.6061, **+0.029**); val union 0.6650 |
 
 ## Ready to submit (NOT yet burned)
 
